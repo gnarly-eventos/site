@@ -7,6 +7,13 @@
     "michael": "https://gnarlyeventos.com.br/michael/",
     "lovatic": "https://gnarlyeventos.com.br/lovatic/",
     "harry": "https://gnarlyeventos.com.br/harry/",
-    "eventos": "https://gnarlyeventos.com.br/"
+    "eventos": "https://gnarlyeventos.com.br/",
+    "grupos": "https://gnarlyeventos.com.br/grupos/",
+    "grupos/antr": "https://gnarlyeventos.com.br/grupos/?e=antr",
+    "grupos/disney": "https://gnarlyeventos.com.br/grupos/?e=antr",
+    "grupos/2000": "https://gnarlyeventos.com.br/grupos/?e=2000",
+    "grupos/michael": "https://gnarlyeventos.com.br/grupos/?e=michael",
+    "grupos/lovatic": "https://gnarlyeventos.com.br/grupos/?e=lovatic",
+    "grupos/harry": "https://gnarlyeventos.com.br/grupos/?e=harry"
   }
 }

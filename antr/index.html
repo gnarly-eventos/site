@@ -463,6 +463,7 @@ section{position:relative;scroll-margin-top:0}
 </div>
 
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
 <script>
 (function(){
 "use strict";
@@ -483,30 +484,7 @@ var LINKS={
 };
 /* Grupos de WhatsApp por cidade. "b" = outros nomes da cidade que aparecem no evento do Sympla. */
 var W="https://chat.whatsapp.com/";
-var GRUPOS=[
-  {c:"Americana",u:"BFALQxZq1IV0bZ815Z2nbO"},
-  {c:"Baixada Santista",u:"JWJkebYv5wVJ8J8bDMX3Pz",b:["santos","sao vicente","guaruja","praia grande"]},
-  {c:"Balneário Camboriú",u:"DX1QBRuppqHGS0pVOS0RBr"},
-  {c:"Belém",u:"DUeB3BBgyaK3VB4AUZ6hTI"},
-  {c:"Belo Horizonte",u:"C03DYVbWFGA7GcT8cLTdvK"},
-  {c:"Brasília",u:"DXGfxS2KDBt55b2iGboIqY"},
-  {c:"Campinas",u:"HjDTizyopJU5d9yORZQIc1"},
-  {c:"Curitiba",u:"Cysygm3NUmlIXIJ5xm0nzG"},
-  {c:"Florianópolis",u:"C37W4jXDsgUDftx05MpIEC"},
-  {c:"Fortaleza",u:"GH9I9d8MQ3VCQ0CCLYN8XJ"},
-  {c:"Goiânia",u:"HDKonDPElGS0ef3zFKLzc0"},
-  {c:"Manaus",u:"JYuVzOhm1pSH9nlcp8h8CI"},
-  {c:"Maringá",u:"ETtZMIQZF4qAlugEF92og3"},
-  {c:"Porto Alegre",u:"FvKsdd1EHim02ppoxKDZIx"},
-  {c:"Recife",u:"E8HmRrSa8ce07y1OgBKWqj"},
-  {c:"Rio de Janeiro",u:"FJFXNLUJpTJ3k2hwBvVzBB"},
-  {c:"Salvador",u:"CRiCLFSV0155x3KdVoYlQo"},
-  {c:"São José do Rio Preto",u:"BUpcmUbRvo75XaPALjS1EM"},
-  {c:"São Luís",u:"Drm8jp1NsEd74nGltVhVSY"},
-  {c:"São Paulo",u:"GI06CmMvsLjJXLYwCa09Bh"},
-  {c:"Vila Velha",u:"KLYH6xl9kC39vwS8IsHfHF"},
-  {c:"Soy Luna & Violetta",u:"Eh8gQv7xBEZ9Yxf9S2TB0w",especial:true}
-];
+var GRUPOS=(window.GNARLY_GRUPOS||{}).antr||[];   /* lista em /grupos/grupos.js */
 var FOTOS=[];for(var k=1;k<=9;k++)FOTOS.push("../antr2k/fotos/antr-"+k+".webp");
 var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(s){return document.querySelector(s)};

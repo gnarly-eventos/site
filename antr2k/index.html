@@ -525,6 +525,7 @@ a{color:inherit}
 </svg>
 
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
 <script>
 /* ---------- DADOS ----------
    EVENTOS vem de eventos.json (o robô do Sympla atualiza de hora em hora).
@@ -664,29 +665,7 @@ ICON.aniversario = `<svg viewBox="0 0 48 48"><path d="M24 3c3 3.500 3.800 5.400 
 ICON.grupos = `<svg viewBox="0 0 48 48"><path d="M19 6h21a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-2v6l-7-6H19a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#59d36b" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M8 17h21a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H19l-8 7v-7H8a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z" fill="#fff" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><circle cx="12.500" cy="26.500" r="2" fill="#145a26"/><circle cx="18.500" cy="26.500" r="2" fill="#145a26"/><circle cx="24.500" cy="26.500" r="2" fill="#145a26"/></svg>`;
 /* Grupos de WhatsApp por cidade (os mesmos da A Night To Remember). "b" = outros nomes da cidade no evento. */
 const W = "https://chat.whatsapp.com/";
-const GRUPOS = [
-  {c:"Americana",u:"BFALQxZq1IV0bZ815Z2nbO"},
-  {c:"Baixada Santista",u:"JWJkebYv5wVJ8J8bDMX3Pz",b:["santos","sao vicente","guaruja","praia grande"]},
-  {c:"Balneário Camboriú",u:"DX1QBRuppqHGS0pVOS0RBr"},
-  {c:"Belém",u:"DUeB3BBgyaK3VB4AUZ6hTI"},
-  {c:"Belo Horizonte",u:"C03DYVbWFGA7GcT8cLTdvK"},
-  {c:"Brasília",u:"DXGfxS2KDBt55b2iGboIqY"},
-  {c:"Campinas",u:"HjDTizyopJU5d9yORZQIc1"},
-  {c:"Curitiba",u:"Cysygm3NUmlIXIJ5xm0nzG"},
-  {c:"Florianópolis",u:"C37W4jXDsgUDftx05MpIEC"},
-  {c:"Fortaleza",u:"GH9I9d8MQ3VCQ0CCLYN8XJ"},
-  {c:"Goiânia",u:"HDKonDPElGS0ef3zFKLzc0"},
-  {c:"Manaus",u:"JYuVzOhm1pSH9nlcp8h8CI"},
-  {c:"Maringá",u:"ETtZMIQZF4qAlugEF92og3"},
-  {c:"Porto Alegre",u:"FvKsdd1EHim02ppoxKDZIx"},
-  {c:"Recife",u:"E8HmRrSa8ce07y1OgBKWqj"},
-  {c:"Rio de Janeiro",u:"FJFXNLUJpTJ3k2hwBvVzBB"},
-  {c:"Salvador",u:"CRiCLFSV0155x3KdVoYlQo"},
-  {c:"São José do Rio Preto",u:"BUpcmUbRvo75XaPALjS1EM"},
-  {c:"São Luís",u:"Drm8jp1NsEd74nGltVhVSY"},
-  {c:"São Paulo",u:"GI06CmMvsLjJXLYwCa09Bh"},
-  {c:"Vila Velha",u:"KLYH6xl9kC39vwS8IsHfHF"}
-];
+const GRUPOS = (window.GNARLY_GRUPOS||{}).nostalgias||[];   /* lista em /grupos/grupos.js */
 const svg = s => el("span", {html: s, "aria-hidden": "true", style:"display:contents"});
 
 const ATALHOS = [

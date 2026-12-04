@@ -211,8 +211,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cidade-g.tem{border-color:var(--era)}
 .cidade-g.tem small{color:var(--era)}
 .cidade-g:hover,.cidade-g:active{border-color:var(--branco)}
-.cidade-g.brasil{min-height:68px;background:var(--era);border-color:var(--era);color:var(--sobre);font-family:var(--f-titulo);font-stretch:118%;font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase}
-.cidade-g.brasil small{color:inherit;opacity:.9}
+.cidade-g.brasil{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:64px;border-color:var(--era);font-size:18px}
+.cidade-g.brasil span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cidade-g.brasil small{color:var(--era)}
+.cidade-g.brasil b{flex:none;padding:10px 14px 9px;border-radius:3px;background:var(--era);color:var(--sobre);font-family:var(--f-titulo);font-stretch:118%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 
 /* ---------- fotos ---------- */
 .fotos .col{padding-block:34px 30px}
@@ -343,6 +345,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
 <script>
 (function(){
 "use strict";
@@ -355,25 +358,7 @@ var LINKS={
 };
 /* Grupos de WhatsApp: o Grupo Brasil (geral) fica em cima, em destaque; depois um por cidade */
 var W="https://chat.whatsapp.com/";
-var GRUPOS=[
-  {c:"Belo Horizonte",u:"CfqGqKYxFuoGUVTOaX269L"},
-  {c:"Brasília",u:"E4TLFfu37Wp2y02caruJEU"},
-  {c:"Campinas",u:"GyxQwmqHEEHG0Ljb66JkS3"},
-  {c:"Curitiba",u:"CjRYLGLUUN7Af4YYoof8f2"},
-  {c:"Florianópolis",u:"DjJ9J1chQFw17cv7Q7zSWG"},
-  {c:"Fortaleza",u:"Ipf8xyZcTuXHOvso031ndc"},
-  {c:"Juiz de Fora",u:"C9K4f3cEWk7ES17dEs7dml"},
-  {c:"Manaus",u:"EKtuxZWl7r70aqY54dmwHw"},
-  {c:"Porto Alegre",u:"Ktb9rwsCvcB6H7wCC9f49Z"},
-  {c:"Recife",u:"ED2cxJS5zBKFXlUNs1q9Gf"},
-  {c:"Rio de Janeiro",u:"CSkBQ5cy8IBDxKg7LDBwoC"},
-  {c:"Salvador",u:"C2zlQ2FF4hC2Twq2VJHnA2"},
-  {c:"Santos",u:"BSV2hCxus1pLBxolZafDXV",b:["sao vicente","guaruja","praia grande","baixada santista"]},
-  {c:"São José do Rio Preto",u:"D3e546d3J5I5B3yJ5nWLJf"},
-  {c:"São Paulo",u:"G8NoAuy5HdNL7E08ZUhoQq"},
-  {c:"Vila Velha",u:"JX4HmbvkQonGQvDnjB1AdS"},
-  {c:"Grupo Brasil",u:"BpUsRfQQPZaKUlUPTiAaH0",geral:true}
-];
+var GRUPOS=(window.GNARLY_GRUPOS||{}).michael||[];   /* lista em /grupos/grupos.js */
 var FOTOS=["01","02","03","04","05","06","07","08","09"];
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -489,8 +474,8 @@ function pintaGrupos(EV){
     return a.c.localeCompare(b.c,"pt-BR");
   });
   $("#lista-g").innerHTML=l.map(function(g){
-    return '<li'+(g.geral?' class="todo"':'')+'><a class="cidade-g'+(g.ev?' tem':'')+(g.geral?' brasil':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'">'+esc(g.c)+
-      (g.ev?'<small>'+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</small>':g.geral?'<small>Todas as cidades</small>':'')+'</a></li>';
+    return '<li'+(g.geral?' class="todo"':'')+'><a class="cidade-g'+(g.ev?' tem':'')+(g.geral?' brasil':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'">'+
+      (g.geral?'<span>'+esc(g.c)+'<small>Todas as cidades</small></span><b>Entrar ›</b>':esc(g.c)+(g.ev?'<small>'+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</small>':''))+'</a></li>';
   }).join("");
 }
 pintaGrupos([]);
