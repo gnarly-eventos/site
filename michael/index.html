@@ -256,13 +256,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   --brilho:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 50%,rgba(0,0,0,.2));
 }
 /* fundo dos blocos: grão de filme e uma luz fraca vindo de cima */
-/* cada bloco num tom da mesma paleta, para separar um do outro: grafite, preto, vinho escuro (puxado da cor do neon), chumbo */
-.agenda{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 160px),#131316}
+/* cada bloco com uma cor de fundo diferente, todas da mesma paleta (preto, cinzas e a cor do neon):
+   grafite, preto, vinho, chumbo, vinho quase preto e cinza avermelhado. Os tons de vinho acompanham o disco escolhido. */
+.agenda{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 160px),#16161b}
 .menu{background:var(--grao),#050506}
-.aniv{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),#1d0a0e;background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),color-mix(in srgb,var(--era) 17%,#070707)}
-.grupos{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 180px),#1b1b20}
-.fotos{background:var(--grao),#050506}
-.eras{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),#12080a;background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),color-mix(in srgb,var(--era) 10%,#0c0c0e)}
+.aniv{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),#3a0b12;background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),color-mix(in srgb,var(--era) 26%,#060606)}
+.grupos{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 180px),#2a2a31}
+.fotos{background:var(--grao),#150809;background:var(--grao),color-mix(in srgb,var(--era) 9%,#0a0a0b)}
+.eras{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),#3a1d24;background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),color-mix(in srgb,var(--era) 16%,#1f1f25)}
 .menu,.aniv,.grupos,.fotos,.eras{border-top:1px solid var(--linha)}
 /* cartões clicáveis (cidades, datas do aniversariante): tecla com relevo, que afunda no toque */
 .cidade-g,.nv-opc,.nv-copiar{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,0) 62%),var(--riscas),var(--palco);
