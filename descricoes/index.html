@@ -24,7 +24,8 @@ button.sec,.abrir{background:transparent;color:var(--branco);border-color:#555;f
 button.ok{background:#fff;border-color:#fff}
 details{border-top:1px solid var(--linha)}
 summary{padding:11px 14px;font-weight:800;font-size:.88rem;color:var(--cinza);cursor:pointer}
-.texto{margin:0 14px 14px;padding:14px;border-radius:8px;background:#fff;color:#191919;font-size:.95rem;line-height:1.5}
+.papel{margin:0 14px 14px;padding:14px;border-radius:8px;background:#fff}
+.texto{color:#000;font:400 14px/1.6 Arial,Helvetica,sans-serif;-webkit-user-select:text;user-select:text}
 .texto p{margin:0}
 .texto ul{margin:0 0 14px;padding-left:20px}
 .texto li{margin:0 0 4px}
@@ -37,7 +38,7 @@ summary{padding:11px 14px;font-weight:800;font-size:.88rem;color:var(--cinza);cu
   <div>
     <h1>Descrições do Sympla</h1>
     <p class="como">Toque em Copiar e cole no campo "Descrição do evento" no Sympla. Negritos, listas e links já vão junto. A lista vem dos eventos à venda e se atualiza sozinha.</p>
-    <p class="como">Versão 5 · "Copiar código HTML" é para colar no modo código do editor (botão &lt;/&gt;), se ele existir.</p>
+    <p class="como">Versão 6</p>
   </div>
   <div id="lista"><p class="vazio">Carregando eventos…</p></div>
 </main>
@@ -118,6 +119,16 @@ function copia(html,rico,btn){
     else reserva();
   }catch(_){reserva()}
 }
+/* Botão principal: seleciona o texto já formatado na tela e copia como o próprio navegador copia (igual a segurar o dedo,
+   selecionar e copiar). É o único jeito que o editor do Sympla aceitou com negrito no celular. */
+function copiaDaTela(id,btn){
+  var no=document.getElementById("t-"+id);if(!no)return;
+  no.closest("details").open=true;
+  var r=document.createRange();r.selectNodeContents(no);var s=getSelection();s.removeAllRanges();s.addRange(r);
+  var deu=false;try{deu=document.execCommand("copy")}catch(_){}
+  var t=btn.textContent;btn.textContent=deu?"Copiado":"Selecionado: toque em Copiar";btn.classList.add("ok");
+  setTimeout(function(){btn.textContent=t;btn.classList.remove("ok")},2200);
+}
 var TEXTOS={};
 function pinta(evs){
   if(!evs.length){$("#lista").innerHTML='<p class="vazio">Nenhum evento à venda agora.</p>';return}
@@ -127,15 +138,16 @@ function pinta(evs){
     var quando=(fmt(d,{weekday:"short"})+" "+fmt(d,{day:"2-digit"})+" "+fmt(d,{month:"short"})).replace(/\./g,"").toUpperCase();
     return '<article class="ev"><header><h2>'+esc(e.festas.map(function(f){return f.nome}).join(" + "))+' · '+esc(e.cidade)+'<small>'+quando+'</small></h2>'+
       '<p class="nome">'+esc(e.nome)+(INTROS[e.id]?'':' · sem introdução ainda')+'</p>'+
-      '<div class="botoes"><button type="button" data-id="'+e.id+'" data-rico="1">Copiar descrição</button><button type="button" class="sec" data-id="'+e.id+'" data-codigo="1">Copiar código HTML</button><button type="button" class="sec" data-id="'+e.id+'">Copiar sem formatação</button></div></header>'+
-      '<details><summary>Ver o texto</summary><div class="texto">'+html+'</div></details></article>';
+      '<div class="botoes"><button type="button" data-id="'+e.id+'" data-rico="1">Copiar descrição</button><button type="button" class="sec" data-id="'+e.id+'">Copiar sem formatação</button></div></header>'+
+      '<details><summary>Ver o texto</summary><div class="papel"><div class="texto" id="t-'+e.id+'">'+html+'</div></div></details></article>';
   }).join("");
 }
 document.addEventListener("click",function(ev){
   var b=ev.target.closest("button[data-id]");if(!b)return;
   if(b.dataset.codigo){var t=b.textContent,fim=function(){b.textContent="Copiado";b.classList.add("ok");setTimeout(function(){b.textContent=t;b.classList.remove("ok")},1600)};
     try{navigator.clipboard.writeText(TEXTOS[b.dataset.id]).then(fim)}catch(_){}return}
-  copia(TEXTOS[b.dataset.id],!!b.dataset.rico,b);
+  if(b.dataset.rico){copiaDaTela(b.dataset.id,b);return}
+  copia(TEXTOS[b.dataset.id],false,b);
 });
 function le(u){return fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all(ORIGENS.map(function(o){return le(o+"eventos.json")})).then(function(r){
