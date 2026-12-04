@@ -1,4 +1,418 @@
 {
-  "_como_usar": "Introdução de cada evento, em HTML simples (<p>, <strong>, <ul><li>, <a>). Chave = id do evento (s + número do Sympla em hexadecimal).",
-  "eventos": {}
+ "_como_usar": "Parte própria de cada evento, tirada da descrição que já estava no Sympla por scripts/descricoes.py. Pode ser editada à mão. Chave = id do evento. antes = introdução; casa, ingressos, entrada = linhas que entram nesses blocos antes das linhas padrão.",
+ "eventos": {
+  "s36e6fd": {
+   "nome": "Festa do Michael Jackson em Porto Alegre - R. João Alfredo, 483",
+   "antes": [
+    "<strong>FESTA ESPECIAL DO MICHAEL JACKSON EM PORTO ALEGRE!</strong>",
+    "<strong>Moonwalkers, retornamos com nossa festa na capital gaucha!</strong>",
+    "A <strong>Festa do Michael Jackson</strong> é uma festa especial dedicada a <strong>Michael Jackson </strong>e nosso evento agora retorna a<strong> PORTO ALEGRE. </strong>Em celebração ao Rei do Pop, vamos comemorar todos juntos nesse dia especial!",
+    "Então já anota na agenda: <strong>sábado 05/12</strong>, iremos homenagear o Rei do Pop em uma mega edição no centro de POA! Se preparem para ouvir muito pop, rock, soul e os maiores hinos da carreira do nosso popstar, além de uma set especial POP e hits 80/90/2000 durante a noite.",
+    "Uma noite inteira com a <strong>discografia do Michael Jackson</strong> - incluindo singles, non-singles, feats, Jacksons 5, Janet Jackson e até os descartes que a gente ama. Prepare seu melhor look, aqueça a garganta para cantar a noite toda e vem curtir com a gente!",
+    "<strong>O QUE TOCA?</strong>",
+    "<u><em>70% MICHAEL JACKSON </em></u>",
+    "Got to Be There, Ben, Music &amp; Me, Forever, Michael, Off the Wall, Thriller, Bad, Dangerous, HIStory: Past, Present and Future, Book I, Invincible, Michael, Xscape",
+    "<em><u>30% POP HITS</u></em>",
+    "ARTISTAS 80, 90 E 2000",
+    "Ativações:",
+    "PISTA DE DANÇA;",
+    "Decoração temática;",
+    "Telão com projeções especiais.",
+    "Nos encontramos no Sábado, 05/12, na <strong>NUVEM </strong>em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente coberto e climatizado!",
+    "<strong>Local possui chapelaria/guarda-volumes e venda de bebidas alcoólicas e não alcoólicas.</strong>",
+    "A Nuvem fica no coração de Porto Alegre, na Cidade Baixa, um casarão, pista de dança, mezanino, palco liberado, área aberta no rooftop e muita diversão."
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 25 entrada.",
+    "<strong>Caso tenha ingressos na hora: R$ 60 pista.</strong>"
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s379aed": {
+   "nome": "ESTREIA: Festa do Michael Jackson em Juiz de Fora - Av. Eugênio do Nascimento, 815 (Cultural Bar)",
+   "antes": [
+    "<strong>FESTA ESPECIAL DO MICHAEL JACKSON EM JUIZ DE FORA! NA RESSACA DO NATAL!</strong>",
+    "<strong>C</strong><strong>hegamos para a nossa estreia em JF!</strong>",
+    "A <strong>Festa do Michael Jackson</strong> é uma festa especial dedicada a <strong>Michael Jackson </strong>e nosso evento agora em sua primeira edição em <strong>JUIZ DE FORA. </strong>",
+    "Então já anota na agenda: <strong>sábado 26/12</strong>, iremos homenagear o Rei do Pop em uma mega edição na capital do Amazonas! Se preparem para ouvir muito pop, rock, soul e os maiores hinos da carreira do nosso popstar, além de hits 80/90/2000 durante a noite entre as DJ sets.",
+    "Uma noite inteira com a <strong>discografia do Michael Jackson</strong> - incluindo singles, non-singles, músicas de todas as eras. Prepare seu melhor look, aqueça a garganta para cantar a noite toda e vem curtir com a gente!",
+    "<strong>O QUE TOCA?</strong>",
+    "<u><em>70% MICHAEL JACKSON </em></u>",
+    "Got to Be There, Ben, Music &amp; Me, Forever, Michael, Off the Wall, Thriller, Bad, Dangerous, HIStory: Past, Present and Future, Book I, Invincible, Michael, Xscape",
+    "<em><u>30% POP HITS</u></em>",
+    "ARTISTAS 80, 90 E 2000",
+    "Ativações:",
+    "PISTA DE DANÇA;",
+    "Backdrop para fotos;",
+    "Área aberta.",
+    "Nos encontramos no SÁBADO, 26/12, no<strong> CULTURAL BAR </strong>em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente coberto e climatizado!",
+    "<strong>Local possui chapelaria/guarda-volumes e venda de bebidas alcoólicas e não alcoólicas.</strong>",
+    "O Cultural Bar fica no coração de Juiz de Fora, com um belo saguão, área aberta, pista de dança, palco e mezanino."
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 25 entrada.",
+    "A pista é composta pela entrada onde você encontra os Backdrops de fotos, pela pista e pela área aberta, na área é área de fumantes. Existem banheiros localizados na pista. Todo consumo é pago a parte, existem bares localizados na pista.",
+    "<strong>INGRESSOS ANTECIPADOS CAMAROTE: </strong>A partir de R$ 80.",
+    "<strong>Inclui: </strong>Entrada no evento, acesso a área de camarote com bar e sanitários exclusivos, área para sentar e vista elevada ao palco. Também tem acesso a área da pista. O camarote fica localizado no mezanino ao fundo da pista e tem vista de toda a pista, telão e palco. <strong>Todo consumo é pago a parte.</strong> O ambiente de camarote é único e coletivo, não são camarotes individuais.",
+    "<strong>Caso tenha ingressos na hora: R$ 60 pista ou R$ 120 camarote.</strong>"
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s37af86": {
+   "nome": "LOVATIC EXPERIENCE - Edição SÃO PAULO - Augusta Hi-Fi: Rua Augusta, 591",
+   "antes": [
+    "<strong>VOLTAMOS SÃO PAULO!</strong>",
+    "A <strong>Lovatic Experiencie</strong> é uma festa especial dedicada a <strong>Demi Lovato</strong> e nossa epróxima dição em <strong>SÃO PAULO </strong>será inesquecível, tocando muuuuuita Demi e ainda com foco no <strong>It's Not That Deep</strong>, o D9, que é o destaque da atual turnê!",
+    "Então já anota na agenda: <strong>sábado 09/01/2027</strong>, iremos homenagear nosso mulherão em uma mega edição no centro de SP! Se preparem para ouvir muito pop, rock e os maiores hinos da carreira da nossa ex-act favorita, além de uma set especial POP.",
+    "Uma noite inteira com a <strong>discografia da Demi</strong> - incluindo singles, non-singles, músicas da era Disney e até os descartes que a gente ama. Prepare seu melhor look, aqueça a garganta para cantar a noite toda e vem curtir com a gente!",
+    "<strong>O QUE TOCA:</strong>",
+    "70% DEMI LOVATO: Don't Forget, Here We Go Again, Unbroken, Demi, Confident, Tell Me You Love Me, Dancing with the Devil... The Art of Starting Over, Holy Fvck, Revamped, It's Not That Deep, Camp Rock, Camp Rock 2: The Final e faixas not released.",
+    "30% ARTISTAS POP: Miley Cyrus, Selena Gomez, Olivia Rodrigo, Taylor Swift, Beyonce, Rihanna, Britney Spears, Harry Styles, Doja Cat, Rosalía, Lil Nas X, Shakira, Karol G, Billie Eilish, Camila Cabello, Chappell Roan, Charli xcx, Troye Sivan, Zara Larsson, Tate McRae, Doechii, Pabllo VIttar, Luísa Sonza, Jão, Anitta e Ludmilla.",
+    "Ativações:",
+    "Pista de dança;",
+    "Telão com projeções especiais;",
+    "Decoração temática;",
+    "Camarote OPEN BAR.",
+    "Nos encontramos no sábado, 09/01, no <strong>AUGUSTA HI-FI </strong>em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente climatizado!",
+    "<strong>Local possui chapelaria/guarda-volumes e venda de bebidas alcoólicas e não alcoólicas.</strong>",
+    "O AUGUSTA HI-FI tem diversos ambientes, amplamente ventilados, sendo uma pista principal com camarote e uma área aberta."
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 20 entrada.",
+    "<strong>INGRESSOS ANTECIPADOS OPEN BAR: </strong>A partir de R$ 85.",
+    "<strong>OPEN BAR CAMAROTE - 23h até 5h: </strong>Caipirinha (Até 0h), Água, Vodka Nacional, Energético, Refrigerantes, Gin Nacional e Cerveja Amstel. Rodadas de Shot de Tequila e Shot de Canelinha ao longo da festa.",
+    "<strong>COPO DA FESTA: </strong>R$ 20. É necessário ter um copo, da festa ou seu, para consumir o Open Bar do Camarote. Caso compre bebidas avulsas no bar, não é obrigatório ter copo, somente no Open Bar é.",
+    "<strong>REGRAS DO CAMAROTE OPEN BAR:</strong> Com ingresso camarote você também tem acesso a pista. Você pode levar seu próprio copo, desde que o mesmo não seja de vidro ou louça, \"copão\" com mais de 500ml ou descartável. Recomendamos levar copo de plástico ou acrílico de até 500ml. Caso você não leve um copo, será necessário comprar um na hora. Não é permitido descer do camarote para a pista com bebida. O consumo das bebidas do Open Bar é limitado apenas ao camarote que se encontra na casa Augusta Hi-Fi. Não pode sair do camarote com a bebida do Open Bar. A determinação sobre os copos no Open Bar, <u>além de ecológica</u>, é LEI MUNICIPAL da Cidade de São Paulo nº 17.261, sancionada em 2020. Você pode comprar um copo na hora por R$ 20 ou trazer o seu."
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s380079": {
+   "nome": "Festa do Michael Jackson em São Paulo - Aquecimento The Jacksons no Brasil - Rua Augusta, 591",
+   "antes": [
+    "<strong>FESTA DO MICHAEL JACKSON EM SÃO PAULO!</strong>",
+    "<strong>Aquecimento do ilustre show The Jacksons no Brasil!</strong>",
+    "A <strong>Festa do Michael Jackson</strong> é uma festa especial dedicada a <strong>Michael Jackson </strong>e estamos de volta para uma segunda edição em <strong>SÃO PAULO</strong><strong>. </strong>",
+    "Então já anota na agenda: <strong>sexta 29/01</strong>, iremos homenagear o Rei do Pop em uma mega edição no centro de SP! Se preparem para ouvir muito pop, rock, soul e os maiores hinos da carreira do nosso popstar, além de uma set especial POP e hits 80/90/2000 durante a noite.",
+    "Uma noite inteira com a <strong>discografia do Michael Jackson</strong> - incluindo singles, non-singles e até os descartes que a gente ama. Prepare seu melhor look, aqueça a garganta para cantar a noite toda e vem curtir com a gente!",
+    "<strong>O QUE TOCA?</strong>",
+    "<u><em>70% MICHAEL JACKSON </em></u>",
+    "Got to Be There, Ben, Music &amp; Me, Forever, Michael, Off the Wall, Thriller, Bad, Dangerous, HIStory: Past, Present and Future, Book I, Invincible, Michael, Xscape.",
+    "<em><u>30% POP HITS</u></em>",
+    "ARTISTAS 80, 90 E 2000",
+    "Ativações:",
+    "Pista de dança;",
+    "Camarote OPEN BAR;",
+    "Projeções especiais;",
+    "Decoração temática.",
+    "Nos encontramos na sexta, 29/01, no <strong>Augusta HI-FI </strong>em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente coberto e climatizado!",
+    "<strong>Local possui chapelaria/guarda-volumes e venda de bebidas alcoólicas e não alcoólicas.</strong>",
+    "O Hi-Fi fica no coração da Augusta, com área aberta, pista de dança, palco, telão e camarote no mezanino."
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 30 entrada.",
+    "<strong>INGRESSOS ANTECIPADOS CAMAROTE OPEN BAR: </strong><u>A partir de R$ 100</u>. <strong>(OBRIGATÓRIO POSSUIR COPO E É PROIBIDO DESCER COM BEBIDA PARA A PISTA)</strong>",
+    "<strong>OPEN BAR CAMAROTE:</strong> Caipirinha (Até 0h), Água, Vodka nacional, Energético, Refrigerantes, Gin Nacional e Cerveja . Rodadas de Shot variado ao longo da festa.",
+    "<strong>REGRAS DO CAMAROTE OPEN BAR:</strong> Você pode levar seu próprio copo, desde que o mesmo não seja de vidro, maior que 500ml ou descartável. <strong>Caso você não leve um copo, será necessário comprar um na hora. </strong>Não é permitido descer do camarote para a pista com bebida. O consumo das bebidas do Open Bar é limitado apenas ao camarote. Não pode sair do camarote com a bebida do Open Bar.",
+    "<strong>Caso tenha ingressos na hora: R$ 60 pista ou R$ 160 camarote. Compre antecipado e economize.</strong>"
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s376df9": {
+   "nome": "A Night To Remember edição RIO DE JANEIRO - R. Sacadura Cabral, 147",
+   "antes": [
+    "<strong>Voltamos RJ, última do ano!</strong> Esse é o momento de desbloquear as melhores memórias do universo mágico em uma noite única, agora no <strong>Rio de Janeiro</strong><strong>!</strong>",
+    "Na Sexta, 04 de dezembro de 2026, a partir das 23h, vamos mergulhar na nostalgia de uma época incrível…",
+    "Imagina uma noite inteirinha vivendo os maiores sucessos da melhor era de nossas vidas?",
+    "Vem aí: “A Night To Remember” das nossas melhores memórias do universo Disney em uma noite única!",
+    "E é claro, ao som dos maiores hits dos anos 2000/2010: High School Musical, Hannah Montana, Camp Rock, The Cheetah Girls, Jonas Brothers, Miley Cyrus, Demi Lovato, Selena Gomez, Teen Beach Movie, Lemonade Mouth, Vanessa Hudgens, Ashley Tisdale entre outros… Além de aberturas das séries e trilhas sonoras de filmes que marcaram a nossa geração…",
+    "Ativações:",
+    "Pista de Dança",
+    "Projeções especiais",
+    "Abertura do especial com vídeo exclusivo na faixa das 0h30",
+    "Decoração temática",
+    "Backdrops dos personagens, séries e filmes",
+    "23h até 0h30 - Set de abertura com a festa Nostalgias 2000",
+    "0h30 até 5h - Os maiores sucessos do universo musical Disney Channel.",
+    "Nos encontramos na Sexta, 04/12, na <strong>UP </strong>em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente climatizado!",
+    "<strong>Local possui chapelaria/guarda-volumes e venda de bebidas alcoólicas e não alcoólicas.</strong>",
+    "A UP tem diversos ambientes, amplamente ventilados, sendo uma pista principal, um lounge, um mezanino e uma área aberta."
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 30 entrada."
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s37743c": {
+   "nome": "A Night To Remember SÃO PAULO - Especial EX-ACTS - The Atro: Rua Rui Barbosa, 201",
+   "antes": [
+    "Chegou o momento de desbloquear as nossas melhores memórias do universo mágico em uma noite única, em <strong>SÃO PAULO</strong> no <strong>THE ATRO</strong><strong>. COM PISTA DE DANÇA E PISTA KARAOKÊ!</strong>",
+    "Vem aí: “A Night To Remember” especial EX-ACTS com performances, DJ's sets especiais e um vídeo de abertura novo e exclusivo! Celebrando os maiores artistas que após a Disney continuaram com incríveis e emocionantes carreiras musicais.",
+    "No SÁBADO, 12 de Dezembro, vamos mergulhar na nostalgia de uma época incrível…",
+    "Imagina uma noite inteirinha vivendo os maiores sucessos da melhor era de nossas vidas?",
+    "<strong>O que toca?</strong>",
+    "Selena Gomez, Demi Lovato, Miley Cyrus, Hilary Duff, Olivia Rodrigo, Sabrina Carpenter, Ariana Grande, Vanessa Hudgens, Ashley Tisdale, Britney Spears, Christina Aguilera, Bridgit Mendler, Jonas Brothers, China Anne McClain, Corbin Bleu, Raven Symone, Lindsay Lohan, Dove Cameron, Sofia Carson e outros! Além dos hits Disney Channel como HSM, Camp Rock, Violetta, Teen Beach Moovie, Lemonade Mouth, Animações e mais!",
+    "<strong>Ativações:</strong>",
+    "Telão com projeções especiais",
+    "Pista 2 KARAOKÊ",
+    "Abertura do especial com vídeo exclusivo na faixa das 0h30",
+    "Cobertura fotográfica",
+    "Decoração temática",
+    "Backdrops dos personagens, séries e filmes",
+    "23h até 0h30 - Set de abertura com a festa Nostalgias 2000",
+    "0h30 até 5h - Os maiores sucessos do universo musical Disney Channel e EX-ACTS",
+    "Dessa vez, nos encontramos no <strong>THE ATRO</strong> São Paulo em uma festa nostálgica que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Chapelaria/Guarda-volumes no local.",
+    "O The Atro possui pista de dança, pista 2 Karaokê, área aberta e muita diversão!"
+   ],
+   "ingressos": [
+    "<strong>INGRESSOS ANTECIPADOS PISTA: </strong>A partir de 30 entrada.",
+    "<strong>COPO COLECIONÁVEL: R$ 20</strong> - RETIRADA APENAS NA FESTA, NÃO É POSSÍVEL RETIRAR O COPO SEM COMPARECER NO EVENTO. É NECESSÁRIO O INGRESSO DA FESTA ALÉM DO INGRESSO COPO.",
+    "<strong>A PISTA OU O EVENTO NÃO É OPEN BAR, na festa o que você desejar consumir é pago a parte.</strong>"
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, <strong>preconceito e discriminação não serão tolerados</strong>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s37b5ae": {
+   "nome": "Nostalgias 2000 - Especial Summer Eletrohits - Edição BELO HORIZONTE - Av. Barbacena, 33",
+   "antes": [
+    "Voltamos BELO HORIZONTE! Finalmente, desembarcamos em MG! Esse é o momento de desbloquear as nossas melhores memórias do universo nostálgico em uma noite única de SUMMER ELETROHITS, agora em <strong>BH</strong>!",
+    "No <strong>SÁBADO</strong>, 19 de Dezembro, vamos mergulhar na nostalgia de uma época incrível…",
+    "Imagina uma noite inteirinha vivendo os maiores sucessos da melhor era de nossas vidas?",
+    "<strong>LINE UP:</strong>",
+    "Disney Channel, HSM, Glee, RBD, Justin Bieber, One Direction, Summer Eletrohits, Malhação, Britney Spears, Justin Timberlake, Black Eyed Peas, NSYNC, Backstreet Boys, Spice Girls, The Pussycat Dolls, Destinys Child, Beyoncé, Akon, Ne-Yo, Rihanna, Ciara, Gwen Stefani, Usher, Fergie, Nelly Furtado, Timbaland, Michael Jackson, Madonna, Mariah Carey, Christina Aguilera, JLo, Katy Perry, Lady Gaga, Avril Lavigne, Shakira, Bruno Mars, David Guetta, Taylor Swift, Miley Cyrus, Selena Gomez, Demi Lovato, Jonas Brothers, Camp Rock, Xuxa, Kelly Key, Wanessa Camargo, Manu Gavassi, NX Zero, Fresno, Charlie Brown Jr, Perla, Furacão 2000, Los Hermanos, Green Day, Simple Plan, 30 Seconds to Mars, Paramore e outros.",
+    "Ativações:",
+    "Telão com cortes exclusivos",
+    "Sets Anos 2000 com DJ's",
+    "Dessa vez, nos encontramos no recém DOM MULTIEVENTOS em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente climatizado e coberto.",
+    "Chapelaria/guarda-volumes no local.",
+    "O <strong>DOM MULTIEVENTOS</strong> tem uma pista com telão e uma área lounge para curtir muito o rolê!"
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 30 entrada.",
+    "<strong>Este evento <u>não contará</u> com a presença da lojinha, nosso merchandising com produtos oficiais. </strong>"
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não compre ingressos de terceiros ou de revenda. Não é permitido revenda dos ingressos. Todos ingressos devem estar nominais na hora da entrada.",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s374863": {
+   "nome": "Nostalgias 2000 A Festa: RÉVEILLON OPEN BAR 2027 - Edição SÃO PAULO - Rua Augusta, 591",
+   "antes": [
+    "<strong>NOSTALGIAS 2000 - A FESTA</strong> virando o ano com muita nostalgia: <strong>RÉVEILLON 2027</strong> em <strong>SÃO PAULO</strong> com<strong> OPEN BAR GERAL NA PISTA E NO CAMAROTE</strong>!",
+    "<strong>EDIÇÃO ESPECIAL ANOS 2000 &amp; 2010</strong> - com decoração temática, ativações surpresas, contagem regressiva e muito mais!",
+    "Vista o seu melhor look nostálgico ou todo branco e venha curtir…",
+    "Uma noite recheada de hits dos Anos 2000 e 2010, para todos os gostos - Do Pop ao Emo, com muita Black Music, R&amp;B, Funk 2000, Rock, Summer Eletrohits, bandas nacionais Além de diversas trilhas sonoras clássicas de novelas e séries, set especial de produções do Disney Channel e muito mais!",
+    "Ambiente agradável, ventilado e seguro, com decorações temáticas e ativações durante a festa.",
+    "<strong>LINE UP:</strong>",
+    "One Direction, Justin Bieber, RBD, <strong>Disney Channel</strong>, Summer Eletrohits, Malhação, Britney Spears, Justin Timberlake, Black Eyed Peas, NSYNC, Backstreet Boys, Spice Girls, The Pussycat Dolls, Destinys Child, Beyoncé, Akon, Ne-Yo, Rihanna, Ciara, Gwen Stefani, Usher, Fergie, Nelly Furtado, Timbaland, Michael Jackson, Madonna, Mariah Carey, Christina Aguilera, JLo, Katy Perry, Lady Gaga, Avril Lavigne, Shakira, Bruno Mars, David Guetta, Taylor Swift, Miley Cyrus, Selena Gomez, Demi Lovato, Jonas Brothers, High School Musical, Camp Rock, Xuxa, Kelly Key, Wanessa Camargo, Manu Gavassi, NX Zero, Fresno, Charlie Brown Jr, Perla, Furacão 2000, Los Hermanos, Green Day, Simple Plan, 30 Seconds to Mars, Paramore e outros.",
+    "<strong>Ativações:</strong>",
+    "Decoração Nostálgica e Temática",
+    "Cobertura fotográfica",
+    "Backdrops dos personagens, séries e filmes",
+    "Contagem regressiva",
+    "OPEN BAR",
+    "Dessa vez, nos encontramos no <strong>AUGUSTA HI-FI</strong> São Paulo em uma festa nostálgica que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Chapelaria/Guarda-volumes no local.",
+    "Próximo à estação do metrô Higienópolis-Mackenzie. Menos de 10 minutos caminhando.",
+    "O Augusta Hi-Fi possui pista de dança, camarote, área aberta e muita diversão!"
+   ],
+   "ingressos": [
+    "<strong>OS INGRESSOS NÃO INCLUEM COPO, TRAGA* O SEU PRÓPRIO COPO OU COMPRE NA HORA.</strong>",
+    "<strong>INGRESSO PISTA OPEN BAR: </strong>A partir de R$ 80.",
+    "<strong>CAMAROTE OPEN BAR: </strong>A partir de R$ 120. Camarote possui bar, banheiros e área exclusiva. Tem acesso a pista além do camarote.",
+    "<strong>OPEN BAR PISTA: </strong>Caipirinha ou Caipiroska de Limão ou Maracujá (Até 1h), Rodada de Espumante (0h), Água, Vodka Nacional, Energético Sabores, Refrigerantes, Gin Nacional e Cerveja Amstel.",
+    "<strong>OPEN BAR CAMAROTE: </strong>Xeque-Mate (Até 23h), Caipirinha ou Caipiroska de Limão ou Maracujá (Até 1h), Rodada de Espumante (0h), Água, Vodka Nacional, Energético, Refrigerantes, Gin Nacional e Cerveja Amstel. Rodadas de Shot ao longo da festa.",
+    "<strong>*REGRAS E LEI DE COPOS DO OPEN BAR: </strong>Você pode levar seu próprio copo, desde que o mesmo não seja de vidro, ou maior que 600ml (independente do material) ou descartável. <strong><u>Caso você não leve um copo, será necessário comprar um na hora.</u></strong> <strong>PODE DESCER DO CAMAROTE PARA A PISTA COM BEBIDA. Consulte a Lei Municipal de São Paulo nº 17.261/2020. Não possuimos copos descartáveis nos bares.</strong>",
+    "<strong>COPO COLECIONÁVEL: R$ 20</strong> - RETIRADA APENAS NA FESTA, NÃO É POSSÍVEL RETIRAR O COPO SEM COMPARECER NO EVENTO. É NECESSÁRIO O INGRESSO DA FESTA ALÉM DO INGRESSO COPO. Haverá venda de copos na hora. <strong>É NECESSÁRIO POSSUIR UM COPO PARA CONSUMIR NO OPEN BAR, VOCÊ PODE TRAZER O SEU OU COMPRAR UM NOSSO.</strong>"
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, <strong>preconceito e discriminação não serão tolerados</strong>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s37b583": {
+   "nome": "A Night To Remember - Edição BAIXADA SANTISTA - Al. Paulo Gonçalves, 680, Ilha Porchat",
+   "antes": [
+    "Chegou o momento de desbloquear as nossas melhores memórias do universo mágico em uma noite única, agora na Baixada Santista na <strong>ILHA PORCHAT</strong>!",
+    "Na sexta, janeiro, vamos mergulhar na nostalgia de uma época incrível…",
+    "Imagina uma noite inteirinha vivendo os maiores sucessos da melhor era de nossas vidas?",
+    "Vem aí: “A Night To Remember ” na <strong>pista principal.</strong>",
+    "E é claro, ao som dos maiores hits dos anos 2000/2010: High School Musical, Hannah Montana, Camp Rock, The Cheetah Girls, Jonas Brothers, Miley Cyrus, Demi Lovato, Selena Gomez, Teen Beach Movie, Lemonade Mouth, Vanessa Hudgens, Ashley Tisdale entre outros… Além de aberturas das séries e trilhas sonoras de filmes que marcaram a nossa geração…",
+    "Ativações:",
+    "Pista principal Disney Channel",
+    "Telão com projeções especiais",
+    "Abertura 0h30 na pista principal",
+    "Decoração temática",
+    "Backdrops dos personagens, séries e filmes",
+    "<strong>23h até 0h30 (Pista Principal) </strong>- Set de abertura com a festa Nostalgias 2000 na pista principal",
+    "<strong>0h30 até 5h (Pista Principal) </strong>- Os maiores sucessos do universo musical Disney na pista principal.",
+    "Dessa vez, nos encontramos na <strong>AMUSE Beach Club</strong> em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente climatizado!",
+    "Guarda-volumes no local.",
+    "A AMUSE tem diversos ambientes, amplamente ventilados e com ar geladinho, sendo uma pista principal e uma segunda área com lounge e piscina."
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 30 entrada. Direto na portaria R$ 80 entrada. Não temos listas, somente ingressos antecipados."
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s37f7fe": {
+   "nome": "Nostalgias 2000 - Edição PORTO ALEGRE - R. João Alfredo, 483 (Nuvem)",
+   "antes": [
+    "<strong>NOSTALGIAS 2000 - A FESTA</strong> na capital Gaúcha, Porto Alegre!",
+    "SÁBADO - 23 DE JANEIRO - 23H-05H",
+    "Vista o seu melhor look e venha curtir uma noite recheada de hits dos Anos 2000, para todos os gostos - Do Pop ao Emo, com muita Black Music, R&amp;B, Funk 2000, Rock, Summer Eletrohits, bandas nacionais Além de diversas trilhas sonoras clássicas de novelas e séries e muito mais!",
+    "Ambiente agradável, ventilado e seguro, com decorações temáticas e ativações durante a festa.",
+    "<strong>LINE UP:</strong>",
+    "Justin Bieber, One Direction, Disney Channel, Summer Eletrohits, Malhação, Britney Spears, Justin Timberlake, Black Eyed Peas, NSYNC, Backstreet Boys, Spice Girls, The Pussycat Dolls, Destinys Child, Beyoncé, Akon, Ne-Yo, Rihanna, Ciara, Gwen Stefani, Usher, Fergie, Nelly Furtado, Timbaland, Michael Jackson, Madonna, Mariah Carey, Christina Aguilera, JLo, Katy Perry, Lady Gaga, Avril Lavigne, Shakira, Bruno Mars, David Guetta, Taylor Swift, Miley Cyrus, Selena Gomez, Demi Lovato, Jonas Brothers, Camp Rock, Xuxa, Kelly Key, Wanessa Camargo, Manu Gavassi, NX Zero, Fresno, Charlie Brown Jr, Perla, Furacão 2000, Los Hermanos, Green Day, Simple Plan, 30 Seconds to Mars, Paramore e outros.",
+    "<strong>Ativações:</strong>",
+    "Decoração temática",
+    "Ativações temáticas",
+    "Telão com projeções 2000",
+    "Backdrops dos personagens, séries e filmes",
+    "Dessa vez, nos encontramos na Nuvem, localizada no centro de Porto Alegre - em uma festa que é de fãs para fãs!",
+    "Venda de bebidas no local."
+   ],
+   "casa": [
+    "Chapelaria/Guarda-volumes no local.",
+    "<strong>Espaço totalmente climatizado na área fechada e com área aberta.</strong>",
+    "A Nuvem tem pista de dança, bares, área aberta e mezanino localizado em uma área central de Porto Alegre. Palco gigante liberado, telão e área aberta na cobertura, um rooftop!",
+    "<strong>Estacionamento 24h ao próximo.</strong>"
+   ],
+   "ingressos": [
+    "<strong>INGRESSOS ANTECIPADOS: </strong>A partir de R$ 30 entrada."
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, <strong>preconceito e discriminação não serão tolerados</strong>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s380ef0": {
+   "nome": "A Night To Remember & Nostalgias 2000 (DUAS PISTAS) Edição BELO HORIZONTE - Av. Barbacena, 33",
+   "antes": [
+    "Voltamos BELO HORIZONTE! Finalmente, desembarcamos em MG com <strong>DUAS FESTAS NA MESMA NOITE! </strong>Esse é o momento de desbloquear as nossas melhores memórias do universo nostálgico em uma noite única com PISTA A NIGHT TO REMEMBER DISNEY CHANNEL e PISTA NOSTALGIAS 2000, agora em <strong>BH</strong>!",
+    "COM O MESMO INGRESSO VOCÊ TEM ACESSO AS DUAS PISTAS, DUAS FESTAS PELO PREÇO DE UMA!",
+    "No <strong>SÁBADO</strong>, 23 de Janeiro, vamos mergulhar na nostalgia de uma época incrível…",
+    "Imagina uma noite inteirinha vivendo os maiores sucessos da melhor era de nossas vidas?",
+    "<strong>LINE UP PISTA A NIGHT TO REMEMBER (PISTA PRINCIPAL 23H ATÉ 5H):</strong>",
+    "High School Musical, Hannah Montana, Camp Rock, The Cheetah Girls, Jonas Brothers, Miley Cyrus, Demi Lovato, Selena Gomez, Teen Beach Movie, Lemonade Mouth, Vanessa Hudgens, Ashley Tisdale entre outros… Além de aberturas das séries e trilhas sonoras de filmes que marcaram a nossa geração…",
+    "<strong>23h até 0h30</strong> - Set de abertura com a festa Nostalgias 2000",
+    "<strong>0h30 </strong>- Vídeo de abertura",
+    "<strong>0h30 até 5h</strong> - Os maiores sucessos do universo musical Disney Channel",
+    "<strong>LINE UP PISTA NOSTALGIAS 2000 (PISTA 2 - 0H30 ATÉ 4H):</strong>",
+    "Glee, RBD, Justin Bieber, One Direction, Summer Eletrohits, Malhação, Britney Spears, Justin Timberlake, Black Eyed Peas, NSYNC, Backstreet Boys, Spice Girls, The Pussycat Dolls, Destinys Child, Beyoncé, Akon, Ne-Yo, Rihanna, Ciara, Gwen Stefani, Usher, Fergie, Nelly Furtado, Timbaland, Michael Jackson, Madonna, Mariah Carey, Christina Aguilera, JLo, Katy Perry, Lady Gaga, Avril Lavigne, Shakira, Bruno Mars, David Guetta, Taylor Swift, Miley Cyrus, Selena Gomez, Demi Lovato, Jonas Brothers, Camp Rock, Xuxa, Kelly Key, Wanessa Camargo, Manu Gavassi, NX Zero, Fresno, Charlie Brown Jr, Perla, Furacão 2000, Los Hermanos, Green Day, Simple Plan, 30 Seconds to Mars, Paramore e outros.",
+    "Ativações:",
+    "Projeções especiais",
+    "Abertura do especial Disney Channel com vídeo exclusivo na faixa das 0h30",
+    "Decoração temática",
+    "Backdrops dos personagens, séries e filmes",
+    "Lojinha da festa com produtos personalizados",
+    "Dessa vez, nos encontramos no recém DOM MULTIEVENTOS em uma festa que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Espaço totalmente climatizado e coberto.",
+    "Chapelaria/guarda-volumes no local.",
+    "O <strong>DOM MULTIEVENTOS</strong> tem duas pistas com telão e uma área lounge para curtir muito o rolê!"
+   ],
+   "ingressos": [
+    "INGRESSOS ANTECIPADOS PISTA: A partir de R$ 30 entrada."
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não compre ingressos de terceiros ou de revenda. Não é permitido revenda dos ingressos. Todos ingressos devem estar nominais na hora da entrada.",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, preconceito e discriminação não serão tolerados. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  },
+  "s37e83a": {
+   "nome": "Nostalgias 2000 A Festa: Aquecimento Show Pitbull - Rua Augusta, 591 - Véspera de Feriado",
+   "antes": [
+    "<strong>NOSTALGIAS 2000 - A FESTA</strong> chega com o aquecimento de um dos shows mais aguardados da década: <strong>PITBULL</strong> na <strong>VÉSPERA DE FERIADO DO ANIVERSÁRIO</strong> <strong>DE</strong> <strong>SÃO PAULO</strong> com <strong>CAMAROTE OPEN BAR</strong>!",
+    "<strong>EDIÇÃO ESPECIAL ANOS 2000 AQUECIMENTO DO SHOW DO PITBULL </strong>- com decoração temática, ativações surpresas e muito mais!",
+    "Vista o seu melhor look nostálgico e venha curtir…",
+    "Uma noite ouvindo os maiores hits e feats do cantor Pitbull, além de clássicos dos Anos 2000, para todos os gostos - Do Pop ao Emo, com muita Black Music, R&amp;B, Funk 2000, Rock, Summer Eletrohits, bandas nacionais Além de diversas trilhas sonoras clássicas de novelas e séries, set especial de produções do Disney Channel e muito mais!",
+    "Ambiente agradável, ventilado e seguro, com decorações temáticas e ativações durante a festa.",
+    "<strong>LINE UP:</strong>",
+    "<strong><u>PITBULL,</u> </strong>RBD, Disney Channel, Nickelodeon, Summer Eletrohits, Malhação, One Direction, Justin Bieber, Britney Spears, Justin Timberlake, Black Eyed Peas, NSYNC, Backstreet Boys, Spice Girls, The Pussycat Dolls, Destinys Child, Beyoncé, Akon, Ne-Yo, Rihanna, Ciara, Gwen Stefani, Usher, Fergie, Nelly Furtado, Timbaland, Michael Jackson, Madonna, Mariah Carey, Christina Aguilera, JLo, Katy Perry, Lady Gaga, Avril Lavigne, Shakira, Bruno Mars, David Guetta, Taylor Swift, Miley Cyrus, Selena Gomez, Demi Lovato, Jonas Brothers, High School Musical, Camp Rock, Xuxa, Kelly Key, Wanessa Camargo, Manu Gavassi, NX Zero, Fresno, Charlie Brown Jr, Perla, Furacão 2000, Los Hermanos, Green Day, Simple Plan, 30 Seconds to Mars, Paramore e outros.",
+    "<strong>Ativações:</strong>",
+    "Decoração Nostálgica e Temática",
+    "Cobertura fotográfica",
+    "Backdrops dos personagens, séries e filmes",
+    "Dessa vez, nos encontramos no <strong>AUGUSTA HI-FI</strong> São Paulo em uma festa nostálgica que é de fãs para fãs!"
+   ],
+   "casa": [
+    "Chapelaria no local.",
+    "Próximo à estação do metrô Higienópolis-Mackenzie. Menos de 10 minutos caminhando.",
+    "O Augusta Hi-Fi possui pista de dança, camarote, área aberta e muita diversão!"
+   ],
+   "ingressos": [
+    "<strong>INGRESSOS ANTECIPADOS PISTA: </strong>A partir de R$ 30 entrada.",
+    "<strong>CAMAROTE OPEN BAR: </strong>A partir de R$ 100.",
+    "<strong>OPEN BAR CAMAROTE: </strong>Caipirinha (Até 0h), Água, Vodka Nacional, Energético, Refrigerantes, Gin Nacional e Cerveja Amstel. Rodadas de Shot de ao longo da festa servidas no balcão do bar do camarote.",
+    "<strong>REGRAS DO CAMAROTE OPEN BAR: </strong>Você pode levar seu próprio copo, desde que o mesmo não seja de vidro ou descartável, ou maior do que 700ml. <strong>Caso você não leve um copo, será necessário comprar um na hora</strong>. <u>Não é permitido descer do camarote para a pista com bebida</u>. O consumo das bebidas do Open Bar é limitado apenas ao camarote. <strong><u>Não pode sair do camarote com a bebida do Open Bar.</u></strong>",
+    "<strong>COPO COLECIONÁVEL: R$ 20</strong> - RETIRADA APENAS NA FESTA, NÃO É POSSÍVEL RETIRAR O COPO SEM COMPARECER NO EVENTO. É NECESSÁRIO O INGRESSO DA FESTA ALÉM DO INGRESSO COPO."
+   ],
+   "entrada": [
+    "Entrada até 3h",
+    "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
+    "No rolê respeite geral, <strong>preconceito e discriminação não serão tolerados</strong>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
+   ]
+  }
+ }
 }
