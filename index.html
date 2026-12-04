@@ -13,13 +13,24 @@
 <meta property="og:url" content="https://gnarlyeventos.com.br/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%230A0A0A'/%3E%3Cpath d='M2 2h6v2.6H4.5v.8h1V4.2H8V8H2z' fill='%23C8FF1F'/%3E%3C/svg%3E">
-<!-- Google tag (Analytics G-437SS7TQKQ) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"></script>
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +125,17 @@ footer{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))); margin-
   padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px)); display:grid; gap:6px; font-size:.92rem; line-height:1.5}
 footer strong{font-weight:900; font-size:1.05rem; letter-spacing:.02em}
 footer a{color:var(--preto); font-weight:900}
+.priv{display:none}
+.priv:target{display:block; position:fixed; inset:0; z-index:1000; overflow:auto; -webkit-overflow-scrolling:touch; background:#0A0A0A; color:#ededed; font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; letter-spacing:0; text-align:left}
+.priv-miolo{max-width:620px; margin:0 auto; padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(90px + env(safe-area-inset-bottom,0px))}
+.priv h2{font:800 1.6rem/1.2 system-ui,sans-serif; margin:18px 0 10px; color:#fff}
+.priv h3{font:700 1.05rem/1.3 system-ui,sans-serif; margin:26px 0 6px; color:var(--acido)}
+.priv p{margin:0 0 10px}
+.priv ul{margin:0; padding-left:20px; display:grid; gap:10px}
+.priv a{color:#fff; text-decoration:underline; font-weight:600}
+.priv-volta{display:inline-block; padding:8px 0}
+.priv-botao{font:600 15px/1 system-ui,sans-serif; min-height:44px; padding:0 16px; border-radius:10px; border:1px solid #fff; background:transparent; color:#fff; cursor:pointer}
+.priv-data{margin-top:26px; opacity:.7; font-size:.9rem}
 .rodape-miolo{max-width:520px; margin:0 auto; width:100%; display:grid; gap:6px}
 
 @media (max-width:380px){
@@ -175,8 +197,46 @@ footer a{color:var(--preto); font-weight:900}
     <strong>PARA MAIORES DE 18 ANOS</strong>
     <span>Obrigatório apresentação de documento original com foto</span>
     <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
+    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:gnarlyeventos@gmail.com">gnarlyeventos@gmail.com</a> · <a href="https://gnarlyeventos.com.br/#privacidade">Privacidade</a> · <a href="#" data-cookies>Cookies</a></p>
   </div>
 </footer>
+<!-- Aviso de privacidade: abre em gnarlyeventos.com.br/#privacidade (vale para todas as páginas das festas) -->
+<section class="priv" id="privacidade" aria-label="Privacidade e cookies">
+  <div class="priv-miolo">
+    <a class="priv-volta" href="#">← Voltar</a>
+    <h2>Privacidade e cookies</h2>
+    <p>Este aviso vale para gnarlyeventos.com.br e para as páginas das nossas festas (A Night To Remember, Nostalgias 2000, Festa do Michael, Lovatic e Festa do Harry Styles).</p>
+
+    <h3>Quem somos</h3>
+    <p>Gnarly Eventos Ltda, CNPJ 34.765.492/0001-28, R. Serra de Botucatu, 878, sala 1503, Vila Gomes Cardim, São Paulo/SP, CEP 03317-000. Para qualquer assunto sobre seus dados, escreva para <a href="mailto:gnarlyeventos@gmail.com">gnarlyeventos@gmail.com</a>.</p>
+
+    <h3>Quais dados tratamos e para quê</h3>
+    <ul>
+      <li><b>Contagem de visitas (só se você aceitar).</b> Usamos o Google Analytics para saber quantas pessoas visitam as páginas e em quais botões clicam. Ele registra as páginas vistas, os cliques, o tipo de aparelho e a cidade aproximada, por meio de cookies. Se você recusar, nada disso é carregado.</li>
+      <li><b>Funcionamento das páginas.</b> Para a página abrir, a hospedagem (GitHub) e o serviço de fontes (Google Fonts) recebem o endereço IP do seu aparelho. Guardamos também um cookie com a sua escolha sobre cookies, por 6 meses.</li>
+      <li><b>Compra de ingressos.</b> A venda acontece no Sympla, que recebe seus dados e o pagamento conforme a política de privacidade dele. Nós recebemos do Sympla os dados do pedido, como nome, e-mail e ingresso comprado, para controlar a entrada no evento e atender você.</li>
+      <li><b>Atendimento.</b> Quando você nos chama no WhatsApp ou por e-mail, recebemos seu nome, seu contato e as mensagens, e usamos só para responder.</li>
+    </ul>
+
+    <h3>Com quem compartilhamos</h3>
+    <p>Apenas com os serviços citados acima (Google, GitHub, Sympla e WhatsApp), na medida necessária para cada um funcionar. Não vendemos dados.</p>
+
+    <h3>Por quanto tempo</h3>
+    <p>Os dados de visitas ficam no Google Analytics por até 14 meses. Os dados de pedidos e de atendimento ficam guardados enquanto forem necessários para atender você e cumprir obrigações legais.</p>
+
+    <h3>Seus direitos</h3>
+    <p>Você pode pedir para saber quais dados seus temos, corrigir, apagar ou retirar o consentimento a qualquer momento, pelo e-mail <a href="mailto:gnarlyeventos@gmail.com">gnarlyeventos@gmail.com</a>. Se achar que não foi atendido, você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h3>Cookies</h3>
+    <p>Usamos um cookie necessário (o que guarda a sua escolha) e, só com o seu aceite, os cookies de contagem de visitas do Google Analytics. Você pode mudar de ideia quando quiser.</p>
+    <p><button class="priv-botao" type="button" data-cookies>Mudar minha escolha de cookies</button></p>
+
+    <h3>Menores de idade</h3>
+    <p>Nossos eventos são para maiores de 18 anos e estas páginas não são voltadas a crianças e adolescentes.</p>
+
+    <p class="priv-data">Atualizado em 4 de dezembro de 2026.</p>
+  </div>
+</section>
 <script>
 /* Próxima data de cada festa: lê o eventos.json que o robô de cada página já publica.
    Se não conseguir ler, o ingresso aparece só com o logo. */
@@ -207,7 +267,32 @@ footer a{color:var(--preto); font-weight:900}
   });
 })();
 document.addEventListener("click",function(e){var a=e.target.closest(".ingresso");if(!a)return;try{if(window.gtag)gtag("event","clique_festa",{festa:a.classList[1],festa_origem:"gnarly"})}catch(_){}
-if(e.target.closest("footer a"))try{gtag("event","clique_whatsapp",{origem:"gnarly"})}catch(_){}});
+if(e.target.closest('footer a[href*="wa.me"]'))try{gtag("event","clique_whatsapp",{origem:"gnarly"})}catch(_){}});
+</script>
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#privacidade">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
 </script>
 </body>
 </html>
