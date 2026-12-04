@@ -96,8 +96,16 @@ function paragrafos(e){
 }
 /* Cada parágrafo leva o peso da letra escrito (normal ou negrito). Sem isso, se o cursor estiver num trecho em negrito
    na hora de colar, o editor do Sympla deixa o texto inteiro em negrito. */
-var NORMAL='<span style="font-weight: 400;">',FORTE='<b style="font-weight: 700;">';
-function monta(e){return paragrafos(e).map(function(x){return '<p>'+NORMAL+(x===""?'<br>':x.replace(/<b>/g,FORTE))+'</span></p>'}).join("")}
+var NORMAL='<span style="font-weight: 400;">',FORTE='<span style="font-weight: 700;">';
+/* O editor do Sympla, ao colar, joga fora o <b> e respeita só o peso escrito no <span>. Então cada trecho vai num <span>
+   próprio, lado a lado: normal (400) ou negrito (700). */
+function pesos(x){
+  if(x==="")return NORMAL+'<br></span>';
+  return x.split(/(<b>[\s\S]*?<\/b>)/).filter(function(t){return t!==""}).map(function(t){
+    return /^<b>/.test(t)?FORTE+t.slice(3,-4)+'</span>':NORMAL+t+'</span>';
+  }).join("");
+}
+function monta(e){return paragrafos(e).map(function(x){return '<p>'+pesos(x)+'</p>'}).join("")}
 function simples(html){
   var d=document.createElement("div");d.innerHTML=html.replace(/<p><span[^>]*><br><\/span><\/p>/g,"\n").replace(/<\/p>/g,"\n");
   return d.textContent.replace(/\n{3,}/g,"\n\n").trim();
