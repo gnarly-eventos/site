@@ -8,7 +8,7 @@ on:
   workflow_dispatch:        # botão "Run workflow" para atualizar na hora
 
 permissions:
-  contents: read
+  contents: write   # só para guardar as descrições atuais na branch sympla-descricoes
   pages: write
   id-token: write
 
@@ -62,3 +62,19 @@ jobs:
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # Guarda a descrição atual de cada evento (lida do Sympla) numa branch à parte, fora do site.
+      - name: Guardar as descrições atuais do Sympla
+        if: always()
+        continue-on-error: true
+        run: |
+          test -f descricoes/atuais.json || exit 0
+          cp descricoes/atuais.json /tmp/atuais.json
+          git config user.name "robo-gnarly"
+          git config user.email "atendimento@gnarlyeventos.com.br"
+          git checkout -q --orphan sympla-descricoes
+          git rm -rfq --cached .
+          cp /tmp/atuais.json atuais.json
+          git add -f atuais.json
+          git commit -qm "Descrições atuais do Sympla"
+          git push -qf origin sympla-descricoes

@@ -79,3 +79,25 @@ for (const p of PAGINAS) {
   console.log(`${p.nome}: ${eventos.length} eventos gravados em ${p.pasta}/eventos.json${mudou ? " (com mudanças)" : ""}.`);
   for (const e of eventos) console.log(`  ${e.inicio.slice(0, 16)} | ${e.cidade} | ${e.local} | id ${e.id} | ${e.link || "(sem link)"} | ${e.nome}`);
 }
+
+// Descrição atual de cada evento à venda (campo "detail" do Sympla), para montar as descrições novas.
+// Fica em descricoes/atuais.json, que não vai para o site: o fluxo guarda na branch "sympla-descricoes".
+try {
+  const lista = [];
+  const vistos = new Set();
+  for (const n of Object.keys(contas)) for (const e of contas[n] || []) {
+    const id = String(e.id);
+    if (vistos.has(id) || !sim(e.published) || sim(e.cancelled) || !PAGINAS.some(p => p.filtro.test(e.name || ""))) continue;
+    vistos.add(id);
+    let detalhe = e.detail;
+    if (detalhe == null) {
+      for (const v of VERSOES) {
+        const r = await fetch(`https://api.sympla.com.br/public/${v}/events/${id}`, { headers: { s_token: (TOKENS[n] || "").trim(), accept: "application/json" } }).catch(() => null);
+        if (r && r.ok) { const j = await r.json(); detalhe = (j.data || {}).detail; if (detalhe != null) break; }
+      }
+    }
+    lista.push({ id, nome: e.name || "", inicio: data(e.start_date), descricao: detalhe == null ? null : String(detalhe), campos: Object.keys(e) });
+  }
+  await writeFile(new URL("../descricoes/atuais.json", import.meta.url), JSON.stringify({ lido_em: new Date().toISOString(), eventos: lista }, null, 1) + "\n");
+  console.log(`Descrições atuais: ${lista.length} eventos, ${lista.filter(x => x.descricao).length} com texto.`);
+} catch (err) { aviso("Não consegui guardar as descrições atuais: " + err.message); }
