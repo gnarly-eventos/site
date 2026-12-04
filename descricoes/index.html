@@ -37,6 +37,7 @@ summary{padding:11px 14px;font-weight:800;font-size:.88rem;color:var(--cinza);cu
   <div>
     <h1>Descrições do Sympla</h1>
     <p class="como">Toque em Copiar e cole no campo "Descrição do evento" no Sympla. Negritos, listas e links já vão junto. A lista vem dos eventos à venda e se atualiza sozinha.</p>
+    <p class="como">Versão 5 · "Copiar código HTML" é para colar no modo código do editor (botão &lt;/&gt;), se ele existir.</p>
   </div>
   <div id="lista"><p class="vazio">Carregando eventos…</p></div>
 </main>
@@ -96,18 +97,10 @@ function paragrafos(e){
 }
 /* Cada parágrafo leva o peso da letra escrito (normal ou negrito). Sem isso, se o cursor estiver num trecho em negrito
    na hora de colar, o editor do Sympla deixa o texto inteiro em negrito. */
-var NORMAL='<span style="font-weight: 400;">',FORTE='<span style="font-weight: 700;">';
-/* O editor do Sympla, ao colar, joga fora o <b> e respeita só o peso escrito no <span>. Então cada trecho vai num <span>
-   próprio, lado a lado: normal (400) ou negrito (700). */
-function pesos(x){
-  if(x==="")return NORMAL+'<br></span>';
-  return x.split(/(<b>[\s\S]*?<\/b>)/).filter(function(t){return t!==""}).map(function(t){
-    return /^<b>/.test(t)?FORTE+t.slice(3,-4)+'</span>':NORMAL+t+'</span>';
-  }).join("");
-}
-function monta(e){return paragrafos(e).map(function(x){return '<p>'+pesos(x)+'</p>'}).join("")}
+/* HTML no mesmo formato que o editor do Sympla grava: <p>, <b>, <a> e <p><br></p> para pular linha */
+function monta(e){return paragrafos(e).map(function(x){return x===""?'<p><br></p>':'<p>'+x+'</p>'}).join("")}
 function simples(html){
-  var d=document.createElement("div");d.innerHTML=html.replace(/<p><span[^>]*><br><\/span><\/p>/g,"\n").replace(/<\/p>/g,"\n");
+  var d=document.createElement("div");d.innerHTML=html.replace(/<p><br><\/p>/g,"\n").replace(/<\/p>/g,"\n");
   return d.textContent.replace(/\n{3,}/g,"\n\n").trim();
 }
 function copia(html,rico,btn){
@@ -134,12 +127,15 @@ function pinta(evs){
     var quando=(fmt(d,{weekday:"short"})+" "+fmt(d,{day:"2-digit"})+" "+fmt(d,{month:"short"})).replace(/\./g,"").toUpperCase();
     return '<article class="ev"><header><h2>'+esc(e.festas.map(function(f){return f.nome}).join(" + "))+' · '+esc(e.cidade)+'<small>'+quando+'</small></h2>'+
       '<p class="nome">'+esc(e.nome)+(INTROS[e.id]?'':' · sem introdução ainda')+'</p>'+
-      '<div class="botoes"><button type="button" data-id="'+e.id+'" data-rico="1">Copiar descrição</button><button type="button" class="sec" data-id="'+e.id+'">Copiar sem formatação</button></div></header>'+
+      '<div class="botoes"><button type="button" data-id="'+e.id+'" data-rico="1">Copiar descrição</button><button type="button" class="sec" data-id="'+e.id+'" data-codigo="1">Copiar código HTML</button><button type="button" class="sec" data-id="'+e.id+'">Copiar sem formatação</button></div></header>'+
       '<details><summary>Ver o texto</summary><div class="texto">'+html+'</div></details></article>';
   }).join("");
 }
 document.addEventListener("click",function(ev){
-  var b=ev.target.closest("button[data-id]");if(b)copia(TEXTOS[b.dataset.id],!!b.dataset.rico,b);
+  var b=ev.target.closest("button[data-id]");if(!b)return;
+  if(b.dataset.codigo){var t=b.textContent,fim=function(){b.textContent="Copiado";b.classList.add("ok");setTimeout(function(){b.textContent=t;b.classList.remove("ok")},1600)};
+    try{navigator.clipboard.writeText(TEXTOS[b.dataset.id]).then(fim)}catch(_){}return}
+  copia(TEXTOS[b.dataset.id],!!b.dataset.rico,b);
 });
 function le(u){return fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 Promise.all(ORIGENS.map(function(o){return le(o+"eventos.json")})).then(function(r){
