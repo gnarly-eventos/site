@@ -41,7 +41,7 @@ function vestir(k){
   var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+TEMAS[k]+"&display=swap";document.head.appendChild(l);
 }
 (function(){var k="";try{k=(new URLSearchParams(location.search).get("e")||decodeURIComponent(location.hash.slice(1))||"").toLowerCase()}catch(_){}
-  if(k==="2000")k="nostalgias";vestir(k)})();
+  k=k.split("/")[0];if(k==="2000")k="nostalgias";vestir(k)})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +240,10 @@ function subtitulo(e){
   return s;
 }
 
-var EVENTOS=[],E={festa:"",ev:"",resp:""},SO="";   /* SO = festa única (página dedicada) */
+var EVENTOS=[],E={festa:"",ev:"",resp:""},SO="",CID="";   /* CID = cidade pedida no link (gnarly.cc/bday/antr/sp) */
+/* siglas aceitas no link curto; o nome inteiro da cidade, sem espaço nem acento, também vale. Cidade nova: acrescentar aqui. */
+var SIGLAS={sp:"saopaulo",sampa:"saopaulo",rj:"riodejaneiro",rio:"riodejaneiro",bh:"belohorizonte",poa:"portoalegre",jf:"juizdefora",baixada:"saovicente",baixadasantista:"saovicente",sv:"saovicente",santos:"santos",bsb:"brasilia",df:"brasilia",cwb:"curitiba",floripa:"florianopolis",fln:"florianopolis",bc:"balneariocamboriu",ssa:"salvador",rec:"recife",for:"fortaleza",gyn:"goiania",mao:"manaus",bel:"belem",slz:"saoluis",vv:"vilavelha",es:"vilavelha",cps:"campinas",riopreto:"saojosedoriopreto",sjrp:"saojosedoriopreto"};
+function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")}   /* SO = festa única (página dedicada) */
 function prepara(listas,ajustes,links){
   var agora=Date.now(),vistos={};
   return listas.filter(function(e){
@@ -266,7 +269,7 @@ function pinta(){
     var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome;lg.hidden=false}
     document.title="Aniversariante · "+f1.nome;
     mais.hidden=false;
-    mais.innerHTML='<a href="'+f1.pagina+'">Ingressos e datas da festa ›</a><a href="./">Outras festas ›</a>';
+    mais.innerHTML='<a href="'+f1.pagina+'">Ingressos e datas da festa ›</a>'+(CID?'<a href="./?e='+SO+'">Outras cidades ›</a>':'')+'<a href="./">Outras festas ›</a>';
   }else{
     mais.hidden=true;
     if(!ativas.length){$("#festas").innerHTML='<p class="vazio" style="grid-column:1/-1">Nenhuma data à venda agora. Novas datas em breve.</p>';fx.hidden=true;return}
@@ -275,7 +278,9 @@ function pinta(){
       return '<button class="festa '+f.cls+'" type="button" data-festa="'+f.k+'" aria-pressed="'+(E.festa===f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+f.logo+'" alt=""></button>';
     }).join("");
   }
-  var lista=E.festa?daFesta(E.festa):[],festa=FESTAS.filter(function(f){return f.k===E.festa})[0];
+  var lista=E.festa?daFesta(E.festa):[];
+  if(SO&&CID){var naCid=lista.filter(function(e){return chave(e.cidade)===CID});if(naCid.length)lista=naCid}
+  var festa=FESTAS.filter(function(f){return f.k===E.festa})[0];
   fx.hidden=!(lista.length||SO);
   if(fx.hidden)return;
   GnarlyNiver.monta({alvo:fx,pergunta:"Qual data?",escolhido:E.ev,whats:WHATS,linksUrl:"links.json",festaNome:festa.nome,
@@ -293,7 +298,14 @@ function doEndereco(){
   var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if(!h)try{h=(new URLSearchParams(location.search).get("e")||"").toLowerCase()}catch(_){}   /* link curto: /aniversario/?e=3634236 ou ?e=michael */
   if(!h)return false;
+  var pc=h.split("/");h=pc[0];CID="";
   if(h==="2000")h="nostalgias";
+  if(pc[1]&&FESTAS.some(function(f){return f.k===h})){
+    var c=chave(pc[1]);c=SIGLAS[c]||c;
+    var la=daFesta(h).filter(function(e){return chave(e.cidade)===c});
+    SO=E.festa=h;E.resp="";E.ev=la.length===1?la[0].id:"";CID=la.length?c:"";
+    return true;
+  }
   var id=/^\d+$/.test(h)?"s"+Number(h).toString(16):h;
   var ev=EVENTOS.filter(function(e){return e.id===id})[0];
   if(ev){SO=E.festa=ev.festas[0];E.ev=ev.id;E.resp="";return true}
