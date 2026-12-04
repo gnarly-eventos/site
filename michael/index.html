@@ -256,8 +256,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   --brilho:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 50%,rgba(0,0,0,.2));
 }
 /* fundo dos blocos: grão de filme e uma luz fraca vindo de cima */
-.menu,.aniv,.grupos,.fotos{background:var(--grao),radial-gradient(120% 220px at 50% 0,rgba(255,255,255,.055),transparent 70%),var(--preto)}
-.agenda,.eras{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 160px),var(--palco)}
+/* cada bloco num tom da mesma paleta, para separar um do outro: grafite, preto, vinho escuro (puxado da cor do neon), chumbo */
+.agenda{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 160px),#131316}
+.menu{background:var(--grao),#050506}
+.aniv{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),#1d0a0e;background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),color-mix(in srgb,var(--era) 17%,#070707)}
+.grupos{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.05),transparent 180px),#1b1b20}
+.fotos{background:var(--grao),#050506}
+.eras{background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),#12080a;background:var(--grao),linear-gradient(180deg,rgba(255,255,255,.04),transparent 180px),color-mix(in srgb,var(--era) 10%,#0c0c0e)}
+.menu,.aniv,.grupos,.fotos,.eras{border-top:1px solid var(--linha)}
 /* cartões clicáveis (cidades, datas do aniversariante): tecla com relevo, que afunda no toque */
 .cidade-g,.nv-opc,.nv-copiar{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,0) 62%),var(--riscas),var(--palco);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #000,0 8px 14px -10px #000;transition:transform .12s,border-color .15s,box-shadow .12s}
