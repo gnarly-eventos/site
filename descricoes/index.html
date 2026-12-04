@@ -25,7 +25,7 @@ button.ok{background:#fff;border-color:#fff}
 details{border-top:1px solid var(--linha)}
 summary{padding:11px 14px;font-weight:800;font-size:.88rem;color:var(--cinza);cursor:pointer}
 .texto{margin:0 14px 14px;padding:14px;border-radius:8px;background:#fff;color:#191919;font-size:.95rem;line-height:1.5}
-.texto p{margin:0 0 6px}
+.texto p{margin:0}
 .texto ul{margin:0 0 14px;padding-left:20px}
 .texto li{margin:0 0 4px}
 .texto a{color:#0a58ca}
@@ -62,43 +62,40 @@ function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[
 function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat("pt-BR",o).format(d)}
 function a(caminho){return '<a href="'+C+caminho+'">gnarly.cc/'+caminho+'</a>'}
 
-function monta(e){
-  var f=e.festas[0],cid=chave(e.cidade),sig=CURTA[cid]||cid,I=INTROS[e.id]||null;
-  var sp=cid==="saopaulo",openTudo=/open\s*bar/i.test(e.nome),virada=/r[eé]veillon/i.test(e.nome);
-  var li=function(l){return (l||[]).map(function(x){return '<li>'+x+'</li>'}).join("")};
-  var h=[];
-  if(I){
-    h.push((I.antes||[]).map(function(x){return '<p>'+x+'</p>'}).join(""));
-    if((I.casa||[]).length)h.push('<p><strong>A CASA</strong></p><ul>'+li(I.casa)+'</ul>');
-  }
-  h.push('<p><strong>INGRESSOS</strong></p><ul>'+(I?li(I.ingressos):'')+
-    '<li>Venda só aqui no Sympla ou na porta. Não vendemos por WhatsApp nem por perfil pessoal.</li>'+
-    '<li>O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra.</li>'+
-    '<li>Cada pessoa precisa do próprio ingresso (QR code), mesmo comprando em combo.</li></ul>');
-  h.push('<p><strong>ANIVERSARIANTE</strong></p><ul>'+
-    '<li>Faz aniversário '+(virada?'em dezembro ou janeiro':'no mês da festa')+'? Você tem desconto: '+a("bday/"+f.bday+"/"+sig)+'</li>'+
-    '<li><strong>Só antecipado pelo Sympla. Na hora não tem.</strong></li>'+
-    '<li>O ingresso é só do aniversariante. Leve um documento que comprove o aniversário. Sem ele o ingresso não vale e não há reembolso.</li></ul>');
-  h.push('<p><strong>GRUPO DE WHATSAPP</strong></p><ul>'+
-    '<li>Entre no grupo da festa'+(f.k==="lovatic"||f.k==="harry"?'':' na sua cidade')+': '+a("grupos/"+f.bday)+'</li></ul>');
-  h.push('<p><strong>NA ENTRADA</strong></p><ul>'+
-    '<li>Para maiores de 18 anos. Documento original com foto obrigatório (RG, CNH, passaporte).</li>'+
-    '<li>Menor de idade não entra, e o ingresso não é reembolsado.</li>'+
-    (I?li(I.entrada):(openTudo?'<li>Open bar: leve o seu copo ou compre um copo nosso na hora.</li>':sp?'<li>Camarote é open bar: leve o seu copo ou compre um copo nosso na hora.</li>':''))+'</ul>');
-  h.push('<p><strong>AJUDA COM A COMPRA</strong></p><ul>'+
-    '<li>Pagamento, cancelamento e troca de titular são direto com o Sympla, pelo site ou aplicativo: '+a("ajuda")+'</li>'+
-    '<li>Cancelamento: até 7 dias depois da compra, e nunca nas 48h antes do evento. Ingresso comprado nas últimas 48h não pode ser cancelado.</li>'+
-    '<li>Troca de titular: uma vez, até 24h antes do evento.</li>'+
-    '<li>Política de reembolso do Sympla: '+a("reembolso")+'. Seguro de cancelamento também é com o Sympla.</li></ul>');
-  h.push('<p><strong>FOTOS E VÍDEOS</strong></p><ul>'+
-    '<li>Ao participar, você autoriza o uso da sua imagem em fotos e vídeos da festa. Não fornecemos arquivos originais. Detalhes: '+a("politicas")+'</li></ul>');
-  h.push('<p><strong>MAIS</strong></p><ul>'+
-    '<li>Todas as datas da festa: '+a(f.bday)+'</li>'+
-    '<li>Fale com a gente: '+a("whats")+' ou atendimento@gnarlyeventos.com.br</li></ul>');
-  return h.join("");
+var BARRA="▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃";
+/* devolve a lista de parágrafos: "" = pula uma linha; o Sympla não põe espaço entre parágrafos sozinho */
+function paragrafos(e){
+  var f=e.festas[0],cid=chave(e.cidade),sig=CURTA[cid]||cid,I=INTROS[e.id]||{};
+  var virada=/r[eé]veillon/i.test(e.nome),P=[];
+  var bloco=function(l){(l||[]).forEach(function(x){P.push(x)})};
+  var par=function(x){if(P.length&&P[P.length-1]!=="")P.push("");P.push(x)};
+  var barra=function(){par(BARRA);P.push("")};
+  bloco(I.antes);
+  barra();
+  bloco(I.ingressos);
+  par('<b>VENDAS NA PORTARIA:</b> somente caso os ingressos antecipados não esgotem. <b>Os valores na portaria são sempre maiores que no Sympla.</b>');
+  par('<b>Ingressos oficiais somente aqui no Sympla.</b> Não vendemos por WhatsApp nem por perfil pessoal.');
+  par('<b>Todos os ingressos possuem taxa do Sympla</b>, cobrada pelo Sympla na compra. Os valores divulgados não incluem a taxa.');
+  par('<b>Cada pessoa deve ter o seu próprio QR CODE</b>, mesmo comprando em combo: um ingresso por pessoa.');
+  par('<b>'+(virada?'ANIVERSARIANTES DE DEZEMBRO E JANEIRO':'ANIVERSARIANTES DO MÊS DA FESTA')+':</b> desconto especial no link '+a("bday/"+f.bday+"/"+sig)+'. <b>Somente antecipado, na hora não tem desconto.</b> O ingresso é intransferível, somente o aniversariante pode usar. É necessário apresentar na portaria um documento que comprove o aniversário; sem ele o ingresso é invalidado e não há devolução.');
+  par('<b>GRUPO DE WHATSAPP DA FESTA:</b> '+a("grupos/"+f.bday));
+  barra();
+  bloco(I.casa);
+  (I.entrada||[]).forEach(function(x){if(x!=="")par(x)});
+  barra();
+  par('<b>EVENTO SOMENTE PARA MAIORES DE 18 ANOS.</b> Obrigatória a apresentação de documento original com foto (RG, CNH, Passaporte...). Caso seja menor de idade, tente entrar e não consiga, não há reembolso.');
+  par('<b>CANCELAMENTO E TROCA DE TITULARIDADE:</b> ingressos podem ser cancelados até 7 dias após a compra, desde que não seja dentro das 48h que antecedem o evento. Ingressos comprados nessas 48h não podem ser cancelados. A troca de titularidade pode ser feita uma vez, até 24h antes do evento. Tudo é feito direto pelo site ou aplicativo do Sympla: '+a("ajuda"));
+  par('<b>Política de reembolso do Sympla:</b> '+a("reembolso")+'. O seguro de cancelamento também é direto com o Sympla.');
+  par('<b>DIREITO DE IMAGEM:</b> ao participar do evento você autoriza o uso da sua imagem e voz em fotos e vídeos da festa. Não disponibilizamos gravações ou fotos originais. Saiba mais: '+a("politicas"));
+  barra();
+  par('<b>Todas as datas da festa:</b> '+a(f.bday));
+  par('<b>Dúvidas:</b> '+a("whats")+' ou atendimento@gnarlyeventos.com.br');
+  while(P.length&&P[0]==="")P.shift();
+  return P.filter(function(x,i){return !(x===""&&P[i-1]==="")});
 }
+function monta(e){return paragrafos(e).map(function(x){return x===""?'<p><br></p>':'<p>'+x+'</p>'}).join("")}
 function simples(html){
-  var d=document.createElement("div");d.innerHTML=html.replace(/<\/p>/g,"\n").replace(/<li>/g,"• ").replace(/<\/li>/g,"\n").replace(/<\/ul>/g,"\n");
+  var d=document.createElement("div");d.innerHTML=html.replace(/<p><br><\/p>/g,"\n").replace(/<\/p>/g,"\n");
   return d.textContent.replace(/\n{3,}/g,"\n\n").trim();
 }
 function copia(html,rico,btn){
