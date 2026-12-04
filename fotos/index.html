@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotos · Gnarly Eventos</title>
+<meta name="description" content="Álbuns de fotos das festas da Gnarly Eventos, por cidade e data.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fotos · Gnarly Eventos">
+<meta property="og:description" content="Os álbuns de fotos de cada festa.">
+<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-2.jpg">
+<meta property="og:url" content="https://gnarlyeventos.com.br/fotos/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%230A0A0A'/%3E%3Cpath d='M2 2h6v2.6H4.5v.8h1V4.2H8V8H2z' fill='%23C8FF1F'/%3E%3C/svg%3E">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<script>
+/* gnarly.cc/fotos/michael (ou ?e=michael, #michael): a página abre só com essa festa, nas cores dela */
+var TEMAS={antr:"Graduate&family=Nunito:wght@600;800;900",nostalgias:"Bungee&family=Nunito:wght@600;800;900",michael:"Archivo:wdth,wght@62..125,400..900",lovatic:"Anton&family=Nunito:wght@600;800;900",harry:"Shrikhand&family=Nunito:wght@600;800;900"};
+function vestir(k){
+  if(!TEMAS[k]||document.documentElement.dataset.festa===k)return;
+  document.documentElement.dataset.festa=k;
+  var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+TEMAS[k]+"&display=swap";document.head.appendChild(l);
+}
+(function(){var k="";try{k=(new URLSearchParams(location.search).get("e")||decodeURIComponent(location.hash.slice(1))||"").toLowerCase()}catch(_){}
+  k=k.split("/")[0];if(k==="2000")k="nostalgias";if(k==="disney")k="antr";vestir(k)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&display=swap">
+<style>
+/* Marca Gnarly: preto, branco e verde ácido. Cada festa aparece na própria cor; o resto é o carimbo da Gnarly.
+   Uma coluna: festa, data, pergunta do mês e resultado, um passo embaixo do outro. */
+:root{
+  --preto:#0A0A0A; --branco:#F4F4EF; --acido:#C8FF1F; --cinza:#a3a39d; --caixa:#161616; --linha:#2c2c2c;
+  --f-marca:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo,var(--preto));color:var(--branco);font-family:var(--f-marca);font-weight:600;font-size:16px;line-height:1.45;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acido);outline-offset:2px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.marca{display:block;width:118px;height:auto;color:var(--branco)}
+h1{margin:14px 0 0;font-family:var(--f-titulo,var(--f-marca));font-weight:900;font-size:clamp(2rem,10.5vw,3rem);line-height:.98;letter-spacing:-.03em;color:var(--cor-h1,var(--acido));overflow-wrap:anywhere}
+.linha{margin:8px 0 0;color:var(--branco)}
+.passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.passo h2{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+.passo h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--preto);font-size:.9rem;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* festas */
+.festas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.festa{--a:#000;--b:#000;position:relative;display:grid;place-items:center;min-height:86px;padding:12px 10px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));transition:opacity .15s,transform .15s}
+.festa img{display:block;width:100%;max-width:200px;height:auto;max-height:62px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.festa[aria-pressed="true"]{box-shadow:0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
+.festas.escolheu .festa[aria-pressed="false"]{opacity:.45}
+.festa:active{transform:scale(.98)}
+.antr{--a:#7d0a1c;--b:#c8102e}
+.nost{background:radial-gradient(60% 90% at 50% 50%,rgba(255,143,199,.85),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 50%,#ffd60a 0 10deg,#ffe873 10deg 20deg)}
+.mj{--a:#050506;--b:#050506;box-shadow:inset 0 0 0 1px #2c2c31,inset 0 -3px 0 #e8112d}
+.mj[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #e8112d,0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
+.lov{--a:#0b0709;--b:#5a0d3a}
+.hs{background:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/16px 16px}
+.hs img{background:#fff3df;border-radius:8px;padding:6px}
+
+/* fluxo (vem de niver.js; aqui só o visual). Os passos são numerados pelo CSS.
+   As variáveis com reserva (--sobre, --chip, --sel, --na-caixa, --borda, --raio, --sombra...) são trocadas pelos temas das festas. */
+#fluxo{counter-reset:passo 1;gap:14px}
+html[data-festa] #fluxo{counter-reset:passo 0}
+.nv-perg{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
+.nv-perg::before{counter-increment:passo;content:counter(passo);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--sobre,var(--preto));font-size:.9rem;letter-spacing:0}
+.nv-opcs{display:flex;flex-direction:column;gap:9px;margin-top:-4px}
+.nv-opc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:var(--borda,2px) solid var(--linha);border-radius:var(--raio,12px);background:var(--caixa);color:var(--na-caixa,var(--branco));box-shadow:var(--sombra,none)}
+.nv-q{flex:none;min-width:86px;text-align:center;font-weight:900;font-size:.82rem;letter-spacing:.04em;line-height:1;white-space:nowrap;background:var(--chip,var(--branco));color:var(--no-chip,var(--preto));border-radius:7px;padding:8px 8px 7px}
+.nv-c{min-width:0;font-weight:900;font-size:1.05rem;line-height:1.1;overflow-wrap:anywhere}
+.nv-c small{display:block;margin-top:3px;font-weight:600;font-size:.82rem;line-height:1.2;color:var(--mudo-caixa,var(--cinza))}
+.nv-opc[aria-pressed="true"]{border-color:var(--borda-sel,var(--acido));background:var(--sel,#1d2408);color:var(--no-sel,var(--branco))}
+.nv-opc[aria-pressed="true"] .nv-q{background:var(--chip-sel,var(--acido));color:var(--no-chip-sel,var(--no-chip,var(--preto)))}
+.nv-opc[aria-pressed="true"] small{color:inherit;opacity:.85}
+.nv-simnao{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nv-simnao .nv-opc{justify-content:center;font-weight:900;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;padding-block:14px}
+.nv-passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.nv-fim{gap:12px;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa-fim,var(--caixa));border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco));box-shadow:var(--sombra,none)}
+.nv-preco{margin:0;font-family:var(--f-titulo,var(--f-marca));font-weight:900;font-size:2.1rem;line-height:1;letter-spacing:-.02em;color:var(--cor-preco,var(--acido))}
+.nv-preco small{display:block;margin-top:6px;font-family:var(--f-marca);font-weight:600;font-size:.95rem;letter-spacing:0;line-height:1.3;color:var(--na-caixa,var(--branco))}
+.nv-regra{margin:0}
+.nv-regra b{font-weight:900}
+.nv-regra a{color:var(--link,var(--acido));font-weight:900}
+.nv-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;border-radius:var(--raio-btn,var(--raio,12px));border:2px solid var(--na-caixa,var(--branco));background:transparent;color:var(--na-caixa,var(--branco));font-weight:900;font-size:1rem;letter-spacing:.04em;line-height:1.15;text-align:center;text-transform:uppercase;text-decoration:none;box-shadow:var(--sombra,none)}
+.nv-btn.nv-pri{background:var(--btn,var(--acido));border-color:var(--borda-btn,var(--btn,var(--acido)));color:var(--no-btn,var(--sobre,var(--preto)))}
+.nv-btn.nv-zap{background:#1fae4f;border-color:var(--borda-btn,#1fae4f);color:#fff}
+.nv-btn:active{transform:translateY(2px)}
+.nv-nota{margin:4px 0 0;font-size:.9rem;color:var(--mudo-caixa,var(--cinza))}
+.nv-copias{display:flex;flex-wrap:wrap;gap:8px}
+.nv-copiar{font-weight:900;font-size:.88rem;padding:9px 12px;border:1px solid var(--mudo-caixa,var(--cinza));border-radius:9px;background:transparent;color:var(--na-caixa,var(--branco))}
+.nv-copias input{flex:1 1 100%;min-width:0;font:600 .85rem var(--f-marca);padding:9px;border:1px solid var(--mudo-caixa,var(--cinza));border-radius:9px;background:transparent;color:var(--na-caixa,var(--branco))}
+#fluxo > .nv-regra,.vazio{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
+
+/* ---------- uma festa só (gnarly.cc/bday/michael, /bday/antr...): a página veste as cores da festa ---------- */
+.logo-festa{display:block;margin:0 auto;width:min(74%,300px);height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
+html[data-festa] header{text-align:center;padding-top:10px}
+html[data-festa] .marca-link,html[data-festa] #p-festa{display:none}
+html[data-festa] h1{margin-top:16px;font-size:clamp(1.7rem,8.6vw,2.5rem);letter-spacing:0}
+.mais{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;font-size:.95rem}
+.mais a{font-weight:900;text-underline-offset:3px}
+html[data-festa="michael"]{--preto:#050506;--branco:#f4f1ea;--acido:#e8112d;--sobre:#fff;--cinza:#a09d95;--caixa:#0e0e10;--linha:#2c2c31;--borda:1px;--raio:3px;--chip:transparent;--no-chip:#f4f1ea;--sel:#e8112d;--no-sel:#fff;--chip-sel:transparent;--no-chip-sel:#fff;--cor-h1:#f4f1ea;
+  --f-titulo:"Archivo","Arial Black",Arial,sans-serif;--f-marca:"Archivo",system-ui,sans-serif;--fundo:radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.13),transparent 62%) no-repeat,#050506}
+html[data-festa="michael"] h1,html[data-festa="michael"] .nv-perg,html[data-festa="michael"] .nv-preco{font-stretch:118%;text-transform:uppercase}
+html[data-festa="michael"] .nv-q{border:1px solid currentColor}
+html[data-festa="michael"] h1{font-size:clamp(1.3rem,7.1vw,2.2rem);overflow-wrap:normal}
+html[data-festa="lovatic"]{--preto:#0b0709;--branco:#fff3f8;--acido:#ff2d95;--sobre:#fff;--cinza:#d9b8c9;--caixa:rgba(255,255,255,.06);--linha:rgba(255,255,255,.24);--borda:1.5px;--raio:8px;--raio-btn:999px;--chip:#0b0709;--no-chip:#ff9fd0;--sel:#ff2d95;--no-sel:#fff;--chip-sel:#0b0709;--cor-preco:#ff9fd0;--link:#ff9fd0;--cor-h1:#fff;
+  --f-titulo:"Anton",Impact,"Arial Narrow",sans-serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:radial-gradient(90% 420px at 10% 0,rgba(255,45,149,.38),transparent 62%) no-repeat,radial-gradient(90% 420px at 95% 40px,rgba(138,43,226,.32),transparent 62%) no-repeat,#0b0709}
+html[data-festa="lovatic"] h1{font-weight:400;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 20px rgba(255,45,149,.75)}
+html[data-festa="lovatic"] .nv-preco{font-weight:400;letter-spacing:.02em}
+html[data-festa="lovatic"] .nv-q{border:1.5px solid #ff2d95}
+html[data-festa="antr"]{color-scheme:light;--preto:#1b2a6b;--branco:#fffdf7;--acido:#f2b632;--sobre:#1c1214;--cinza:#d9d6ea;--caixa:#f6efe0;--caixa-fim:#fffdf7;--linha:#1c1214;--borda:3px;--raio:8px;--sombra:0 3px 0 #1c1214;--chip:#f2b632;--no-chip:#1c1214;--sel:#c8102e;--no-sel:#fffdf7;--borda-sel:#1c1214;--chip-sel:#f2b632;--na-caixa:#1c1214;--mudo-caixa:#6b6a6f;--cor-preco:#c8102e;--link:#c8102e;--btn:#c8102e;--no-btn:#fffdf7;--borda-btn:#1c1214;--cor-h1:#f2b632;
+  --f-titulo:"Graduate","Rockwell",Georgia,serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:radial-gradient(#f2b632 1.6px,transparent 2.2px) 6px 10px/46px 46px,radial-gradient(#fffdf7 1.2px,transparent 1.8px) 18px 4px/31px 31px,radial-gradient(#ff8fa0 1.6px,transparent 2.2px) 30px 34px/58px 58px,#1b2a6b}
+html[data-festa="antr"] h1,html[data-festa="antr"] .nv-perg,html[data-festa="antr"] .nv-preco,html[data-festa="antr"] .nv-c,html[data-festa="antr"] .nv-q{font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+html[data-festa="antr"] .nv-c small{font-family:var(--f-marca);font-weight:800;text-transform:none;letter-spacing:0}
+html[data-festa="antr"] .nv-q{border:2px solid #1c1214}
+html[data-festa="antr"] header .linha,html[data-festa="antr"] #fluxo > .nv-perg,html[data-festa="antr"] .nv-passo:not(.nv-fim) > .nv-perg{align-self:flex-start;padding:4px 10px 3px;border-radius:8px;background:#1b2a6b}
+html[data-festa="antr"] header .linha{display:inline-block}
+html[data-festa="nostalgias"]{color-scheme:light;--preto:#ffd60a;--branco:#3b2416;--acido:#7b2cbf;--sobre:#fff;--cinza:#5c4630;--caixa:#fff;--linha:#3b2416;--borda:2.5px;--raio:10px;--sombra:3px 3px 0 #3b2416;--chip:#ffd60a;--no-chip:#3b2416;--sel:#7b2cbf;--no-sel:#fff;--borda-sel:#3b2416;--chip-sel:#ffd60a;--na-caixa:#3b2416;--mudo-caixa:#6b5540;--cor-preco:#ff2e4d;--borda-btn:#3b2416;--cor-h1:#7b2cbf;
+  --f-titulo:"Bungee",Impact,sans-serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:radial-gradient(70% 300px at 50% 150px,rgba(255,143,199,.95),rgba(255,143,199,0) 72%) no-repeat,repeating-conic-gradient(from 0deg at 50% 150px,#ffd60a 0 9deg,#ffe873 9deg 18deg)}
+html[data-festa="nostalgias"] h1{font-weight:400;text-shadow:2px 2px 0 #fff}
+html[data-festa="nostalgias"] .nv-preco{font-weight:400}
+html[data-festa="nostalgias"] .nv-q{border:2px solid #3b2416}
+html[data-festa="harry"]{color-scheme:light;--preto:#fff3df;--branco:#3a1430;--acido:#e63b2e;--sobre:#fff;--cinza:#7a5a70;--caixa:#fff;--linha:#3a1430;--borda:2.5px;--raio:16px;--sombra:3px 3px 0 #3a1430;--chip:#ffc93c;--no-chip:#3a1430;--sel:#e63b2e;--no-sel:#fff;--borda-sel:#3a1430;--chip-sel:#ffc93c;--na-caixa:#3a1430;--mudo-caixa:#7a5a70;--borda-btn:#3a1430;--cor-h1:#ff5fa2;
+  --f-titulo:"Shrikhand",Georgia,serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/22px 22px repeat-x,#fff3df}
+html[data-festa="harry"] body{padding-top:44px}
+html[data-festa="harry"] h1{font-weight:400;text-shadow:2px 2px 0 #3a1430}
+html[data-festa="harry"] .nv-preco{font-weight:400}
+html[data-festa="harry"] .nv-q{border:2px solid #3a1430}
+html[data-festa="nostalgias"] footer,html[data-festa="harry"] footer,html[data-festa="antr"] footer{color:var(--sobre)}
+html[data-festa="nostalgias"] footer a,html[data-festa="harry"] footer a,html[data-festa="michael"] footer a,html[data-festa="lovatic"] footer a,html[data-festa="michael"] footer,html[data-festa="lovatic"] footer{color:var(--sobre)}
+
+/* cartões dos álbuns */
+#fluxo .nv-opcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+a.nv-opc{text-decoration:none;min-height:54px;box-sizing:border-box}
+a.nv-opc.tudo{grid-column:1/-1;justify-content:space-between;border-color:var(--borda-sel,var(--acido))}
+a.nv-opc .nv-c{font-size:1rem}
+a.nv-opc .nv-c small{color:var(--cor-data,var(--mudo-caixa,var(--cinza)));font-weight:800;letter-spacing:.04em}
+.entrar{flex:none;padding:9px 13px 8px;border-radius:var(--raio-btn,7px);background:var(--btn,var(--acido));color:var(--no-btn,var(--sobre,var(--preto)));font-weight:900;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+html[data-festa="antr"] a.nv-opc .nv-c small,html[data-festa="antr"] .entrar{font-family:var(--f-marca);font-weight:900;letter-spacing:.04em}
+html[data-festa="antr"] a.nv-opc{padding-inline:9px}
+html[data-festa="antr"] a.nv-opc .nv-c{font-size:.84rem;letter-spacing:0}
+.nv-perg.sem-n::before{display:none}
+/* fotos: uma coluna, data no chip, cidade e nome do álbum */
+#fluxo .nv-opcs{grid-template-columns:minmax(0,1fr)}
+a.nv-opc .nv-q{min-width:78px}
+a.nv-opc .nv-c small{font-weight:600;letter-spacing:0;text-transform:none;font-family:var(--f-marca)}
+.filtro{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;padding:10px 40px 10px 12px;border:var(--borda,2px) solid var(--linha);border-radius:var(--raio,12px);
+  background:var(--caixa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px;
+  color:var(--na-caixa,var(--branco));font:900 1rem var(--f-marca);box-shadow:var(--sombra,none)}
+.abrindo{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
+.abrindo a{color:var(--link,var(--acido));font-weight:900}
+footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--sobre,var(--preto));
+  padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
+.rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
+footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+footer a{color:var(--sobre,var(--preto));font-weight:900}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo-festa" id="logo-festa" alt="" hidden>
+    <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><svg class="marca" viewBox="-4 -4 988 208" role="img" aria-label="Gnarly"><g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="8" stroke-linejoin="round"><path transform='translate(0,0)' d='M0,0 L150,0 L150,66 L62,66 L62,134 L86,134 L86,90 L150,90 L150,200 L0,200Z'/><path transform='translate(174,0)' d='M0,0 L92,0 L92,125 L116,125 L116,0 L150,0 L150,200 L58,200 L58,75 L34,75 L34,200 L0,200Z'/><path transform='translate(348,0)' d='M0,60 L36,0 L114,0 L150,60 L150,200 L87,200 L87,122 L63,122 L63,200 L0,200ZM60,52 L90,52 L90,80 L60,80Z'/><path transform='translate(522,0)' d='M0,0 L150,0 L150,92 L112,92 L112,116 L150,116 L150,200 L87,200 L87,130 L63,130 L63,200 L0,200ZM58,48 L94,48 L94,74 L58,74Z'/><path transform='translate(696,0)' d='M0,0 L50,0 L50,150 L110,150 L110,200 L0,200Z'/><path transform='translate(830,0)' d='M0,0 L63,0 L63,78 L87,78 L87,0 L150,0 L150,70 L102,122 L102,200 L48,200 L48,122 L0,70Z'/></g></svg></a>
+    <h1>Fotos</h1>
+    <p class="linha" id="linha">Os álbuns de cada festa, no Facebook.</p>
+  </header>
+
+  <section class="passo" id="p-festa">
+    <h2>Qual festa?</h2>
+    <div class="festas" id="festas"><p class="vazio" style="grid-column:1/-1">Carregando festas…</p></div>
+  </section>
+  <section class="passo" id="fluxo" hidden></section>
+  <p class="mais" id="mais" hidden></p>
+</main>
+<footer>
+  <div class="rodape-miolo">
+    <strong>PARA MAIORES DE 18 ANOS</strong>
+    <span>Obrigatório apresentação de documento original com foto</span>
+    <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
+    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* Os álbuns vêm de albuns.json, que o robô monta de hora em hora lendo as páginas do Facebook (scripts/facebook.mjs).
+   ?e=FESTA abre a lista da festa; ?e=FESTA/CIDADE abre direto o álbum mais recente da cidade
+   (se a última data tiver mais de um álbum, mostra a lista da cidade para escolher). */
+var FESTAS=[
+  {k:"antr",cls:"antr",nome:"A Night To Remember",logo:"../logo-antr.webp",pagina:"../antr/",fb:"https://www.facebook.com/61564513224607/photos/"},
+  {k:"nostalgias",cls:"nost",nome:"Nostalgias 2000",logo:"../logo-nostalgias.webp",pagina:"../2000/",fb:"https://www.facebook.com/61567669948169/photos/"},
+  {k:"michael",cls:"mj",nome:"Festa do Michael Jackson",logo:"../logo-michael.webp",pagina:"../michael/",fb:"https://www.facebook.com/irregularsp/photos/"},
+  {k:"lovatic",cls:"lov",nome:"Lovatic Experience",logo:"../logo-lovatic.webp",pagina:"../lovatic/",fb:"https://www.facebook.com/irregularsp/photos/"},
+  {k:"harry",cls:"hs",nome:"Festa do Harry Styles",logo:"../logo-harry.webp",pagina:"../harry/",fb:"https://www.facebook.com/irregularsp/photos/"}
+];
+/* siglas aceitas no endereço (gnarly.cc/fotos/antr/sp). Cidade nova com sigla: acrescentar aqui. */
+var SIGLAS={sp:"saopaulo",sampa:"saopaulo",rj:"riodejaneiro",rio:"riodejaneiro",bh:"belohorizonte",poa:"portoalegre",jf:"juizdefora",baixada:"santos",baixadasantista:"santos",sv:"santos",saovicente:"santos",bsb:"brasilia",df:"brasilia",cwb:"curitiba",floripa:"florianopolis",fln:"florianopolis",bc:"balneariocamboriu",ssa:"salvador",rec:"recife","for":"fortaleza",fortal:"fortaleza",gyn:"goiania",mao:"manaus",bel:"belem",slz:"saoluis",vv:"vitoria",es:"vitoria",vilavelha:"vitoria",cps:"campinas",riopreto:"saojosedoriopreto",sjrp:"saojosedoriopreto"};
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")}
+function track(ev,d){try{d=d||{};d.festa_origem="fotos";if(window.gtag)gtag("event",ev,d)}catch(e){}}
+var ALB=null,FESTA="",SO="",CID="",DIRETO=false,ERRO=false;
+
+function daFesta(k){return (ALB||[]).filter(function(a){return a.f.indexOf(k)>=0})}
+function dataCurta(d){return d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(2,4)}
+function festa(k){return FESTAS.filter(function(f){return f.k===k})[0]}
+function pinta(){
+  var fx=$("#fluxo"),mais=$("#mais");
+  if(SO){
+    var f1=festa(SO);
+    vestir(SO);FESTA=SO;
+    var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome;lg.hidden=false}
+    document.title="Fotos · "+f1.nome;
+    $("#linha").textContent="Os álbuns da festa, no Facebook.";
+    mais.hidden=false;
+    mais.innerHTML='<a href="'+f1.pagina+'">Ingressos e datas da festa ›</a><a href="./">Outras festas ›</a>';
+  }else{
+    mais.hidden=true;
+    var ativas=FESTAS.filter(function(f){return !ALB||daFesta(f.k).length});
+    $("#festas").className="festas"+(FESTA?" escolheu":"");
+    $("#festas").innerHTML=ativas.map(function(f){
+      return '<button class="festa '+f.cls+'" type="button" data-festa="'+f.k+'" aria-pressed="'+(FESTA===f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+f.logo+'" alt=""></button>';
+    }).join("");
+  }
+  fx.hidden=!FESTA;
+  if(!FESTA)return;
+  var f=festa(FESTA);
+  if(ERRO){fx.innerHTML='<p class="abrindo">Não deu para carregar a lista agora. <a href="'+f.fb+'" target="_blank" rel="noopener">Ver os álbuns no Facebook ›</a></p>';return}
+  if(!ALB){fx.innerHTML='<p class="abrindo">'+(DIRETO?'Abrindo o álbum…':'Carregando álbuns…')+'</p>';return}
+  var todos=daFesta(FESTA),cids={},ordem=[];
+  todos.forEach(function(a){if(!cids[a.c]){cids[a.c]=a.cn;ordem.push(a.c)}});
+  ordem.sort(function(a,b){return cids[a].localeCompare(cids[b],"pt-BR")});
+  if(CID&&!cids[CID])CID="";
+  var l=CID?todos.filter(function(a){return a.c===CID}):todos;
+  if(DIRETO){
+    DIRETO=false;
+    var ult=l.filter(function(a){return a.d===l[0].d});
+    if(CID&&ult.length===1){
+      track("abrir_album_direto",{festa:FESTA,cidade:CID});
+      fx.innerHTML='<p class="abrindo">Abrindo o álbum… <a href="'+esc(ult[0].u)+'">Abrir ›</a></p>';
+      location.replace(ult[0].u);return;
+    }
+  }
+  fx.innerHTML=(SO?'':'<h2 class="nv-perg sem-n">Álbuns</h2>')+
+    (ordem.length>1?'<select class="filtro" id="cid" aria-label="Cidade"><option value="">Todas as cidades</option>'+ordem.map(function(c){return '<option value="'+c+'"'+(c===CID?' selected':'')+'>'+esc(cids[c])+'</option>'}).join("")+'</select>':'')+
+    '<div class="nv-opcs">'+l.map(function(a){
+      return '<a class="nv-opc" href="'+esc(a.u)+'" target="_blank" rel="noopener" data-album="'+esc(a.n)+'"><span class="nv-q">'+dataCurta(a.d)+'</span><span class="nv-c">'+esc(a.cn)+'<small>'+esc(a.n)+'</small></span></a>';
+    }).join("")+'</div>';
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button.festa[data-festa]");
+  if(t){FESTA=t.dataset.festa;CID="";pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
+  var a=e.target.closest("a[data-album]");if(a)track("clique_album",{festa:FESTA,album:a.dataset.album});
+});
+document.addEventListener("change",function(e){if(e.target.id==="cid"){CID=e.target.value;pinta();track("fotos_cidade",{festa:FESTA,cidade:CID||"todas"})}});
+/* link direto: ?e=michael (ou #michael) abre a festa; ?e=michael/sp abre o álbum mais recente da cidade */
+function doEndereco(){
+  var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if(!h)try{h=(new URLSearchParams(location.search).get("e")||"").toLowerCase()}catch(_){}
+  var p=h.split("/"),k=p[0],c=chave(p[1]);
+  if(k==="2000")k="nostalgias";if(k==="disney")k="antr";
+  if(!festa(k))return false;
+  SO=FESTA=k;CID=SIGLAS[c]||c;DIRETO=!!CID;
+  return true;
+}
+addEventListener("hashchange",function(){if(doEndereco())pinta()});
+doEndereco();pinta();
+fetch("albuns.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  ALB=(d.albuns||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
+  pinta();track("abrir_fotos",{festa:FESTA||"todas"});
+}).catch(function(){ERRO=true;pinta()});
+})();
+</script>
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+</body>
+</html>
