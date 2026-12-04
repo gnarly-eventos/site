@@ -220,9 +220,11 @@ document.addEventListener("click",function(e){
   E.festa=t.dataset.festa;E.ev="";pinta();rola("#fluxo");track("aniversariante_festa",{festa:E.festa});
 });
 
-/* link direto: #antr, #michael... abre na festa; #3634236 ou #s37743c abre no evento */
+/* link direto: #antr, #michael... abre na festa; #3634236, #s37743c ou ?e=3634236 abre no evento */
 function doEndereco(){
-  var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!h)return false;
+  var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if(!h)try{h=(new URLSearchParams(location.search).get("e")||"").toLowerCase()}catch(_){}   /* link curto: /aniversario/?e=3634236 */
+  if(!h)return false;
   if(h==="2000")h="nostalgias";
   var id=/^\d+$/.test(h)?"s"+Number(h).toString(16):h;
   var ev=EVENTOS.filter(function(e){return e.id===id})[0];
