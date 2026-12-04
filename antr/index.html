@@ -111,6 +111,7 @@ section{position:relative;scroll-margin-top:0}
 @keyframes chama{from{box-shadow:0 4px 0 var(--dourado),0 0 0 0 rgba(255,253,247,0)}to{box-shadow:0 4px 0 var(--dourado),0 0 22px 5px rgba(255,253,247,.65)}}
 .agenda{width:100%}
 .ag-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 6px;font-family:var(--f-time);font-size:19px;letter-spacing:.08em;line-height:1;color:var(--branco);text-shadow:0 2px 0 rgba(40,0,6,.5)}
+.taxa{margin:10px 0 0;font-family:var(--f-texto);font-weight:800;font-size:12.5px;line-height:1.35;color:var(--dourado)}
 .ag-t small{font-family:var(--f-texto);font-weight:900;font-size:12.500px;letter-spacing:.08em;color:var(--dourado)}
 .trilho{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
 .trilho::-webkit-scrollbar{display:none}
@@ -354,6 +355,7 @@ section{position:relative;scroll-margin-top:0}
         <p class="ag-t"><span>PRÓXIMAS DATAS</span><small id="agenda-dica"></small></p>
         <div class="trilho" id="trilho"></div>
         <div class="rolagem-h" id="rolagem-h" hidden aria-hidden="true"><i id="rolagem-h-i"></i></div>
+        <p class="taxa">O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra.</p>
       </div>
     </div>
     <div class="quadra">

@@ -121,6 +121,7 @@ button{font:inherit;color:inherit}
 .comprar:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
 .comprar.off{background:#b9aab4;pointer-events:none}
 .comprar.off::after{display:none}
+.taxa{margin:0;font-weight:800;font-size:.85rem;line-height:1.4;text-align:center}
 .vazio{width:100%;background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:26px 18px;box-shadow:6px 6px 0 var(--tinta);font-weight:900;font-size:1.2rem;text-align:center;line-height:1.4}
 
 /* ---------- Mais datas ---------- */
@@ -232,6 +233,7 @@ button{font:inherit;color:inherit}
     <h2 class="titulo">Mais datas</h2>
     <div class="lista" id="lista"></div>
   </section>
+  <p class="taxa" id="taxa" hidden>O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra.</p>
 
   <nav class="sobe" style="--i:3" aria-label="Menu"><ul class="adesivos" id="adesivos"></ul></nav>
 
@@ -343,7 +345,7 @@ function botao(e,texto){
   return e.selo==="esgotado"?'<span class="comprar off">Esgotado</span>':'<a class="comprar" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'">'+texto+'</a>';
 }
 function pinta(EVENTOS){
-  LISTA=EVENTOS;TEM_DATA=EVENTOS.length>0;montaAdesivos();
+  LISTA=EVENTOS;TEM_DATA=EVENTOS.length>0;montaAdesivos();$("#taxa").hidden=!TEM_DATA;
   var d=$("#destaque");
   if(!EVENTOS.length){d.innerHTML='<div class="vazio">Nenhuma data à venda agora.<br>Novas cidades em breve.</div>';$("#mais").hidden=true;return}
   var p=EVENTOS[0];

@@ -183,6 +183,7 @@ button{font:inherit;color:inherit}
 .set-topo h2{margin:0;font-family:var(--f-show);font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:.05em;text-transform:uppercase}
 .set-topo small{font-weight:900;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa-claro)}
 .set-corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.taxa{margin:12px 0 0;font-weight:700;font-size:.82rem;line-height:1.4;opacity:.8}
 .vazio{font-weight:900;font-size:1.15rem;text-align:center;padding:18px 8px;line-height:1.4}
 
 /* Ingressos */
@@ -427,7 +428,7 @@ var TELAS={
         '<div class="onde">'+esc(e.local)+(e.local?' · ':'')+e.hora+'</div>'+
         (e.selo==="esgotado"?'<span class="comprar off">Esgotado</span>':'<a class="comprar" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'">Comprar</a>')+
         '</div></article>';
-    }).join("");
+    }).join("")+'<p class="taxa">O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra.</p>';
   },
   aniversario:function(){
     $("#set-info").textContent="no mês da festa";

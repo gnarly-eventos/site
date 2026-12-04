@@ -51,7 +51,8 @@ function monta(o){
           '<button class="nv-opc" type="button" data-nv-r="nao" aria-pressed="'+(st.resp==="nao")+'">Não</button></div></div>';
         if(st.resp==="sim"&&ops.length)h+='<div class="nv-passo nv-fim">'+
           ops.map(function(x){return x.preco?'<p class="nv-preco">'+reais(x.preco)+'<small>no ingresso '+esc(x.setor||"PISTA")+'</small></p>':''}).join("")+
-          '<p class="nv-regra"><b>Promoção só antecipado, não tem na hora.</b>'+(nv.obs?' '+esc(nv.obs):'')+'</p>'+
+          '<p class="nv-regra nv-taxa">Valores sem a taxa do Sympla. A taxa é cobrada pelo Sympla na compra.</p>'+
+          '<p class="nv-regra"><b>Desconto só antecipado pelo Sympla. Na hora não tem.</b>'+(nv.obs?' '+esc(nv.obs):'')+'</p>'+
           (copo?'<p class="nv-regra"><b>Open bar:</b> leve o seu copo ou compre um copo nosso na hora.</p>':'')+
           '<p class="nv-regra"><b>Na entrada, apresente junto do ingresso um documento que comprove o aniversário em '+esc(mes)+'.</b> Sem o documento você não consegue usar o ingresso e não há reembolso.</p>'+
           '<p class="nv-regra">Só dá para comprar um ingresso de aniversariante por compra. Amigos e convidados compram o ingresso normal. Não temos lista.</p>'+
