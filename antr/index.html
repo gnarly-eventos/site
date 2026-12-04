@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ingressos · A Night To Remember</title>
+<meta name="description" content="Ingressos da festa A Night To Remember por todo o Brasil.">
+<meta name="theme-color" content="#a80d26">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ingressos · A Night To Remember">
+<meta property="og:description" content="Escolha sua cidade e garanta seu ingresso.">
+<meta property="og:image" content="https://gnarlyeventos.com.br/antr/og-colegio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gnarlyeventos.com.br/antr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z' fill='%23ffd62b' stroke='%230a1150' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@700;900&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: um passeio pelo colégio, numa página só que rola. Ginásio com o placar da
+   semana, corredor de armários (o menu: cada porta leva a um lugar), mural de avisos
+   com as datas, anuário, palco do musical e um bilhete de caderno para o contato.
+   Visual fixo da festa (não segue tema claro/escuro). Tudo desenhado do zero. */
+:root{
+  color-scheme: light;
+  --vermelho: #c8102e;
+  --vinho: #7d0a1c;
+  --branco: #fffdf7;
+  --dourado: #f2b632;
+  --tinta: #1c1214;
+  --madeira: #dba25a;
+  --cortica: #c69a62;
+  --led: #ffb000;
+  --cinza: #6b5f61;
+  --creme: #f6ecd6;
+
+  --f-time: "Graduate", "Rockwell", Georgia, serif;
+  --f-led: "Orbitron", "Courier New", monospace;
+  --f-mao: "Patrick Hand", "Comic Sans MS", cursive;
+  --f-texto: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --lado-e: max(16px, env(safe-area-inset-left, 0px));
+  --lado-d: max(16px, env(safe-area-inset-right, 0px));
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--vermelho);color:var(--tinta);font-family:var(--f-texto);font-size:15px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
+
+.pagina{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth}
+.pagina::-webkit-scrollbar{display:none}
+.dentro{max-width:560px;margin:0 auto;box-sizing:border-box;padding-left:var(--lado-e);padding-right:calc(var(--lado-d) + 8px)}
+section{position:relative;scroll-margin-top:0}
+.titulo{margin:0;display:flex;justify-content:center}
+.titulo span{display:inline-block;font-family:var(--f-time);font-weight:400;font-size:25px;letter-spacing:.06em;line-height:1;text-transform:uppercase;padding:10px 26px 9px;background:var(--vermelho);color:var(--branco);border:3px solid var(--branco);box-shadow:0 0 0 3px var(--vinho),0 5px 0 3px rgba(0,0,0,.25);
+  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--f-time);font-size:17px;letter-spacing:.05em;line-height:1;text-transform:uppercase;padding:12px 18px 11px;border-radius:8px;border:3px solid var(--tinta);background:var(--branco);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.btn.verm{background:var(--vermelho);color:var(--branco)}
+
+/* ---------- ginásio (primeira tela) ---------- */
+.ginasio{min-height:100%;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#4a0510 0,var(--vinho) 30%,var(--vermelho) 70%)}
+.ginasio canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.holofote{position:absolute;top:-30px;width:240px;height:520px;pointer-events:none;mix-blend-mode:screen;opacity:.5;transform-origin:50% 0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,244,214,.9),rgba(255,244,214,0))}
+.holofote.a{left:-40px;animation:varre 5s ease-in-out infinite alternate}
+.holofote.b{right:-40px;animation:varre 6.200s ease-in-out infinite alternate-reverse}
+@keyframes varre{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.bandeirolas{position:relative;z-index:2;flex:none;height:34px;background:
+  linear-gradient(135deg,var(--branco) 25%,transparent 25%) 0 0/44px 34px,linear-gradient(225deg,var(--branco) 25%,transparent 25%) 0 0/44px 34px,
+  linear-gradient(135deg,var(--dourado) 25%,transparent 25%) 22px 0/44px 34px,linear-gradient(225deg,var(--dourado) 25%,transparent 25%) 22px 0/44px 34px;
+  border-top:5px solid var(--tinta);filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.arquibancada{position:absolute;left:0;right:0;top:39px;height:150px;opacity:.9;
+  background:radial-gradient(circle,#fffdf7 0 3px,transparent 3.600px) 2px 4px/26px 25px,radial-gradient(circle,#f2b632 0 3px,transparent 3.600px) 15px 4px/26px 25px,radial-gradient(circle,#ff8fa0 0 3px,transparent 3.600px) 9px 16px/39px 25px,
+    repeating-linear-gradient(180deg,#5d0715 0 22px,#3d040d 22px 25px);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.ginasio .dentro{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding-block:0 14px}
+.flamula{width:min(84%,330px);margin-top:-2px;padding:5px 5px 7px;background:var(--dourado);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);transform-origin:50% 0;animation:pendura 4s ease-in-out infinite alternate;filter:drop-shadow(0 6px 0 rgba(40,0,6,.4))}
+@keyframes pendura{from{transform:rotate(-1.600deg)}to{transform:rotate(1.600deg)}}
+.flamula > div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px 30px;background:linear-gradient(180deg,#b50e29,#8a0a1e);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.logo{width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(40,0,6,.6))}
+.brasao{width:96px;height:auto;margin-top:2px}
+.placar{position:relative;width:100%;box-sizing:border-box;border:0;text-align:center;background:#150a05;border-radius:14px;padding:12px 12px 14px;box-shadow:0 0 0 4px #4a4a4a,0 0 0 9px var(--tinta),0 0 34px 4px rgba(255,176,0,.35);color:var(--led);
+  background-image:radial-gradient(rgba(255,176,0,.09) 1px,transparent 1.400px);background-size:5px 5px}
+.placar .rot{display:inline-block;font-family:var(--f-time);font-size:15px;letter-spacing:.2em;color:var(--tinta);background:var(--dourado);padding:4px 12px 3px;border-radius:4px;margin-bottom:8px}
+.placar .l{display:block;font-family:var(--f-led);font-weight:900;font-size:clamp(24px,8vw,36px);letter-spacing:.04em;line-height:1.1;text-shadow:0 0 12px rgba(255,176,0,.8);overflow-wrap:anywhere}
+.placar .l small{display:block;font-weight:700;font-size:.5em;letter-spacing:.1em;margin-top:3px;color:#ff5a3c;text-shadow:0 0 8px rgba(255,90,60,.7)}
+.placar .l + .l{margin-top:8px;padding-top:8px;border-top:2px dotted #4a2a10}
+.placar .cta{display:inline-block;margin-top:12px;font-family:var(--f-time);font-size:17px;letter-spacing:.05em;line-height:1;padding:12px 16px 11px;border-radius:8px;background:var(--branco);color:var(--vermelho);box-shadow:0 4px 0 var(--dourado);animation:chama 1.400s ease-in-out infinite alternate}
+@keyframes chama{from{box-shadow:0 4px 0 var(--dourado),0 0 0 0 rgba(255,253,247,0)}to{box-shadow:0 4px 0 var(--dourado),0 0 22px 5px rgba(255,253,247,.65)}}
+.agenda{width:100%}
+.ag-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 6px;font-family:var(--f-time);font-size:19px;letter-spacing:.08em;line-height:1;color:var(--branco);text-shadow:0 2px 0 rgba(40,0,6,.5)}
+.ag-t small{font-family:var(--f-texto);font-weight:900;font-size:12.500px;letter-spacing:.08em;color:var(--dourado)}
+.trilho{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
+.trilho::-webkit-scrollbar{display:none}
+.data{flex:0 0 calc((100% - 16px) / 3);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;border-radius:8px;overflow:hidden;background:var(--branco);color:var(--tinta);box-shadow:0 0 0 3px var(--tinta),0 5px 0 3px rgba(40,0,6,.45)}
+.data .q{background:var(--dourado);font-family:var(--f-time);font-size:13.500px;letter-spacing:.03em;line-height:1;padding:7px 2px 5px;text-align:center;white-space:nowrap;border-bottom:3px solid var(--tinta)}
+.data .c{flex:1;display:flex;align-items:center;justify-content:center;padding:7px 4px 2px;font-family:var(--f-time);font-size:15px;line-height:1.05;text-align:center;text-transform:uppercase;min-height:40px}
+.data .b{padding:3px 4px 7px;font-size:12px;font-weight:900;text-align:center;color:var(--vermelho)}
+.data.off .b{color:var(--cinza)}
+.rolagem-h{position:relative;height:9px;margin:4px 2px 0;border-radius:5px;background:rgba(28,18,20,.35);box-shadow:0 0 0 1px rgba(255,255,255,.45);pointer-events:none}
+.rolagem-h i{position:absolute;top:0;bottom:0;left:0;min-width:36px;border-radius:5px;background:var(--dourado);box-shadow:0 0 0 1.500px var(--tinta)}
+.quadra{position:relative;z-index:1;flex:1 0 132px;overflow:hidden;border-top:6px solid var(--branco);display:grid;place-items:center;
+  background:repeating-linear-gradient(90deg,#dba25a 0 58px,#c98f47 58px 60px,#e2ab64 60px 118px,#c98f47 118px 120px)}
+.quadra::before{content:"";position:absolute;left:50%;top:-96px;width:190px;height:190px;margin-left:-95px;border:6px solid var(--branco);border-radius:50%;background:rgba(200,16,46,.28)}
+.quadra::after{content:"";position:absolute;left:50%;bottom:-150px;width:260px;height:230px;margin-left:-130px;border:6px solid var(--branco);border-radius:130px 130px 0 0;background:rgba(200,16,46,.5)}
+.bola{position:absolute;z-index:1;left:12%;bottom:22px;width:44px;height:44px;animation:quica .9s cubic-bezier(.3,0,.7,1) infinite alternate;filter:drop-shadow(0 16px 4px rgba(60,30,0,.35))}
+@keyframes quica{from{transform:translateY(-58px)}to{transform:translateY(0) scale(1.07,.93)}}
+.descer{position:relative;z-index:2;border:3px solid var(--tinta);border-radius:999px;background:var(--branco);font-family:var(--f-time);font-size:14px;letter-spacing:.06em;line-height:1;padding:11px 16px 10px;box-shadow:0 4px 0 var(--tinta);animation:sobe-desce 1.100s ease-in-out infinite alternate}
+@keyframes sobe-desce{to{transform:translateY(6px)}}
+
+/* ---------- corredor de armários (menu) ---------- */
+.corredor{background:linear-gradient(180deg,#e9e2d2,#d6cdb8);padding-block:22px 0}
+.corredor .dica{margin:10px 0 12px;text-align:center;font-weight:800;font-size:14px;color:var(--cinza)}
+.armarios{list-style:none;margin:0;padding:8px 6px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#55585f;border-radius:8px 8px 0 0;box-shadow:inset 0 0 0 3px var(--tinta)}
+.armarios li{display:flex;min-width:0;padding:0 2px 8px}
+.armario{flex:1;min-width:0;position:relative;display:block;padding:0;border:3px solid var(--tinta);border-radius:4px;text-decoration:none;perspective:560px;overflow:hidden;
+  background:linear-gradient(180deg,transparent 0 46%,#5a3a1c 46% 50%,transparent 50%),linear-gradient(90deg,#0d0204,#2a070e 40%,#0d0204)}
+.porta{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:182px;box-sizing:border-box;padding:44px 5px 16px;transform-origin:0 50%;transition:transform .42s cubic-bezier(.4,0,.2,1),box-shadow .42s;
+  background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 12%,rgba(255,255,255,.1) 30%,transparent 55%,rgba(0,0,0,.26)),var(--cor,var(--vermelho));color:var(--branco);box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.porta::before{content:"";position:absolute;left:18%;right:18%;top:10px;height:22px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.5) 0 3px,rgba(255,255,255,.12) 3px 4px,transparent 4px 7px);border-radius:2px}
+.porta::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:4px;border-radius:2px;background:rgba(0,0,0,.22)}
+.porta .ico{width:50px;height:50px;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.porta .nome{max-width:94%;box-sizing:border-box;font-family:var(--f-mao);font-size:19px;line-height:1.05;text-align:center;background:var(--branco);color:var(--tinta);padding:4px 9px 3px;transform:rotate(-2deg);box-shadow:1px 2px 0 rgba(0,0,0,.3)}
+.cadeado{position:absolute;right:5px;top:44%;width:19px;height:25px}
+.adesivo{position:absolute;left:7px;top:38px;width:24px;height:24px;transform:rotate(-14deg);filter:drop-shadow(1px 1px 0 rgba(0,0,0,.3))}
+.armarios li:nth-child(2n) .adesivo{left:auto;right:26px;top:40px;transform:rotate(12deg)}
+.armario.abrindo .porta{transform:rotateY(-74deg);box-shadow:inset -30px 0 30px rgba(0,0,0,.45)}
+.armario:active .porta{transform:rotateY(-20deg)}
+.armario.nost{--cor:#ffd60a}
+.armario.nost .porta{color:var(--tinta)}
+.porta .nome.longo{max-width:100%;font-size:16.5px;padding-inline:5px}
+.armario.nost img{width:88%;height:auto}
+.rodape-arm{height:14px;background:#3d3f45;border-top:3px solid var(--tinta);border-bottom:8px solid #8f8774}
+
+/* ---------- mural de avisos (ingressos) ---------- */
+.mural{background-color:var(--cortica);background-image:radial-gradient(#ad8048 1.200px,transparent 1.600px),radial-gradient(#dab482 1px,transparent 1.500px);background-size:9px 9px,13px 13px;background-position:0 0,4px 6px;
+  padding-block:22px 24px;box-shadow:inset 0 0 0 8px #7a5327,inset 0 0 0 11px #5d3d1a}
+.mural .dentro{display:flex;flex-direction:column;gap:16px}
+.folhas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.folha{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:16px 13px 13px;background:repeating-linear-gradient(180deg,var(--branco) 0 29px,#d7e3f2 29px 30px);box-shadow:2px 4px 8px rgba(40,20,0,.4)}
+.folha{transform-origin:50% 0;animation:papel 3.600s ease-in-out infinite alternate}
+.folha:nth-child(even){animation-duration:4.300s;animation-direction:alternate-reverse}
+.folha:nth-child(3n){animation-delay:-1.500s}
+@keyframes papel{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+.folha::before{content:"";position:absolute;left:50%;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a96,var(--vermelho) 55%,var(--vinho));box-shadow:1px 3px 3px rgba(0,0,0,.4)}
+.dia{align-self:start;background:var(--vermelho);color:var(--branco);border:3px solid var(--tinta);border-radius:8px;padding:6px 3px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1}
+.dia .w{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--dourado)}
+.dia .d{font-family:var(--f-time);font-size:30px;margin:3px 0 2px;font-variant-numeric:tabular-nums}
+.dia .m{font-size:11px;font-weight:900;letter-spacing:.14em}
+.dia .h{margin-top:5px;padding-top:4px;width:76%;border-top:1px solid rgba(255,255,255,.5);font-family:var(--f-led);font-weight:700;font-size:13px}
+.info{min-width:0;display:flex;flex-direction:column;gap:2px}
+.estrela{align-self:flex-start;font-family:var(--f-time);font-size:13px;letter-spacing:.08em;line-height:1;background:var(--dourado);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:4px 10px 3px;margin-bottom:3px}
+.cidade{margin:0;font-family:var(--f-time);font-weight:400;font-size:24px;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:anywhere}
+.sub{font-family:var(--f-mao);font-size:19px;line-height:1.1;color:var(--vinho);overflow-wrap:anywhere}
+.onde{font-size:13.5px;font-weight:700;color:var(--cinza)}
+.pe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+.selo{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;border:2px solid var(--tinta);background:var(--branco)}
+.selo.esgotado{color:var(--cinza);border-color:var(--cinza)}
+.comprar{margin-left:auto;text-decoration:none;font-family:var(--f-time);font-size:16px;letter-spacing:.05em;line-height:1;padding:10px 15px 9px;border-radius:8px;background:var(--vermelho);color:var(--branco);border:3px solid var(--tinta);box-shadow:0 3px 0 var(--tinta)}
+.comprar:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.comprar.off{background:#d5cfc6;color:var(--cinza);pointer-events:none;box-shadow:none}
+.vazio{background:var(--branco);padding:24px 16px;text-align:center;font-family:var(--f-mao);font-size:22px;box-shadow:2px 4px 8px rgba(40,20,0,.4)}
+.recado{display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff3a6;padding:10px 12px;font-family:var(--f-mao);font-size:19px;line-height:1.1;transform:rotate(-1deg);box-shadow:2px 4px 8px rgba(40,20,0,.35)}
+.recado img{width:66px;height:auto;flex:none}
+.recado .s{margin-left:auto;font-family:var(--f-texto);font-weight:900;font-size:20px}
+.aviso{margin:0;background:var(--tinta);color:var(--branco);text-align:center;padding:8px 12px 9px;font-size:11.5px;line-height:1.35;box-shadow:2px 4px 8px rgba(40,20,0,.4)}
+.aviso b{display:block;font-family:var(--f-time);font-weight:400;font-size:14px;letter-spacing:.08em;color:var(--dourado)}
+.mural .todos{align-self:center}
+/* cartão do Réveillon (evento da Nostalgias 2000 divulgado aqui) */
+.virada{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px;padding:20px 13px 13px;background:#ffd60a;color:#3b2416;border:3px solid #3b2416;border-radius:12px;box-shadow:5px 5px 0 #3b2416}
+.virada .faixa{position:absolute;left:12px;top:-14px;font-family:var(--f-time);font-size:14px;letter-spacing:.08em;line-height:1;padding:6px 12px 5px;border:3px solid #3b2416;border-radius:999px;background:var(--vermelho);color:var(--branco);transform:rotate(-2deg);animation:virada 1.6s ease-in-out infinite alternate}
+@keyframes virada{to{transform:rotate(1deg) scale(1.06)}}
+.virada img{width:100%;height:auto}
+.virada .info{gap:1px}
+.virada .cidade{font-size:21px}
+.virada .onde{color:#3b2416}
+.virada .comprar{background:#7b2cbf;border-color:#3b2416;box-shadow:0 3px 0 #3b2416}
+
+/* ---------- aniversariantes do mês ---------- */
+.niver{background-color:#1b2a6b;background-image:radial-gradient(#f2b632 1.6px,transparent 2.2px),radial-gradient(#fffdf7 1.2px,transparent 1.8px),radial-gradient(#ff8fa0 1.6px,transparent 2.2px);background-size:46px 46px,31px 31px,58px 58px;background-position:6px 10px,18px 4px,30px 34px;padding-block:24px 28px}
+.niver .dentro{display:flex;flex-direction:column;gap:14px}
+.niver .titulo span{background:var(--dourado);color:var(--tinta)}
+.niver .linha{align-self:center;margin:-4px 0 0;padding:3px 10px 4px;border-radius:8px;background:#1b2a6b;text-align:center;font-family:var(--f-mao);font-size:20px;line-height:1.15;color:var(--branco)}
+.convite{background:var(--branco);border:3px solid var(--tinta);border-radius:12px;padding:16px 14px;box-shadow:5px 5px 0 var(--tinta);display:flex;flex-direction:column;gap:12px}
+.convite .nv-perg{margin:0;font-family:var(--f-time);font-weight:400;font-size:19px;line-height:1.15;letter-spacing:.02em;text-transform:uppercase}
+.nv-opcs{display:flex;flex-direction:column;gap:8px}
+.nv-opc{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;padding:9px 12px;border:3px solid var(--tinta);border-radius:8px;background:var(--creme);color:var(--tinta);box-shadow:0 3px 0 var(--tinta)}
+.nv-opc:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta)}
+.nv-opc .nv-q{flex:none;font-family:var(--f-time);font-size:14px;line-height:1;white-space:nowrap;background:var(--dourado);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px;padding:6px 7px 4px}
+.nv-opc .nv-c{min-width:0;font-family:var(--f-time);font-size:17px;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+.nv-opc .nv-c small{display:block;margin-top:3px;font-family:var(--f-texto);font-weight:800;font-size:12.5px;line-height:1.1;text-transform:none}
+.nv-opc[aria-pressed="true"]{background:var(--vermelho);color:var(--branco)}
+.nv-simnao{display:flex;gap:8px}
+.nv-simnao .nv-opc{justify-content:center;font-family:var(--f-time);font-size:18px;line-height:1;padding-block:12px 11px}
+.nv-passo{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:2px dashed #c9bfae;scroll-margin-bottom:72px}
+.nv-preco{margin:0;font-family:var(--f-time);font-size:30px;line-height:1;color:var(--vermelho)}
+.nv-preco + .nv-preco{margin-top:-2px}
+.nv-regra a{color:var(--vermelho);font-weight:900}
+.nv-preco small{display:block;margin-top:6px;font-family:var(--f-texto);font-weight:800;font-size:14.5px;line-height:1.3;color:var(--tinta)}
+.nv-regra{margin:0;font-size:15px;line-height:1.4;font-weight:600}
+.nv-regra b{font-weight:900}
+.convite .btn{align-self:stretch;text-align:center}
+.nv-opc .nv-c small{display:block}
+.nv-nota{font-size:14px!important;color:var(--cinza)}
+.nv-copias{display:flex;flex-wrap:wrap;gap:8px}
+.nv-copiar{font-weight:800;font-size:14px;padding:9px 12px;border:2px solid var(--tinta);border-radius:8px;background:var(--creme);color:var(--tinta)}
+.nv-copias input{flex:1 1 100%;min-width:0;font:600 13px var(--f-texto);padding:8px;border:2px solid var(--tinta);border-radius:8px}
+.convite .btn.zap{background:#1fae4f;color:var(--branco)}
+.bilhete .link{align-self:flex-start;text-align:left;border:0;background:none;padding:0;font-family:var(--f-mao);font-size:21px;line-height:30px;color:var(--vermelho);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- grupos de WhatsApp por cidade ---------- */
+.grupos{background:linear-gradient(180deg,#e9e2d2,#d6cdb8);padding-block:24px 28px}
+.grupos .dentro{display:flex;flex-direction:column;gap:14px}
+.grupos .titulo span{background:#1c8f43}
+.grupos .linha{margin:-4px 0 0;text-align:center;font-family:var(--f-mao);font-size:20px;line-height:1.15;color:var(--vinho)}
+.lista-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 8px}
+.lista-g li{display:flex;min-width:0}
+.lista-g li.todo{grid-column:1/-1}
+.grupo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;box-sizing:border-box;text-decoration:none;background:var(--branco);border:3px solid var(--tinta);border-radius:10px;padding:8px 10px 7px;box-shadow:0 4px 0 var(--tinta)}
+.grupo:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.grupo .c{font-family:var(--f-time);font-size:15px;line-height:1.08;text-transform:uppercase;overflow-wrap:anywhere}
+.grupo .q{font-size:12.5px;font-weight:900;letter-spacing:.04em;color:var(--vermelho)}
+.grupo.tem{background:#fff3a6}
+
+/* ---------- anuário (fotos) ---------- */
+.anuario{background:var(--creme);padding-block:24px 26px;border-top:10px solid var(--vinho);border-bottom:10px solid var(--vinho)}
+.anuario .dentro{display:flex;flex-direction:column;gap:16px}
+.anuario .turma{margin:-6px 0 0;text-align:center;font-family:var(--f-mao);font-size:20px;color:var(--vinho)}
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}
+.foto{border:0;padding:5px 5px 6px;background:var(--branco);box-shadow:0 0 0 2px var(--tinta),3px 4px 0 var(--vinho);transition:transform .15s}
+.foto:hover,.foto:focus-visible{transform:scale(1.04)}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.anuario .btn{align-self:center}
+.visor{position:fixed;inset:0;z-index:50;background:rgba(20,4,8,.96);display:grid;place-items:center;touch-action:pan-y}
+.visor img{max-width:100%;max-height:100%;object-fit:contain}
+.v-btn{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid var(--tinta);background:var(--branco);font-size:24px;font-weight:900;line-height:1;display:grid;place-items:center;padding:0}
+.v-x{top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.v-ant{left:max(10px,env(safe-area-inset-left,0px));top:50%;margin-top:-23px}
+.v-prox{right:max(10px,env(safe-area-inset-right,0px));top:50%;margin-top:-23px}
+.v-n{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:var(--dourado);font-family:var(--f-led);font-weight:700;font-size:16px}
+
+/* ---------- palco do musical (playlist) ---------- */
+.palco{overflow:hidden;padding-block:22px 0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 26%,transparent 74%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,#c9141c 0 22px,#8f0b12 22px 36px,#e02b30 36px 54px,#7a0910 54px 66px)}
+.palco .dentro{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.palco .titulo span{background:var(--tinta);box-shadow:0 0 0 3px var(--dourado),0 5px 0 3px rgba(0,0,0,.25)}
+.dueto{position:relative;width:230px;height:150px}
+.dueto .luz{position:absolute;left:50%;top:-30px;width:300px;height:220px;margin-left:-150px;background:radial-gradient(closest-side,rgba(255,244,214,.6),rgba(255,244,214,0));animation:foco 4s ease-in-out infinite alternate}
+@keyframes foco{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.dueto .luz.b{background:radial-gradient(closest-side,rgba(242,182,50,.55),rgba(242,182,50,0));animation-duration:5.300s;animation-direction:alternate-reverse}
+.dueto svg{position:absolute;inset:0;width:100%;height:100%}
+.ribalta{align-self:stretch;height:14px;margin:0 calc(var(--lado-e) * -1);background:radial-gradient(circle,#ffe9a8 0 3.400px,transparent 4.200px) 0 0/22px 14px;filter:drop-shadow(0 0 4px #ffe9a8);animation:lampadas 1s steps(1) infinite}
+@keyframes lampadas{50%{opacity:.35}}
+.faixa-som{align-self:stretch;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--branco);color:var(--tinta);border:3px solid var(--tinta);border-radius:10px;padding:11px 14px;box-shadow:0 4px 0 var(--tinta)}
+.faixa-som:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.faixa-som svg{width:36px;height:36px;flex:none}
+.faixa-som b{display:block;font-family:var(--f-time);font-weight:400;font-size:17px;line-height:1.1}
+.faixa-som small{font-size:12.5px;font-weight:700;color:var(--cinza)}
+.faixa-som .s{margin-left:auto;font-weight:900;font-size:18px}
+.tablado{align-self:stretch;height:26px;margin:10px calc(var(--lado-e) * -1) 0;background:repeating-linear-gradient(90deg,#8a5a2b 0 40px,#7a4d22 40px 42px);border-top:5px solid var(--dourado)}
+
+/* ---------- bilhete (contato) ---------- */
+.sala-aula{background:#2f4a3a;padding-block:24px 26px;box-shadow:inset 0 0 0 8px #7a5327}
+.sala-aula .dentro{display:flex;flex-direction:column;gap:16px}
+.sala-aula .titulo span{background:transparent;border:0;box-shadow:none;clip-path:none;font-family:var(--f-mao);text-transform:none;letter-spacing:0;font-size:36px;color:#f4efe6;padding:0}
+.bilhete{position:relative;background:repeating-linear-gradient(180deg,var(--branco) 0 29px,#b9d3f0 29px 30px);padding:16px 14px 14px 44px;transform:rotate(-.7deg);box-shadow:3px 5px 10px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
+.bilhete::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f08a94}
+.bilhete p{margin:0;font-family:var(--f-mao);font-size:21px;line-height:30px}
+.bilhete .btn{align-self:flex-start;background:#1fae4f;color:var(--branco);font-size:15px}
+.bilhete form{display:flex;gap:8px;margin-top:2px}
+.bilhete input{flex:1;min-width:0;font-family:var(--f-mao);font-size:19px;padding:7px 10px;border:3px solid var(--tinta);border-radius:8px;background:var(--branco);color:var(--tinta)}
+.bilhete form .btn{align-self:auto;background:var(--vermelho);padding-inline:12px}
+.bilhete .retry{font-size:13.5px;font-weight:800}
+.bilhete .nota{font-family:var(--f-texto);font-size:12.5px;font-weight:700;color:var(--cinza)}
+
+/* ---------- redes ---------- */
+.patio{background:linear-gradient(180deg,#e9e2d2,#d6cdb8);padding-block:22px calc(78px + env(safe-area-inset-bottom,0px))}
+.patio .dentro{display:flex;flex-direction:column;gap:10px}
+.patio .titulo{margin-bottom:6px}
+.rede{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--branco);border:3px solid var(--tinta);border-radius:10px;padding:9px 14px;box-shadow:0 4px 0 var(--tinta);font-family:var(--f-time);font-size:16px}
+.rede svg{width:36px;height:36px;flex:none}
+.rede .s{margin-left:auto;font-family:var(--f-texto);font-weight:900}
+.rede:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+
+/* ---------- barra de rolagem e voltar ao corredor ---------- */
+.rolagem{position:fixed;z-index:30;top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));right:max(3px,env(safe-area-inset-right,0px));width:9px;border-radius:5px;background:rgba(28,18,20,.28);box-shadow:0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
+.rolagem i{position:absolute;left:0;right:0;top:0;min-height:40px;border-radius:5px;background:var(--dourado);box-shadow:0 0 0 1.500px var(--tinta)}
+.subir{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;font-family:var(--f-time);font-size:14px;letter-spacing:.06em;line-height:1;padding:11px 16px 10px;border-radius:999px;border:3px solid var(--tinta);background:var(--dourado);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
+
+/* ---------- abertura: cortina do teatro ---------- */
+.vinheta{position:fixed;inset:0;z-index:60;overflow:hidden;display:grid;place-items:center}
+.vinheta .pano{position:absolute;top:0;bottom:0;width:50.500%;transition:transform 1s cubic-bezier(.7,0,.25,1);
+  background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 72%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#c9141c 0 22px,#8f0b12 22px 36px,#e02b30 36px 54px,#7a0910 54px 66px)}
+.vinheta .pano.e{left:0;transform-origin:0 50%;box-shadow:inset -14px 0 18px -8px rgba(0,0,0,.55)}
+.vinheta .pano.d{right:0;transform-origin:100% 50%;box-shadow:inset 14px 0 18px -8px rgba(0,0,0,.55)}
+.vinheta .sanefa{position:absolute;z-index:1;left:0;right:0;top:0;height:46px;transition:transform .6s ease .5s;
+  background:radial-gradient(circle at 50% 0,#a50f16 0 30px,transparent 31px) 0 16px/60px 46px repeat-x,linear-gradient(#7a0910,#7a0910) 0 0/100% 18px no-repeat;filter:drop-shadow(0 3px 0 #f3c64a)}
+.vinheta.abre .pano{transform:scaleX(0)}
+.vinheta.abre .sanefa{transform:translateY(-110%)}
+.vinheta img{position:relative;z-index:2;width:min(78%,420px);height:auto;filter:drop-shadow(0 8px 0 rgba(40,0,4,.55));transform:scale(.2) rotate(-8deg);opacity:0;animation:logo .5s cubic-bezier(.3,1.6,.5,1) .12s forwards;transition:opacity .45s,scale .45s}
+.vinheta.abre img{opacity:0!important;scale:1.15}
+@keyframes logo{to{transform:none;opacity:1}}
+.vinheta button{position:absolute;z-index:3;right:var(--lado-d);bottom:calc(18px + env(safe-area-inset-bottom,0px));font-weight:900;padding:8px 16px;border-radius:999px;border:3px solid var(--tinta);background:var(--branco)}
+
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .pagina{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="pagina" id="pagina">
+  <section class="ginasio" id="topo">
+    <div class="arquibancada" aria-hidden="true"></div>
+    <span class="holofote a" aria-hidden="true"></span><span class="holofote b" aria-hidden="true"></span>
+    <canvas id="confete" aria-hidden="true"></canvas>
+    <div class="bandeirolas" aria-hidden="true"></div>
+    <div class="dentro">
+      <div class="flamula"><div>
+        <img class="logo" src="../antr2k/logo-antr.webp" alt="A Night To Remember" width="900" height="345">
+        <img class="brasao" src="logo-mascaras.webp" alt="" width="300" height="200">
+      </div></div>
+      <button class="placar" id="placar" type="button" data-ir="ingressos" aria-label="Ver ingressos">
+        <span class="rot" id="placar-rot">ESTA SEMANA</span>
+        <span id="placar-l"><span class="l">CARREGANDO…</span></span>
+        <span class="cta">CLIQUE AQUI PARA INGRESSOS</span>
+      </button>
+      <div class="agenda" id="agenda" hidden>
+        <p class="ag-t"><span>PRÓXIMAS DATAS</span><small id="agenda-dica"></small></p>
+        <div class="trilho" id="trilho"></div>
+        <div class="rolagem-h" id="rolagem-h" hidden aria-hidden="true"><i id="rolagem-h-i"></i></div>
+      </div>
+    </div>
+    <div class="quadra">
+      <svg class="bola" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ff8a1f" stroke="#1c1214" stroke-width="2.600"/><path d="M5 24h38M24 5v38M10 11q10 13 0 26M38 11q-10 13 0 26" stroke="#1c1214" stroke-width="2.200" fill="none"/></svg>
+      <button class="descer" type="button" data-ir="corredor">CONHEÇA A FESTA ▼</button>
+    </div>
+  </section>
+
+  <section class="corredor" id="corredor">
+    <div class="dentro">
+      <h2 class="titulo"><span>Armários</span></h2>
+      <p class="dica">Toque num armário para abrir.</p>
+      <ul class="armarios" id="armarios"></ul>
+    </div>
+    <div class="rodape-arm" aria-hidden="true"></div>
+  </section>
+
+  <section class="mural" id="ingressos">
+    <div class="dentro">
+      <h2 class="titulo"><span>Próximas festas</span></h2>
+      <ul class="folhas" id="folhas"><li class="vazio">Carregando datas…</li></ul>
+      <div id="virada" hidden></div>
+      <a class="btn todos" id="sympla-geral" href="https://www.sympla.com.br/produtor/d1sneypartybr" target="_blank" rel="noopener">Ver tudo no Sympla ↗</a>
+      <a class="recado" id="ir-nost" href="../antr2k/#nostalgias"><img src="../antr2k/logo-nostalgias.webp" alt=""><span>Procurando a Nostalgias 2000?</span><span class="s" aria-hidden="true">›</span></a>
+      <p class="aviso"><b>PARA MAIORES DE 18 ANOS</b>Obrigatório apresentação de documento original com foto</p>
+    </div>
+  </section>
+
+  <section class="niver" id="aniversario">
+    <div class="dentro">
+      <h2 class="titulo"><span>Aniversariante</span></h2>
+      <p class="linha">desconto para quem faz aniversário no mês da festa</p>
+      <div class="convite" id="niver"><p class="nv-regra">Carregando datas…</p></div>
+    </div>
+  </section>
+
+  <section class="grupos" id="grupos">
+    <div class="dentro">
+      <h2 class="titulo"><span>Grupos</span></h2>
+      <p class="linha">o grupo de WhatsApp da festa na sua cidade</p>
+      <ul class="lista-g" id="lista-g"></ul>
+    </div>
+  </section>
+
+  <section class="anuario" id="fotos">
+    <div class="dentro">
+      <h2 class="titulo"><span>Anuário</span></h2>
+      <p class="turma">a turma da festa</p>
+      <div class="fotos" id="grade"></div>
+      <a class="btn verm" id="album" href="https://www.facebook.com/61564513224607/photos/" target="_blank" rel="noopener">Álbum completo no Facebook ↗</a>
+    </div>
+  </section>
+
+  <section class="palco" id="playlist">
+    <div class="dentro">
+      <h2 class="titulo"><span>Clube de teatro</span></h2>
+      <div class="ribalta" aria-hidden="true"></div>
+      <div class="dueto" aria-hidden="true"><span class="luz"></span><span class="luz b"></span>
+        <svg viewBox="0 0 230 150"><g fill="#17171a" stroke="#17171a"><g><rect x="62" y="6" width="16" height="30" rx="8" stroke="#f4f4f4" stroke-width="2"/><rect x="68.500" y="36" width="3" height="96"/><path d="M70 132l-22 12M70 132l22 12M70 132v12" stroke-width="3.500" stroke-linecap="round" fill="none"/></g><g><rect x="152" y="16" width="16" height="30" rx="8" stroke="#f4f4f4" stroke-width="2"/><rect x="158.500" y="46" width="3" height="86"/><path d="M160 132l-22 12M160 132l22 12M160 132v12" stroke-width="3.500" stroke-linecap="round" fill="none"/></g></g></svg>
+      </div>
+      <div id="listas" style="align-self:stretch;display:flex;flex-direction:column;gap:10px"></div>
+      <div class="tablado"></div>
+    </div>
+  </section>
+
+  <section class="sala-aula" id="contato">
+    <div class="dentro">
+      <h2 class="titulo"><span>Fale conosco</span></h2>
+      <div class="bilhete" id="bilhete">
+        <p>Oi! Nosso atendimento é no WhatsApp (11) 95729-3333. Podemos te transferir?</p>
+        <p>Ao mandar mensagem lá, já diga para qual cidade e edição deseja informações. :)</p>
+        <button class="link" type="button" data-ir="aniversario">É aniversariante do mês? Veja aqui.</button>
+        <a class="btn" id="transfere" target="_blank" rel="noopener" href="https://wa.me/5511957293333">Sim, me transfere ↗</a>
+        <form id="form-msg"><input id="msg" name="msg" type="text" placeholder="Ou escreva aqui…" autocomplete="off" aria-label="Mensagem"><button class="btn" type="submit">Enviar</button></form>
+        <span id="depois"></span>
+        <span class="nota">Atendimento pelo WhatsApp (11) 95729-3333</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="patio" id="redes">
+    <div class="dentro">
+      <h2 class="titulo"><span>Redes</span></h2>
+      <div id="lista-redes" style="display:flex;flex-direction:column;gap:10px"></div>
+      <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+    </div>
+  </section>
+</div>
+
+<div class="rolagem" id="rolagem" aria-hidden="true"><i id="rolagem-i"></i></div>
+<button class="subir" id="subir" type="button" hidden>↑ Armários</button>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <img id="visor-img" alt="">
+  <span class="v-n" id="visor-n"></span>
+  <button class="v-btn v-x" id="visor-x" type="button" aria-label="Fechar foto">×</button>
+  <button class="v-btn v-ant" id="visor-ant" type="button" aria-label="Foto anterior">‹</button>
+  <button class="v-btn v-prox" id="visor-prox" type="button" aria-label="Próxima foto">›</button>
+</div>
+
+<div class="vinheta" id="vinheta" hidden>
+  <span class="pano e"></span><span class="pano d"></span><span class="sanefa"></span>
+  <img src="../antr2k/logo-antr.webp" alt="">
+  <button type="button" id="pular">Pular</button>
+</div>
+
+<script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script>
+(function(){
+"use strict";
+/* EVENTOS vem de eventos.json (o robô do Sympla atualiza de hora em hora).
+   AJUSTES vem de ajustes.json (esgotado, últimos ingressos, título, ocultar). */
+var festa="antr", NOME="A Night To Remember";
+var WHATS="5511957293333";
+var LINKS={
+  playlist:[
+    {nome:"Disney Channel (2000's)",url:"https://open.spotify.com/playlist/4oZ6oYQy5gxJBJWxAl0yPw"},
+    {nome:"Disney Channel Hits",url:"https://open.spotify.com/playlist/1Oe0k5VFz2LVNAmntp7Ne2"}
+  ],
+  canalWhats:"https://whatsapp.com/channel/0029Vb6FRAdGJP8QMR1uz12I",
+  canalInsta:"https://www.instagram.com/channel/AbaIaItfar2us_1I/",
+  tiktok:"https://www.tiktok.com/@d1sneypartybr",
+  instagram:"https://www.instagram.com/d1sneypartybr",
+  x:"https://x.com/d1sneypartybr"
+};
+/* Grupos de WhatsApp por cidade. "b" = outros nomes da cidade que aparecem no evento do Sympla. */
+var W="https://chat.whatsapp.com/";
+var GRUPOS=[
+  {c:"Americana",u:"BFALQxZq1IV0bZ815Z2nbO"},
+  {c:"Baixada Santista",u:"JWJkebYv5wVJ8J8bDMX3Pz",b:["santos","sao vicente","guaruja","praia grande"]},
+  {c:"Balneário Camboriú",u:"DX1QBRuppqHGS0pVOS0RBr"},
+  {c:"Belém",u:"DUeB3BBgyaK3VB4AUZ6hTI"},
+  {c:"Belo Horizonte",u:"C03DYVbWFGA7GcT8cLTdvK"},
+  {c:"Brasília",u:"DXGfxS2KDBt55b2iGboIqY"},
+  {c:"Campinas",u:"HjDTizyopJU5d9yORZQIc1"},
+  {c:"Curitiba",u:"Cysygm3NUmlIXIJ5xm0nzG"},
+  {c:"Florianópolis",u:"C37W4jXDsgUDftx05MpIEC"},
+  {c:"Fortaleza",u:"GH9I9d8MQ3VCQ0CCLYN8XJ"},
+  {c:"Goiânia",u:"HDKonDPElGS0ef3zFKLzc0"},
+  {c:"Manaus",u:"JYuVzOhm1pSH9nlcp8h8CI"},
+  {c:"Maringá",u:"ETtZMIQZF4qAlugEF92og3"},
+  {c:"Porto Alegre",u:"FvKsdd1EHim02ppoxKDZIx"},
+  {c:"Recife",u:"E8HmRrSa8ce07y1OgBKWqj"},
+  {c:"Rio de Janeiro",u:"FJFXNLUJpTJ3k2hwBvVzBB"},
+  {c:"Salvador",u:"CRiCLFSV0155x3KdVoYlQo"},
+  {c:"São José do Rio Preto",u:"BUpcmUbRvo75XaPALjS1EM"},
+  {c:"São Luís",u:"Drm8jp1NsEd74nGltVhVSY"},
+  {c:"São Paulo",u:"GI06CmMvsLjJXLYwCa09Bh"},
+  {c:"Vila Velha",u:"KLYH6xl9kC39vwS8IsHfHF"},
+  {c:"Soy Luna & Violetta",u:"Eh8gQv7xBEZ9Yxf9S2TB0w",especial:true}
+];
+var FOTOS=[];for(var k=1;k<=9;k++)FOTOS.push("../antr2k/fotos/antr-"+k+".webp");
+var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function track(ev,dados){try{dados=dados||{};dados.festa=festa;if(window.gtag)gtag("event",ev,dados)}catch(e){}}
+var TZ="America/Sao_Paulo";
+function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat("pt-BR",o).format(d)}
+function semAcento(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+
+/* ---------- ícones (desenhos próprios) ---------- */
+var ICO={
+  ingressos:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v5a5 5 0 0 0 0 10v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5a5 5 0 0 0 0-10z" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400"/><path d="M31 12v24" stroke="#1c1214" stroke-width="2" stroke-dasharray="3 3"/><path d="M18 18l1.800 4 4.400.4-3.300 2.900 1 4.300-3.900-2.300-3.800 2.300 1-4.300-3.300-2.900 4.400-.4z" fill="#f2b632" stroke="#1c1214" stroke-width="1.200" stroke-linejoin="round"/></svg>',
+  bolo:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c3 3.500 3.800 5.400 3.800 7a3.800 3.800 0 0 1-7.600 0c0-1.600.8-3.500 3.800-7z" fill="#f2b632" stroke="#1c1214" stroke-width="2" stroke-linejoin="round"/><rect x="21.500" y="14.500" width="5" height="10" rx="1.500" fill="#c8102e" stroke="#1c1214" stroke-width="2"/><path d="M8 28a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v13H8z" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><path d="M8.500 31c3 4 5.500 4 7.800 0s5.200-4 7.700 0 5.400 4 7.700 0 5.300-4 7.800 0" fill="none" stroke="#c8102e" stroke-width="2.600" stroke-linecap="round"/><path d="M4 41h40" stroke="#1c1214" stroke-width="2.800" stroke-linecap="round"/></svg>',
+  grupos:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h21a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-2v6l-7-6H19a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#59d36b" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><path d="M8 17h21a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H19l-8 7v-7H8a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><circle cx="12.500" cy="26.500" r="2" fill="#1c1214"/><circle cx="18.500" cy="26.500" r="2" fill="#1c1214"/><circle cx="24.500" cy="26.500" r="2" fill="#1c1214"/></svg>',
+  fotos:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="26" rx="5" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400"/><path d="M16 14l3-5h10l3 5" fill="#f2b632" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><circle cx="24" cy="27" r="8" fill="#c8102e" stroke="#1c1214" stroke-width="2.400"/><circle cx="24" cy="27" r="3.500" fill="#1c1214"/></svg>',
+  playlist:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 23l8 6-12 14a3 3 0 0 1-5-4z" fill="#1c1214" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><circle cx="30" cy="17" r="10" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400"/><path d="M23 13l11 11M26 9l11 11" stroke="#1c1214" stroke-width="1.400" opacity=".45"/><path d="M9 5l1.600 4.200L15 11l-4.400 1.800L9 17l-1.600-4.200L3 11l4.400-1.800z" fill="#f2b632" stroke="#1c1214" stroke-width="1.300" stroke-linejoin="round"/></svg>',
+  contato:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v24H22l-10 8v-8H6z" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><path d="M13 18h22M13 25h14" stroke="#c8102e" stroke-width="3" stroke-linecap="round"/></svg>',
+  redes:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H23l-9 8v-8h-4a4 4 0 0 1-4-4z" fill="#fffdf7" stroke="#1c1214" stroke-width="2.400" stroke-linejoin="round"/><path d="M24 29s-8-5-8-10.500a4.200 4.200 0 0 1 8-1.800 4.200 4.200 0 0 1 8 1.800C32 24 24 29 24 29z" fill="#c8102e" stroke="#1c1214" stroke-width="1.800" stroke-linejoin="round"/></svg>',
+  som:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#1c1214"/><circle cx="24" cy="24" r="13" fill="none" stroke="#c8102e" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fffdf7" stroke-width="3"/><circle cx="24" cy="24" r="3" fill="#f2b632"/></svg>',
+  canalWhats:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h8l18-9v28l-18-9H8z" fill="#59d36b" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M12 29l3 10h5l-2-10" fill="#2f9e48" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M38 18q4 6 0 12M41 14q7 10 0 20" stroke="#145a26" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>',
+  canalInsta:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h8l18-9v28l-18-9H8z" fill="#ff7ab8" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><path d="M12 29l3 10h5l-2-10" fill="#e24d93" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><path d="M38 18q4 6 0 12M41 14q7 10 0 20" stroke="#7a1846" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>',
+  tiktok:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#151515" stroke="#000" stroke-width="2"/><path d="M27 12v17a5 5 0 1 1-5-5" stroke="#3ce8f0" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-1.200 -1)"/><path d="M27 12v17a5 5 0 1 1-5-5" stroke="#ff3d6e" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(1.200 1)"/><path d="M27 12v17a5 5 0 1 1-5-5M27 12q2 6 8 6" stroke="#fff" stroke-width="3.400" fill="none" stroke-linecap="round"/></svg>',
+  instagram:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="6" fill="#ff7ab8" stroke="#7a1846" stroke-width="2"/><path d="M15 11l3-5h12l3 5" fill="#ffd1e6" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="25" r="8.500" fill="#2c1a3e" stroke="#fff" stroke-width="3"/><circle cx="37" cy="17" r="2" fill="#fff"/></svg>',
+  x:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="9" fill="#1b1b1f" stroke="#000" stroke-width="2"/><path d="M15 14l18 20M33 14L15 34" stroke="#fff" stroke-width="4.200" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- eventos: título limpo, link ---------- */
+function linkSympla(id){id=String(id);return "https://www.sympla.com.br/evento__"+(/^s/.test(id)?parseInt(id.slice(1),16):id)}
+function limparTitulo(ev){
+  var s=ev.nome,estreia=/^\s*estreia\s*:/i.test(s);
+  s=s.replace(/^\s*estreia\s*:\s*/i,"");
+  s=s.replace(/\s*\((?:SAAN|R\.|Rua|Av\.?|Avenida|Al\.|Alameda|Pra[cç]a|Rod\.|Rodovia|Estrada|Travessa)[^)]*\)/gi,"");
+  s=s.replace(/\s*[-–:]\s*(?:R\.|Rua|Av\.|Avenida|Al\.|Alameda|Pra[cç]a|Rod\.|Rodovia|Estrada|Travessa)\s.*$/i,"");
+  var local=ev.local.trim();
+  if(local)s=s.replace(new RegExp("\\s*[-–]\\s*"+escRe(local)+"\\s*$","i"),"");
+  var m=s.match(/\s(?:na|no)\s+([^-–:]+)$/i);
+  if(m&&local&&semAcento(local).split(/\s+/)[0].replace(/[^a-z0-9.]/g,"")===semAcento(m[1]).split(/\s+/)[0].replace(/[^a-z0-9.]/g,""))s=s.slice(0,m.index);
+  s=s.replace(/\s*[-–]?\s*(?:sexta|s[aá]bado|domingo|quinta|quarta)(?:-feira)?\s*\d{1,2}\/\d{1,2}/i,"");
+  s=s.replace(/\s*[-–]\s*(?:sexta|s[aá]bado|domingo|quinta|quarta)(?:-feira)?\s*$/i,"");
+  var dupla=/nostalgias/i.test(s),duasPistas=/duas\s+pistas/i.test(s);
+  if(dupla)s=s.replace(/A Night To Remem\w*/i,"").replace(/Nostalgias 20[01]0(?:\s*A Festa)?/i,"").replace(/\(?\s*duas\s+pistas\s*\)?/i," ").replace(/^\s*(?:&|\+|e|x)\s+/i,"");
+  s=s.replace(/^A Night To Remember\s*/i,"");
+  s=s.replace(new RegExp("(?:edi[cç][aã]o\\s+|em\\s+)?"+escRe(ev.cidade.trim()),"i"),"");
+  s=s.replace(/(\s*[-–:]\s*){2,}/g," - ").replace(/^[\s\-–:]+|[\s\-–:]+$/g,"").replace(/\s{2,}/g," ");
+  if(dupla)s=(duasPistas?"Duas pistas com ":"Com ")+"Nostalgias 2000"+(s?" - "+s:"");
+  return {titulo:s,estreia:estreia};
+}
+var EVENTOS=[],VIRADAS=[];
+function prepara(lista,aj,filtro){
+  var agora=Date.now();
+  return lista.filter(function(e){return e.publicado&&!e.cancelado&&(filtro?filtro(e):/night\s*to\s*remem/i.test(e.nome))&&new Date(e.fim).getTime()>agora})
+    .map(function(e){
+      var t=limparTitulo(e),a=aj[e.id]||{},ini=new Date(e.inicio);
+      return {id:e.id,nome:e.nome,cidade:e.cidade,local:e.local.trim(),titulo:a.titulo||t.titulo,estreia:t.estreia,selo:a.selo||"",ocultar:a.ocultar,ini:ini.getTime(),niver:a.aniversario||e.aniversario||null,
+        dia:fmt(ini,{day:"2-digit"}),mes:fmt(ini,{month:"short"}).replace(".","").toUpperCase(),sem:fmt(ini,{weekday:"short"}).replace(".","").toUpperCase(),
+        hora:fmt(ini,{hour:"2-digit",minute:"2-digit"}).replace(":00","h").replace(":","h").toUpperCase(),url:e.link||linkSympla(e.id)};
+    }).filter(function(e){return !e.ocultar}).sort(function(a,b){return a.ini-b.ini});
+}
+/* fim da semana atual (domingo, virando para segunda às 6h, horário de São Paulo) */
+function fimDaSemana(){
+  var sp=new Date(new Date().toLocaleString("en-US",{timeZone:TZ}));
+  var dias=(8-sp.getDay())%7||7;
+  var fim=new Date(sp.getFullYear(),sp.getMonth(),sp.getDate()+dias,6,0,0);
+  return Date.now()+(fim.getTime()-sp.getTime());
+}
+function pinta(){
+  var n=EVENTOS.length,limite=fimDaSemana();
+  var semana=EVENTOS.filter(function(e){return e.ini<limite}).slice(0,3);
+  var mostra=semana.length?semana:EVENTOS.slice(0,1);
+  $("#placar-rot").textContent=semana.length?"ESTA SEMANA":n?"PRÓXIMA DATA":"EM BREVE";
+  $("#placar-l").innerHTML=n?mostra.map(function(e){return '<span class="l">'+esc(e.cidade.toUpperCase())+'<small>'+e.sem+' '+e.dia+' '+e.mes+' · '+e.hora+'</small></span>'}).join(""):'<span class="l">NOVAS DATAS</span>';
+  $("#folhas").innerHTML=n?EVENTOS.map(function(e){
+    var off=e.selo==="esgotado";
+    return '<li class="folha"><div class="dia" aria-label="'+e.sem+' '+e.dia+' '+e.mes+', '+e.hora+'"><span class="w">'+e.sem+'</span><span class="d">'+e.dia+'</span><span class="m">'+e.mes+'</span><span class="h">'+e.hora+'</span></div>'+
+      '<div class="info">'+(e.ini<limite?'<span class="estrela">★ ESTA SEMANA</span>':'')+
+      '<h3 class="cidade">'+esc(e.cidade)+'</h3>'+(e.titulo?'<span class="sub">'+esc(e.titulo)+'</span>':'')+'<span class="onde">'+esc(e.local)+'</span>'+
+      '<div class="pe">'+(e.estreia?'<span class="selo">Estreia</span>':'')+(e.selo==="ultimos"?'<span class="selo">Últimos ingressos</span>':'')+
+      '<a class="comprar'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" data-id="'+esc(e.id)+'"'+(off?' aria-disabled="true"':'')+'>'+(off?'Esgotado':'Comprar ↗')+'</a></div></div></li>';
+  }).join(""):'<li class="vazio">Novas datas em breve. Fique de olho no nosso Instagram!</li>';
+  var resto=semana.length?EVENTOS.filter(function(e){return semana.indexOf(e)<0}):EVENTOS.slice(1);
+  if(!resto.length&&n>1)resto=EVENTOS;
+  $("#agenda").hidden=!resto.length;
+  $("#agenda-dica").textContent=resto.length>3?"ARRASTE ›":"";
+  $("#trilho").innerHTML=resto.map(function(e){
+    var off=e.selo==="esgotado";
+    return '<a class="data'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-agenda="1" data-ev="'+esc(e.cidade)+'" data-id="'+esc(e.id)+'" aria-label="'+esc(e.cidade)+', '+e.sem+' '+e.dia+' '+e.mes+'"><span class="q">'+e.sem+' '+e.dia+' '+e.mes+'</span><span class="c">'+esc(e.cidade)+'</span><span class="b">'+(off?'ESGOTADO':'COMPRAR ↗')+'</span></a>';
+  }).join("");
+  setTimeout(function(){medeRolagem();medeAgenda()},60);setTimeout(medeAgenda,700);
+}
+function medeAgenda(){
+  var c=$("#trilho"),b=$("#rolagem-h"),t=$("#rolagem-h-i"),sobra=c.scrollWidth-c.clientWidth;
+  if(sobra<8){b.hidden=true;return}
+  b.hidden=false;
+  var trilho=b.clientWidth,larg=Math.max(36,trilho*c.clientWidth/c.scrollWidth);
+  t.style.width=larg+"px";
+  t.style.transform="translateX("+((trilho-larg)*c.scrollLeft/sobra)+"px)";
+}
+$("#trilho").addEventListener("scroll",medeAgenda,{passive:true});
+addEventListener("resize",medeAgenda);
+
+/* ---------- armários (menu) ---------- */
+var CADEADO='<svg class="cadeado" viewBox="0 0 19 25" aria-hidden="true"><path d="M5 11V7.500a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="#d9d9de" stroke-width="2.600"/><path d="M5 11V7.500a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="#1c1214" stroke-width="1" opacity=".5"/><circle cx="9.500" cy="16" r="7.500" fill="#e9e9ee" stroke="#1c1214" stroke-width="1.600"/><circle cx="9.500" cy="16" r="4" fill="#1c1214"/><path d="M9.500 16V13" stroke="#f2b632" stroke-width="1.400" stroke-linecap="round"/></svg>';
+var ADESIVO={
+  estrela:'<svg class="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.200l-6.200 3.400 1.400-6.800L2.100 9.100 9 8.300z" fill="#f2b632" stroke="#1c1214" stroke-width="1.400" stroke-linejoin="round"/></svg>',
+  coracao:'<svg class="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.500-9-12a5 5 0 0 1 9-2.800A5 5 0 0 1 21 9c0 6.500-9 12-9 12z" fill="#ff8fa0" stroke="#1c1214" stroke-width="1.400" stroke-linejoin="round"/></svg>',
+  nota:'<svg class="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="#1c1214" stroke-width="4.400" stroke-linejoin="round"/><path d="M9 18V5l11-2v13" fill="none" stroke="#fffdf7" stroke-width="2.200" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="4" ry="3" fill="#fffdf7" stroke="#1c1214" stroke-width="1.400"/><ellipse cx="17" cy="16" rx="4" ry="3" fill="#fffdf7" stroke="#1c1214" stroke-width="1.400"/></svg>',
+  raio:'<svg class="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1L4 14h6l-2 9 11-14h-6z" fill="#fff06a" stroke="#1c1214" stroke-width="1.400" stroke-linejoin="round"/></svg>',
+  bola:'<svg class="adesivo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500" fill="#ff8a1f" stroke="#1c1214" stroke-width="1.400"/><path d="M2.500 12h19M12 2.500v19M5 5.500q5 6.500 0 13M19 5.500q-5 6.500 0 13" stroke="#1c1214" stroke-width="1.100" fill="none"/></svg>',
+  balao:'<svg class="adesivo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.500q-2 2 0 4.500" fill="none" stroke="#fffdf7" stroke-width="1.400" stroke-linecap="round"/><ellipse cx="12" cy="9" rx="7" ry="8" fill="#f2b632" stroke="#1c1214" stroke-width="1.400"/><path d="M12 17l-1.600 2h3.200z" fill="#f2b632" stroke="#1c1214" stroke-width="1.200" stroke-linejoin="round"/><path d="M8.500 6.500q1-2.500 3-3" fill="none" stroke="#fffdf7" stroke-width="1.400" stroke-linecap="round"/></svg>'
+};
+var ARMARIOS=[
+  {id:"ingressos",rot:"Ingressos",ico:"ingressos",ad:"coracao"},
+  {id:"aniversario",rot:"Aniversário",ico:"bolo",ad:"balao",cor:"#1b2a6b",longo:true},
+  {id:"grupos",rot:"Grupos",ico:"grupos",ad:"raio",cor:"#1c8f43"},
+  {id:"fotos",rot:"Fotos",ico:"fotos",ad:"estrela",cor:"#ff5fa8"},
+  {id:"playlist",rot:"Playlist",ico:"playlist",ad:"nota"},
+  {url:"instagram",rot:"Instagram",ico:"instagram",ad:"coracao",cor:"#7b2cbf"},
+  {id:"contato",rot:"Fale conosco",ico:"contato",ad:"raio"},
+  {id:"redes",rot:"Redes",ico:"redes",ad:"bola"}
+];
+$("#armarios").innerHTML=ARMARIOS.map(function(a){
+  if(a.url)return '<li><a class="armario" href="'+LINKS[a.url]+'" target="_blank" rel="noopener" data-rede="'+a.url+'" style="--cor:'+a.cor+'"><span class="porta">'+ADESIVO[a.ad]+CADEADO+ICO[a.ico].replace("<svg ",'<svg class="ico" ')+'<span class="nome longo">'+a.rot+'</span></span></a></li>';
+  return '<li><button class="armario" type="button" data-ir="'+a.id+'"'+(a.cor?' style="--cor:'+a.cor+'"':'')+'><span class="porta">'+ADESIVO[a.ad]+CADEADO+ICO[a.ico].replace("<svg ",'<svg class="ico" ')+'<span class="nome'+(a.longo?' longo':'')+'">'+a.rot+'</span></span></button></li>';
+}).join("")+'<li><a class="armario nost" href="../antr2k/#nostalgias" id="armario-nost"><span class="porta">'+CADEADO+'<img src="../antr2k/logo-nostalgias.webp" alt=""><span class="nome">Nostalgias 2000</span></span></a></li>';
+
+/* ---------- fotos, playlists, redes ---------- */
+$("#grade").innerHTML=FOTOS.map(function(f,i){return '<button class="foto" type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+' de '+FOTOS.length+'"><img src="'+f.replace(".webp","-t.webp")+'" alt="" loading="lazy" width="360" height="480"></button>'}).join("");
+$("#listas").innerHTML=LINKS.playlist.map(function(l){return '<a class="faixa-som" href="'+l.url+'" target="_blank" rel="noopener" data-lista="'+esc(l.nome)+'">'+ICO.som+'<span><b>'+esc(l.nome)+'</b><small>Ouvir no Spotify</small></span><span class="s">↗</span></a>'}).join("");
+$("#lista-redes").innerHTML=[["canalWhats","Canal do WhatsApp"],["canalInsta","Canal do Instagram"],["instagram","Instagram"],["tiktok","TikTok"],["x","X"]].filter(function(r){return LINKS[r[0]]}).map(function(r){
+  return '<a class="rede" href="'+LINKS[r[0]]+'" target="_blank" rel="noopener" data-rede="'+r[0]+'">'+ICO[r[0]]+esc(r[1])+'<span class="s">↗</span></a>';
+}).join("");
+$("#transfere").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá! Vim pela página de ingressos da "+NOME+". Quero informações da edição de: ");
+
+/* ---------- ir até um lugar do colégio ---------- */
+var SECOES=["ingressos","aniversario","grupos","fotos","playlist","contato","redes"];
+function ir(id,quieto){
+  var alvo=id==="corredor"?$("#corredor"):$("#"+id);if(!alvo)return;
+  $("#pagina").scrollTo({top:alvo.offsetTop,behavior:reduz||quieto?"auto":"smooth"});
+  if(!quieto&&id!=="corredor")track("abrir_janela",{janela:id});
+}
+addEventListener("hashchange",function(){var h=location.hash.slice(1);if(SECOES.indexOf(h)>=0)ir(h)});
+
+/* ---------- barra de rolagem sempre visível ---------- */
+function medeRolagem(){
+  var c=$("#pagina"),b=$("#rolagem"),t=$("#rolagem-i"),sobra=c.scrollHeight-c.clientHeight;
+  if(sobra<8){b.hidden=true;return}
+  b.hidden=false;
+  var trilho=b.clientHeight,alt=Math.max(40,trilho*c.clientHeight/c.scrollHeight);
+  t.style.height=alt+"px";
+  t.style.transform="translateY("+((trilho-alt)*c.scrollTop/sobra)+"px)";
+  $("#subir").hidden=c.scrollTop<$("#ingressos").offsetTop-40;
+}
+$("#pagina").addEventListener("scroll",medeRolagem,{passive:true});
+addEventListener("resize",medeRolagem);
+$("#pagina").addEventListener("load",medeRolagem,true);
+$("#subir").onclick=function(){ir("corredor")};
+
+/* ---------- visor de fotos ---------- */
+var vi=0;
+function mostra(i){vi=(i+FOTOS.length)%FOTOS.length;$("#visor-img").src=FOTOS[vi];$("#visor-n").textContent=(vi+1)+" / "+FOTOS.length}
+function abreVisor(i){mostra(i);$("#visor").hidden=false;$("#visor-x").focus();track("ver_foto",{foto:i+1})}
+function fechaVisor(){$("#visor").hidden=true}
+$("#visor-x").onclick=fechaVisor;
+$("#visor-ant").onclick=function(){mostra(vi-1)};
+$("#visor-prox").onclick=function(){mostra(vi+1)};
+document.addEventListener("keydown",function(e){if($("#visor").hidden)return;if(e.key==="Escape")fechaVisor();if(e.key==="ArrowLeft")mostra(vi-1);if(e.key==="ArrowRight")mostra(vi+1)});
+(function(){var x0=null,v=$("#visor");v.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});v.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)mostra(vi+(dx<0?1:-1));x0=null})})();
+
+/* ---------- aniversariante ----------
+   O link de aniversariante de cada edição fica em "aniversario" (link, preco, setor),
+   no ajustes.json ou no eventos.json. Sem link cadastrado, manda para o WhatsApp. */
+var NIVER="https://gnarlyeventos.com.br/aniversario/";
+function pintaNiver(){
+  var lista=EVENTOS.map(function(e){return {id:e.id,nome:e.nome,cidade:e.cidade,ini:e.ini,url:e.url,selo:e.selo,niver:e.niver}})
+    .concat(VIRADAS.map(function(e){return {id:e.id,nome:e.nome,cidade:e.cidade,ini:e.ini,url:e.url,selo:e.selo,niver:e.niver,sub:"Réveillon Nostalgias 2000",festaNome:"Réveillon da Nostalgias 2000"}}));
+  GnarlyNiver.monta({alvo:$("#niver"),eventos:lista,festaNome:NOME,whats:WHATS,linksUrl:NIVER+"links.json",classes:{btn:"btn",pri:"verm",zap:"zap"},track:track,depois:function(){setTimeout(medeRolagem,60)}});
+}
+
+/* ---------- grupos por cidade (quem tem data à venda aparece primeiro) ---------- */
+function pintaGrupos(){
+  var lista=GRUPOS.map(function(g){
+    var nomes=[semAcento(g.c)].concat(g.b||[]);
+    var ev=g.especial?null:EVENTOS.filter(function(e){var t=semAcento(e.nome+" "+e.cidade);return nomes.some(function(n){return t.indexOf(n)>=0})})[0];
+    return {c:g.c,u:W+g.u,esp:!!g.especial,ev:ev||null};
+  }).sort(function(a,b){
+    if(a.esp!==b.esp)return a.esp?1:-1;
+    if(!!a.ev!==!!b.ev)return a.ev?-1:1;
+    if(a.ev&&b.ev&&a.ev.ini!==b.ev.ini)return a.ev.ini-b.ev.ini;
+    return a.c.localeCompare(b.c,"pt-BR");
+  });
+  $("#lista-g").innerHTML=lista.map(function(g){
+    return '<li'+(g.esp?' class="todo"':'')+'><a class="grupo'+(g.ev?' tem':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'"><span class="c">'+esc(g.c)+'</span>'+
+      (g.ev?'<span class="q">★ '+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</span>':g.esp?'<span class="q">EDIÇÃO ESPECIAL</span>':'')+'</a></li>';
+  }).join("");
+  setTimeout(medeRolagem,60);
+}
+
+/* ---------- cliques ---------- */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-agenda],[data-ir],[data-foto],[data-rede],[data-lista],[data-grupo],.comprar,#transfere,#album,#sympla-geral,#ir-nost,#armario-nost");
+  if(!t)return;
+  if(t.dataset.agenda)return track("clique_ingresso",{cidade:t.dataset.ev,evento_id:t.dataset.id,origem:"agenda"});
+  if(t.dataset.ir){
+    var id=t.dataset.ir;
+    if(t.classList.contains("armario")&&!reduz){t.classList.add("abrindo");setTimeout(function(){ir(id)},420);setTimeout(function(){t.classList.remove("abrindo")},1200)}
+    else ir(id);
+    return;
+  }
+  if(t.dataset.foto)return abreVisor(+t.dataset.foto);
+  if(t.dataset.grupo)return track("clique_grupo",{cidade:t.dataset.grupo});
+  if(t.dataset.rede)return track("clique_rede",{rede:t.dataset.rede});
+  if(t.dataset.lista)return track("clique_playlist",{playlist:t.dataset.lista});
+  if(t.classList.contains("comprar"))return track("clique_ingresso",{cidade:t.dataset.ev,evento_id:t.dataset.id});
+  if(t.id==="transfere")return track("clique_whatsapp",{});
+  if(t.id==="album")return track("clique_album");
+  if(t.id==="sympla-geral")return track("clique_sympla_geral");
+  if(t.id==="ir-nost"||t.id==="armario-nost")return track("trocar_festa",{para:"nost"});
+});
+$("#form-msg").addEventListener("submit",function(e){
+  e.preventDefault();
+  var txt=$("#msg").value.trim();if(!txt)return;
+  $("#msg").value="";
+  track("clique_whatsapp",{origem:"mensagem"});
+  var url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(txt);
+  var w=window.open(url,"_blank");if(w){try{w.opener=null}catch(_){}}
+  $("#depois").innerHTML='<p>Pronto! Abrimos o WhatsApp com a sua mensagem, é só enviar por lá.</p><a class="retry" href="'+esc(url)+'" target="_blank" rel="noopener">Não abriu? Toque aqui</a>';
+});
+
+/* ---------- Réveillon (de qualquer festa da casa) em destaque no mural ---------- */
+function pintaVirada(lista,aj){
+  var agora=Date.now();
+  var v=lista.filter(function(e){var a=aj[e.id]||{};return e.publicado&&!e.cancelado&&!a.ocultar&&/r[eé]veillon|ano novo/i.test(e.nome)&&!/night\s*to\s*remem/i.test(e.nome)&&new Date(e.fim).getTime()>agora})
+    .sort(function(a,b){return new Date(a.inicio)-new Date(b.inicio)});
+  var box=$("#virada");box.hidden=!v.length;
+  box.innerHTML=v.map(function(e){
+    var a=aj[e.id]||{},ini=new Date(e.inicio),off=a.selo==="esgotado";
+    var quando=fmt(ini,{weekday:"short"}).replace(".","").toUpperCase()+" "+fmt(ini,{day:"2-digit"})+" "+fmt(ini,{month:"short"}).replace(".","").toUpperCase()+" · "+fmt(ini,{hour:"2-digit",minute:"2-digit"}).replace(":00","h").replace(":","h");
+    return '<div class="virada"><span class="faixa">★ RÉVEILLON</span><img src="../antr2k/logo-nostalgias.webp" alt="Nostalgias 2000"><div class="info">'+
+      '<h3 class="cidade">'+esc(e.cidade)+'</h3><span class="sub">'+esc(a.titulo||(/open\s*bar/i.test(e.nome)?"Open bar":"Nostalgias 2000"))+'</span><span class="onde">'+quando+" · "+esc(e.local.trim())+'</span>'+
+      '<div class="pe">'+(a.selo==="ultimos"?'<span class="selo">Últimos ingressos</span>':'')+'<a class="comprar'+(off?' off':'')+'" href="'+esc(e.link||linkSympla(e.id))+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+' Réveillon" data-id="'+esc(e.id)+'"'+(off?' aria-disabled="true"':'')+'>'+(off?'Esgotado':'Comprar ↗')+'</a></div></div></div>';
+  }).join("");
+  setTimeout(medeRolagem,60);
+}
+
+/* ---------- início ---------- */
+Promise.all([
+  fetch("../antr2k/eventos.json?v="+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+  fetch("../antr2k/ajustes.json?v="+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+]).then(function(res){
+  EVENTOS=prepara((res[0]&&res[0].eventos)||[],(res[1]&&res[1].eventos)||{});
+  VIRADAS=prepara((res[0]&&res[0].eventos)||[],(res[1]&&res[1].eventos)||{},function(e){return /r[eé]veillon|ano novo/i.test(e.nome)&&!/night\s*to\s*remem/i.test(e.nome)});
+  pinta();
+  pintaNiver();
+  pintaGrupos();
+  pintaVirada((res[0]&&res[0].eventos)||[],(res[1]&&res[1].eventos)||{});
+  var h=location.hash.slice(1);if(SECOES.indexOf(h)>=0)setTimeout(function(){ir(h,true)},80);
+  track("abrir_festa");
+});
+medeRolagem();
+/* confete no ginásio (só enquanto a primeira tela aparece) */
+(function(){
+  if(reduz)return;
+  var cv=$("#confete"),cx=cv.getContext("2d"),W=0,H=0,ps=[],CORES=["#f2b632","#fffdf7","#ff8fa0","#ffd98a"];
+  function mede(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+  function novo(y){return {x:Math.random()*W,y:y,w:5+Math.random()*5,h:8+Math.random()*6,v:.5+Math.random()*1.100,g:Math.random()*6.300,r:.02+Math.random()*.05,c:CORES[Math.floor(Math.random()*CORES.length)]}}
+  mede();for(var i=0;i<34;i++)ps.push(novo(Math.random()*H));
+  addEventListener("resize",mede);
+  (function quadro(){
+    requestAnimationFrame(quadro);
+    if(document.hidden||$("#pagina").scrollTop>H)return;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.v;p.g+=p.r;p.x+=Math.sin(p.g)*.6;if(p.y>H+12)ps[i]=novo(-12);
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.g);cx.globalAlpha=.9;cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2*Math.cos(p.g*2),p.w,p.h*Math.cos(p.g*2));cx.restore()}
+  })();
+})();
+(function(){
+  var v=$("#vinheta");if(reduz)return;
+  v.hidden=false;var feito=false;
+  function fim(){if(feito)return;feito=true;v.classList.add("abre");setTimeout(function(){v.hidden=true},1150)}
+  v.addEventListener("click",fim);setTimeout(fim,1100);
+})();
+})();
+</script>
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+</body>
+</html>

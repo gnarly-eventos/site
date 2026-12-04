@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ingressos · A Night To Remember e Nostalgias 2000</title>
+<meta name="description" content="Ingressos das festas A Night To Remember e Nostalgias 2000 por todo o Brasil.">
+<meta name="theme-color" content="#141846">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ingressos · A Night To Remember e Nostalgias 2000">
+<meta property="og:description" content="Escolha seu evento e garanta seu ingresso.">
+<meta property="og:image" content="https://gnarlyeventos.com.br/antr2k/og-festas.jpg">
+<meta property="og:url" content="https://gnarlyeventos.com.br/antr2k/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z' fill='%23ffd60a' stroke='%233b2416' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Cinzel:wght@600;700&family=Graduate&family=Orbitron:wght@700;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+/* Layout: um "computador dos anos 2000" em tela cheia. Login escolhe a festa,
+   e a área de trabalho, as janelas e a barra de tarefas trocam de identidade.
+   Visual fixo por marca (não segue tema claro/escuro). */
+:root{
+  color-scheme: light;
+  --f-body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --f-antr: "Cinzel", "Trajan Pro", Georgia, serif;
+  --f-nost: "Bungee", "Arial Black", Impact, sans-serif;
+
+  /* tela de login (Gnarly, neutra) */
+  --login-a: #141846;
+  --login-b: #2c2a78;
+  --login-line: #8f8cff;
+  --login-fg: #f4f2ff;
+  --login-dim: #b9b6e8;
+
+  /* A Night To Remember: noite, dourado, creme */
+  --antr-night: #090c28;
+  --antr-deep: #1a1747;
+  --antr-violet: #3b2b72;
+  --antr-gold: #e2b04a;
+  --antr-gold-hi: #f8df93;
+  --antr-gold-ink: #7e5a12;
+  --antr-cream: #fffaf0;
+  --antr-ink: #1d1a3a;
+
+  /* Nostalgias 2000: amarelo, roxo, vermelho, contorno marrom */
+  --n-yellow: #ffd60a;
+  --n-yellow-2: #ffe873;
+  --n-orange: #ff9f1c;
+  --n-purple: #7b2cbf;
+  --n-red: #ff2e4d;
+  --n-pink: #ff8fc7;
+  --n-cream: #fff6e0;
+  --n-brown: #3b2416;
+
+  --ok: #2fa84f;
+}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--login-a);color:var(--login-fg);font-family:var(--f-body);font-size:15px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #6fd3ff;outline-offset:2px}
+.app{position:relative;height:100%;overflow:hidden}
+
+/* ============ LOGIN ============ */
+.login{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#25217a 0%,var(--login-a) 48%,#090b26 100%)}
+.login > canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* luzes que passeiam devagar */
+.glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;animation:drift 20s ease-in-out infinite alternate}
+.g1{width:80vmax;height:80vmax;left:-35vmax;top:-40vmax;background:radial-gradient(circle,rgba(110,84,255,.75) 0,rgba(110,84,255,0) 62%)}
+.g2{width:60vmax;height:60vmax;right:-30vmax;top:12%;background:radial-gradient(circle,rgba(255,95,168,.5) 0,rgba(255,95,168,0) 62%);animation-duration:26s;animation-delay:-8s}
+.g3{width:70vmax;height:70vmax;left:-15vmax;bottom:-45vmax;background:radial-gradient(circle,rgba(226,176,74,.45) 0,rgba(226,176,74,0) 62%);animation-duration:30s;animation-delay:-14s}
+@keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.15)}}
+/* piso quadriculado anos 2000 */
+.floor{position:absolute;left:-50%;right:-50%;bottom:-6%;height:46%;pointer-events:none;
+  background-image:linear-gradient(rgba(160,150,255,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(160,150,255,.55) 1.5px,transparent 1.5px);
+  background-size:56px 56px;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);
+  opacity:.35;animation:floor 6s linear infinite}
+@keyframes floor{to{background-position:0 56px,0 0}}
+/* textura: pontilhado fino + granulado */
+.texture{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px);background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+.login-shell{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:1fr auto;max-width:560px;margin:0 auto}
+.login-top{padding-block:30px 0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+.brandmark{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.16em;font-size:11.5px;text-transform:uppercase;color:var(--login-dim)}
+.brandmark svg{width:18px;height:18px;filter:drop-shadow(0 0 6px rgba(255,214,10,.7))}
+.login h1{margin:0 0 10px;text-align:center;text-transform:uppercase;font-size:clamp(34px,10vw,52px);line-height:1.02;font-weight:900;letter-spacing:-.01em;text-wrap:balance;
+  background:linear-gradient(100deg,#ffffff 0%,#fff1c4 35%,#ffc3e2 70%,#c9c3ff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 7s ease-in-out infinite alternate;filter:drop-shadow(0 4px 18px rgba(130,110,255,.45))}
+@keyframes shine{to{background-position:100% 0}}
+.login p.sub{margin:0;color:var(--login-dim);font-size:16px}
+.sweep{height:1px;margin-top:18px;background:linear-gradient(90deg,transparent,rgba(143,140,255,.7),transparent);position:relative;overflow:hidden}
+.sweep::after{content:"";position:absolute;inset:-1px auto -1px 0;width:30%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.login-mid{display:flex;flex-direction:column;gap:16px;justify-content:center;padding-block:48px 24px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.user{--edge:linear-gradient(120deg,#fff,#888);display:grid;grid-template-columns:84px minmax(0,1fr) 34px;align-items:center;gap:16px;text-align:left;padding:12px 14px 12px 12px;border-radius:18px;border:1.5px solid transparent;
+  background:linear-gradient(160deg,rgba(28,26,82,.78),rgba(12,13,44,.78)) padding-box,var(--edge) border-box;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(4,4,24,.45);transition:transform .2s,box-shadow .2s}
+.user[data-go="antr"]{--edge:linear-gradient(120deg,#f8df93,#b8862b 45%,#f8df93 70%,#7e5a12);--halo:rgba(226,176,74,.45)}
+.user[data-go="nost"]{--edge:linear-gradient(120deg,#ffd60a,#ff8fc7 40%,#7b2cbf 75%,#ff2e4d);--halo:rgba(255,120,190,.45)}
+.user:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(4,4,24,.5),0 0 26px var(--halo)}
+.user:active{transform:scale(.98)}
+.avatar{width:76px;height:76px;border-radius:10px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.35)}
+.user .avatar{width:84px;height:84px;border-radius:13px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px var(--halo)}
+.avatar img{width:92%;height:auto;max-width:none}
+.avatar.antr{background:radial-gradient(circle at 50% 35%,#2f2a70,var(--antr-night))}
+.avatar.nost{background:repeating-conic-gradient(from 0deg at 50% 70%,var(--n-yellow) 0 12deg,var(--n-yellow-2) 12deg 24deg)}
+.user b{display:block;font-size:18px;font-weight:900;letter-spacing:-.01em;color:#fff}
+.user[data-go="antr"] b{font-family:var(--f-antr);font-weight:700;letter-spacing:.02em;color:var(--antr-gold-hi)}
+.user[data-go="nost"] b{font-family:var(--f-nost);font-weight:400;font-size:17px;color:var(--n-yellow);text-shadow:2px 2px 0 #5a1f8f}
+.user .tag{display:block;color:var(--login-dim);font-size:13px;margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 9px;border-radius:999px;background:rgba(69,224,107,.13);border:1px solid rgba(69,224,107,.35);color:#bff5cc;font-size:12px;font-weight:800}
+.pill i{width:7px;height:7px;border-radius:50%;background:#45e06b;box-shadow:0 0 8px #45e06b;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.user .go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.idade{margin:6px 0 0;text-align:center;color:var(--login-dim);font-size:12.5px;line-height:1.5}
+.idade b{display:block;color:var(--login-fg);font-weight:900;letter-spacing:.12em;font-size:12px}
+.login-foot{padding-block:12px calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:flex-end;align-items:flex-end;gap:12px;color:var(--login-dim);font-size:12px;letter-spacing:.02em}
+.login .tip{max-width:240px}
+
+/* ---------- tela de escolha: duas metades, cada festa com a cara dela ---------- */
+.escolha{display:flex;flex-direction:column;background:#0d0d14}
+.escolha > canvas{z-index:3}
+.metades{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+.metade{position:relative;overflow:hidden;border:0;margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:inherit;text-align:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:filter .15s}
+.metade:active{filter:brightness(1.12)}
+.m-titulo{position:relative;z-index:4;margin:-9px -8px;padding:11px 16px 10px;background:#0d0d14;color:#fff;transform:rotate(-2deg);box-shadow:0 -4px 0 #f2b632,0 4px 0 #ff2e4d,0 0 26px rgba(0,0,0,.5)}
+.escolha .m-titulo h1{margin:0;font-size:clamp(24px,7.400vw,38px);line-height:1;letter-spacing:.01em;filter:none;animation:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+.m-pe{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px}
+.m-cnt{font-size:13px;font-weight:900}
+.m-go{font-weight:900;font-size:16px;line-height:1;padding:11px 18px;border-radius:999px;border:3px solid #1c1214;box-shadow:0 4px 0 #1c1214}
+/* A Night To Remember: ginásio do colégio */
+.m-antr{padding-top:calc(34px + env(safe-area-inset-top,0px));padding-bottom:22px;background:linear-gradient(180deg,#4a0510 0,#7d0a1c 34%,#c8102e 82%);color:#fffdf7}
+.m-arq{position:absolute;left:0;right:0;top:0;height:62%;opacity:.85;
+  background:radial-gradient(circle,#fffdf7 0 3px,transparent 3.600px) 2px 4px/26px 25px,radial-gradient(circle,#f2b632 0 3px,transparent 3.600px) 15px 4px/26px 25px,radial-gradient(circle,#ff8fa0 0 3px,transparent 3.600px) 9px 16px/39px 25px,repeating-linear-gradient(180deg,#5d0715 0 22px,#3d040d 22px 25px);
+  -webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.m-band{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:30px;border-top:5px solid #1c1214;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));
+  background:linear-gradient(135deg,#fffdf7 25%,transparent 25%) 0 0/40px 30px,linear-gradient(225deg,#fffdf7 25%,transparent 25%) 0 0/40px 30px,linear-gradient(135deg,#f2b632 25%,transparent 25%) 20px 0/40px 30px,linear-gradient(225deg,#f2b632 25%,transparent 25%) 20px 0/40px 30px}
+.m-flam{position:relative;width:min(70%,300px);padding:4px 4px 6px;background:#f2b632;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);transform-origin:50% 0;animation:pendura 4s ease-in-out infinite alternate;filter:drop-shadow(0 5px 0 rgba(40,0,6,.4))}
+@keyframes pendura{from{transform:rotate(-1.600deg)}to{transform:rotate(1.600deg)}}
+.m-flam > span{display:block;padding:10px 10px 24px;background:linear-gradient(180deg,#b50e29,#8a0a1e);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.m-flam img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 0 rgba(40,0,6,.6))}
+.m-placar{position:relative;display:flex;flex-direction:column;gap:3px;background:#150a05;border-radius:10px;padding:7px 14px 8px;box-shadow:0 0 0 3px #4a4a4a,0 0 0 6px #1c1214,0 0 22px 2px rgba(255,176,0,.3)}
+.m-placar small{font-family:"Graduate","Rockwell",Georgia,serif;font-size:11.500px;letter-spacing:.18em;color:#fffdf7}
+.m-placar b{font-family:"Orbitron","Courier New",monospace;font-weight:900;font-size:clamp(15px,4.600vw,21px);letter-spacing:.03em;line-height:1.1;color:#ffb000;text-shadow:0 0 10px rgba(255,176,0,.75);overflow-wrap:anywhere}
+.m-antr .m-go{background:#fffdf7;color:#c8102e;font-family:"Graduate","Rockwell",Georgia,serif;font-weight:400;letter-spacing:.05em}
+/* Nostalgias 2000: raios amarelos e adesivo */
+.m-nost{padding-top:22px;padding-bottom:16px;color:var(--n-brown);
+  background:radial-gradient(60% 55% at 50% 46%,rgba(255,143,199,.9) 0%,rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 46%,var(--n-yellow) 0 9deg,var(--n-yellow-2) 9deg 18deg)}
+.m-logo{position:relative;width:min(66%,280px);height:auto;filter:drop-shadow(0 4px 0 rgba(59,36,22,.3));animation:pulsa 2.600s ease-in-out infinite alternate}
+@keyframes pulsa{to{transform:scale(1.04) rotate(-1.500deg)}}
+.m-adesivo{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--n-cream);border:3px solid var(--n-brown);border-radius:12px;padding:6px 14px 7px;box-shadow:4px 4px 0 var(--n-brown);transform:rotate(1.500deg)}
+.m-adesivo small{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--n-purple)}
+.m-adesivo b{font-family:var(--f-nost);font-weight:400;font-size:clamp(14px,4.300vw,19px);line-height:1.1;color:var(--n-red);overflow-wrap:anywhere}
+.m-nost .m-go{background:var(--n-purple);color:var(--n-yellow);font-family:var(--f-nost);font-weight:400;border-color:var(--n-brown);box-shadow:0 4px 0 var(--n-brown)}
+.escolha .idade{flex:none;margin:0;padding:7px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#0d0d14;color:#cfcbe0;font-size:11.500px;line-height:1.35}
+.escolha .idade b{color:#fff}
+.escolha .idade{padding-bottom:4px}
+.escolha .legal{flex:none;margin:0;max-width:none;padding:0 12px calc(9px + env(safe-area-inset-bottom,0px));background:#0d0d14;color:#cfcbe0}
+@media (max-height:640px){ .m-flam{width:min(52%,220px)} .m-logo{width:min(50%,210px)} .metade{gap:7px} }
+
+/* mascote + balão */
+.tip{position:relative;display:flex;align-items:flex-end;gap:6px}
+.balloon{background:#fffbe2;color:#2b2414;border:1px solid #8a7a3a;border-radius:10px;padding:9px 26px 9px 11px;font-size:13px;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.25);position:relative}
+.balloon::after{content:"";position:absolute;right:-7px;bottom:12px;border:7px solid transparent;border-left-color:#fffbe2;border-right:0}
+.balloon .x{position:absolute;top:3px;right:4px;border:0;background:none;font-size:15px;line-height:1;color:#6b5f2b;padding:3px}
+.mascot{width:54px;height:54px;flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+
+/* ============ ÁREA DE TRABALHO ============ */
+.desk{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+.wall{position:relative;overflow:hidden}
+.wall canvas{position:absolute;inset:0;width:100%;height:100%}
+.desk[data-festa="antr"] .wall{background:
+  radial-gradient(90% 45% at 50% 110%, #6b4fb8 0%, transparent 70%),
+  radial-gradient(60% 30% at 80% 10%, rgba(226,176,74,.12) 0%, transparent 70%),
+  linear-gradient(180deg,var(--antr-night) 0%,var(--antr-deep) 55%,var(--antr-violet) 100%)}
+.desk[data-festa="nost"] .wall{background:
+  radial-gradient(45% 35% at 50% 62%, rgba(255,143,199,.85) 0%, rgba(255,143,199,0) 70%),
+  repeating-conic-gradient(from 0deg at 50% 62%, var(--n-yellow) 0 9deg, var(--n-yellow-2) 9deg 18deg)}
+.desk-inner{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:14px;padding-block:18px 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:auto}
+.wall-logo{width:min(78%,420px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));pointer-events:none;margin-top:4px}
+.desk[data-festa="nost"] .wall-logo{filter:drop-shadow(0 4px 0 rgba(59,36,22,.25))}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;width:100%;max-width:420px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:8px;text-decoration:none;position:relative}
+.ico svg{width:48px;height:48px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.ico span{font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;padding:2px 7px;border-radius:6px}
+.desk[data-festa="antr"] .ico span{color:var(--antr-cream);background:rgba(9,12,40,.55);text-shadow:0 1px 2px #000}
+.desk[data-festa="nost"] .ico span{color:var(--n-brown);background:var(--n-cream);border:2px solid var(--n-brown)}
+.ico:active svg{transform:scale(.92)}
+.ico .pend{position:absolute;top:2px;right:calc(50% - 32px);width:12px;height:12px;border-radius:50%;background:#ff6b3d;border:2px solid #fff}
+
+.desk .tip{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;z-index:4}
+.desk .balloon{max-width:210px}
+
+/* ============ JANELAS ============ */
+.win{position:absolute;z-index:5;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:10px;bottom:10px;display:flex;flex-direction:column;max-width:560px;margin:0 auto;animation:pop .18s ease-out}
+.win.small{top:auto;bottom:auto;top:50%;transform:translateY(-50%);max-width:340px;animation:none}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.titlebar{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 10px;user-select:none}
+.titlebar .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+.titlebar .t svg{width:18px;height:18px;flex:none}
+.tb-btn{width:28px;height:26px;display:grid;place-items:center;padding:0;font-weight:900;font-size:14px;line-height:1}
+.winbody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.win.small .winbody{flex:none}
+
+/* ANTR janelas */
+.desk[data-festa="antr"] .win{background:var(--antr-cream);color:var(--antr-ink);border:1px solid var(--antr-gold);border-radius:10px 10px 6px 6px;box-shadow:0 0 0 4px rgba(226,176,74,.18),0 18px 40px rgba(0,0,0,.55)}
+.desk[data-festa="antr"] .titlebar{background:linear-gradient(90deg,#221e5c,#463783);color:var(--antr-gold-hi);border-radius:9px 9px 0 0;border-bottom:1px solid var(--antr-gold);font-family:var(--f-antr);font-weight:700;font-size:14px;letter-spacing:.04em}
+.desk[data-festa="antr"] .tb-btn{background:transparent;border:1px solid rgba(248,223,147,.6);border-radius:5px;color:var(--antr-gold-hi)}
+.desk[data-festa="antr"] .tb-btn.close{background:linear-gradient(#f3d27a,#c99a3a);color:var(--antr-ink);border-color:#f8df93}
+/* Nostalgias janelas */
+.desk[data-festa="nost"] .win{background:var(--n-cream);color:#2a1a10;border:3px solid var(--n-brown);border-radius:10px;box-shadow:6px 6px 0 var(--n-brown)}
+.desk[data-festa="nost"] .titlebar{background:var(--n-purple);color:var(--n-yellow);border-bottom:3px solid var(--n-brown);border-radius:7px 7px 0 0;font-family:var(--f-nost);font-size:14px;letter-spacing:.02em;text-shadow:2px 2px 0 var(--n-brown)}
+.desk[data-festa="nost"] .tb-btn{background:var(--n-yellow);border:2px solid var(--n-brown);border-radius:5px;color:var(--n-brown)}
+.desk[data-festa="nost"] .tb-btn.close{background:var(--n-red);color:#fff}
+
+/* barra de endereço retrô dentro da janela */
+.addr{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:12px;border-bottom:1px solid rgba(0,0,0,.12)}
+.addr .field{flex:1;min-width:0;padding:5px 9px;border-radius:5px;background:#fff;border:1px solid rgba(0,0,0,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
+.addr a{font-weight:800;text-decoration:none;white-space:nowrap}
+.desk[data-festa="antr"] .addr{background:#f5ecd6}
+.desk[data-festa="antr"] .addr a{color:var(--antr-gold-ink)}
+.desk[data-festa="nost"] .addr{background:#ffeab3;border-bottom:2px solid var(--n-brown)}
+.desk[data-festa="nost"] .addr a{color:var(--n-purple)}
+
+/* lista de eventos */
+.ev-list{list-style:none;margin:0;padding:6px 10px 4px;display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px 2px;border-bottom:1px dashed rgba(0,0,0,.18)}
+.ev:last-child{border-bottom:0}
+/* evento em destaque (Réveillon ou "destaque": true no ajustes.json) */
+.ev.destaque{position:relative;margin:14px 0 8px;padding:20px 10px 12px;border:3px solid var(--n-brown);border-radius:12px;background:var(--n-yellow);box-shadow:5px 5px 0 var(--n-brown)}
+.ev.destaque .faixa{position:absolute;left:10px;top:-13px;padding:4px 10px 3px;border:2px solid var(--n-brown);border-radius:999px;background:var(--n-red);color:#fff;font-family:var(--f-nost);font-size:12px;letter-spacing:.04em;transform:rotate(-2deg);animation:pisca-dest 1.6s ease-in-out infinite alternate}
+@keyframes pisca-dest{to{transform:rotate(1deg) scale(1.06)}}
+.desk[data-festa="antr"] .ev.destaque{border:1px solid var(--antr-gold);background:#fdf1cf;box-shadow:0 0 0 3px rgba(226,176,74,.25)}
+.desk[data-festa="antr"] .ev.destaque .faixa{font-family:var(--f-antr);font-weight:700;background:#221e5c;color:var(--antr-gold-hi);border:1px solid var(--antr-gold)}
+@media (prefers-reduced-motion:reduce){.ev.destaque .faixa{animation:none}}
+.date{border-radius:8px;text-align:center;padding:6px 0 7px;display:flex;flex-direction:column;align-items:center;line-height:1;align-self:start;font-variant-numeric:tabular-nums}
+.date .d{font-size:24px}
+.date .m{font-size:11px;font-weight:900;letter-spacing:.08em;margin-top:3px}
+.date .w{font-size:10px;font-weight:800;letter-spacing:.06em;margin-top:4px;opacity:.8}
+.desk[data-festa="antr"] .date{background:linear-gradient(180deg,#221e5c,#141238);color:var(--antr-gold-hi);box-shadow:inset 0 0 0 1px rgba(226,176,74,.6)}
+.desk[data-festa="antr"] .date .d{font-family:var(--f-antr);font-weight:700}
+.desk[data-festa="nost"] .date{background:var(--n-red);color:var(--n-yellow);border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
+.desk[data-festa="nost"] .date .d{font-family:var(--f-nost);text-shadow:2px 2px 0 var(--n-brown)}
+.ev-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.city{font-weight:900;font-size:17px;letter-spacing:.01em;text-transform:uppercase;line-height:1.15}
+.desk[data-festa="antr"] .city{font-family:var(--f-antr);font-weight:700;letter-spacing:.03em}
+.ev-title{font-size:14px;font-weight:700;line-height:1.3}
+.ev-meta{font-size:12.5px;opacity:.72}
+.ev-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.badge{font-size:10.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
+.badge.estreia{background:#2f7de1;color:#fff}
+.badge.y2010{background:#13a3a3;color:#fff}
+.badge.ultimos{background:#ff8a00;color:#1d1200}
+.badge.esgotado{background:#5b5b66;color:#fff}
+.buy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.desk[data-festa="antr"] .buy{background:linear-gradient(#f6d77f,#cf9f3d);color:var(--antr-ink);box-shadow:0 2px 0 #8a6416,inset 0 1px 0 #fff3c8}
+.desk[data-festa="nost"] .buy{background:var(--n-red);color:#fff;border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
+.buy:active{transform:translateY(2px);box-shadow:none}
+.ev-aviso{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.35;background:#fff3c4;color:#3b2416;border:2px solid var(--n-brown)}
+.desk[data-festa="antr"] .ev-aviso{background:#fdf1cf;color:var(--antr-ink);border:1px solid var(--antr-gold)}
+.buy.off{background:#cfcfd6!important;color:#55555f!important;box-shadow:none!important;pointer-events:none}
+.ev-empty{padding:28px 16px;text-align:center;opacity:.75}
+.status{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;font-size:11.5px;border-top:1px solid rgba(0,0,0,.12);opacity:.8}
+/* Dados da empresa: faixa roxa abaixo da barra de tarefas, aparece ao rolar a tela para baixo */
+.app:has(.desk:not([hidden])){overflow-y:auto}
+.desk-pe{position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font:400 12px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--n-purple);color:#f3e9ff}
+.desk-pe a{color:inherit;text-decoration:underline}
+.desk[hidden] ~ .desk-pe{display:none}
+.desk[data-festa="nost"] .status{border-top:2px solid var(--n-brown);opacity:1;background:#ffeab3}
+
+/* bate-papo */
+.chat{display:flex;flex-direction:column;height:100%}
+.chat-head{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid rgba(0,0,0,.12)}
+.chat-head .avatar{width:44px;height:44px;border-radius:8px;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.3)}
+.chat-head b{display:block;font-size:15px}
+.chat-head small{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.75}
+.chat-head small i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.msgs{flex:1;min-height:120px;overflow:auto;padding:12px 12px 4px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.msg{line-height:1.4}
+.msg .who{font-weight:900;font-size:12.5px}
+.msg.bot .who{color:#c4203d}
+.msg.me .who{color:#2456b8}
+.typing{font-size:12px;font-style:italic;opacity:.6}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(0,0,0,.12)}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.3);background:#fff;color:#1a1a1a}
+.btn{padding:9px 14px;border-radius:7px;font-weight:900;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0}
+.desk[data-festa="antr"] .btn{background:linear-gradient(#f6d77f,#cf9f3d);color:var(--antr-ink);box-shadow:0 2px 0 #8a6416}
+.desk[data-festa="nost"] .btn{background:var(--n-purple);color:#fff;border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
+.btn[aria-disabled="true"]{background:#d7d7de!important;color:#5d5d68!important;box-shadow:none!important;pointer-events:none}
+.chat-note{font-size:11.5px;opacity:.65;padding:0 12px 10px}
+.chat-retry{align-self:flex-start;font-size:12.5px;font-weight:800;color:#1f8a3a}
+.wa-go{align-self:flex-start;background:#25a244!important;color:#fff!important;border:0!important;box-shadow:0 2px 0 #157a2f!important}
+
+/* playlist */
+.player{padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.cd{width:150px;height:150px;border-radius:50%;background:
+  radial-gradient(circle,#e9e9ef 0 9%,#9a9aa6 9.5% 11%,transparent 11.5%),
+  conic-gradient(from 20deg,#d6f3ff,#ffd1f0,#fff1b8,#c9ffd9,#d6f3ff,#ffd1f0,#fff1b8,#c9ffd9,#d6f3ff);
+  box-shadow:0 0 0 2px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.25);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lcd{font-family:ui-monospace,"Courier New",monospace;font-size:13px;background:#0f1d12;color:#7dff8a;padding:8px 12px;border-radius:6px;width:100%;max-width:300px;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.lcd span{display:inline-block;padding-left:100%;animation:marquee 9s linear infinite}
+@keyframes marquee{to{transform:translateX(-100%)}}
+
+/* fotos */
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+.ph{aspect-ratio:3/4;max-width:100%;border-radius:6px;display:grid;place-items:end start;padding:6px;box-sizing:border-box;font-size:11px;font-weight:800}
+.desk[data-festa="antr"] .ph{background:linear-gradient(160deg,#2a2468,#120f33);color:var(--antr-gold-hi);border:1px solid rgba(226,176,74,.5)}
+.desk[data-festa="nost"] .ph{background:repeating-linear-gradient(45deg,var(--n-yellow) 0 10px,var(--n-yellow-2) 10px 20px);color:var(--n-brown);border:2px solid var(--n-brown)}
+.photos-note{padding:4px 14px 14px;font-size:13px;opacity:.75}
+.ph-btn{padding:0;border:0;background:#222;border-radius:6px;overflow:hidden;aspect-ratio:3/4;max-width:100%;display:block}
+.ph-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.ph-btn:hover img{transform:scale(1.05)}
+.desk[data-festa="antr"] .ph-btn{box-shadow:0 0 0 1px var(--antr-gold)}
+.desk[data-festa="nost"] .ph-btn{border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
+.lightbox{position:absolute;inset:0;z-index:3;border-radius:inherit;background:rgba(8,6,20,.94);display:grid;place-items:center;touch-action:pan-y}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb-btn{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;padding:0}
+.lb-x{top:10px;right:10px}
+.lb-prev{left:8px;top:50%;transform:translateY(-50%)}
+.lb-next{right:8px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;font-weight:800;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:999px}
+
+.dialog-body{padding:16px;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.45}
+.dial-row{display:flex;gap:12px;align-items:center}
+.dial-row svg{width:40px;height:40px;flex:none}
+.bar{height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.35);background:#fff;overflow:hidden;padding:1px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#33b04c 0 9px,transparent 9px 11px);transition:width .45s ease}
+.row-end{display:flex;justify-content:flex-end;gap:8px}
+.btn.ghost{background:transparent!important;color:inherit!important;border:1px solid rgba(0,0,0,.3)!important;box-shadow:none!important}
+
+/* ============ BARRA DE TAREFAS ============ */
+.taskbar{position:relative;z-index:8;display:flex;align-items:center;gap:8px;padding-block:6px calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.start{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;font-weight:900;font-size:14px;border-radius:8px}
+.start svg{width:20px;height:20px}
+.task{flex:1;min-width:0;max-width:200px;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:800;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task[hidden]{display:none}
+.spacer{flex:1}
+.tray{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.tray i{width:9px;height:9px;border-radius:50%;background:#45e06b;box-shadow:0 0 6px #45e06b}
+.desk[data-festa="antr"] .taskbar{background:linear-gradient(#1f2260,#0f1238);border-top:1px solid var(--antr-gold);color:var(--antr-cream)}
+.desk[data-festa="antr"] .start{background:linear-gradient(#f6d77f,#c99a3a);color:var(--antr-ink);border:0;font-family:var(--f-antr);letter-spacing:.04em}
+.desk[data-festa="antr"] .task{background:rgba(255,255,255,.08);border:1px solid rgba(226,176,74,.5);color:var(--antr-cream)}
+.desk[data-festa="antr"] .tray{background:rgba(0,0,0,.25);border:1px solid rgba(226,176,74,.25)}
+.desk[data-festa="nost"] .taskbar{background:var(--n-purple);border-top:3px solid var(--n-brown);color:#fff}
+.desk[data-festa="nost"] .start{background:var(--n-yellow);color:var(--n-brown);border:2px solid var(--n-brown);box-shadow:2px 2px 0 var(--n-brown);font-family:var(--f-nost);font-weight:400}
+.desk[data-festa="nost"] .task{background:#9548d6;border:2px solid var(--n-brown);color:#fff}
+.desk[data-festa="nost"] .tray{background:#5f1f98;border:2px solid var(--n-brown)}
+
+.menu{position:absolute;z-index:9;left:max(8px,env(safe-area-inset-left,0px));bottom:calc(100% + 6px);width:260px;max-width:calc(100vw - 16px);overflow:hidden;border-radius:10px;font-size:14px}
+.menu-head{padding:12px;display:flex;align-items:center;gap:10px;font-weight:900}
+.menu-head .avatar{width:40px;height:40px;border-radius:7px;box-shadow:0 0 0 2px #fff}
+.menu ul{list-style:none;margin:0;padding:6px}
+.menu li button,.menu li a{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;border-radius:6px;text-align:left;font-weight:700;text-decoration:none;box-sizing:border-box}
+.menu li svg{width:24px;height:24px;flex:none}
+.menu hr{border:0;border-top:1px solid rgba(0,0,0,.15);margin:4px 6px}
+.desk[data-festa="antr"] .menu{background:var(--antr-cream);color:var(--antr-ink);border:1px solid var(--antr-gold);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.desk[data-festa="antr"] .menu-head{background:linear-gradient(90deg,#221e5c,#463783);color:var(--antr-gold-hi);font-family:var(--f-antr)}
+.desk[data-festa="antr"] .menu li button:hover,.desk[data-festa="antr"] .menu li a:hover{background:#f3e5bf}
+.desk[data-festa="nost"] .menu{background:var(--n-cream);color:var(--n-brown);border:3px solid var(--n-brown);box-shadow:5px 5px 0 var(--n-brown)}
+.desk[data-festa="nost"] .menu-head{background:var(--n-purple);color:var(--n-yellow);font-family:var(--f-nost);font-weight:400;text-shadow:2px 2px 0 var(--n-brown)}
+.desk[data-festa="nost"] .menu li button:hover,.desk[data-festa="nost"] .menu li a:hover{background:#ffe6a0}
+
+/* telas maiores: ícones em coluna à esquerda, janela ao lado */
+@media (min-width:860px){
+  .desk-inner{align-items:flex-start}
+  .icons{grid-template-columns:repeat(2,96px);max-width:none;gap:14px 10px}
+  .wall-logo{position:absolute;right:6%;bottom:10%;width:min(36%,440px)}
+  .win{left:auto;right:8%;top:6%;bottom:6%;width:560px}
+}
+.album-wrap{padding:12px 12px 0}
+.btn.album{width:100%;box-sizing:border-box;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:16px;text-align:left}
+.btn.album svg{width:40px;height:40px;flex:none}
+.btn.album > span{flex:1}
+.btn.album small{font-weight:700;opacity:.8;font-size:12px}
+.nv-wrap{display:flex;flex-direction:column;gap:12px;padding:14px;color:var(--n-brown)}
+.nv-perg{margin:0;font-weight:900;font-size:17px;line-height:1.2}
+.nv-opcs{display:flex;flex-direction:column;gap:9px}
+.nv-opc{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;padding:9px 12px;border:2px solid var(--n-brown);border-radius:8px;background:#fff;color:var(--n-brown);box-shadow:3px 3px 0 var(--n-brown);font:inherit;cursor:pointer}
+.nv-q{flex:none;font-weight:900;font-size:12.5px;line-height:1;white-space:nowrap;background:#ffd60a;border:2px solid var(--n-brown);border-radius:6px;padding:6px 7px 5px}
+.nv-c{min-width:0;font-weight:900;font-size:16px;line-height:1.15;overflow-wrap:anywhere}
+.nv-c small{display:block;margin-top:2px;font-weight:700;font-size:12.5px;opacity:.8}
+.nv-opc[aria-pressed="true"]{background:var(--n-purple);color:#fff}
+.nv-opc[aria-pressed="true"] .nv-q{color:var(--n-brown)}
+.nv-simnao{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nv-simnao .nv-opc{justify-content:center;font-weight:900;font-size:17px;padding-block:12px}
+.nv-passo{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:2px dashed rgba(59,36,22,.35)}
+.nv-preco{margin:0;font-weight:900;font-size:30px;line-height:1;color:#ff2e4d}
+.nv-preco small{display:block;margin-top:5px;font-weight:800;font-size:14.5px;line-height:1.3;color:var(--n-brown)}
+.nv-regra{margin:0;font-size:15px;line-height:1.4;font-weight:600}
+.nv-regra b{font-weight:900}
+.nv-regra a{color:var(--n-purple);font-weight:900}
+.nv-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:2px solid var(--n-brown);border-radius:8px;background:#fff;color:var(--n-brown);box-shadow:3px 3px 0 var(--n-brown);font-weight:900;font-size:15px;line-height:1.2;text-align:center;text-decoration:none}
+.nv-btn.nv-pri{background:var(--n-purple);color:#fff}
+.nv-btn.nv-zap{background:#1fae4f;color:#fff}
+.nv-nota{font-size:13.5px;opacity:.8}
+.nv-copias{display:flex;flex-wrap:wrap;gap:8px}
+.nv-copiar{font:inherit;font-weight:900;font-size:13.5px;padding:8px 11px;border:2px solid var(--n-brown);border-radius:8px;background:#ffe873;color:var(--n-brown);cursor:pointer}
+.nv-copias input{flex:1 1 100%;min-width:0;padding:8px;border:2px solid var(--n-brown);border-radius:8px;font:600 13px inherit;background:#fff;color:var(--n-brown)}
+.g-wrap{display:flex;flex-direction:column;gap:12px;padding:14px}
+.g-wrap p{margin:0;font-weight:800;font-size:15px}
+.g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g-grid{align-content:start}
+.g-grid .btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:46px;padding:7px 12px;text-align:left;overflow-wrap:anywhere}
+.g-grid small{font-weight:900;font-size:12px;color:#ffd60a}
+.pl-list{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px}
+.pl-list .btn{justify-content:space-between;text-align:left}
+.pl-list small{font-weight:700;opacity:.75;font-size:12px}
+@media (prefers-reduced-motion:reduce){
+  .mascot,.cd,.lcd span,.win,.glow,.floor,.grain,.sweep::after,.login h1,.pill i{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- LOGIN -->
+  <section class="login escolha" id="login" aria-label="Escolha sua festa">
+    <div class="metades">
+      <button class="metade m-antr" data-go="antr" type="button">
+        <span class="m-arq" aria-hidden="true"></span><span class="m-band" aria-hidden="true"></span>
+        <span class="m-flam"><span><img src="logo-antr.webp" alt="A Night To Remember"></span></span>
+        <span class="m-placar"><small id="rot-antr">PRÓXIMA DATA</small><b id="prox-antr">CARREGANDO…</b></span>
+        <span class="m-pe"><span class="m-cnt" id="cnt-antr"></span><span class="m-go">ENTRAR ›</span></span>
+      </button>
+      <div class="m-titulo"><h1>Escolha seu evento</h1></div>
+      <button class="metade m-nost" data-go="nost" type="button">
+        <img class="m-logo" src="logo-nostalgias.webp" alt="Nostalgias 2000">
+        <span class="m-adesivo"><small id="rot-nost">PRÓXIMA DATA</small><b id="prox-nost">CARREGANDO…</b></span>
+        <span class="m-pe"><span class="m-cnt" id="cnt-nost"></span><span class="m-go">ENTRAR ›</span></span>
+      </button>
+    </div>
+    <p class="idade"><b>PARA MAIORES DE 18 ANOS</b>Obrigatório apresentação de documento original com foto</p>
+    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+    <canvas id="login-sky" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- ÁREA DE TRABALHO -->
+  <section class="desk" id="desk" hidden aria-label="Área de trabalho">
+    <div class="wall" id="wall">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="desk-inner">
+        <img class="wall-logo" id="wall-logo" alt="">
+        <nav class="icons" id="icons" aria-label="Atalhos"></nav>
+      </div>
+      <div class="tip" id="desk-tip" hidden>
+        <div class="balloon"><span id="desk-tip-text"></span><button class="x" type="button" aria-label="Fechar dica" id="desk-tip-x">×</button></div>
+        <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true"><use href="#mascot"/></svg>
+      </div>
+      <div id="windows"></div>
+    </div>
+    <div class="taskbar">
+      <button class="start" id="start" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z" fill="currentColor"/></svg>Festas</button>
+      <button class="task" id="task" type="button" hidden></button>
+      <span class="spacer"></span>
+      <span class="tray" title="Conectado"><i></i><span id="clock">--:--</span></span>
+      <div class="menu" id="menu" hidden></div>
+    </div>
+  </section>
+  <p class="desk-pe">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28 · R. Serra de Botucatu, 878, sala 1503, Vila Gomes Cardim, São Paulo/SP, CEP 03317-000 · <a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="mg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".55" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient>
+    <symbol id="mascot" viewBox="0 0 64 64">
+      <path d="M4 50 Q18 40 26 30" stroke="#ff8fc7" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path d="M8 58 Q22 48 30 38" stroke="#8fd3ff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M38 6l5.5 12.2 13.3 1.4-10 8.9 2.9 13.1L38 34.8l-11.7 6.8 2.9-13.1-10-8.9 13.3-1.4z" fill="url(#mg)" stroke="#3b2416" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="34.5" cy="23" r="2.2" fill="#3b2416"/><circle cx="41.5" cy="23" r="2.2" fill="#3b2416"/>
+      <circle cx="35.2" cy="22.3" r=".7" fill="#fff"/><circle cx="42.2" cy="22.3" r=".7" fill="#fff"/>
+      <path d="M34.5 28.5 Q38 31.5 41.5 28.5" stroke="#3b2416" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="31" cy="27" r="1.8" fill="#ff8fc7" opacity=".8"/><circle cx="45" cy="27" r="1.8" fill="#ff8fc7" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script>
+/* ---------- DADOS ----------
+   EVENTOS vem de eventos.json (o robô do Sympla atualiza de hora em hora).
+   AJUSTES vem de ajustes.json (vocês editam: esgotado, últimos ingressos, título, aviso, ocultar). */
+let ATUALIZADO_EM = null;
+let EVENTOS = [];
+let AJUSTES = {};
+
+/* Fotos da Pasta de Fotos (cada uma tem a versão grande e a miniatura "-t") */
+const FOTOS = {
+  antr: Array.from({length: 9}, (_, i) => `fotos/antr-${i+1}.webp`),
+  nost: Array.from({length: 9}, (_, i) => `fotos/nost-${i+1}.webp`)
+};
+
+const WHATSAPP_NUM = "5511957293333";
+const WHATSAPP_TXT = "(11) 95729-3333";
+
+const FESTAS = {
+  antr: {
+    nome: "A Night To Remember", curto: "ANTR", logo: "logo-antr.webp",
+    dica: "Clique em Ingressos e garanta a sua noite mágica!",
+    links: {
+      sympla: "https://www.sympla.com.br/produtor/d1sneypartybr",
+      whatsapp: "https://wa.me/5511957293333",
+      playlist: [
+        {nome: "Disney Channel (2000's)", url: "https://open.spotify.com/playlist/4oZ6oYQy5gxJBJWxAl0yPw"},
+        {nome: "Disney Channel Hits", url: "https://open.spotify.com/playlist/1Oe0k5VFz2LVNAmntp7Ne2"}
+      ],
+      album: "https://www.facebook.com/61564513224607/photos/",
+      canalWhats: "https://whatsapp.com/channel/0029Vb6FRAdGJP8QMR1uz12I",
+      canalInsta: "https://www.instagram.com/channel/AbaIaItfar2us_1I/",
+      tiktok: "https://www.tiktok.com/@d1sneypartybr",
+      instagram: "https://www.instagram.com/d1sneypartybr",
+      x: "https://x.com/d1sneypartybr"
+    }
+  },
+  nost: {
+    nome: "Nostalgias 2000", curto: "Nostalgias", logo: "logo-nostalgias.webp",
+    dica: "Bora reviver os anos 2000? Os ingressos estão aqui!",
+    links: {
+      sympla: "https://www.sympla.com.br/produtor/d1sneypartybr",
+      whatsapp: "https://wa.me/5511957293333",
+      playlist: [
+        {nome: "Nostalgias 2000 Party", url: "https://open.spotify.com/playlist/2Ltti915Alj1PCmUQrgUaD"},
+        {nome: "Nostalgias 2000 Party", url: "https://link.deezer.com/s/34VNMe6kYcmYcP5uqzrWS", app: "Deezer"},
+        {nome: "Playlist 2010", url: "https://link.deezer.com/s/34VTow20OJyaKK0XFrTFh", app: "Deezer"}
+      ],
+      album: "https://www.facebook.com/61567669948169/photos/",
+      tiktok: "https://www.tiktok.com/@nostalgias2000.party",
+      instagram: "https://www.instagram.com/nostalgias2000.party"
+    }
+  }
+};
+
+/* ---------- utilidades ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, attrs={}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "html") n.innerHTML = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(c));
+  return n;
+};
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const track = (nome, params={}) => { try { window.gtag && window.gtag("event", nome, params); } catch(e){} };
+const TZ = "America/Sao_Paulo";
+const fmt = (d, o) => new Intl.DateTimeFormat("pt-BR", {timeZone: TZ, ...o}).format(d);
+const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/* ---------- eventos: marca, título limpo, link ---------- */
+/* Evento com as duas festas no nome (ex.: "A Night To Remember & Nostalgias 2000 (DUAS PISTAS)") aparece nas duas. */
+function marcasDe(nome){
+  const m = [];
+  if (/night\s*to\s*remem/i.test(nome)) m.push("antr");
+  if (/nostalgias/i.test(nome)) m.push("nost");
+  return m; /* Festa do Michael e outras ficam fora */
+}
+function linkSympla(id){ id = String(id); return "https://www.sympla.com.br/evento__" + (/^s/.test(id) ? parseInt(id.slice(1), 16) : id); }
+function limparTitulo(ev, festa){
+  let s = ev.nome;
+  const esgotadoNoNome = /^\s*esgotado\s*!*\s*[-–:]?\s*/i.test(s);   // "ESGOTADO! ..." escrito no nome do Sympla
+  s = s.replace(/^\s*esgotado\s*!*\s*[-–:]?\s*/i, "");
+  const estreia = /^\s*estreia\s*:/i.test(s);
+  const anos2010 = /nostalgias 2010|especial 2010|anos 2010/i.test(s);
+  const reveillon = /r[eé]veillon|ano novo/i.test(s);
+  s = s.replace(/^\s*estreia\s*:\s*/i, "");
+  s = s.replace(/\s*\((?:SAAN|R\.|Rua|Av\.?|Avenida|Al\.|Alameda|Pra[cç]a|Rod\.|Rodovia|Estrada|Travessa)[^)]*\)/gi, "");          // endereço entre parênteses
+  s = s.replace(/\s*[-–:]\s*(?:R\.|Rua|Av\.|Avenida|Al\.|Alameda|Pra[cç]a|Rod\.|Rodovia|Estrada|Travessa)\s.*$/i, "");               // " - R. ...", ": Rua ..."
+  const local = ev.local.trim();
+  if (local) s = s.replace(new RegExp("\\s*[-–]\\s*" + escRe(local) + "\\s*$", "i"), "");
+  const m = s.match(/\s(?:na|no)\s+([^-–:]+)$/i);                               // " na B.COOL" se bater com o local
+  if (m && local && semAcento(local).split(/\s+/)[0].replace(/[^a-z0-9.]/g,"") === semAcento(m[1]).split(/\s+/)[0].replace(/[^a-z0-9.]/g,"")) s = s.slice(0, m.index);
+  s = s.replace(/\s*[-–]?\s*(?:sexta|s[aá]bado|domingo|quinta|quarta)(?:-feira)?\s*\d{1,2}\/\d{1,2}/i, "");
+  s = s.replace(/\s*[-–]\s*(?:sexta|s[aá]bado|domingo|quinta|quarta)(?:-feira)?\s*$/i, "");
+  const dupla = marcasDe(ev.nome).length > 1, duasPistas = /duas\s+pistas/i.test(s);
+  if (dupla) s = s.replace(/A Night To Remem\w*/i, "").replace(/Nostalgias 20[01]0(?:\s*A Festa)?/i, "").replace(/\(?\s*duas\s+pistas\s*\)?/i, " ").replace(/^\s*(?:&|\+|e|x)\s+/i, "");
+  s = s.replace(/^A Night To Remember\s*/i, "").replace(/^Nostalgias 2000(?:\s*A Festa)?\s*:?\s*/i, "");
+  const cid = escRe(ev.cidade.trim());
+  s = s.replace(new RegExp("(?:edi[cç][aã]o\\s+|em\\s+)?" + cid, "i"), "");
+  s = s.replace(/(\s*[-–:]\s*){2,}/g, " - ").replace(/^[\s\-–:]+|[\s\-–:]+$/g, "").replace(/\s{2,}/g, " ");
+  if (dupla){
+    const outra = festa === "antr" ? "Nostalgias 2000" : "A Night To Remember";
+    s = (duasPistas ? "Duas pistas com " : "Com ") + outra + (s ? " - " + s : "");
+  }
+  return { titulo: s, estreia, anos2010, reveillon, ...(esgotadoNoNome ? {selo:"esgotado"} : {}) };
+}
+function eventosDa(festa){
+  const agora = Date.now();
+  return EVENTOS
+    .filter(e => e.publicado && !e.cancelado && marcasDe(e.nome).includes(festa) && new Date(e.fim).getTime() > agora)
+    .map(e => ({...e, ...limparTitulo(e, festa), ...(AJUSTES[e.id] || {})}))
+    .filter(e => !e.ocultar)
+    .sort((a,b) => new Date(a.inicio) - new Date(b.inicio));
+}
+
+/* ---------- ícones (desenhos próprios) ---------- */
+const ICON = {
+  ingressos: `<svg viewBox="0 0 48 48"><path d="M6 14a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v5a5 5 0 0 0 0 10v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5a5 5 0 0 0 0-10z" fill="#ff4a64" stroke="#3b2416" stroke-width="2"/><path d="M31 12v24" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M18 18l1.8 4 4.4.4-3.3 2.9 1 4.3-3.9-2.3-3.8 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+  chat: `<svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><path d="M5 36c0-7 5-11 12-11s12 4 12 11z" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><circle cx="31" cy="19" r="7" fill="#59d36b" stroke="#145a26" stroke-width="2"/><path d="M19 41c0-7 5-11 12-11s12 4 12 11z" fill="#59d36b" stroke="#145a26" stroke-width="2"/></svg>`,
+  playlist: `<svg viewBox="0 0 48 48"><circle cx="22" cy="26" r="17" fill="#e9eef7" stroke="#2c3550" stroke-width="2"/><circle cx="22" cy="26" r="12" fill="none" stroke="#ff8fc7" stroke-width="3" opacity=".7"/><circle cx="22" cy="26" r="8" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".8"/><circle cx="22" cy="26" r="3.5" fill="#fff" stroke="#2c3550" stroke-width="2"/><path d="M36 6v18" stroke="#2c3550" stroke-width="3"/><path d="M36 6l8 3v5l-8-3" fill="#7b2cbf" stroke="#2c3550" stroke-width="1.5"/><ellipse cx="33" cy="24.5" rx="4" ry="3.2" fill="#7b2cbf" stroke="#2c3550" stroke-width="1.5"/></svg>`,
+  fotos: `<svg viewBox="0 0 48 48"><path d="M4 13a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#f3b72b" stroke="#6b4a08" stroke-width="2"/><rect x="12" y="8" width="20" height="16" rx="1.5" fill="#fff" stroke="#6b4a08" stroke-width="1.5" transform="rotate(-8 22 16)"/><path d="M14 22l5-6 4 4 3-3 4 5z" fill="#4bb5ff" transform="rotate(-8 22 16)"/><path d="M4 19h40v18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffd24d" stroke="#6b4a08" stroke-width="2"/></svg>`,
+  canalWhats: `<svg viewBox="0 0 48 48"><path d="M8 19h8l18-9v28l-18-9H8z" fill="#59d36b" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M12 29l3 10h5l-2-10" fill="#2f9e48" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M38 18q4 6 0 12M41 14q7 10 0 20" stroke="#145a26" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+  canalInsta: `<svg viewBox="0 0 48 48"><path d="M8 19h8l18-9v28l-18-9H8z" fill="#ff7ab8" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><path d="M12 29l3 10h5l-2-10" fill="#e24d93" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><path d="M38 18q4 6 0 12M41 14q7 10 0 20" stroke="#7a1846" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+  tiktok: `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#151515" stroke="#000" stroke-width="2"/><path d="M27 12v17a5 5 0 1 1-5-5" stroke="#3ce8f0" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-1.2 -1)"/><path d="M27 12v17a5 5 0 1 1-5-5" stroke="#ff3d6e" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(1.2 1)"/><path d="M27 12v17a5 5 0 1 1-5-5M27 12q2 6 8 6" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>`,
+  instagram: `<svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="28" rx="6" fill="#ff7ab8" stroke="#7a1846" stroke-width="2"/><path d="M15 11l3-5h12l3 5" fill="#ffd1e6" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="25" r="8.5" fill="#2c1a3e" stroke="#fff" stroke-width="3"/><circle cx="21.5" cy="22.5" r="2" fill="#fff" opacity=".8"/><circle cx="37" cy="17" r="2" fill="#fff"/></svg>`,
+  x: `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="9" fill="#1b1b1f" stroke="#000" stroke-width="2"/><path d="M15 14l18 20M33 14L15 34" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg>`,
+  modem: `<svg viewBox="0 0 48 48"><rect x="4" y="20" width="40" height="16" rx="3" fill="#d9dbe4" stroke="#3c4152" stroke-width="2"/><circle cx="12" cy="28" r="2.4" fill="#45e06b"/><circle cx="19" cy="28" r="2.4" fill="#45e06b"/><circle cx="26" cy="28" r="2.4" fill="#ffb02e"/><path d="M30 20q2-10 10-12M34 20q1-6 6-8" stroke="#3c4152" stroke-width="2" fill="none"/></svg>`,
+  sair: `<svg viewBox="0 0 48 48"><rect x="6" y="6" width="22" height="36" rx="3" fill="#ffd60a" stroke="#3b2416" stroke-width="2"/><path d="M24 24h18M36 17l7 7-7 7" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+ICON.aniversario = `<svg viewBox="0 0 48 48"><path d="M24 3c3 3.500 3.800 5.400 3.800 7a3.800 3.800 0 0 1-7.600 0c0-1.600.8-3.500 3.800-7z" fill="#ffd60a" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><rect x="21.500" y="14.500" width="5" height="10" rx="1.500" fill="#4bb5ff" stroke="#3b2416" stroke-width="2"/><path d="M8 28a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v13H8z" fill="#ff8fc7" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><path d="M8.500 31c3 4 5.500 4 7.800 0s5.200-4 7.700 0 5.400 4 7.700 0 5.300-4 7.800 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M4 41h40" stroke="#3b2416" stroke-width="2.800" stroke-linecap="round"/></svg>`;
+ICON.grupos = `<svg viewBox="0 0 48 48"><path d="M19 6h21a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-2v6l-7-6H19a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#59d36b" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M8 17h21a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H19l-8 7v-7H8a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z" fill="#fff" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><circle cx="12.500" cy="26.500" r="2" fill="#145a26"/><circle cx="18.500" cy="26.500" r="2" fill="#145a26"/><circle cx="24.500" cy="26.500" r="2" fill="#145a26"/></svg>`;
+/* Grupos de WhatsApp por cidade (os mesmos da A Night To Remember). "b" = outros nomes da cidade no evento. */
+const W = "https://chat.whatsapp.com/";
+const GRUPOS = [
+  {c:"Americana",u:"BFALQxZq1IV0bZ815Z2nbO"},
+  {c:"Baixada Santista",u:"JWJkebYv5wVJ8J8bDMX3Pz",b:["santos","sao vicente","guaruja","praia grande"]},
+  {c:"Balneário Camboriú",u:"DX1QBRuppqHGS0pVOS0RBr"},
+  {c:"Belém",u:"DUeB3BBgyaK3VB4AUZ6hTI"},
+  {c:"Belo Horizonte",u:"C03DYVbWFGA7GcT8cLTdvK"},
+  {c:"Brasília",u:"DXGfxS2KDBt55b2iGboIqY"},
+  {c:"Campinas",u:"HjDTizyopJU5d9yORZQIc1"},
+  {c:"Curitiba",u:"Cysygm3NUmlIXIJ5xm0nzG"},
+  {c:"Florianópolis",u:"C37W4jXDsgUDftx05MpIEC"},
+  {c:"Fortaleza",u:"GH9I9d8MQ3VCQ0CCLYN8XJ"},
+  {c:"Goiânia",u:"HDKonDPElGS0ef3zFKLzc0"},
+  {c:"Manaus",u:"JYuVzOhm1pSH9nlcp8h8CI"},
+  {c:"Maringá",u:"ETtZMIQZF4qAlugEF92og3"},
+  {c:"Porto Alegre",u:"FvKsdd1EHim02ppoxKDZIx"},
+  {c:"Recife",u:"E8HmRrSa8ce07y1OgBKWqj"},
+  {c:"Rio de Janeiro",u:"FJFXNLUJpTJ3k2hwBvVzBB"},
+  {c:"Salvador",u:"CRiCLFSV0155x3KdVoYlQo"},
+  {c:"São José do Rio Preto",u:"BUpcmUbRvo75XaPALjS1EM"},
+  {c:"São Luís",u:"Drm8jp1NsEd74nGltVhVSY"},
+  {c:"São Paulo",u:"GI06CmMvsLjJXLYwCa09Bh"},
+  {c:"Vila Velha",u:"KLYH6xl9kC39vwS8IsHfHF"}
+];
+const svg = s => el("span", {html: s, "aria-hidden": "true", style:"display:contents"});
+
+const ATALHOS = [
+  {k:"ingressos", rot:"Ingressos", janela:"ingressos"},
+  {k:"aniversario", rot:"Aniversariante", janela:"niver"},
+  {k:"grupos", rot:"Grupos", janela:"grupos"},
+  {k:"chat", rot:"Fale Conosco", janela:"chat"},
+  {k:"playlist", rot:"Playlist", janela:"playlist"},
+  {k:"fotos", rot:"Pasta de Fotos", janela:"fotos"},
+  {k:"canalWhats", rot:"Canal do WhatsApp", link:"canalWhats"},
+  {k:"canalInsta", rot:"Canal do Instagram", link:"canalInsta"},
+  {k:"tiktok", rot:"TikTok", link:"tiktok"},
+  {k:"instagram", rot:"Instagram", link:"instagram"},
+  {k:"x", rot:"X", link:"x"}
+];
+
+/* ---------- estado ---------- */
+let festa = null, janelaAtual = null, minimizada = false;
+
+/* ---------- céu animado ---------- */
+const sky = $("#sky"); const ctx = sky.getContext("2d");
+let stars = [], raf = 0;
+function setupSky(){
+  const r = sky.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  sky.width = r.width * dpr; sky.height = r.height * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n = festa === "antr" ? 90 : 26;
+  stars = Array.from({length:n}, () => ({
+    x: Math.random()*r.width, y: Math.random()*r.height*(festa==="antr"?0.85:1),
+    s: festa === "antr" ? Math.random()*1.6+0.4 : Math.random()*5+3,
+    p: Math.random()*Math.PI*2, v: Math.random()*0.03+0.01, big: Math.random() < (festa==="antr"?0.08:0.5)
+  }));
+}
+function sparkle(x,y,s,color,a){
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(x, y-s*2.4); ctx.quadraticCurveTo(x, y, x+s*2.4, y); ctx.quadraticCurveTo(x, y, x, y+s*2.4);
+  ctx.quadraticCurveTo(x, y, x-s*2.4, y); ctx.quadraticCurveTo(x, y, x, y-s*2.4); ctx.fill(); ctx.restore();
+}
+function drawSky(){
+  const w = sky.clientWidth, h = sky.clientHeight; ctx.clearRect(0,0,w,h);
+  for (const st of stars){
+    st.p += st.v; const a = 0.45 + 0.55*Math.abs(Math.sin(st.p));
+    if (festa === "antr"){
+      if (st.big) sparkle(st.x, st.y, st.s*1.6, "#f8df93", a);
+      else { ctx.globalAlpha = a; ctx.fillStyle = "#fffaf0"; ctx.beginPath(); ctx.arc(st.x, st.y, st.s, 0, 7); ctx.fill(); }
+    } else {
+      sparkle(st.x, st.y, st.s*0.8, st.big ? "#ffffff" : "#ff8fc7", a*0.9);
+    }
+  }
+  ctx.globalAlpha = 1;
+  if (!reduceMotion && !document.hidden) raf = requestAnimationFrame(drawSky);
+}
+function startSky(){ cancelAnimationFrame(raf); setupSky(); drawSky(); }
+addEventListener("resize", () => festa && startSky());
+document.addEventListener("visibilitychange", () => { if (!document.hidden && festa) { cancelAnimationFrame(raf); drawSky(); } });
+
+/* ---------- relógio ---------- */
+function tick(){ $("#clock").textContent = fmt(new Date(), {hour:"2-digit", minute:"2-digit"}); }
+tick(); setInterval(tick, 15000);
+
+/* ---------- login ---------- */
+/* estrelinhas subindo devagar na tela inicial */
+const lsky = $("#login-sky"), lctx = lsky.getContext("2d");
+let lstars = [], lraf = 0;
+const LCORES = ["#f8df93", "#ffc3e2", "#ffffff", "#c9c3ff", "#ffd60a"];
+function setupLogin(){
+  const r = lsky.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  lsky.width = r.width * dpr; lsky.height = r.height * dpr; lctx.setTransform(dpr,0,0,dpr,0,0);
+  lstars = Array.from({length: Math.round(r.width * r.height / 9000)}, () => ({
+    x: Math.random()*r.width, y: Math.random()*r.height, s: Math.random()*2.2 + .6,
+    v: Math.random()*.25 + .08, p: Math.random()*7, c: LCORES[Math.floor(Math.random()*LCORES.length)], big: Math.random() < .18
+  }));
+}
+function drawLogin(){
+  const w = lsky.clientWidth, h = lsky.clientHeight; lctx.clearRect(0,0,w,h);
+  for (const s of lstars){
+    s.p += .03; s.y -= s.v; s.x += Math.sin(s.p) * .15;
+    if (s.y < -10){ s.y = h + 10; s.x = Math.random()*w; }
+    const a = .35 + .65*Math.abs(Math.sin(s.p));
+    lctx.globalAlpha = a; lctx.fillStyle = s.c;
+    if (s.big){
+      const k = s.s * 2.2; lctx.beginPath();
+      lctx.moveTo(s.x, s.y-k); lctx.quadraticCurveTo(s.x, s.y, s.x+k, s.y); lctx.quadraticCurveTo(s.x, s.y, s.x, s.y+k);
+      lctx.quadraticCurveTo(s.x, s.y, s.x-k, s.y); lctx.quadraticCurveTo(s.x, s.y, s.x, s.y-k); lctx.fill();
+    } else { lctx.beginPath(); lctx.arc(s.x, s.y, s.s*.6, 0, 7); lctx.fill(); }
+  }
+  lctx.globalAlpha = 1;
+  if (!reduceMotion && !document.hidden && !festa) lraf = requestAnimationFrame(drawLogin);
+}
+function startLogin(){ cancelAnimationFrame(lraf); setupLogin(); drawLogin(); }
+addEventListener("resize", () => { if (!festa) startLogin(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !festa){ cancelAnimationFrame(lraf); drawLogin(); } });
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { if (b.dataset.go === "antr") location.href = "../antr/"; else location.hash = "nostalgias"; }));
+
+/* ---------- área de trabalho ---------- */
+function montarDesk(){
+  const F = FESTAS[festa], desk = $("#desk");
+  desk.dataset.festa = festa;
+  $("#wall-logo").src = F.logo; $("#wall-logo").alt = F.nome;
+  const icons = $("#icons"); icons.replaceChildren();
+  for (const a of ATALHOS){
+    let node;
+    if (a.link){
+      const url = F.links[a.link];
+      if (!url) continue; /* rede que a festa não tem: ícone não aparece */
+      node = el("a", {class:"ico", href:url, target:"_blank", rel:"noopener", onclick:() => track("clique_rede", {festa, rede:a.k})}, svg(ICON[a.k]), el("span", {}, a.rot));
+    } else {
+      node = el("button", {class:"ico", type:"button", onclick:() => abrir(a.janela)}, svg(ICON[a.k]), el("span", {}, a.rot));
+    }
+    icons.append(node);
+  }
+  $("#desk-tip-text").textContent = F.dica;
+  montarMenu();
+}
+
+function janela({titulo, icone, corpo, pequena=false, nome}){
+  const w = el("div", {class:"win" + (pequena ? " small" : ""), role:"dialog", "aria-label":titulo},
+    el("div", {class:"titlebar"},
+      el("div", {class:"t"}, icone ? svg(ICON[icone]) : null, titulo),
+      pequena ? null : el("button", {class:"tb-btn", type:"button", "aria-label":"Minimizar", onclick:minimizar}, "–"),
+      el("button", {class:"tb-btn close", type:"button", "aria-label":"Fechar", onclick:fechar}, "×")
+    ),
+    el("div", {class:"winbody"}, corpo)
+  );
+  w.dataset.nome = nome;
+  return w;
+}
+
+function abrir(nome, extra){
+  fecharMenu();
+  const F = FESTAS[festa]; let w;
+  if (nome === "ingressos") w = janela({nome, titulo:"Ingressos · " + F.nome, icone:"ingressos", corpo: corpoIngressos()});
+  if (nome === "chat") w = janela({nome, titulo:"Fale Conosco", icone:"chat", corpo: corpoChat()});
+  if (nome === "playlist") w = janela({nome, titulo:"Playlist", icone:"playlist", corpo: corpoPlaylist()});
+  if (nome === "niver") w = janela({nome, titulo:"Aniversariante", icone:"aniversario", corpo: corpoNiver()});
+  if (nome === "grupos") w = janela({nome, titulo:"Grupos por cidade", icone:"grupos", corpo: corpoGrupos()});
+  if (nome === "fotos") w = janela({nome, titulo:"Pasta de Fotos", icone:"fotos", corpo: corpoFotos()});
+  if (nome === "pendente") w = janela({nome, pequena:true, titulo: extra, corpo: el("div", {class:"dialog-body"},
+      el("p", {style:"margin:0"}, `O link de ${extra} da ${F.nome} ainda não foi cadastrado.`),
+      el("div", {class:"row-end"}, el("button", {class:"btn", type:"button", onclick:fechar}, "OK")))});
+  $("#windows").replaceChildren(w);
+  janelaAtual = nome; minimizada = false;
+  $("#desk-tip").hidden = true;
+  const task = $("#task");
+  task.hidden = nome === "pendente"; task.textContent = w.getAttribute("aria-label");
+  track("abrir_janela", {festa, janela:nome});
+  const foco = w.querySelector(".winbody a, .winbody button, .winbody input"); if (foco && nome !== "ingressos") foco.focus({preventScroll:true});
+}
+function fechar(){ $("#windows").replaceChildren(); janelaAtual = null; $("#task").hidden = true; mostrarDica(); }
+function minimizar(){ const w = $("#windows .win"); if (w){ w.hidden = true; minimizada = true; mostrarDica(); } }
+$("#task").addEventListener("click", () => {
+  const w = $("#windows .win"); if (!w) return;
+  minimizada = !minimizada; w.hidden = minimizada; if (minimizada) mostrarDica(); else $("#desk-tip").hidden = true;
+});
+let dicaFechada = false;
+function mostrarDica(){ if (!dicaFechada) $("#desk-tip").hidden = false; }
+$("#desk-tip-x").addEventListener("click", () => { dicaFechada = true; $("#desk-tip").hidden = true; });
+
+/* ---------- conteúdo das janelas ---------- */
+function corpoIngressos(){
+  const F = FESTAS[festa], lista = eventosDa(festa);
+  const wrap = el("div", {style:"display:flex;flex-direction:column;min-height:100%"});
+  wrap.append(el("div", {class:"addr"}, el("span", {class:"field"}, "sympla.com.br/produtor/d1sneypartybr"),
+    el("a", {href:F.links.sympla, target:"_blank", rel:"noopener", onclick:() => track("clique_sympla_geral", {festa})}, "Ver tudo no Sympla ↗")));
+  const ul = el("ul", {class:"ev-list"});
+  if (!lista.length) ul.append(el("li", {class:"ev-empty"}, "Novas datas em breve. Fique de olho no nosso Instagram!"));
+  for (const e of lista){
+    const ini = new Date(e.inicio);
+    const dia = fmt(ini, {day:"2-digit"}), mes = fmt(ini, {month:"short"}).replace(".", "").toUpperCase(), sem = fmt(ini, {weekday:"short"}).replace(".", "").toUpperCase();
+    const hora = fmt(ini, {hour:"2-digit", minute:"2-digit"}).replace(":00", "h").replace(":", "h");
+    const esgotado = e.selo === "esgotado";
+    const foot = el("div", {class:"ev-foot"},
+      e.estreia ? el("span", {class:"badge estreia"}, "Estreia") : null,
+      festa === "nost" && e.anos2010 ? el("span", {class:"badge y2010"}, "Anos 2010") : null,
+      e.selo === "ultimos" ? el("span", {class:"badge ultimos"}, "Últimos ingressos") : null,
+      esgotado ? el("span", {class:"badge esgotado"}, "Esgotado") : null,
+      el("a", {class:"buy" + (esgotado ? " off" : ""), href: e.link || linkSympla(e.id), target:"_blank", rel:"noopener", "aria-disabled": esgotado ? "true" : null,
+        onclick:() => track("clique_ingresso", {festa, cidade:e.cidade, evento_id:e.id})}, esgotado ? "Esgotado" : "Comprar ↗")
+    );
+    const dest = e.reveillon || e.destaque;
+    ul.append(el("li", {class:"ev" + (dest ? " destaque" : "")},
+      dest ? el("span", {class:"faixa"}, e.reveillon ? "★ Réveillon" : "★ Destaque") : null,
+      el("div", {class:"date", "aria-label": fmt(ini, {weekday:"long", day:"numeric", month:"long"})},
+        el("span", {class:"d"}, dia), el("span", {class:"m"}, mes), el("span", {class:"w"}, sem)),
+      el("div", {class:"ev-main"},
+        el("span", {class:"city"}, e.cidade),
+        e.titulo ? el("span", {class:"ev-title"}, e.titulo) : null,
+        el("span", {class:"ev-meta"}, `${e.local.trim()} · ${hora}`),
+        foot,
+        e.aviso ? el("p", {class:"ev-aviso"}, e.aviso) : null)
+    ));
+  }
+  wrap.append(el("div", {style:"flex:1"}, ul));
+  wrap.append(el("div", {class:"status"}, el("span", {}, `${lista.length} ${lista.length === 1 ? "evento" : "eventos"} · PARA MAIORES DE 18 ANOS`)));
+  return wrap;
+}
+
+function corpoChat(){
+  const F = FESTAS[festa];
+  const wa = txt => "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent(txt);
+  const padrao = `Olá! Vim pela página de ingressos da ${F.nome}. Quero informações da edição de: `;
+  const msgs = el("div", {class:"msgs", "aria-live":"polite"});
+  const typing = el("div", {class:"typing"}, `${F.nome} está digitando…`);
+  const bot = (...linhas) => el("div", {class:"msg bot"}, el("div", {class:"who"}, `${F.nome} diz:`), ...linhas.map(l => el("div", {}, l)));
+  const botaoWa = txt => el("a", {class:"btn wa-go", href:wa(txt), target:"_blank", rel:"noopener", onclick:() => track("clique_whatsapp", {festa})}, "Sim, me transfere ↗");
+  msgs.append(el("div", {class:"typing", style:"opacity:.5"}, `${F.nome} acabou de entrar na conversa.`), typing);
+  setTimeout(() => {
+    typing.replaceWith(bot(`Oi! Nosso atendimento será no WhatsApp ${WHATSAPP_TXT}. Podemos te transferir?`, "Ao mandar mensagem lá já diga para qual cidade e edição deseja informações. :)"));
+    msgs.append(botaoWa(padrao));
+  }, reduceMotion ? 0 : 900);
+  const input = el("input", {id:"chat-msg", type:"text", placeholder:"Ou escreva sua mensagem aqui…", autocomplete:"off", "aria-label":"Mensagem"});
+  const form = el("form", {class:"chat-form"}, input, el("button", {class:"btn", type:"submit"}, "Enviar"));
+  form.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const t = input.value.trim(); if (!t) return;
+    msgs.append(el("div", {class:"msg me"}, el("div", {class:"who"}, "Você diz:"), el("div", {}, t)));
+    input.value = "";
+    track("clique_whatsapp", {festa, origem:"mensagem"});
+    const url = wa(t), w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch(e) {} } else { location.href = url; }
+    msgs.append(bot("Pronto! Abrimos o WhatsApp com a sua mensagem, é só enviar por lá."),
+      el("a", {class:"chat-retry", href:url, target:"_blank", rel:"noopener"}, "Não abriu? Toque aqui"));
+    msgs.scrollTop = msgs.scrollHeight;
+  });
+  return el("div", {class:"chat"},
+    el("div", {class:"chat-head"}, el("span", {class:"avatar " + festa}, el("img", {src:F.logo, alt:""})),
+      el("div", {}, el("b", {}, F.nome), el("small", {}, el("i"), "Online"))),
+    msgs, form, el("div", {class:"chat-note"}, `Atendimento pelo WhatsApp ${WHATSAPP_TXT}`));
+}
+
+function corpoPlaylist(){
+  const F = FESTAS[festa], listas = F.links.playlist || [];
+  return el("div", {class:"player"},
+    el("div", {class:"cd", role:"img", "aria-label":"CD girando"}),
+    el("div", {class:"lcd"}, el("span", {}, "♪ " + [...new Set(listas.map(l => l.nome))].join(" ♪ ") + " ♪ Tocando agora ♪")),
+    el("div", {class:"pl-list"}, listas.map(l =>
+      el("a", {class:"btn", href:l.url, target:"_blank", rel:"noopener", onclick:() => track("clique_playlist", {festa, playlist:l.nome})},
+        el("span", {}, l.nome, el("br"), el("small", {}, "Ouvir no " + (l.app || "Spotify"))), "↗"))));
+}
+
+/* aniversariante: o fluxo vem de aniversario/niver.js; aqui só os dados e o visual */
+const NIVER = "https://gnarlyeventos.com.br/aniversario/";
+function corpoNiver(){
+  const F = FESTAS[festa], alvo = el("div", {class:"nv-wrap"});
+  const lista = eventosDa(festa).map(e => ({id:e.id, nome:e.nome, cidade:e.cidade, ini:new Date(e.inicio).getTime(), url:e.link || linkSympla(e.id), selo:e.selo, sub:e.titulo,
+    festaNome:(e.reveillon ? "Réveillon da " : "") + F.nome}));
+  GnarlyNiver.monta({alvo, eventos:lista, festaNome:F.nome, whats:"5511957293333", linksUrl:NIVER + "links.json", track:(n, d) => track(n, {festa, ...d})});
+  return alvo;
+}
+
+/* grupos: cidade com data à venda aparece primeiro, com a data; o resto em ordem alfabética */
+function corpoGrupos(){
+  const sa = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const evs = eventosDa(festa);
+  const l = GRUPOS.map(g => {
+    const nomes = [sa(g.c)].concat(g.b || []);
+    const ev = evs.find(e => { const t = sa(e.nome + " " + e.cidade); return nomes.some(n => t.includes(n)); });
+    return {c:g.c, u:W + g.u, ini: ev ? new Date(ev.inicio) : null};
+  }).sort((a, b) => (!!b.ini - !!a.ini) || (a.ini && b.ini && a.ini - b.ini) || a.c.localeCompare(b.c, "pt-BR"));
+  return el("div", {class:"g-wrap"},
+    el("p", {}, "O grupo de WhatsApp da festa na sua cidade."),
+    el("div", {class:"g-grid"}, l.map(g => el("a", {class:"btn" + (g.ini ? " tem" : ""), href:g.u, target:"_blank", rel:"noopener", onclick:() => track("clique_grupo", {festa, cidade:g.c})},
+      el("span", {}, g.c), g.ini ? el("small", {}, "★ " + (fmt(g.ini, {weekday:"short"}) + " " + fmt(g.ini, {day:"2-digit"}) + " " + fmt(g.ini, {month:"short"})).replace(/\./g, "").toUpperCase()) : null))));
+}
+
+function corpoFotos(){
+  const fotos = FOTOS[festa] || [], F = FESTAS[festa];
+  const g = el("div", {class:"photos"});
+  const album = F.links.album ? el("div", {class:"album-wrap"}, el("a", {class:"btn album", href:F.links.album, target:"_blank", rel:"noopener", onclick:() => track("clique_album", {festa})},
+    svg(ICON.fotos), el("span", {}, "Álbum de Fotos", el("br"), el("small", {}, "Todas as fotos no Facebook")), "↗")) : null;
+  if (!fotos.length){
+    for (let i = 1; i <= 9; i++) g.append(el("div", {class:"ph"}, `foto ${i}`));
+    return el("div", {}, album, g, el("p", {class:"photos-note"}, "Fotos chegando em breve."));
+  }
+  const box = el("div", {});
+  fotos.forEach((f, i) => g.append(el("button", {class:"ph-btn", type:"button", "aria-label":`Abrir foto ${i+1} de ${fotos.length}`, onclick:() => ver(i)},
+    el("img", {src:f.replace(".webp", "-t.webp"), alt:"", loading:"lazy"}))));
+  const img = el("img", {alt:""});
+  const cont = el("span", {class:"lb-count"});
+  let atual = 0;
+  const lb = el("div", {class:"lightbox", hidden:true, role:"dialog", "aria-label":"Foto ampliada"},
+    img, cont,
+    el("button", {class:"lb-btn lb-x", type:"button", "aria-label":"Fechar foto", onclick:() => { lb.hidden = true; }}, "×"),
+    el("button", {class:"lb-btn lb-prev", type:"button", "aria-label":"Foto anterior", onclick:() => ver(atual - 1)}, "‹"),
+    el("button", {class:"lb-btn lb-next", type:"button", "aria-label":"Próxima foto", onclick:() => ver(atual + 1)}, "›"));
+  function ver(i){ atual = (i + fotos.length) % fotos.length; img.src = fotos[atual]; cont.textContent = `${atual+1} / ${fotos.length}`; lb.hidden = false; track("ver_foto", {festa, foto: atual+1}); }
+  let x0 = null;
+  lb.addEventListener("pointerdown", e => { x0 = e.clientX; });
+  lb.addEventListener("pointerup", e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) ver(atual + (dx < 0 ? 1 : -1)); });
+  box.append(album || "", g, lb);
+  return box;
+}
+
+/* ---------- conexão discada ---------- */
+function discar(depois){
+  if (reduceMotion){ depois(); return; }
+  const status = el("div", {}, "Discando…"), bar = el("i");
+  let feito = false; const fim = () => { if (feito) return; feito = true; timers.forEach(clearTimeout); depois(); };
+  const w = janela({nome:"dial", pequena:true, titulo:"Conectando à festa", corpo: el("div", {class:"dialog-body"},
+    el("div", {class:"dial-row"}, svg(ICON.modem), status),
+    el("div", {class:"bar"}, bar),
+    el("div", {class:"row-end"}, el("button", {class:"btn ghost", type:"button", onclick:fim}, "Pular")))});
+  w.querySelector(".tb-btn.close").onclick = fim;
+  $("#windows").replaceChildren(w);
+  const passos = [[60, "Discando…", 30], [550, "Verificando nome de usuário e senha…", 68], [1050, "Conectado a 56.000 bps", 100]];
+  const timers = passos.map(([t, s, p]) => setTimeout(() => { status.textContent = s; bar.style.width = p + "%"; }, t));
+  timers.push(setTimeout(fim, 1500));
+}
+
+/* ---------- menu Festas ---------- */
+function montarMenu(){
+  const F = FESTAS[festa], outra = festa === "antr" ? "nost" : "antr";
+  const m = $("#menu"); m.replaceChildren(
+    el("div", {class:"menu-head"}, el("span", {class:"avatar " + festa}, el("img", {src:F.logo, alt:""})), F.nome),
+    el("ul", {},
+      el("li", {}, el("button", {type:"button", onclick:() => abrir("ingressos")}, svg(ICON.ingressos), "Ingressos")),
+      el("li", {}, el("button", {type:"button", onclick:() => abrir("chat")}, svg(ICON.chat), "Fale Conosco")),
+      el("li", {}, el("a", {href:F.links.sympla, target:"_blank", rel:"noopener"}, svg(ICON.ingressos), "Todos os eventos no Sympla ↗")),
+      el("hr"),
+      el("li", {}, el("button", {type:"button", onclick:() => { if (outra === "antr") location.href = "../antr/"; else location.hash = "nostalgias"; }}, svg(ICON.playlist), "Ir para " + FESTAS[outra].nome)),
+      el("li", {}, el("button", {type:"button", onclick:() => { history.replaceState(null, "", location.pathname + location.search); rota(); }}, svg(ICON.sair), "Sair (escolher festa)"))
+    ));
+}
+function fecharMenu(){ $("#menu").hidden = true; $("#start").setAttribute("aria-expanded", "false"); }
+$("#start").addEventListener("click", e => { e.stopPropagation(); const m = $("#menu"); m.hidden = !m.hidden; $("#start").setAttribute("aria-expanded", String(!m.hidden)); });
+document.addEventListener("click", e => { if (!e.target.closest("#menu")) fecharMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ if (!$("#menu").hidden) fecharMenu(); else if (janelaAtual) fechar(); } });
+
+/* ---------- rotas: #antr  #nostalgias ---------- */
+function rota(){
+  const h = location.hash.replace("#", "").toLowerCase();
+  if (h === "antr"){ location.replace("../antr/"); return; }   /* a ANTR tem página própria (antr.html) */
+  const nova = h === "antr" ? "antr" : (h === "nostalgias" || h === "nost") ? "nost" : null;
+  fecharMenu();
+  if (!nova){ festa = null; cancelAnimationFrame(raf); $("#desk").hidden = true; $("#login").hidden = false; document.body.style.background = "var(--login-a)"; startLogin(); return; }
+  festa = nova; dicaFechada = false; cancelAnimationFrame(lraf);
+  $("#login").hidden = true; $("#desk").hidden = false;
+  document.body.style.background = festa === "antr" ? "var(--antr-night)" : "var(--n-yellow)";
+  montarDesk(); startSky();
+  $("#windows").replaceChildren(); $("#task").hidden = true; $("#desk-tip").hidden = true;
+  track("abrir_festa", {festa});
+  discar(() => DADOS.then(() => { if (festa === nova) abrir("ingressos"); }));
+}
+const DADOS = Promise.all([
+  fetch("eventos.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+  fetch("ajustes.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
+]).then(([ev, aj]) => {
+  if (ev && Array.isArray(ev.eventos)) { EVENTOS = ev.eventos; ATUALIZADO_EM = ev.atualizado_em || null; }
+  AJUSTES = (aj && aj.eventos) || {};
+  for (const f of ["antr","nost"]) {
+    const n = eventosDa(f).length;
+    const lista = eventosDa(f), p = lista[0];
+    $("#cnt-" + f).textContent = n ? `${n} ${n === 1 ? "data à venda" : "datas à venda"}` : "";
+    $("#rot-" + f).textContent = n ? "PRÓXIMA DATA" : "EM BREVE";
+    if (p){ const d = new Date(p.inicio); $("#prox-" + f).textContent = `${p.cidade.toUpperCase()} · ${fmt(d,{weekday:"short"}).replace(".","").toUpperCase()} ${fmt(d,{day:"2-digit"})} ${fmt(d,{month:"short"}).replace(".","").toUpperCase()}`; }
+    else $("#prox-" + f).textContent = "NOVAS DATAS";
+  }
+});
+addEventListener("hashchange", rota);
+rota();
+</script>
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+</body>
+</html>

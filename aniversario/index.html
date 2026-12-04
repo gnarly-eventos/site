@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aniversariante · Gnarly Eventos</title>
+<meta name="description" content="Ingresso de aniversariante das festas da Gnarly Eventos: escolha a festa e a data.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aniversariante · Gnarly Eventos">
+<meta property="og:description" content="Desconto para quem faz aniversário no mês da festa.">
+<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-2.jpg">
+<meta property="og:url" content="https://gnarlyeventos.com.br/aniversario/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%230A0A0A'/%3E%3Cpath d='M2 2h6v2.6H4.5v.8h1V4.2H8V8H2z' fill='%23C8FF1F'/%3E%3C/svg%3E">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&display=swap">
+<style>
+/* Marca Gnarly: preto, branco e verde ácido. Cada festa aparece na própria cor; o resto é o carimbo da Gnarly.
+   Uma coluna: festa, data, pergunta do mês e resultado, um passo embaixo do outro. */
+:root{
+  --preto:#0A0A0A; --branco:#F4F4EF; --acido:#C8FF1F; --cinza:#a3a39d; --caixa:#161616; --linha:#2c2c2c;
+  --f-marca:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--branco);font-family:var(--f-marca);font-weight:600;font-size:16px;line-height:1.45;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acido);outline-offset:2px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.marca{display:block;width:118px;height:auto;color:var(--branco)}
+h1{margin:14px 0 0;font-weight:900;font-size:clamp(2rem,10.5vw,3rem);line-height:.98;letter-spacing:-.03em;color:var(--acido);overflow-wrap:anywhere}
+.linha{margin:8px 0 0;color:var(--branco)}
+.passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.passo h2{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+.passo h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--preto);font-size:.9rem;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* festas */
+.festas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.festa{--a:#000;--b:#000;position:relative;display:grid;place-items:center;min-height:86px;padding:12px 10px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));transition:opacity .15s,transform .15s}
+.festa img{display:block;width:100%;max-width:200px;height:auto;max-height:62px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.festa[aria-pressed="true"]{box-shadow:0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
+.festas.escolheu .festa[aria-pressed="false"]{opacity:.45}
+.festa:active{transform:scale(.98)}
+.antr{--a:#7d0a1c;--b:#c8102e}
+.nost{background:radial-gradient(60% 90% at 50% 50%,rgba(255,143,199,.85),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 50%,#ffd60a 0 10deg,#ffe873 10deg 20deg)}
+.mj{--a:#050506;--b:#050506;box-shadow:inset 0 0 0 1px #2c2c31,inset 0 -3px 0 #e8112d}
+.mj[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #e8112d,0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
+.lov{--a:#0b0709;--b:#5a0d3a}
+.hs{background:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/16px 16px}
+.hs img{background:#fff3df;border-radius:8px;padding:6px}
+
+/* fluxo (vem de niver.js; aqui só o visual). Os passos são numerados pelo CSS. */
+#fluxo{counter-reset:passo 1;gap:14px}
+.nv-perg{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
+.nv-perg::before{counter-increment:passo;content:counter(passo);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--preto);font-size:.9rem;letter-spacing:0}
+.nv-opcs{display:flex;flex-direction:column;gap:8px;margin-top:-4px}
+.nv-opc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:2px solid var(--linha);border-radius:12px;background:var(--caixa);color:var(--branco)}
+.nv-q{flex:none;min-width:86px;text-align:center;font-weight:900;font-size:.82rem;letter-spacing:.04em;line-height:1;white-space:nowrap;background:var(--branco);color:var(--preto);border-radius:7px;padding:8px 8px 7px}
+.nv-c{min-width:0;font-weight:900;font-size:1.05rem;line-height:1.1;overflow-wrap:anywhere}
+.nv-c small{display:block;margin-top:3px;font-weight:600;font-size:.82rem;line-height:1.2;color:var(--cinza)}
+.nv-opc[aria-pressed="true"]{border-color:var(--acido);background:#1d2408}
+.nv-opc[aria-pressed="true"] .nv-q{background:var(--acido)}
+.nv-simnao{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nv-simnao .nv-opc{justify-content:center;font-weight:900;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;padding-block:14px}
+.nv-passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.nv-fim{gap:12px;padding:16px 14px;border-radius:14px;background:var(--caixa);border:1px solid var(--linha)}
+.nv-preco{margin:0;font-weight:900;font-size:2.1rem;line-height:1;letter-spacing:-.02em;color:var(--acido)}
+.nv-preco small{display:block;margin-top:6px;font-weight:600;font-size:.95rem;letter-spacing:0;line-height:1.3;color:var(--branco)}
+.nv-regra{margin:0}
+.nv-regra b{font-weight:900}
+.nv-regra a{color:var(--acido);font-weight:900}
+.nv-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;border-radius:12px;border:2px solid var(--branco);background:transparent;color:var(--branco);font-weight:900;font-size:1rem;letter-spacing:.04em;line-height:1.15;text-align:center;text-transform:uppercase;text-decoration:none}
+.nv-btn.nv-pri{background:var(--acido);border-color:var(--acido);color:var(--preto)}
+.nv-btn.nv-zap{background:#1fae4f;border-color:#1fae4f;color:#fff}
+.nv-btn:active{transform:translateY(2px)}
+.nv-nota{margin:4px 0 0;font-size:.9rem;color:var(--cinza)}
+.nv-copias{display:flex;flex-wrap:wrap;gap:8px}
+.nv-copiar{font-weight:900;font-size:.88rem;padding:9px 12px;border:1px solid var(--cinza);border-radius:9px;background:transparent;color:var(--branco)}
+.nv-copias input{flex:1 1 100%;min-width:0;font:600 .85rem var(--f-marca);padding:9px;border:1px solid var(--cinza);border-radius:9px;background:var(--preto);color:var(--branco)}
+.vazio{margin:0;padding:16px 14px;border-radius:14px;background:var(--caixa);border:1px solid var(--linha)}
+
+footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--preto);
+  padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
+.rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
+footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+footer a{color:var(--preto);font-weight:900}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><svg class="marca" viewBox="-4 -4 988 208" role="img" aria-label="Gnarly"><g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="8" stroke-linejoin="round"><path transform='translate(0,0)' d='M0,0 L150,0 L150,66 L62,66 L62,134 L86,134 L86,90 L150,90 L150,200 L0,200Z'/><path transform='translate(174,0)' d='M0,0 L92,0 L92,125 L116,125 L116,0 L150,0 L150,200 L58,200 L58,75 L34,75 L34,200 L0,200Z'/><path transform='translate(348,0)' d='M0,60 L36,0 L114,0 L150,60 L150,200 L87,200 L87,122 L63,122 L63,200 L0,200ZM60,52 L90,52 L90,80 L60,80Z'/><path transform='translate(522,0)' d='M0,0 L150,0 L150,92 L112,92 L112,116 L150,116 L150,200 L87,200 L87,130 L63,130 L63,200 L0,200ZM58,48 L94,48 L94,74 L58,74Z'/><path transform='translate(696,0)' d='M0,0 L50,0 L50,150 L110,150 L110,200 L0,200Z'/><path transform='translate(830,0)' d='M0,0 L63,0 L63,78 L87,78 L87,0 L150,0 L150,70 L102,122 L102,200 L48,200 L48,122 L0,70Z'/></g></svg></a>
+    <h1>Aniversariante</h1>
+    <p class="linha">Desconto para quem faz aniversário no mês da festa.</p>
+  </header>
+
+  <section class="passo" id="p-festa">
+    <h2><i>1</i>Qual festa?</h2>
+    <div class="festas" id="festas"><p class="vazio" style="grid-column:1/-1">Carregando festas…</p></div>
+  </section>
+  <section class="passo" id="fluxo" hidden></section>
+</main>
+<footer>
+  <div class="rodape-miolo">
+    <strong>PARA MAIORES DE 18 ANOS</strong>
+    <span>Obrigatório apresentação de documento original com foto</span>
+    <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
+    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+  </div>
+</footer>
+
+<script src="niver.js"></script>
+<script>
+(function(){
+"use strict";
+/* De onde vêm os dados:
+   - eventos.json e ajustes.json de cada página de festa (o robô do Sympla atualiza de hora em hora);
+   - links.json desta pasta: o link de aniversariante de cada evento (link, preco, setor; ou opcoes; meses; obs). */
+var ORIGENS=["../antr2k/","../michael/","../lovatic/","../harry/"];
+var WHATS="5511957293333",TZ="America/Sao_Paulo";
+var FESTAS=[
+  {k:"antr",cls:"antr",nome:"A Night To Remember",re:/night\s*to\s*remem/i,logo:"../logo-antr.webp"},
+  {k:"nostalgias",cls:"nost",nome:"Nostalgias 2000",re:/nostalgias/i,logo:"../logo-nostalgias.webp"},
+  {k:"michael",cls:"mj",nome:"Festa do Michael Jackson",re:/michael/i,logo:"../logo-michael.webp"},
+  {k:"lovatic",cls:"lov",nome:"Lovatic Experience",re:/lovatic/i,logo:"../logo-lovatic.webp"},
+  {k:"harry",cls:"hs",nome:"Festa do Harry Styles",re:/harry/i,logo:"../logo-harry.webp"}
+];
+var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function track(ev,d){try{d=d||{};d.festa_origem="aniversario";if(window.gtag)gtag("event",ev,d)}catch(e){}}
+function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat("pt-BR",o).format(d)}
+function semAcento(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function reais(v){v=Number(v);return "R$ "+(v%1?v.toFixed(2).replace(".",","):v)}
+function linkSympla(id){id=String(id);return "https://www.sympla.com.br/evento__"+(/^s/.test(id)?parseInt(id.slice(1),16):id)}
+
+/* subtítulo: o nome do evento sem festa, cidade, endereço e casa */
+var TIRA=[/a\s+night\s+to\s+remem\w*/ig,/nostalgias\s+20[01]0(?:\s*a\s+festa)?/ig,/festa\s+do\s+michael(?:\s+jackson)?/ig,/lovatic(?:\s+experience)?/ig,/festa\s+do\s+harry(?:\s+styles)?/ig];
+function nomeProprio(t){return t.toLowerCase().replace(/(^|\s)([a-zà-ü])([a-zà-ü]{2,})/g,function(_,a,b,c){return a+b.toUpperCase()+c})}
+function subtitulo(e){
+  var s=e.nome.replace(/^\s*estreia\s*:\s*/i,""),cid=(e.cidade||"").trim(),local=(e.local||"").trim();
+  var quantas=TIRA.filter(function(r){r.lastIndex=0;return r.test(s)}).length;
+  TIRA.forEach(function(r){s=s.replace(r," ")});
+  s=s.replace(/\(?\s*duas\s+pistas\s*\)?/i," ");
+  s=s.replace(/\s*\((?:SAAN|R\.|Rua|Av\.?|Avenida|Al\.|Alameda|Pra[cç]a|Rod\.|Rodovia|Estrada|Travessa)[^)]*\)/gi,"");
+  s=s.replace(/\s*[-–:]\s*(?:R\.|Rua|Av\.|Avenida|Al\.|Alameda|Pra[cç]a|Rod\.|Rodovia|Estrada|Travessa)\s[^-–(]*/gi," - ");
+  if(local){s=s.replace(new RegExp("\\(?"+escRe(local)+"\\)?","i")," ");s=s.replace(new RegExp("\\(?\\b"+escRe(local.split(/\s+/)[0])+"\\b[^-–)]*\\)?","i")," ")}
+  if(cid)s=s.replace(new RegExp("(?:(?:edi[cç][aã]o|em)\\s+)?"+escRe(cid),"i")," ");
+  s=s.replace(/(?:[Ee]di[cç][aã]o|EDI[CÇ][AÃ]O|\bem)\s+([A-ZÀ-Ü]{2,}(?:\s+[A-ZÀ-Ü]{2,})*)/,function(_,c){return semAcento(c)===semAcento(cid)?" ":" - "+nomeProprio(c)+" - "});
+  s=s.replace(/\bedi[cç][aã]o\b/i," ");
+  s=s.replace(/\s*[-–]?\s*(?:sexta|s[aá]bado|domingo|quinta|quarta)(?:-feira)?(?:\s*\d{1,2}\/\d{1,2})?/i," ");
+  s=s.replace(/[&+]/g," ").replace(/\(\s*\)/g," ");
+  s=s.replace(/(\s*[-–:]\s*){2,}/g," - ").replace(/\s{2,}/g," ").replace(/^[\s\-–:]+|[\s\-–:]+$/g,"");
+  if(quantas>1)s="Duas pistas: A Night To Remember + Nostalgias 2000"+(s?" - "+s:"");
+  return s;
+}
+
+var EVENTOS=[],E={festa:"",ev:"",resp:""};
+function prepara(listas,ajustes,links){
+  var agora=Date.now(),vistos={};
+  return listas.filter(function(e){
+    var a=ajustes[e.id]||{};
+    if(vistos[e.id]||e.publicado===false||e.cancelado||a.ocultar||new Date(e.fim).getTime()<=agora)return false;
+    vistos[e.id]=1;return FESTAS.some(function(f){return f.re.test(e.nome)});
+  }).map(function(e){
+    var a=ajustes[e.id]||{},ini=new Date(e.inicio);
+    return {id:e.id,nome:e.nome,cidade:e.cidade,local:(e.local||"").trim(),titulo:a.titulo||subtitulo(e),selo:a.selo||"",ini:ini.getTime(),
+      festas:FESTAS.filter(function(f){return f.re.test(e.nome)}).map(function(f){return f.k}),
+      niver:a.aniversario||null,url:e.link||linkSympla(e.id),
+      dia:fmt(ini,{day:"2-digit"}),mes:fmt(ini,{month:"short"}).replace(".","").toUpperCase(),sem:fmt(ini,{weekday:"short"}).replace(".","").toUpperCase()};
+  }).sort(function(a,b){return a.ini-b.ini});
+}
+function daFesta(k){return EVENTOS.filter(function(e){return e.festas.indexOf(k)>=0})}
+function rola(sel){var el=$(sel);if(el&&!el.hidden)el.scrollIntoView({block:"nearest",behavior:reduz?"auto":"smooth"})}
+
+function pinta(){
+  var ativas=FESTAS.filter(function(f){return daFesta(f.k).length});
+  if(!ativas.length){$("#festas").innerHTML='<p class="vazio" style="grid-column:1/-1">Nenhuma data à venda agora. Novas datas em breve.</p>';return}
+  $("#festas").className="festas"+(E.festa?" escolheu":"");
+  $("#festas").innerHTML=ativas.map(function(f){
+    return '<button class="festa '+f.cls+'" type="button" data-festa="'+f.k+'" aria-pressed="'+(E.festa===f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+f.logo+'" alt=""></button>';
+  }).join("");
+  var lista=E.festa?daFesta(E.festa):[],festa=FESTAS.filter(function(f){return f.k===E.festa})[0];
+  $("#fluxo").hidden=!lista.length;
+  if(!lista.length)return;
+  GnarlyNiver.monta({alvo:$("#fluxo"),pergunta:"Qual data?",escolhido:E.ev,whats:WHATS,linksUrl:"links.json",festaNome:festa.nome,
+    eventos:lista.map(function(e){return {id:e.id,nome:e.nome,cidade:e.cidade,ini:e.ini,url:e.url,selo:e.selo,sub:e.titulo,niver:e.niver,festaNome:(/r[eé]veillon/i.test(e.nome)?"Réveillon da ":"")+festa.nome}}),
+    track:function(n,d){d.festa=E.festa;track(n,d)}});
+}
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-festa]");if(!t)return;
+  E.festa=t.dataset.festa;E.ev="";pinta();rola("#fluxo");track("aniversariante_festa",{festa:E.festa});
+});
+
+/* link direto: #antr, #michael... abre na festa; #3634236 ou #s37743c abre no evento */
+function doEndereco(){
+  var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!h)return false;
+  if(h==="2000")h="nostalgias";
+  var id=/^\d+$/.test(h)?"s"+Number(h).toString(16):h;
+  var ev=EVENTOS.filter(function(e){return e.id===id})[0];
+  if(ev){E.festa=ev.festas[0];E.ev=ev.id;E.resp="";return true}
+  if(FESTAS.some(function(f){return f.k===h})&&daFesta(h).length){E.festa=h;E.ev="";E.resp="";return true}
+  return false;
+}
+addEventListener("hashchange",function(){if(doEndereco()){pinta();rola("#fluxo")}});
+
+function le(u){return fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+Promise.all([
+  Promise.all(ORIGENS.map(function(o){return le(o+"eventos.json")})),
+  Promise.all(ORIGENS.map(function(o){return le(o+"ajustes.json")})),
+  Promise.resolve(null)
+]).then(function(r){
+  var lista=[],aj={};
+  r[0].forEach(function(d){if(d)lista=lista.concat(Array.isArray(d)?d:(d.eventos||[]))});
+  r[1].forEach(function(d){if(d&&d.eventos)Object.keys(d.eventos).forEach(function(k){aj[k]=d.eventos[k]})});
+  EVENTOS=prepara(lista,aj,{});
+  var direto=doEndereco();
+  pinta();
+  if(direto)setTimeout(function(){rola("#fluxo")},120);
+  track("abrir_aniversariante",{festa:E.festa||"todas"});
+});
+})();
+</script>
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+ "_como_usar": "Link de aniversariante de cada evento. A chave é o id do evento (o mesmo do eventos.json). Um setor: link, preco, setor. Vários: opcoes. Opcionais: meses (ex.: dezembro e janeiro), obs, convidados: false.",
+ "eventos": {
+  "s376df9": {
+   "link": "https://www.sympla.com.br/evento/a-night-to-remember-edicao-rio-de-janeiro---r-sacadura-cabral-147/3632633?token=d48e5442b5b30445ca63038031eb4118",
+   "preco": 25,
+   "setor": "PISTA"
+  },
+  "s36e6fd": {
+   "link": "https://www.sympla.com.br/evento/festa-do-michael-jackson-em-porto-alegre---r-joao-alfredo-483/3598077?token=e1d1c530a8db05faafc2a7cfa8ff5b99",
+   "preco": 20,
+   "setor": "PISTA"
+  },
+  "s37743c": {
+   "link": "https://www.sympla.com.br/evento/a-night-to-remember-sAo-paulo---especial-ex-acts---the-atro-rua-rui-barbosa-201/3634236?token=666e77875c7df3846b3dc3abe81d0c24",
+   "preco": 25,
+   "setor": "PISTA"
+  },
+  "s37b5ae": {
+   "link": "https://www.sympla.com.br/evento/nostalgias-2000---especial-summer-eletrohits---edicao-belo-horizonte---av-barbacena-33/3650990?token=4b69367e8076ba7300b421f2018aa42d",
+   "preco": 25,
+   "setor": "PISTA"
+  },
+  "s379aed": {
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/estreia-festa-do-michael-jackson-em-juiz-de-fora---av-eugenio-do-nascimento-815-cultural-bar/3644141?token=5fb1fe297fcfd245b9bd4f1f6e53e5e0",
+     "preco": 20,
+     "setor": "PISTA"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/estreia-festa-do-michael-jackson-em-juiz-de-fora---av-eugenio-do-nascimento-815-cultural-bar/3644141?token=932f2d9fb3d7747936fe97101cafe926",
+     "preco": 50,
+     "setor": "CAMAROTE"
+    }
+   ]
+  },
+  "s374863": {
+   "meses": [
+    "dezembro",
+    "janeiro"
+   ],
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/nostalgias-2000-a-festa-rEveillon-open-bar-2027---edicao-sAo-paulo---rua-augusta-591/3623011?token=3ab2f99197088c01932af275e55c388e",
+     "preco": 80,
+     "setor": "PISTA Open Bar"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/nostalgias-2000-a-festa-rEveillon-open-bar-2027---edicao-sAo-paulo---rua-augusta-591/3623011?token=dd48d15bb9c2190240c876f9c4fd4554",
+     "preco": 120,
+     "setor": "CAMAROTE Open Bar"
+    }
+   ]
+  },
+  "s37af86": {
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/lovatic-experience---edicao-sAo-paulo---augusta-hi-fi-rua-augusta-591/3649414?token=983c1226ca870e386a06e18c42633688",
+     "preco": 15,
+     "setor": "PISTA"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/lovatic-experience---edicao-sAo-paulo---augusta-hi-fi-rua-augusta-591/3649414?token=402403aa71b6ff65cbd8d6d8be8f6136",
+     "preco": 70,
+     "setor": "CAMAROTE Open Bar"
+    }
+   ]
+  },
+  "s37b583": {
+   "link": "https://www.sympla.com.br/evento/a-night-to-remember---edicao-baixada-santista---al-paulo-goncalves-680-ilha-porchat/3650947?token=0184cb00ce5e12b4d1c1b8abb812d116",
+   "preco": 25,
+   "setor": "PISTA"
+  },
+  "s37f7fe": {
+   "link": "https://www.sympla.com.br/evento/nostalgias-2000---edicao-porto-alegre---r-joao-alfredo-483-nuvem/3667966?token=ae1ec8492351db3da08236fbc71a3a60",
+   "preco": 25,
+   "setor": "PISTA"
+  },
+  "s380ef0": {
+   "link": "https://www.sympla.com.br/evento/a-night-to-remember--nostalgias-2000-duas-pistas-edicao-belo-horizonte---av-barbacena-33/3673840?token=73a6769a4d4855c68dbf064a330d49f8",
+   "preco": 25,
+   "setor": "PISTA"
+  },
+  "s37e83a": {
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/nostalgias-2000-a-festa-aquecimento-show-pitbull---rua-augusta-591---vespera-de-feriado/3663930?token=f384079676b2084350975a6243ad54fc",
+     "preco": 25,
+     "setor": "PISTA"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/nostalgias-2000-a-festa-aquecimento-show-pitbull---rua-augusta-591---vespera-de-feriado/3663930?token=7b7f673c1d1d1bfdab26e7259f8be87a",
+     "preco": 90,
+     "setor": "CAMAROTE Open Bar"
+    }
+   ]
+  },
+  "s380079": {
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/festa-do-michael-jackson-em-sao-paulo---aquecimento-the-jacksons-no-brasil---rua-augusta-591/3670137?token=1c3d5cad523ccdcb4a3309044beed090",
+     "preco": 20,
+     "setor": "PISTA"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/festa-do-michael-jackson-em-sao-paulo---aquecimento-the-jacksons-no-brasil---rua-augusta-591/3670137?token=575d2dbbbfa74a7b3cd4e31b359cb1ca",
+     "preco": 80,
+     "setor": "CAMAROTE"
+    }
+   ]
+  }
+ }
+}

@@ -3,7 +3,9 @@ name: Publicar página
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"   # de hora em hora, puxa o Sympla de novo
+  workflow_dispatch:        # botão "Run workflow" para atualizar na hora
 
 permissions:
   contents: read
@@ -23,10 +25,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Buscar eventos no Sympla
+        env:
+          SYMPLA_TOKEN_1: ${{ secrets.SYMPLA_TOKEN_1 }}
+          SYMPLA_TOKEN_2: ${{ secrets.SYMPLA_TOKEN_2 }}
+        run: node scripts/sympla.mjs
+
+      # Página inicial + uma pasta por página (cada pasta vira gnarlyeventos.com.br/<pasta>).
+      # Pasta nova precisa entrar nesta linha.
       - name: Montar o site
         run: |
           mkdir _site
           cp index.html robots.txt og-gnarly-2.jpg *.webp _site/
+          cp -r aniversario antr2k antr 2000 michael lovatic harry _site/
 
       - uses: actions/configure-pages@v5
 

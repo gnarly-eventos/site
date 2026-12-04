@@ -1,0 +1,94 @@
+{
+ "atualizado_em": "2026-12-04T07:42:57.906Z",
+ "fonte": "sympla",
+ "eventos": [
+  {
+   "id": "s376df9",
+   "nome": "A Night To Remember edição RIO DE JANEIRO - R. Sacadura Cabral, 147",
+   "inicio": "2026-12-04T23:00:00-03:00",
+   "fim": "2026-12-05T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "Rio de Janeiro",
+   "local": "UP TURN (Novo Endereço - Centro RJ)",
+   "link": ""
+  },
+  {
+   "id": "s37743c",
+   "nome": "A Night To Remember SÃO PAULO - Especial EX-ACTS - The Atro: Rua Rui Barbosa, 201",
+   "inicio": "2026-12-12T23:00:00-03:00",
+   "fim": "2026-12-13T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "São Paulo",
+   "local": "THE ATRO",
+   "link": ""
+  },
+  {
+   "id": "s37b5ae",
+   "nome": "Nostalgias 2000 - Especial Summer Eletrohits - Edição BELO HORIZONTE - Av. Barbacena, 33",
+   "inicio": "2026-12-19T23:00:00-03:00",
+   "fim": "2026-12-20T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "Belo Horizonte",
+   "local": "DOM Multieventos",
+   "link": ""
+  },
+  {
+   "id": "s374863",
+   "nome": "Nostalgias 2000 A Festa: RÉVEILLON OPEN BAR 2027 - Edição SÃO PAULO - Rua Augusta, 591",
+   "inicio": "2026-12-31T22:00:00-03:00",
+   "fim": "2027-01-01T06:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "São Paulo",
+   "local": "Augusta Hi-Fi",
+   "link": ""
+  },
+  {
+   "id": "s37b583",
+   "nome": "A Night To Remember - Edição BAIXADA SANTISTA - Al. Paulo Gonçalves, 680, Ilha Porchat",
+   "inicio": "2027-01-22T23:00:00-03:00",
+   "fim": "2027-01-23T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "São Vicente",
+   "local": "AMUSE Beach Club",
+   "link": ""
+  },
+  {
+   "id": "s37f7fe",
+   "nome": "Nostalgias 2000 - Edição PORTO ALEGRE - R. João Alfredo, 483 (Nuvem)",
+   "inicio": "2027-01-23T23:00:00-03:00",
+   "fim": "2027-01-24T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "Porto Alegre",
+   "local": "Nuvem",
+   "link": ""
+  },
+  {
+   "id": "s380ef0",
+   "nome": "A Night To Remember & Nostalgias 2000 (DUAS PISTAS) Edição BELO HORIZONTE - Av. Barbacena, 33",
+   "inicio": "2027-01-23T23:00:00-03:00",
+   "fim": "2027-01-24T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "Belo Horizonte",
+   "local": "DOM Multieventos",
+   "link": ""
+  },
+  {
+   "id": "s37e83a",
+   "nome": "Nostalgias 2000 A Festa: Aquecimento Show Pitbull - Rua Augusta, 591 - Véspera de Feriado",
+   "inicio": "2027-01-24T23:00:00-03:00",
+   "fim": "2027-01-25T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "São Paulo",
+   "local": "Augusta Hi-Fi",
+   "link": ""
+  }
+ ]
+}

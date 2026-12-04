@@ -1,0 +1,39 @@
+{
+ "atualizado_em": "2026-12-04T07:42:57.907Z",
+ "fonte": "sympla",
+ "eventos": [
+  {
+   "id": "s36e6fd",
+   "nome": "Festa do Michael Jackson em Porto Alegre - R. João Alfredo, 483",
+   "inicio": "2026-12-05T23:00:00-03:00",
+   "fim": "2026-12-06T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "Porto Alegre",
+   "local": "Nuvem",
+   "link": ""
+  },
+  {
+   "id": "s379aed",
+   "nome": "ESTREIA: Festa do Michael Jackson em Juiz de Fora - Av. Eugênio do Nascimento, 815 (Cultural Bar)",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "fim": "2026-12-27T04:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "Juiz de Fora",
+   "local": "Cultural Bar",
+   "link": ""
+  },
+  {
+   "id": "s380079",
+   "nome": "Festa do Michael Jackson em São Paulo - Aquecimento The Jacksons no Brasil - Rua Augusta, 591",
+   "inicio": "2027-01-29T23:00:00-03:00",
+   "fim": "2027-01-30T05:00:00-03:00",
+   "publicado": true,
+   "cancelado": false,
+   "cidade": "São Paulo",
+   "local": "Augusta Hi-Fi",
+   "link": ""
+  }
+ ]
+}
