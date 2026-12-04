@@ -1,6 +1,6 @@
 // Lê os álbuns de fotos das páginas do Facebook e grava fotos/albuns.json.
 // O token fica no Secret FB_PAGINAS (resposta de me/accounts?fields=name,access_token). Nunca aparece no log.
-import { writeFile } from "node:fs/promises";
+import { writeFile, mkdir } from "node:fs/promises";
 
 const aviso = msg => console.log(`::warning::${msg}`);
 let paginas = [];
@@ -32,4 +32,5 @@ for (const p of paginas) {
     saida.paginas.push({ id: p.id, nome: p.name, albuns: lista });
   } catch (err) { aviso(`${p.name}: ${err.message}`); }
 }
+await mkdir(new URL("../fotos/", import.meta.url), { recursive: true });
 await writeFile(new URL("../fotos/albuns.json", import.meta.url), JSON.stringify(saida, null, 1));
