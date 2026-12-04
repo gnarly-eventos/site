@@ -306,6 +306,12 @@ section{position:relative;scroll-margin-top:0}
 /* ---------- barra de rolagem e voltar ao corredor ---------- */
 .rolagem{position:fixed;z-index:30;top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));right:max(3px,env(safe-area-inset-right,0px));width:9px;border-radius:5px;background:rgba(28,18,20,.28);box-shadow:0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
 .rolagem i{position:absolute;left:0;right:0;top:0;min-height:40px;border-radius:5px;background:var(--dourado);box-shadow:0 0 0 1.500px var(--tinta)}
+/* no computador as barras também respondem ao mouse: clicar no trilho ou arrastar o indicador */
+@media (hover:hover) and (pointer:fine){
+  .rolagem{pointer-events:auto;cursor:pointer;width:12px;touch-action:none}
+  .rolagem-h{pointer-events:auto;cursor:pointer;height:12px;touch-action:none}
+  .rolagem.arrastando,.rolagem-h.arrastando{cursor:grabbing}
+}
 .subir{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;font-family:var(--f-time);font-size:14px;letter-spacing:.06em;line-height:1;padding:11px 16px 10px;border-radius:999px;border:3px solid var(--tinta);background:var(--dourado);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
 
 /* ---------- abertura: cortina do teatro ---------- */
@@ -651,6 +657,35 @@ function medeRolagem(){
   t.style.transform="translateY("+((trilho-alt)*c.scrollTop/sobra)+"px)";
   $("#subir").hidden=c.scrollTop<$("#ingressos").offsetTop-40;
 }
+/* Barras de rolagem com o mouse: clicar no trilho leva até ali; segurar e arrastar acompanha o ponteiro.
+   (No toque continua como sempre: arrastando a própria tela.) */
+function barraComMouse(barra,indicador,caixa,vertical){
+  var puxando=false,folga=0;
+  function leva(e){
+    var r=barra.getBoundingClientRect(),tam=vertical?indicador.offsetHeight:indicador.offsetWidth;
+    var trilho=(vertical?r.height:r.width)-tam,pos=(vertical?e.clientY-r.top:e.clientX-r.left)-folga;
+    var sobra=vertical?caixa.scrollHeight-caixa.clientHeight:caixa.scrollWidth-caixa.clientWidth;
+    var alvo=trilho>0?Math.max(0,Math.min(1,pos/trilho))*sobra:0;
+    if(vertical)caixa.scrollTop=alvo;else caixa.scrollLeft=alvo;
+  }
+  barra.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch"||e.button>0)return;
+    e.preventDefault();
+    var ri=indicador.getBoundingClientRect(),tam=vertical?ri.height:ri.width,p=vertical?e.clientY-ri.top:e.clientX-ri.left;
+    folga=(p>=0&&p<=tam)?p:tam/2;   /* pegou no indicador: mantém o ponto; clicou no trilho: centraliza ali */
+    puxando=true;barra.classList.add("arrastando");
+    caixa.style.scrollBehavior="auto";caixa.style.scrollSnapType="none";
+    try{barra.setPointerCapture(e.pointerId)}catch(_){}
+    leva(e);
+  });
+  barra.addEventListener("pointermove",function(e){if(puxando)leva(e)});
+  function solta(){if(!puxando)return;puxando=false;barra.classList.remove("arrastando");caixa.style.scrollBehavior="";caixa.style.scrollSnapType=""}
+  /* com o ponteiro em cima da barra, a roda do mouse continua rolando a página */
+  barra.addEventListener("wheel",function(e){if(vertical)caixa.scrollTop+=e.deltaY;else caixa.scrollLeft+=e.deltaY||e.deltaX},{passive:true});
+  barra.addEventListener("pointerup",solta);barra.addEventListener("pointercancel",solta);barra.addEventListener("lostpointercapture",solta);
+}
+barraComMouse($("#rolagem"),$("#rolagem-i"),$("#pagina"),true);
+barraComMouse($("#rolagem-h"),$("#rolagem-h-i"),$("#trilho"),false);
 $("#pagina").addEventListener("scroll",medeRolagem,{passive:true});
 addEventListener("resize",medeRolagem);
 $("#pagina").addEventListener("load",medeRolagem,true);

@@ -187,6 +187,24 @@ a{color:inherit}
 .escolha .idade{padding-bottom:4px}
 .escolha .legal{flex:none;margin:0;max-width:none;padding:0 12px calc(9px + env(safe-area-inset-bottom,0px));background:#0d0d14;color:#cfcbe0}
 @media (max-height:640px){ .m-flam{width:min(52%,220px)} .m-logo{width:min(50%,210px)} .metade{gap:7px} }
+/* Tela larga (computador, celular deitado): em vez de uma festa em cima da outra, ficam lado a lado,
+   com o título numa faixa reta no alto. Empilhadas, a faixa do meio cobria os botões. */
+@media (min-width:560px) and (min-aspect-ratio:5/4){
+  .metades{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .m-titulo{grid-column:1/-1;grid-row:1;margin:0;padding:10px 16px 9px;transform:none;text-align:center;box-shadow:0 4px 0 #ff2e4d,0 0 26px rgba(0,0,0,.5)}
+  .m-antr{grid-column:1;grid-row:2;padding-top:44px}
+  .m-nost{grid-column:2;grid-row:2;padding-top:26px}
+  .m-band{top:0}
+  .m-flam{width:min(58%,300px)} .m-logo{width:min(56%,300px)}
+}
+@media (min-width:560px) and (min-aspect-ratio:5/4) and (max-height:520px){
+  .m-flam{width:min(34%,150px)} .m-flam > span{padding:6px 8px 15px} .m-logo{width:min(36%,160px)} .metade{gap:6px}
+  .m-antr{padding-top:34px;padding-bottom:8px} .m-nost{padding-top:10px;padding-bottom:8px}
+  .m-placar{padding:5px 10px 6px} .m-placar b,.m-adesivo b{font-size:14px} .m-placar small,.m-adesivo small{font-size:10px}
+  .m-go{font-size:14px;padding:8px 14px} .m-cnt{font-size:12px}
+  .escolha .m-titulo{padding:6px 16px 5px} .escolha .m-titulo h1{font-size:19px}
+  .escolha .idade{padding-top:5px} .escolha .legal br{display:none}
+}
 
 /* mascote + balão */
 .tip{position:relative;display:flex;align-items:flex-end;gap:6px}
