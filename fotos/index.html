@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fotos · Gnarly Eventos</title>
-<meta name="description" content="Álbuns de fotos das festas da Gnarly Eventos, por cidade e data.">
+<meta name="description" content="Fotos das festas da Gnarly Eventos, por cidade e data.">
 <meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fotos · Gnarly Eventos">
-<meta property="og:description" content="Os álbuns de fotos de cada festa.">
+<meta property="og:description" content="As fotos de cada festa.">
 <meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-2.jpg">
 <meta property="og:url" content="https://gnarlyeventos.com.br/fotos/">
 <meta name="twitter:card" content="summary_large_image">
@@ -181,6 +181,26 @@ a.nv-opc .nv-c small{font-weight:600;letter-spacing:0;text-transform:none;font-f
   color:var(--na-caixa,var(--branco));font:900 1rem var(--f-marca);box-shadow:var(--sombra,none)}
 .abrindo{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
 .abrindo a{color:var(--link,var(--acido));font-weight:900}
+/* galeria: as fotos do álbum aqui mesmo, sem depender do app do Facebook */
+html.galeria main{max-width:920px}
+html.galeria header,html.galeria #fluxo > :not(.grade){max-width:520px;width:100%;margin-inline:auto}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-inline:-8px}
+@media (min-width:700px){.grade{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-inline:0}}
+.grade button{display:block;padding:0;border:0;background:var(--caixa);aspect-ratio:1;overflow:hidden;border-radius:3px}
+.grade img{display:block;width:100%;height:100%;object-fit:cover}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.acoes .nv-btn{flex:1 1 150px;min-height:46px;font-size:.9rem}
+.luz{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;touch-action:pan-y}
+.luz .foto{flex:1;min-height:0;display:grid;place-items:center}
+.luz img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
+.luz .barra{order:-1;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;color:#fff;font:600 .95rem "Inter",system-ui,sans-serif}
+.luz .barra span{flex:1}
+.luz button,.luz a.b{min-width:46px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:10px;background:rgba(0,0,0,.5);color:#fff;font:900 1rem "Inter",system-ui,sans-serif;text-decoration:none;display:inline-grid;place-items:center}
+.nome-album{margin:0;text-align:center;font-size:.92rem;color:var(--branco);opacity:.85}
+html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;border-radius:8px;background:#1b2a6b;opacity:1}
+.luz .seta{position:absolute;top:50%;transform:translateY(-50%);font-size:1.5rem}
+.luz .ant{left:8px}.luz .prox{right:8px}
+@media (hover:none){.luz .seta{display:none}}
 footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--sobre,var(--preto));
   padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
 .rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
@@ -194,7 +214,7 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
     <img class="logo-festa" id="logo-festa" alt="" hidden>
     <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><svg class="marca" viewBox="-4 -4 988 208" role="img" aria-label="Gnarly"><g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="8" stroke-linejoin="round"><path transform='translate(0,0)' d='M0,0 L150,0 L150,66 L62,66 L62,134 L86,134 L86,90 L150,90 L150,200 L0,200Z'/><path transform='translate(174,0)' d='M0,0 L92,0 L92,125 L116,125 L116,0 L150,0 L150,200 L58,200 L58,75 L34,75 L34,200 L0,200Z'/><path transform='translate(348,0)' d='M0,60 L36,0 L114,0 L150,60 L150,200 L87,200 L87,122 L63,122 L63,200 L0,200ZM60,52 L90,52 L90,80 L60,80Z'/><path transform='translate(522,0)' d='M0,0 L150,0 L150,92 L112,92 L112,116 L150,116 L150,200 L87,200 L87,130 L63,130 L63,200 L0,200ZM58,48 L94,48 L94,74 L58,74Z'/><path transform='translate(696,0)' d='M0,0 L50,0 L50,150 L110,150 L110,200 L0,200Z'/><path transform='translate(830,0)' d='M0,0 L63,0 L63,78 L87,78 L87,0 L150,0 L150,70 L102,122 L102,200 L48,200 L48,122 L0,70Z'/></g></svg></a>
     <h1>Fotos</h1>
-    <p class="linha" id="linha">Os álbuns de cada festa, no Facebook.</p>
+    <p class="linha" id="linha">As fotos de cada festa.</p>
   </header>
 
   <section class="passo" id="p-festa">
@@ -216,9 +236,10 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
 <script>
 (function(){
 "use strict";
-/* Os álbuns vêm de albuns.json, que o robô monta de hora em hora lendo as páginas do Facebook (scripts/facebook.mjs).
-   ?e=FESTA abre a lista da festa; ?e=FESTA/CIDADE abre direto o álbum mais recente da cidade
-   (se a última data tiver mais de um álbum, mostra a lista da cidade para escolher). */
+/* Os álbuns vêm de albuns.json e as fotos de cada um de a/<id>.json; o robô monta tudo de hora em hora
+   lendo as páginas do Facebook (scripts/facebook.mjs). As fotos aparecem aqui mesmo, porque link de álbum não abre no app do Facebook.
+   ?e=FESTA  lista da festa      ?e=FESTA/CIDADE  fotos da última festa na cidade (ou a lista da cidade, se tiver mais de um álbum na data)
+   ?e=NÚMERO  um álbum específico (gnarly.cc/fotos/NÚMERO) */
 var FESTAS=[
   {k:"antr",cls:"antr",nome:"A Night To Remember",logo:"../logo-antr.webp",pagina:"../antr/",fb:"https://www.facebook.com/61564513224607/photos/"},
   {k:"nostalgias",cls:"nost",nome:"Nostalgias 2000",logo:"../logo-nostalgias.webp",pagina:"../2000/",fb:"https://www.facebook.com/61567669948169/photos/"},
@@ -232,19 +253,33 @@ var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")}
 function track(ev,d){try{d=d||{};d.festa_origem="fotos";if(window.gtag)gtag("event",ev,d)}catch(e){}}
-var ALB=null,FESTA="",SO="",CID="",DIRETO=false,ERRO=false;
+var ALB=null,FESTA="",SO="",CID="",ID="",DIRETO=false,ERRO=false,FOTOS={},N=-1;
+/* no endereço de teste o robô não roda: os dados vêm da branch onde o teste do robô guarda o resultado */
+var DADOS=/^teste\./.test(location.hostname)?"https://raw.githubusercontent.com/gnarly-eventos/site/fotos-teste-dados/":"";
 
 function daFesta(k){return (ALB||[]).filter(function(a){return a.f.indexOf(k)>=0})}
 function dataCurta(d){return d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(2,4)}
+function dataLonga(d){return d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4)}
 function festa(k){return FESTAS.filter(function(f){return f.k===k})[0]}
+function album(id){return (ALB||[]).filter(function(a){return a.id===id})[0]}
+function ende(e){return "?e="+e}
+function cartao(a){
+  return '<a class="nv-opc" href="'+ende(a.id)+'" data-album="'+a.id+'"><span class="nv-q">'+dataCurta(a.d)+'</span><span class="nv-c">'+esc(a.cn)+'<small>'+esc(a.n)+'</small></span></a>';
+}
+function cabeca(f1,titulo,linha){
+  vestir(f1.k);
+  var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome;lg.hidden=false}
+  document.title=titulo+" · "+f1.nome;
+  $("#linha").textContent=linha;
+}
 function pinta(){
-  var fx=$("#fluxo"),mais=$("#mais");
+  var fx=$("#fluxo"),mais=$("#mais"),raiz=document.documentElement;
+  raiz.classList.toggle("galeria",!!ID);
+  if(ID&&ALB){var a=album(ID);if(a){FESTA=SO=FESTA&&a.f.indexOf(FESTA)>=0?FESTA:a.f[0];return pintaAlbum(a)}ID=""}
+  $("h1").textContent="Fotos";
   if(SO){
-    var f1=festa(SO);
-    vestir(SO);FESTA=SO;
-    var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome;lg.hidden=false}
-    document.title="Fotos · "+f1.nome;
-    $("#linha").textContent="Os álbuns da festa, no Facebook.";
+    var f1=festa(SO);FESTA=SO;
+    cabeca(f1,"Fotos","As fotos da festa, por cidade e data.");
     mais.hidden=false;
     mais.innerHTML='<a href="'+f1.pagina+'">Ingressos e datas da festa ›</a><a href="./">Outras festas ›</a>';
   }else{
@@ -255,11 +290,12 @@ function pinta(){
       return '<button class="festa '+f.cls+'" type="button" data-festa="'+f.k+'" aria-pressed="'+(FESTA===f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+f.logo+'" alt=""></button>';
     }).join("");
   }
-  fx.hidden=!FESTA;
+  fx.hidden=!FESTA&&!ID;
+  if(ID&&!ALB&&!ERRO){fx.innerHTML='<p class="abrindo">Carregando fotos…</p>';return}
   if(!FESTA)return;
   var f=festa(FESTA);
-  if(ERRO){fx.innerHTML='<p class="abrindo">Não deu para carregar a lista agora. <a href="'+f.fb+'" target="_blank" rel="noopener">Ver os álbuns no Facebook ›</a></p>';return}
-  if(!ALB){fx.innerHTML='<p class="abrindo">'+(DIRETO?'Abrindo o álbum…':'Carregando álbuns…')+'</p>';return}
+  if(ERRO){fx.innerHTML='<p class="abrindo">Não deu para carregar as fotos agora. <a href="'+f.fb+'" target="_blank" rel="noopener">Ver no Facebook ›</a></p>';return}
+  if(!ALB){fx.innerHTML='<p class="abrindo">Carregando fotos…</p>';return}
   var todos=daFesta(FESTA),cids={},ordem=[];
   todos.forEach(function(a){if(!cids[a.c]){cids[a.c]=a.cn;ordem.push(a.c)}});
   ordem.sort(function(a,b){return cids[a].localeCompare(cids[b],"pt-BR")});
@@ -268,37 +304,100 @@ function pinta(){
   if(DIRETO){
     DIRETO=false;
     var ult=l.filter(function(a){return a.d===l[0].d});
-    if(CID&&ult.length===1){
-      track("abrir_album_direto",{festa:FESTA,cidade:CID});
-      fx.innerHTML='<p class="abrindo">Abrindo o álbum… <a href="'+esc(ult[0].u)+'">Abrir ›</a></p>';
-      location.replace(ult[0].u);return;
-    }
+    if(CID&&ult.length===1){ID=ult[0].id;raiz.classList.add("galeria");return pintaAlbum(ult[0])}
   }
   fx.innerHTML=(SO?'':'<h2 class="nv-perg sem-n">Álbuns</h2>')+
     (ordem.length>1?'<select class="filtro" id="cid" aria-label="Cidade"><option value="">Todas as cidades</option>'+ordem.map(function(c){return '<option value="'+c+'"'+(c===CID?' selected':'')+'>'+esc(cids[c])+'</option>'}).join("")+'</select>':'')+
-    '<div class="nv-opcs">'+l.map(function(a){
-      return '<a class="nv-opc" href="'+esc(a.u)+'" target="_blank" rel="noopener" data-album="'+esc(a.n)+'"><span class="nv-q">'+dataCurta(a.d)+'</span><span class="nv-c">'+esc(a.cn)+'<small>'+esc(a.n)+'</small></span></a>';
-    }).join("")+'</div>';
+    '<div class="nv-opcs">'+l.map(cartao).join("")+'</div>';
 }
+/* um álbum: as fotos em grade; tocar amplia */
+function pintaAlbum(a){
+  var fx=$("#fluxo"),mais=$("#mais"),f1=festa(FESTA),fotos=FOTOS[a.id];
+  cabeca(f1,a.cn+" "+dataCurta(a.d),dataLonga(a.d)+(a.q?" · "+a.q+" fotos":""));
+  $("h1").textContent=a.cn;
+  fx.hidden=false;mais.hidden=false;
+  mais.innerHTML='<a href="'+ende(FESTA)+'" data-ir="'+FESTA+'">Outras datas e cidades ›</a><a href="'+f1.pagina+'">Ingressos da festa ›</a>';
+  var irmaos=daFesta(FESTA).filter(function(x){return x.c===a.c&&x.d===a.d&&x.id!==a.id});
+  var topo='<p class="nome-album">'+esc(a.n)+'</p>'+
+    (irmaos.length?'<div class="nv-opcs">'+irmaos.map(cartao).join("")+'</div>':'');
+  var pe='<div class="acoes"><button class="nv-btn" type="button" id="copiar">Copiar link do álbum</button><a class="nv-btn" href="'+esc(a.u)+'" target="_blank" rel="noopener" id="no-fb">Ver no Facebook</a></div>';
+  if(fotos===undefined){
+    fx.innerHTML=topo+'<p class="abrindo">Carregando fotos…</p>';
+    FOTOS[a.id]=null;
+    fetch(DADOS+"a/"+a.id+".json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){FOTOS[a.id]=d.fotos||[]}).catch(function(){FOTOS[a.id]=[]}).then(function(){if(ID===a.id)pintaAlbum(a)});
+    return;
+  }
+  if(fotos===null)return;
+  if(!fotos.length){fx.innerHTML=topo+'<p class="abrindo">Não deu para carregar as fotos agora. <a href="'+esc(a.u)+'" target="_blank" rel="noopener">Ver no Facebook ›</a></p>';return}
+  fx.innerHTML=topo+'<div class="grade">'+fotos.map(function(f,i){
+    return '<button type="button" data-foto="'+i+'" aria-label="Foto '+(i+1)+'"><img src="'+esc(f.p)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>';
+  }).join("")+'</div>'+pe;
+}
+/* foto ampliada */
+function luz(i,empurra){
+  var fotos=FOTOS[ID]||[],el=$("#luz");
+  if(i<0||i>=fotos.length){if(el)el.remove();N=-1;document.body.style.overflow="";return}
+  if(!el){
+    el=document.createElement("div");el.id="luz";el.className="luz";el.setAttribute("role","dialog");el.setAttribute("aria-label","Foto ampliada");
+    el.innerHTML='<div class="foto"><img alt="" referrerpolicy="no-referrer"></div><button class="seta ant" type="button" data-luz="-1" aria-label="Anterior">‹</button><button class="seta prox" type="button" data-luz="1" aria-label="Próxima">›</button><div class="barra"><span></span><a class="b" target="_blank" rel="noopener" data-luz="baixar">Baixar</a><button type="button" data-luz="x" aria-label="Fechar">✕</button></div>';
+    document.body.appendChild(el);document.body.style.overflow="hidden";
+    if(empurra!==false)try{history.pushState({luz:1},"")}catch(_){}
+    var x0=null;
+    el.addEventListener("touchstart",function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+    el.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)luz(N+(dx<0?1:-1))},{passive:true});
+  }
+  N=i;
+  el.querySelector("img").src=fotos[i].g;
+  el.querySelector(".barra span").textContent=(i+1)+" de "+fotos.length;
+  el.querySelector("[data-luz=baixar]").href=fotos[i].g;
+  [1,-1].forEach(function(p){var f=fotos[i+p];if(f){var im=new Image();im.referrerPolicy="no-referrer";im.src=f.g}});
+}
+function fechaLuz(){if(N>=0){try{if(history.state&&history.state.luz){history.back();return}}catch(_){}luz(-1)}}
+function baixar(u,nome){
+  return fetch(u,{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  });
+}
+function ir(e){try{history.pushState({},"",ende(e))}catch(_){location.href=ende(e);return}doEndereco();pinta();scrollTo(0,0)}
 document.addEventListener("click",function(e){
   var t=e.target.closest("button.festa[data-festa]");
   if(t){FESTA=t.dataset.festa;CID="";pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
-  var a=e.target.closest("a[data-album]");if(a)track("clique_album",{festa:FESTA,album:a.dataset.album});
+  var a=e.target.closest("a[data-album]");
+  if(a){e.preventDefault();track("clique_album",{festa:FESTA,album:a.dataset.album});ir(a.dataset.album);return}
+  a=e.target.closest("a[data-ir]");if(a){e.preventDefault();ir(a.dataset.ir);return}
+  t=e.target.closest("[data-foto]");if(t){luz(+t.dataset.foto);track("abrir_foto",{festa:FESTA});return}
+  t=e.target.closest("[data-luz]");
+  if(t){
+    var v=t.dataset.luz;
+    if(v==="x")return fechaLuz();
+    if(v==="baixar"){e.preventDefault();var u=t.href;track("baixar_foto",{festa:FESTA});baixar(u,"foto-"+(N+1)+".jpg").catch(function(){window.open(u,"_blank","noopener")});return}
+    return luz(N+ +v);
+  }
+  if(e.target.closest("#luz .foto")&&e.target.tagName!=="IMG")return fechaLuz();
+  if(e.target.id==="copiar"){
+    var link="https://gnarly.cc/fotos/"+ID,b=e.target;
+    (navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent="Link copiado"}).catch(function(){prompt("Link do álbum:",link)});
+    track("copiar_link_album",{festa:FESTA});return;
+  }
+  if(e.target.id==="no-fb")track("album_no_facebook",{festa:FESTA});
 });
+document.addEventListener("keydown",function(e){if(N<0)return;if(e.key==="Escape")fechaLuz();if(e.key==="ArrowRight")luz(N+1);if(e.key==="ArrowLeft"&&N>0)luz(N-1)});
 document.addEventListener("change",function(e){if(e.target.id==="cid"){CID=e.target.value;pinta();track("fotos_cidade",{festa:FESTA,cidade:CID||"todas"})}});
-/* link direto: ?e=michael (ou #michael) abre a festa; ?e=michael/sp abre o álbum mais recente da cidade */
+/* endereço: ?e=michael, ?e=michael/sp ou ?e=NÚMERO-DO-ÁLBUM (também aceita #michael) */
 function doEndereco(){
   var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if(!h)try{h=(new URLSearchParams(location.search).get("e")||"").toLowerCase()}catch(_){}
   var p=h.split("/"),k=p[0],c=chave(p[1]);
+  ID="";CID="";DIRETO=false;
+  if(/^\d{6,}$/.test(k)){ID=k;return true}
   if(k==="2000")k="nostalgias";if(k==="disney")k="antr";
-  if(!festa(k))return false;
+  if(!festa(k)){SO=FESTA="";return false}
   SO=FESTA=k;CID=SIGLAS[c]||c;DIRETO=!!CID;
   return true;
 }
-addEventListener("hashchange",function(){if(doEndereco())pinta()});
+addEventListener("popstate",function(){if(N>=0){luz(-1);return}doEndereco();pinta()});
 doEndereco();pinta();
-fetch("albuns.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+fetch(DADOS+"albuns.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   ALB=(d.albuns||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
   pinta();track("abrir_fotos",{festa:FESTA||"todas"});
 }).catch(function(){ERRO=true;pinta()});
