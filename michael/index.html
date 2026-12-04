@@ -210,6 +210,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cidade-g.tem{border-color:var(--era)}
 .cidade-g.tem small{color:var(--era)}
 .cidade-g:hover,.cidade-g:active{border-color:var(--branco)}
+.cidade-g.brasil{min-height:68px;background:var(--era);border-color:var(--era);color:var(--sobre);font-family:var(--f-titulo);font-stretch:118%;font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase}
+.cidade-g.brasil small{color:inherit;opacity:.9}
 
 /* ---------- fotos ---------- */
 .fotos .col{padding-block:34px 30px}
@@ -349,7 +351,7 @@ var LINKS={
   spotify:"https://open.spotify.com/playlist/19XXRSAqj86MC5VbTUj37E",
   fale:"https://wa.me/"+WHATS+"?text="+encodeURIComponent("Oi! Vim pela página da Festa do Michael. Quero informações da edição de: ")
 };
-/* Grupos de WhatsApp por cidade ("geral" fica por último, para quem não achou a cidade) */
+/* Grupos de WhatsApp: o Grupo Brasil (geral) fica em cima, em destaque; depois um por cidade */
 var W="https://chat.whatsapp.com/";
 var GRUPOS=[
   {c:"Belo Horizonte",u:"CfqGqKYxFuoGUVTOaX269L"},
@@ -368,7 +370,7 @@ var GRUPOS=[
   {c:"São José do Rio Preto",u:"D3e546d3J5I5B3yJ5nWLJf"},
   {c:"São Paulo",u:"G8NoAuy5HdNL7E08ZUhoQq"},
   {c:"Vila Velha",u:"JX4HmbvkQonGQvDnjB1AdS"},
-  {c:"Grupo geral",u:"BpUsRfQQPZaKUlUPTiAaH0",geral:true}
+  {c:"Grupo Brasil",u:"BpUsRfQQPZaKUlUPTiAaH0",geral:true}
 ];
 var FOTOS=["01","02","03","04","05","06","07","08","09"];
 var $=function(s){return document.querySelector(s)};
@@ -471,7 +473,7 @@ function carrega(){
     montaNiver(EV);
   });
 }
-/* grupos: cidade com data à venda aparece primeiro, com a data; o resto em ordem alfabética */
+/* grupos: Grupo Brasil primeiro; depois cidade com data à venda (com a data) e o resto em ordem alfabética */
 function semAcento(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function pintaGrupos(EV){
   var l=GRUPOS.map(function(g){
@@ -479,14 +481,14 @@ function pintaGrupos(EV){
     var ev=g.geral?null:(EV||[]).filter(function(e){var c=semAcento(e.cidade||"");return nomes.some(function(n){return c===n})})[0];
     return {c:g.c,u:W+g.u,geral:!!g.geral,ev:ev||null};
   }).sort(function(a,b){
-    if(a.geral!==b.geral)return a.geral?1:-1;
+    if(a.geral!==b.geral)return a.geral?-1:1;
     if(!!a.ev!==!!b.ev)return a.ev?-1:1;
     if(a.ev&&b.ev&&a.ev.ini!==b.ev.ini)return a.ev.ini-b.ev.ini;
     return a.c.localeCompare(b.c,"pt-BR");
   });
   $("#lista-g").innerHTML=l.map(function(g){
-    return '<li'+(g.geral?' class="todo"':'')+'><a class="cidade-g'+(g.ev?' tem':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'">'+esc(g.c)+
-      (g.ev?'<small>'+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</small>':g.geral?'<small>Não achou a sua cidade? Entre aqui</small>':'')+'</a></li>';
+    return '<li'+(g.geral?' class="todo"':'')+'><a class="cidade-g'+(g.ev?' tem':'')+(g.geral?' brasil':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'">'+esc(g.c)+
+      (g.ev?'<small>'+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</small>':g.geral?'<small>Todas as cidades</small>':'')+'</a></li>';
   }).join("");
 }
 pintaGrupos([]);

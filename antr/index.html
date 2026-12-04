@@ -306,12 +306,13 @@ section{position:relative;scroll-margin-top:0}
 /* ---------- barra de rolagem e voltar ao corredor ---------- */
 .rolagem{position:fixed;z-index:30;top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));right:max(3px,env(safe-area-inset-right,0px));width:9px;border-radius:5px;background:rgba(28,18,20,.28);box-shadow:0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
 .rolagem i{position:absolute;left:0;right:0;top:0;min-height:40px;border-radius:5px;background:var(--dourado);box-shadow:0 0 0 1.500px var(--tinta)}
-/* no computador as barras também respondem ao mouse: clicar no trilho ou arrastar o indicador */
-@media (hover:hover) and (pointer:fine){
-  .rolagem{pointer-events:auto;cursor:pointer;width:12px;touch-action:none}
-  .rolagem-h{pointer-events:auto;cursor:pointer;height:12px;touch-action:none}
-  .rolagem.arrastando,.rolagem-h.arrastando{cursor:grabbing}
-}
+/* as barras respondem ao mouse e ao dedo: tocar no trilho leva até ali; segurar e arrastar acompanha.
+   O ::before aumenta a área de toque sem mudar o desenho da barra. */
+.rolagem,.rolagem-h{pointer-events:auto;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.rolagem::before{content:"";position:absolute;top:0;bottom:0;left:-14px;right:-4px}
+.rolagem-h::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.rolagem.arrastando,.rolagem-h.arrastando{cursor:grabbing}
+@media (hover:hover) and (pointer:fine){ .rolagem{width:12px} .rolagem-h{height:12px} }
 .subir{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;font-family:var(--f-time);font-size:14px;letter-spacing:.06em;line-height:1;padding:11px 16px 10px;border-radius:999px;border:3px solid var(--tinta);background:var(--dourado);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
 
 /* ---------- abertura: cortina do teatro ---------- */
@@ -657,8 +658,7 @@ function medeRolagem(){
   t.style.transform="translateY("+((trilho-alt)*c.scrollTop/sobra)+"px)";
   $("#subir").hidden=c.scrollTop<$("#ingressos").offsetTop-40;
 }
-/* Barras de rolagem com o mouse: clicar no trilho leva até ali; segurar e arrastar acompanha o ponteiro.
-   (No toque continua como sempre: arrastando a própria tela.) */
+/* Barras de rolagem com mouse ou dedo: tocar no trilho leva até ali; segurar e arrastar acompanha. */
 function barraComMouse(barra,indicador,caixa,vertical){
   var puxando=false,folga=0;
   function leva(e){
@@ -669,7 +669,7 @@ function barraComMouse(barra,indicador,caixa,vertical){
     if(vertical)caixa.scrollTop=alvo;else caixa.scrollLeft=alvo;
   }
   barra.addEventListener("pointerdown",function(e){
-    if(e.pointerType==="touch"||e.button>0)return;
+    if(e.button>0)return;
     e.preventDefault();
     var ri=indicador.getBoundingClientRect(),tam=vertical?ri.height:ri.width,p=vertical?e.clientY-ri.top:e.clientX-ri.left;
     folga=(p>=0&&p<=tam)?p:tam/2;   /* pegou no indicador: mantém o ponto; clicou no trilho: centraliza ali */
