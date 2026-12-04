@@ -176,6 +176,8 @@ html[data-festa="antr"] a.nv-opc .nv-c{font-size:.84rem;letter-spacing:0}
 #fluxo .nv-opcs{grid-template-columns:minmax(0,1fr)}
 a.nv-opc .nv-q{min-width:78px}
 a.nv-opc .nv-c small{font-weight:600;letter-spacing:0;text-transform:none;font-family:var(--f-marca)}
+a.nv-opc .nv-c{flex:1}
+.capa{flex:none;width:68px;height:68px;margin:-2px -2px -2px 0;object-fit:cover;border-radius:calc(var(--raio,12px) - 4px);background:var(--linha)}
 .filtro{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;padding:10px 40px 10px 12px;border:var(--borda,2px) solid var(--linha);border-radius:var(--raio,12px);
   background:var(--caixa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px;
   color:var(--na-caixa,var(--branco));font:900 1rem var(--f-marca);box-shadow:var(--sombra,none)}
@@ -264,7 +266,8 @@ function festa(k){return FESTAS.filter(function(f){return f.k===k})[0]}
 function album(id){return (ALB||[]).filter(function(a){return a.id===id})[0]}
 function ende(e){return "?e="+e}
 function cartao(a){
-  return '<a class="nv-opc" href="'+ende(a.id)+'" data-album="'+a.id+'"><span class="nv-q">'+dataCurta(a.d)+'</span><span class="nv-c">'+esc(a.cn)+'<small>'+esc(a.n)+'</small></span></a>';
+  return '<a class="nv-opc" href="'+ende(a.id)+'" data-album="'+a.id+'"><span class="nv-q">'+dataCurta(a.d)+'</span><span class="nv-c">'+esc(a.cn)+'<small>'+esc(a.n)+'</small></span>'+
+    (a.capa?'<img class="capa" src="'+esc(a.capa)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</a>';
 }
 function cabeca(f1,titulo,linha){
   vestir(f1.k);

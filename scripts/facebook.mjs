@@ -159,6 +159,7 @@ await emFila(albuns.filter(a => TOKEN[a.p]), 5, async a => {
   try {
     const fotos = await fotosDoAlbum(a.id, TOKEN[a.p]);
     a.q = fotos.length; total += fotos.length;
+    if (fotos.length) a.capa = fotos[0].p;   // miniatura que aparece no cartão do álbum
     await writeFile(new URL(`../fotos/a/${a.id}.json`, import.meta.url), JSON.stringify({ id: a.id, fotos }));
   } catch (err) { falhas++; if (falhas <= 5) aviso(`Fotos do álbum "${a.n}": ${err.message}`); }
 });
