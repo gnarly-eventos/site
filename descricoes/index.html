@@ -38,7 +38,7 @@ summary{padding:11px 14px;font-weight:800;font-size:.88rem;color:var(--cinza);cu
   <div>
     <h1>Descrições do Sympla</h1>
     <p class="como">Toque em Copiar e cole no campo "Descrição do evento" no Sympla. Negritos, listas e links já vão junto. A lista vem dos eventos à venda e se atualiza sozinha.</p>
-    <p class="como">Versão 6</p>
+    <p class="como">Versão 7</p>
   </div>
   <div id="lista"><p class="vazio">Carregando eventos…</p></div>
 </main>
@@ -62,7 +62,8 @@ var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")}
 function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat("pt-BR",o).format(d)}
-function a(caminho){return '<a href="'+C+caminho+'">gnarly.cc/'+caminho+'</a>'}
+/* link em azul e sublinhado: a cor vai num <span> por dentro, porque a página do Sympla pinta os links de preto */
+function a(caminho){return '<a href="'+C+caminho+'" target="_blank"><span style="color: rgb(0, 102, 204);"><u>gnarly.cc/'+caminho+'</u></span></a>'}
 
 var BARRA="▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃";
 /* devolve a lista de parágrafos: "" = pula uma linha; o Sympla não põe espaço entre parágrafos sozinho */
