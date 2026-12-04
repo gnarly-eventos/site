@@ -80,7 +80,7 @@ function paragrafos(e){
   par('<b>'+(virada?'ANIVERSARIANTES DE DEZEMBRO E JANEIRO':'ANIVERSARIANTES DO MÊS DA FESTA')+':</b> desconto especial no link '+a("bday/"+f.bday+"/"+sig)+'. <b>Somente antecipado, na hora não tem desconto.</b> O ingresso é intransferível, somente o aniversariante pode usar. É necessário apresentar na portaria um documento que comprove o aniversário; sem ele o ingresso é invalidado e não há devolução.');
   par('<b>GRUPO DE WHATSAPP DA FESTA:</b> '+a("grupos/"+f.bday));
   barra();
-  bloco(I.casa);
+  (I.casa||[]).forEach(function(x){if(x!=="")par(x)});
   (I.entrada||[]).forEach(function(x){if(x!=="")par(x)});
   barra();
   par('<b>EVENTO SOMENTE PARA MAIORES DE 18 ANOS.</b> Obrigatória a apresentação de documento original com foto (RG, CNH, Passaporte...). Caso seja menor de idade, tente entrar e não consiga, não há reembolso.');
