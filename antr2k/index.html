@@ -525,6 +525,7 @@ a{color:inherit}
 </svg>
 
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
 <script>
 /* ---------- DADOS ----------
@@ -935,10 +936,11 @@ function corpoFotos(){
   const fotos = FOTOS[festa] || [], F = FESTAS[festa];
   const g = el("div", {class:"photos"});
   const album = F.links.album ? el("div", {class:"album-wrap"}, el("a", {class:"btn album", href:F.links.album, target:"_blank", rel:"noopener", onclick:() => track("clique_album", {festa})},
-    svg(ICON.fotos), el("span", {}, "Álbum de Fotos", el("br"), el("small", {}, "Todas as fotos no Facebook")), "↗")) : null;
+    svg(ICON.fotos), el("span", {}, "Álbum de Fotos", el("br"), el("small", {}, "Todas as festas, por cidade e data")), "↗")) : null;
+  const capas = el("div", {"data-capas": festa === "antr" ? "antr" : "nostalgias", style:"padding:12px 12px 0;--gc-raio:6px"});
   if (!fotos.length){
     for (let i = 1; i <= 9; i++) g.append(el("div", {class:"ph"}, `foto ${i}`));
-    return el("div", {}, album, g, el("p", {class:"photos-note"}, "Fotos chegando em breve."));
+    return el("div", {}, album, capas, g, el("p", {class:"photos-note"}, "Fotos chegando em breve."));
   }
   const box = el("div", {});
   fotos.forEach((f, i) => g.append(el("button", {class:"ph-btn", type:"button", "aria-label":`Abrir foto ${i+1} de ${fotos.length}`, onclick:() => ver(i)},
@@ -955,7 +957,7 @@ function corpoFotos(){
   let x0 = null;
   lb.addEventListener("pointerdown", e => { x0 = e.clientX; });
   lb.addEventListener("pointerup", e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) ver(atual + (dx < 0 ? 1 : -1)); });
-  box.append(album || "", g, lb);
+  box.append(album || "", capas, g, lb);
   return box;
 }
 

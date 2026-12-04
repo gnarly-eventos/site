@@ -316,6 +316,7 @@ button{font:inherit;color:inherit}
 
 <script id="previa" type="application/json">[{"id":"s37af86","nome":"LOVATIC EXPERIENCE - Edição SÃO PAULO - Augusta Hi-Fi: Rua Augusta, 591","inicio":"2027-01-09T23:00:00-03:00","fim":"2027-01-10T05:00:00-03:00","cidade":"São Paulo","local":"Augusta Hi-Fi","link":""}]</script>
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script>
 (function(){
 "use strict";
@@ -453,7 +454,7 @@ var TELAS={
     var grade=FOTOS.length
       ?FOTOS.map(function(f,i){return '<button type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+'"><img src="fotos/'+f+'-t.webp" alt="" loading="lazy" width="360" height="480"></button>'}).join("")
       :[1,2,3,4,5,6,7,8,9].map(function(){return '<div class="vaga">foto</div>'}).join("");
-    return album+'<div class="grade">'+grade+'</div>';
+    return album+'<div data-capas="lovatic" style="margin:12px 0;--gc-raio:3px"></div><div class="grade">'+grade+'</div>';
   }
 };
 var NOMES={aniversario:"Aniversariante",ingressos:"Ingressos",fale:"Fale conosco",playlist:"Playlist",fotos:"Fotos"};
