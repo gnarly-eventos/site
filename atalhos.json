@@ -1,0 +1,12 @@
+{
+  "_como_usar": "Links curtos do gnarly.cc. Cada linha: \"nome\": \"endereço completo\". gnarly.cc/nome leva ao endereço. Nome em minúsculas, sem espaço nem acento; pode ter barra (ex.: \"promo/sp\"). gnarly.cc/bday e gnarly.cc/bday/FESTA-ou-NÚMERO já funcionam sozinhos e não entram aqui. O que não estiver na lista vai para a página inicial.",
+  "atalhos": {
+    "antr2k": "https://gnarlyeventos.com.br/antr2k/",
+    "antr": "https://gnarlyeventos.com.br/antr/",
+    "2000": "https://gnarlyeventos.com.br/2000/",
+    "michael": "https://gnarlyeventos.com.br/michael/",
+    "lovatic": "https://gnarlyeventos.com.br/lovatic/",
+    "harry": "https://gnarlyeventos.com.br/harry/",
+    "eventos": "https://gnarlyeventos.com.br/"
+  }
+}
