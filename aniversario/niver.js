@@ -31,10 +31,8 @@ function monta(o){
     if(!evs.length){alvo.innerHTML='<p class="nv-regra">Nenhuma data à venda agora. Novas datas em breve.</p>';if(o.depois)o.depois();return}
     if(evs.length===1)st.ev=evs[0].id;
     var ev=atual();
-    var h='<p class="nv-perg">'+esc(o.pergunta||"Qual festa?")+'</p><div class="nv-opcs">'+evs.map(function(e){
-      var d=new Date(e.ini),sub=e.sub||e.titulo||"";
-      return '<button class="nv-opc" type="button" data-nv-ev="'+esc(e.id)+'" aria-pressed="'+(e.id===st.ev)+'"><span class="nv-q">'+curto(d,{weekday:"short"})+' '+fmt(d,{day:"2-digit"})+' '+curto(d,{month:"short"})+'</span><span class="nv-c">'+esc(e.cidade)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
-    }).join("")+'</div>';
+    /* os próximos passos (pergunta do mês e resultado) abrem logo abaixo da data escolhida, dentro da lista */
+    var h="";
     if(ev){
       var d=new Date(ev.ini),dm=fmt(d,{day:"2-digit",month:"2-digit"}),sem=fmt(d,{weekday:"short"}).replace(".",""),nv=L[ev.id]||ev.niver||{};
       var mes=nv.meses&&nv.meses.length?nv.meses.join(" ou "):fmt(d,{month:"long"});
@@ -67,10 +65,16 @@ function monta(o){
           '<a class="'+btn("pri")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Comprar ingresso normal ↗</a></div>';
       }
     }
-    alvo.innerHTML=h;
+    var passos=h?'<div class="nv-aqui" style="display:flex;flex-direction:column;gap:14px;margin:6px 0 '+(evs.length>1?'14px':'0')+'">'+h+'</div>':'';
+    alvo.innerHTML='<p class="nv-perg">'+esc(o.pergunta||"Qual festa?")+'</p><div class="nv-opcs">'+evs.map(function(e){
+      var d=new Date(e.ini),sub=e.sub||e.titulo||"";
+      return '<button class="nv-opc" type="button" data-nv-ev="'+esc(e.id)+'" aria-pressed="'+(e.id===st.ev)+'"><span class="nv-q">'+curto(d,{weekday:"short"})+' '+fmt(d,{day:"2-digit"})+' '+curto(d,{month:"short"})+'</span><span class="nv-c">'+esc(e.cidade)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>'+(e.id===st.ev?passos:'');
+    }).join("")+'</div>';
     if(foco){
       var b=alvo.querySelector(foco);if(b)try{b.focus({preventScroll:true})}catch(_){}
-      var p=alvo.querySelector(".nv-passo:last-child");if(p&&o.rola!==false)p.scrollIntoView({block:"nearest",behavior:reduz?"auto":"smooth"});
+      var ps=alvo.querySelectorAll(".nv-passo"),p=ps[ps.length-1];
+      /* passo mais alto que a tela: mostra o começo dele; senão, só o que faltar para aparecer inteiro */
+      if(p&&o.rola!==false)p.scrollIntoView({block:p.getBoundingClientRect().height>innerHeight-24?"start":"nearest",behavior:reduz?"auto":"smooth"});
     }
     if(o.depois)o.depois();
   }
