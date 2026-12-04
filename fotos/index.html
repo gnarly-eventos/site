@@ -161,6 +161,10 @@ html[data-festa="harry"] .nv-q{border:2px solid #3a1430}
 html[data-festa="nostalgias"] footer,html[data-festa="harry"] footer,html[data-festa="antr"] footer{color:var(--sobre)}
 html[data-festa="nostalgias"] footer a,html[data-festa="harry"] footer a,html[data-festa="michael"] footer a,html[data-festa="lovatic"] footer a,html[data-festa="michael"] footer,html[data-festa="lovatic"] footer{color:var(--sobre)}
 
+/* fotos da ANTR: fundo vermelho em vez do azul (pedido dos sócios em 04/12); o que era vermelho nos botões passa a azul */
+html[data-festa="antr"]{--preto:#a3122a;--sel:#1b2a6b;--btn:#1b2a6b;--cor-preco:#1b2a6b;--link:#1b2a6b;
+  --fundo:radial-gradient(#f2b632 1.6px,transparent 2.2px) 6px 10px/46px 46px,radial-gradient(#fffdf7 1.2px,transparent 1.8px) 18px 4px/31px 31px,radial-gradient(#ffb3bf 1.6px,transparent 2.2px) 30px 34px/58px 58px,#a3122a}
+html[data-festa="antr"] header .linha,html[data-festa="antr"] #fluxo > .nv-perg,html[data-festa="antr"] .nome-album{background:#7d0a1c}
 /* cartões dos álbuns */
 #fluxo .nv-opcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 a.nv-opc{text-decoration:none;min-height:54px;box-sizing:border-box}
@@ -201,7 +205,7 @@ html:not([data-festa]) .acoes .nv-btn:not(.nv-pri),html[data-festa="michael"] .a
 .luz .barra span{flex:1}
 .luz button,.luz a.b{min-width:46px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:10px;background:rgba(0,0,0,.5);color:#fff;font:900 1rem "Inter",system-ui,sans-serif;text-decoration:none;display:inline-grid;place-items:center}
 .nome-album{margin:0;text-align:center;font-size:.92rem;color:var(--branco);opacity:.85}
-html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;border-radius:8px;background:#1b2a6b;opacity:1}
+html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;border-radius:8px;background:#7d0a1c;opacity:1}
 .luz .seta{position:absolute;top:50%;transform:translateY(-50%);font-size:1.5rem}
 .luz .ant{left:8px}.luz .prox{right:8px}
 @media (hover:none){.luz .seta{display:none}}
