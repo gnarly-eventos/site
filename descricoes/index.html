@@ -43,8 +43,10 @@ summary{padding:11px 14px;font-weight:800;font-size:.88rem;color:var(--cinza);cu
 <script>
 (function(){
 "use strict";
-/* Texto padrão das descrições. Para mudar uma frase em todos os eventos, mude aqui (função monta). */
-var ORIGENS=["../antr2k/","../michael/","../lovatic/","../harry/"],TZ="America/Sao_Paulo",C="https://gnarly.cc/";
+/* Esta página não é publicada no site: quem entrega é o Worker "descricoes-gnarly" (gnarly.cc/descricoes), depois da senha.
+   Texto padrão: função monta. Introdução de cada evento (festa, casa, atrações): arquivo intros.json desta pasta, chave = id do evento. */
+var INTROS=/*INTROS*/{};
+var S="https://gnarlyeventos.com.br/",ORIGENS=[S+"antr2k/",S+"michael/",S+"lovatic/",S+"harry/"],TZ="America/Sao_Paulo",C="https://gnarly.cc/";
 var FESTAS=[
   {k:"antr",bday:"antr",nome:"A Night To Remember",re:/night\s*to\s*remem/i},
   {k:"nostalgias",bday:"2000",nome:"Nostalgias 2000",re:/nostalgias/i},
@@ -64,6 +66,7 @@ function monta(e){
   var f=e.festas[0],cid=chave(e.cidade),sig=CURTA[cid]||cid;
   var sp=cid==="saopaulo",openTudo=/open\s*bar/i.test(e.nome),virada=/r[eé]veillon/i.test(e.nome);
   var h=[];
+  if(INTROS[e.id])h.push(INTROS[e.id]);
   h.push('<p><strong>INGRESSOS</strong></p><ul>'+
     '<li>Venda só aqui no Sympla ou na porta. Não vendemos por WhatsApp, Pix ou perfil pessoal.</li>'+
     '<li>O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra.</li></ul>');
@@ -113,7 +116,7 @@ function pinta(evs){
     var html=TEXTOS[e.id]=monta(e),d=new Date(e.inicio);
     var quando=(fmt(d,{weekday:"short"})+" "+fmt(d,{day:"2-digit"})+" "+fmt(d,{month:"short"})).replace(/\./g,"").toUpperCase();
     return '<article class="ev"><header><h2>'+esc(e.festas.map(function(f){return f.nome}).join(" + "))+' · '+esc(e.cidade)+'<small>'+quando+'</small></h2>'+
-      '<p class="nome">'+esc(e.nome)+'</p>'+
+      '<p class="nome">'+esc(e.nome)+(INTROS[e.id]?'':' · sem introdução ainda')+'</p>'+
       '<div class="botoes"><button type="button" data-id="'+e.id+'" data-rico="1">Copiar descrição</button><button type="button" class="sec" data-id="'+e.id+'">Copiar sem formatação</button></div></header>'+
       '<details><summary>Ver o texto</summary><div class="texto">'+html+'</div></details></article>';
   }).join("");
