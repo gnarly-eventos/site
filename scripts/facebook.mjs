@@ -1,4 +1,6 @@
-// Lê os álbuns de fotos das páginas do Facebook e grava fotos/albuns.json (festa, cidade, data e link de cada álbum).
+// Lê os álbuns de fotos das páginas do Facebook e grava fotos/albuns.json (festa, cidade, data e link de cada álbum)
+// e um arquivo por álbum em fotos/a/<id>.json com as fotos (miniatura e tamanho grande), que a página /fotos mostra.
+// Os endereços das imagens que o Facebook entrega vencem em poucos dias: por isso o robô refaz tudo a cada rodada.
 // Roda no GitHub junto com o robô do Sympla. O token fica no Secret FB_PAGINAS
 // (a resposta inteira de me/accounts?fields=name,access_token). Ele nunca aparece no log nem nos arquivos.
 // Se uma página falhar, os álbuns dela que já estavam no albuns.json continuam.
@@ -93,8 +95,36 @@ async function albunsDaPagina(token) {
   return todos;
 }
 
+// Fotos de um álbum: para cada uma, a miniatura (p) e a maior versão (g).
+async function fotosDoAlbum(id, token) {
+  const fotos = [];
+  let u = new URL(`https://graph.facebook.com/v27.0/${id}/photos`);
+  u.searchParams.set("fields", "images");
+  u.searchParams.set("limit", "100");
+  u.searchParams.set("access_token", token);
+  for (let i = 0; i < 40 && u; i++) {
+    const r = await fetch(u);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(`HTTP ${r.status}: ${j.error ? j.error.message : "sem detalhe"}`);
+    for (const f of j.data || []) {
+      const im = (f.images || []).slice().sort((a, b) => a.width * a.height - b.width * b.height);
+      if (!im.length) continue;
+      const g = im[im.length - 1], p = im.find(x => Math.min(x.width, x.height) >= 300) || g;
+      fotos.push({ w: g.width, h: g.height, p: p.source, g: g.source });
+    }
+    u = j.paging && j.paging.next ? new URL(j.paging.next) : null;
+  }
+  return fotos;
+}
+// roda uma função para cada item, poucos de cada vez
+async function emFila(itens, quantos, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: quantos }, async () => { while (i < itens.length) await fn(itens[i++]); }));
+}
+
 // FB_BRUTO: arquivo com a lista crua já baixada (só para testar a classificação sem falar com o Facebook).
 let paginas = [];
+const TOKEN = {};
 if (process.env.FB_BRUTO) {
   paginas = (await lerJson(process.env.FB_BRUTO)).paginas || [];
 } else {
@@ -107,6 +137,7 @@ if (process.env.FB_BRUTO) {
       const lista = await albunsDaPagina(String(p.access_token || "").trim());
       console.log(`Facebook, ${p.name}: ${lista.length} álbuns`);
       paginas.push({ id: p.id, albuns: lista });
+      TOKEN[String(p.id)] = String(p.access_token || "").trim();
     } catch (err) { aviso(`Fotos, ${p.name}: ${err.message}. Mantendo os álbuns que já estavam.`); }
   }
 }
@@ -120,8 +151,21 @@ for (const p of paginas) for (const a of p.albuns) {
   if (x) albuns.push(x);
 }
 albuns.sort((a, b) => b.d.localeCompare(a.d) || a.criado.localeCompare(b.criado));
+
+// fotos de cada álbum -> fotos/a/<id>.json. Se um álbum falhar, o arquivo dele que já existia continua.
+await mkdir(new URL("../fotos/a/", import.meta.url), { recursive: true });
+let total = 0, falhas = 0;
+await emFila(albuns.filter(a => TOKEN[a.p]), 5, async a => {
+  try {
+    const fotos = await fotosDoAlbum(a.id, TOKEN[a.p]);
+    a.q = fotos.length; total += fotos.length;
+    await writeFile(new URL(`../fotos/a/${a.id}.json`, import.meta.url), JSON.stringify({ id: a.id, fotos }));
+  } catch (err) { falhas++; if (falhas <= 5) aviso(`Fotos do álbum "${a.n}": ${err.message}`); }
+});
+if (Object.keys(TOKEN).length) console.log(`Fotos: ${total} fotos lidas${falhas ? `, ${falhas} álbuns falharam` : ""}`);
+const comFotos = albuns.filter(a => a.q !== 0);
+
 if (paginas.length || !antes.length) {
-  await mkdir(new URL("../fotos/", import.meta.url), { recursive: true });
-  await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), albuns }, null, 1) + "\n");
-  console.log(`Fotos: ${albuns.length} álbuns no albuns.json`);
+  await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), albuns: comFotos }, null, 1) + "\n");
+  console.log(`Fotos: ${comFotos.length} álbuns no albuns.json`);
 }

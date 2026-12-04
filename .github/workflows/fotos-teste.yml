@@ -18,19 +18,18 @@ jobs:
       - name: Ler álbuns do Facebook
         env:
           FB_PAGINAS: ${{ secrets.FB_PAGINAS }}
-        run: |
-          node scripts/facebook.mjs
-          node scripts/teste-fotos.mjs
+        run: node scripts/facebook.mjs
       - name: Guardar o resultado numa branch à parte
         run: |
           test -f fotos/albuns.json || exit 0
           cp fotos/albuns.json /tmp/albuns.json
+          cp -r fotos/a /tmp/a
           git config user.name "robo-gnarly"
           git config user.email "atendimento@gnarlyeventos.com.br"
           git checkout -q --orphan fotos-teste-dados
           git rm -rfq --cached .
           cp /tmp/albuns.json albuns.json
-          cp /tmp/fotos-album.json fotos-album.json
-          git add -f albuns.json fotos-album.json
+          cp -r /tmp/a a
+          git add -f albuns.json a
           git commit -qm "Álbuns lidos do Facebook (teste)"
           git push -qf origin fotos-teste-dados
