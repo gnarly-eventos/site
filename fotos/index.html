@@ -332,9 +332,10 @@ function pintaAlbum(a){
   fx.hidden=false;mais.hidden=false;
   mais.innerHTML='<a href="'+ende(FESTA)+'" data-ir="'+FESTA+'">Outras datas e cidades ›</a><a href="'+f1.pagina+'">Ingressos da festa ›</a>';
   var irmaos=daFesta(FESTA).filter(function(x){return x.c===a.c&&x.d===a.d&&x.id!==a.id});
-  var topo='<p class="nome-album">'+esc(a.n)+'</p>'+
+  var botoes='<button class="nv-btn nv-pri" type="button" data-acao="compartilhar">Compartilhar álbum</button><button class="nv-btn" type="button" data-acao="copiar">Copiar link</button>';
+  var topo='<p class="nome-album">'+esc(a.n)+'</p><div class="acoes">'+botoes+'</div>'+
     (irmaos.length?'<div class="nv-opcs">'+irmaos.map(cartao).join("")+'</div>':'');
-  var pe='<div class="acoes"><button class="nv-btn" type="button" id="copiar">Copiar link do álbum</button><a class="nv-btn" href="'+esc(a.u)+'" target="_blank" rel="noopener" id="no-fb">Ver no Facebook</a></div>';
+  var pe='<div class="acoes">'+botoes+'<a class="nv-btn" href="'+esc(a.u)+'" target="_blank" rel="noopener" id="no-fb">Ver no Facebook</a></div>';
   if(fotos===undefined){
     fx.innerHTML=topo+'<p class="abrindo">Carregando fotos…</p>';
     FOTOS[a.id]=null;
@@ -388,10 +389,17 @@ document.addEventListener("click",function(e){
     return luz(N+ +v);
   }
   if(e.target.closest("#luz .foto")&&e.target.tagName!=="IMG")return fechaLuz();
-  if(e.target.id==="copiar"){
-    var al=album(ID),link="https://gnarly.cc/fotos/"+(al?curto(al,FESTA):ID),b=e.target;
-    (navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent="Link copiado"}).catch(function(){prompt("Link do álbum:",link)});
-    track("copiar_link_album",{festa:FESTA});return;
+  t=e.target.closest("[data-acao]");
+  if(t){
+    var al=album(ID),link="https://gnarly.cc/fotos/"+(al?curto(al,FESTA):ID),f1=festa(FESTA);
+    var copia=function(){
+      (navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){var o=t.textContent;t.textContent="Link copiado";setTimeout(function(){t.textContent=o},2500)}).catch(function(){prompt("Link do álbum:",link)});
+    };
+    if(t.dataset.acao==="compartilhar"&&navigator.share){
+      track("compartilhar_album",{festa:FESTA});
+      navigator.share({title:"Fotos · "+f1.nome,text:"Fotos da "+f1.nome+(al?" em "+al.cn+", "+dataLonga(al.d):""),url:link}).catch(function(err){if(!err||err.name!=="AbortError")copia()});
+    }else{track("copiar_link_album",{festa:FESTA});copia()}
+    return;
   }
   if(e.target.id==="no-fb")track("album_no_facebook",{festa:FESTA});
 });
