@@ -318,8 +318,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="fotos" id="fotos">
   <div class="col">
     <div class="cab"><h2 class="caps">Fotos</h2><a id="album" href="https://gnarlyeventos.com.br/fotos/?e=michael" target="_blank" rel="noopener">Ver todos os álbuns ↗</a></div>
-    <div data-capas="michael" style="margin:0 0 16px;--gc-raio:2px"></div>
-    <div class="grade" id="grade"></div>
+    <div data-capas="michael" style="--gc-vao:14px 6px;--gc-raio:2px"></div>
+    <div class="grade" id="grade" hidden></div>
   </div>
 </section>
 
@@ -361,7 +361,7 @@ var LINKS={
 /* Grupos de WhatsApp: o Grupo Brasil (geral) fica em cima, em destaque; depois um por cidade */
 var W="https://chat.whatsapp.com/";
 var GRUPOS=(window.GNARLY_GRUPOS||{}).michael||[];   /* lista em /grupos/grupos.js */
-var FOTOS=["01","02","03","04","05","06","07","08","09"];
+var FOTOS=[];   /* as fotos fixas saíram em 04/12: a parte de fotos mostra as prévias dos álbuns (fotos/capas.js) */
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function track(ev,dados){try{dados=dados||{};dados.festa="michael";if(window.gtag)gtag("event",ev,dados)}catch(e){}}

@@ -404,8 +404,8 @@ section{position:relative;scroll-margin-top:0}
     <div class="dentro">
       <h2 class="titulo"><span>Anuário</span></h2>
       <p class="turma">a turma da festa</p>
-      <div class="fotos" id="grade"></div>
-      <div data-capas="antr" style="--gc-raio:4px;--gc-borda:3px solid #1c1214"></div>
+      <div class="fotos" id="grade" hidden></div>
+      <div data-capas="antr" style="--gc-vao:14px 9px;--gc-raio:0;--gc-moldura:5px 5px 6px;--gc-fundo:var(--branco);--gc-sombra:0 0 0 2px var(--tinta),3px 4px 0 var(--vinho)"></div>
       <a class="btn verm" id="album" href="https://gnarlyeventos.com.br/fotos/?e=antr" target="_blank" rel="noopener">Todos os álbuns ↗</a>
     </div>
   </section>
@@ -487,7 +487,7 @@ var LINKS={
 /* Grupos de WhatsApp por cidade. "b" = outros nomes da cidade que aparecem no evento do Sympla. */
 var W="https://chat.whatsapp.com/";
 var GRUPOS=(window.GNARLY_GRUPOS||{}).antr||[];   /* lista em /grupos/grupos.js */
-var FOTOS=[];for(var k=1;k<=9;k++)FOTOS.push("../antr2k/fotos/antr-"+k+".webp");
+var FOTOS=[];   /* as fotos fixas saíram em 04/12: o anuário mostra as prévias dos álbuns (fotos/capas.js) */
 var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};

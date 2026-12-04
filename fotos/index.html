@@ -256,7 +256,7 @@ var FESTAS=[
   {k:"lovatic",cls:"lov",nome:"Lovatic Experience",logo:"../logo-lovatic.webp",pagina:"../lovatic/",fb:"https://www.facebook.com/irregularsp/photos/"},
   {k:"harry",cls:"hs",nome:"Festa do Harry Styles",logo:"../logo-harry.webp",pagina:"../harry/",fb:"https://www.facebook.com/irregularsp/photos/"}
 ];
-/* siglas aceitas no endereço (gnarly.cc/fotos/antr/sp). Cidade nova com sigla: acrescentar aqui. */
+/* siglas aceitas no endereço (gnarly.cc/fotos/antr/sp). A lista oficial vem dentro do albuns.json (scripts/facebook.mjs); esta é só a reserva. */
 var SIGLAS={sp:"saopaulo",sampa:"saopaulo",rj:"riodejaneiro",rio:"riodejaneiro",bh:"belohorizonte",poa:"portoalegre",jf:"juizdefora",baixada:"santos",baixadasantista:"santos",sv:"santos",saovicente:"santos",bsb:"brasilia",df:"brasilia",cwb:"curitiba",floripa:"florianopolis",fln:"florianopolis",bc:"balneariocamboriu",ssa:"salvador",rec:"recife","for":"fortaleza",fortal:"fortaleza",gyn:"goiania",mao:"manaus",bel:"belem",slz:"saoluis",vv:"vitoria",es:"vitoria",vilavelha:"vitoria",cps:"campinas",riopreto:"saojosedoriopreto",sjrp:"saojosedoriopreto"};
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -427,6 +427,7 @@ addEventListener("popstate",function(){if(N>=0){luz(-1);return}doEndereco();pint
 doEndereco();pinta();
 fetch(DADOS+"albuns.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   ALB=(d.albuns||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
+  if(d.siglas){SIGLAS=d.siglas;doEndereco()}
   pinta();track("abrir_fotos",{festa:FESTA||"todas"});
 }).catch(function(){ERRO=true;pinta()});
 })();

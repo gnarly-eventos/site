@@ -270,7 +270,7 @@ var LINKS={
   spotify:"",
   album:"https://gnarlyeventos.com.br/fotos/?e=harry"
 };
-var FOTOS=["01","02","03","04","05","06","07","08","09"];   /* arquivos fotos/01.webp e fotos/01-t.webp */
+var FOTOS=[];   /* as fotos fixas saíram em 04/12: a tela de fotos mostra as prévias dos álbuns (fotos/capas.js) */
 
 var ICO={ /* ícones simples desenhados aqui, sem marcas */
   fale:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
@@ -400,7 +400,7 @@ var TELAS={
   fotos:function(){
     var album=LINKS.album?'<a class="album" id="album" href="'+LINKS.album+'" target="_blank" rel="noopener"><span><b>Ver todos os álbuns</b><small>Fotos de todas as edições</small></span><span class="seta" aria-hidden="true">›</span></a>':'';
     var grade=FOTOS.map(function(f,i){return '<button type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+'"><img src="fotos/'+f+'-t.webp" alt="" loading="lazy" width="360" height="480"></button>'}).join("");
-    return album+'<div data-capas="harry" style="margin:12px 0;--gc-raio:12px;--gc-borda:3px solid var(--tinta)"></div>'+(grade?'<div class="grade">'+grade+'</div>':'');
+    return album+'<div data-capas="harry" style="margin:12px 0 0;--gc-vao:14px 8px;--gc-raio:12px;--gc-borda:3px solid var(--tinta);--gc-fundo:#fff"></div>'+(grade?'<div class="grade">'+grade+'</div>':'');
   }
 };
 var NOMES={aniversario:"Aniversariante",fale:"Fale conosco",fotos:"Fotos"};

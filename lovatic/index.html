@@ -330,7 +330,7 @@ var LINKS={
   album:"https://gnarlyeventos.com.br/fotos/?e=lovatic"
 };
 var LOGO="logo-lovatic.webp";
-var FOTOS=["01","02","03","04","05","06","07","08","09"];           /* ex.: ["01","02",...] — arquivos fotos/01.webp e fotos/01-t.webp */
+var FOTOS=[];   /* as fotos fixas saíram em 04/12: a tela de fotos mostra as prévias dos álbuns (fotos/capas.js) */
 
 var ICO={ /* ícones simples desenhados aqui, sem marcas */
   ingressos:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M15 6v12" stroke-dasharray="2 2"/>',
@@ -449,12 +449,12 @@ var TELAS={
       '</div></div>';
   },
   fotos:function(){
-    $("#set-info").textContent=FOTOS.length?FOTOS.length+" fotos":"";
+    $("#set-info").textContent="por cidade e data";
     var album=LINKS.album?'<a class="album" id="album" href="'+LINKS.album+'" target="_blank" rel="noopener"><span><b>Ver todos os álbuns</b><small>Fotos de todas as edições</small></span><span class="seta" aria-hidden="true">›</span></a>':'';
     var grade=FOTOS.length
       ?FOTOS.map(function(f,i){return '<button type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+'"><img src="fotos/'+f+'-t.webp" alt="" loading="lazy" width="360" height="480"></button>'}).join("")
       :[1,2,3,4,5,6,7,8,9].map(function(){return '<div class="vaga">foto</div>'}).join("");
-    return album+'<div data-capas="lovatic" style="margin:12px 0;--gc-raio:3px"></div><div class="grade">'+grade+'</div>';
+    return album+'<div data-capas="lovatic" style="margin:12px 0 0;--gc-vao:14px 8px;--gc-raio:3px;--gc-sombra:inset 0 0 0 1px var(--linha)"></div>';
   }
 };
 var NOMES={aniversario:"Aniversariante",ingressos:"Ingressos",fale:"Fale conosco",playlist:"Playlist",fotos:"Fotos"};

@@ -45,6 +45,13 @@ const CIDADES = [
   ["goiania", "Goiânia", /\b(goiania|gyn)\b/],
   ["balneariocamboriu", "Balneário Camboriú", /\b(balneario camboriu|bc)\b/],
 ];
+// Siglas aceitas nos endereços (gnarly.cc/fotos/antr/sp). Vão dentro do albuns.json: a página, as prévias e o encurtador leem de lá.
+// Cidade nova com sigla: acrescentar aqui (e em CIDADES, acima).
+const SIGLAS = { sp: "saopaulo", sampa: "saopaulo", rj: "riodejaneiro", rio: "riodejaneiro", bh: "belohorizonte", poa: "portoalegre", jf: "juizdefora",
+  baixada: "santos", baixadasantista: "santos", sv: "santos", saovicente: "santos", bsb: "brasilia", df: "brasilia", cwb: "curitiba",
+  floripa: "florianopolis", fln: "florianopolis", bc: "balneariocamboriu", ssa: "salvador", rec: "recife", for: "fortaleza", fortal: "fortaleza",
+  gyn: "goiania", mao: "manaus", bel: "belem", slz: "saoluis", vv: "vitoria", es: "vitoria", vilavelha: "vitoria", cps: "campinas",
+  riopreto: "saojosedoriopreto", sjrp: "saojosedoriopreto" };
 const limpa = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const dia = t => new Date(t).toISOString().slice(0, 10);
 
@@ -110,6 +117,7 @@ async function fotosDoAlbum(id, token) {
       const im = (f.images || []).slice().sort((a, b) => a.width * a.height - b.width * b.height);
       if (!im.length) continue;
       const g = im[im.length - 1], p = im.find(x => Math.min(x.width, x.height) >= 300) || g;
+      if (!fotos.length) fotos.media = (im.find(x => Math.min(x.width, x.height) >= 600) || g).source;   // tamanho médio da primeira foto: imagem da prévia do link
       fotos.push({ w: g.width, h: g.height, p: p.source, g: g.source });
     }
     u = j.paging && j.paging.next ? new URL(j.paging.next) : null;
@@ -159,7 +167,7 @@ await emFila(albuns.filter(a => TOKEN[a.p]), 5, async a => {
   try {
     const fotos = await fotosDoAlbum(a.id, TOKEN[a.p]);
     a.q = fotos.length; total += fotos.length;
-    if (fotos.length) a.capa = fotos[0].p;   // miniatura que aparece no cartão do álbum
+    if (fotos.length) { a.capa = fotos[0].p; a.og = fotos.media; }   // capa: miniatura dos cartões; og: imagem da prévia quando o link é compartilhado
     await writeFile(new URL(`../fotos/a/${a.id}.json`, import.meta.url), JSON.stringify({ id: a.id, fotos }));
   } catch (err) { falhas++; if (falhas <= 5) aviso(`Fotos do álbum "${a.n}": ${err.message}`); }
 });
@@ -167,6 +175,6 @@ if (Object.keys(TOKEN).length) console.log(`Fotos: ${total} fotos lidas${falhas 
 const comFotos = albuns.filter(a => a.q !== 0);
 
 if (paginas.length || !antes.length) {
-  await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), albuns: comFotos }, null, 1) + "\n");
+  await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), siglas: SIGLAS, albuns: comFotos }, null, 1) + "\n");
   console.log(`Fotos: ${comFotos.length} álbuns no albuns.json`);
 }
