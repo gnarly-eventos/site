@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html robots.txt atalhos.json og-gnarly-2.jpg *.webp _site/
-          cp -r aniversario grupos antr2k antr 2000 michael lovatic harry _site/
+          cp -r aniversario grupos descricoes antr2k antr 2000 michael lovatic harry _site/
 
       - uses: actions/configure-pages@v5
 
