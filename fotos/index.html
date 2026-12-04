@@ -185,6 +185,9 @@ a.nv-opc .nv-c{flex:1}
 .filtro{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;padding:10px 40px 10px 12px;border:var(--borda,2px) solid var(--linha);border-radius:var(--raio,12px);
   background:var(--caixa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px;
   color:var(--na-caixa,var(--branco));font:900 1rem var(--f-marca);box-shadow:var(--sombra,none)}
+.busca{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='none' stroke='%23888' stroke-width='2'/%3E%3Cpath d='M13 13l5 5' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-size:18px;background-position:right 13px center;font-weight:700;font-size:1rem}
+.busca::placeholder{color:var(--mudo-caixa,var(--cinza));opacity:1;font-weight:600}
+.busca::-webkit-search-cancel-button{display:none}
 .abrindo{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
 .abrindo a{color:var(--link,var(--acido));font-weight:900}
 /* galeria: as fotos do álbum aqui mesmo, sem depender do app do Facebook */
@@ -262,7 +265,7 @@ var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"")}
 function track(ev,d){try{d=d||{};d.festa_origem="fotos";if(window.gtag)gtag("event",ev,d)}catch(e){}}
-var ALB=null,FESTA="",SO="",CID="",DIA="",ID="",DIRETO=false,ERRO=false,FOTOS={},N=-1;
+var ALB=null,FESTA="",SO="",CID="",DIA="",ID="",BUSCA="",DIRETO=false,ERRO=false,FOTOS={},N=-1;
 /* no endereço de teste o robô não roda: os dados vêm da branch onde o teste do robô guarda o resultado */
 var DADOS=/^teste\./.test(location.hostname)?"https://raw.githubusercontent.com/gnarly-eventos/site/fotos-teste-dados/":"";
 
@@ -323,12 +326,32 @@ function pinta(){
     var doDia=DIA?l.filter(function(a){var d=a.d.slice(8,10)+a.d.slice(5,7);return DIA.slice(0,4)===d&&(DIA.length<6||DIA.slice(4,6)===a.d.slice(2,4))}):l;
     if(!doDia.length)doDia=l;
     var ult=doDia.filter(function(a){return a.d===doDia[0].d});
-    if(CID&&DIA&&ult.length>1)l=ult;
+    if(!(CID&&DIA&&ult.length>1))DIA="";
     if(CID&&ult.length===1){ID=ult[0].id;raiz.classList.add("galeria");return pintaAlbum(ult[0])}
   }
   fx.innerHTML=(SO?'':'<h2 class="nv-perg sem-n">Álbuns</h2>')+
+    (todos.length>4?'<input class="filtro busca" id="busca" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar: cidade, data ou tema" aria-label="Buscar álbum por cidade, data ou tema" value="'+esc(BUSCA)+'">':'')+
     (ordem.length>1?'<select class="filtro" id="cid" aria-label="Cidade"><option value="">Todas as cidades</option>'+ordem.map(function(c){return '<option value="'+c+'"'+(c===CID?' selected':'')+'>'+esc(cids[c])+'</option>'}).join("")+'</select>':'')+
-    '<div class="nv-opcs">'+l.map(cartao).join("")+'</div>';
+    '<div class="nv-opcs" id="lista"></div>';
+  lista();
+}
+/* busca: todas as palavras digitadas precisam aparecer no nome do álbum, na cidade (nome ou sigla) ou na data (24/10, 24-10, outubro, 2026) */
+var MESES=["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function semAcento(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function palheiro(a){
+  if(a._p)return a._p;
+  var dd=a.d.slice(8,10),mm=a.d.slice(5,7),aa=a.d.slice(0,4),sg=[];
+  for(var s in SIGLAS)if(SIGLAS[s]===a.c)sg.push(s);
+  return a._p=semAcento([a.n,a.cn,a.c,sg.join(" "),dd+"/"+mm,dd+"/"+mm+"/"+aa,dd+"/"+mm+"/"+aa.slice(2),dd+"-"+mm,dd+"."+mm,+dd+"/"+ +mm,MESES[+mm-1],aa].join(" "));
+}
+function lista(){
+  var el=$("#lista");if(!el||!ALB)return;
+  var l=daFesta(FESTA);
+  if(CID)l=l.filter(function(a){return a.c===CID});
+  if(DIA&&CID){var dd=l.filter(function(a){var d=a.d.slice(8,10)+a.d.slice(5,7);return DIA.slice(0,4)===d&&(DIA.length<6||DIA.slice(4,6)===a.d.slice(2,4))});if(dd.length>1)l=dd.filter(function(a){return a.d===dd[0].d})}
+  var q=semAcento(BUSCA).split(/\s+/).filter(Boolean);
+  if(q.length)l=l.filter(function(a){var p=palheiro(a);return q.every(function(t){return p.indexOf(t)>=0})});
+  el.innerHTML=l.length?l.map(cartao).join(""):'<p class="abrindo">Nenhum álbum com essa busca.</p>';
 }
 /* um álbum: as fotos em grade; tocar amplia */
 function pintaAlbum(a){
@@ -382,7 +405,7 @@ function baixar(u,nome){
 function ir(e){try{history.pushState({},"",ende(e))}catch(_){location.href=ende(e);return}doEndereco();pinta();scrollTo(0,0)}
 document.addEventListener("click",function(e){
   var t=e.target.closest("button.festa[data-festa]");
-  if(t){FESTA=t.dataset.festa;CID="";pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
+  if(t){FESTA=t.dataset.festa;CID="";BUSCA="";pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
   var a=e.target.closest("a[data-album]");
   if(a){e.preventDefault();track("clique_album",{festa:FESTA,album:a.dataset.album});var al=album(a.dataset.album);ir(al&&FESTA?curto(al,FESTA):a.dataset.album);ID=a.dataset.album;pinta();return}
   a=e.target.closest("a[data-ir]");if(a){e.preventDefault();ir(a.dataset.ir);return}
@@ -410,7 +433,14 @@ document.addEventListener("click",function(e){
   if(e.target.id==="no-fb")track("album_no_facebook",{festa:FESTA});
 });
 document.addEventListener("keydown",function(e){if(N<0)return;if(e.key==="Escape")fechaLuz();if(e.key==="ArrowRight")luz(N+1);if(e.key==="ArrowLeft"&&N>0)luz(N-1)});
-document.addEventListener("change",function(e){if(e.target.id==="cid"){CID=e.target.value;pinta();track("fotos_cidade",{festa:FESTA,cidade:CID||"todas"})}});
+document.addEventListener("change",function(e){if(e.target.id==="cid"){CID=e.target.value;DIA="";lista();track("fotos_cidade",{festa:FESTA,cidade:CID||"todas"})}});
+var tBusca=0;
+document.addEventListener("input",function(e){
+  if(e.target.id!=="busca")return;
+  BUSCA=e.target.value;lista();
+  clearTimeout(tBusca);tBusca=setTimeout(function(){if(BUSCA.trim())track("fotos_busca",{festa:FESTA,termo:BUSCA.trim().slice(0,40)})},1500);
+});
+document.addEventListener("keydown",function(e){if(e.target.id==="busca"&&e.key==="Enter")e.target.blur()});
 /* endereço: ?e=michael, ?e=michael/sp ou ?e=NÚMERO-DO-ÁLBUM (também aceita #michael) */
 function doEndereco(){
   var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
