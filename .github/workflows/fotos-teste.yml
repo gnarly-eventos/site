@@ -1,0 +1,33 @@
+name: Teste das fotos
+
+on:
+  push:
+    branches: [fotos]
+
+permissions:
+  contents: write
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ler álbuns do Facebook
+        env:
+          FB_PAGINAS: ${{ secrets.FB_PAGINAS }}
+        run: node scripts/facebook.mjs
+      - name: Guardar o resultado numa branch à parte
+        run: |
+          test -f fotos/albuns.json || exit 0
+          cp fotos/albuns.json /tmp/albuns.json
+          git config user.name "robo-gnarly"
+          git config user.email "atendimento@gnarlyeventos.com.br"
+          git checkout -q --orphan fotos-teste-dados
+          git rm -rfq --cached .
+          cp /tmp/albuns.json albuns.json
+          git add -f albuns.json
+          git commit -qm "Álbuns lidos do Facebook (teste)"
+          git push -qf origin fotos-teste-dados
