@@ -1,5 +1,5 @@
 {
- "_como_usar": "Parte própria de cada evento, tirada da descrição que já estava no Sympla por scripts/descricoes.py. Pode ser editada à mão. Chave = id do evento. antes = introdução; casa, ingressos, entrada = linhas que entram nesses blocos antes das linhas padrão.",
+ "_como_usar": "Parte própria de cada evento, tirada da descrição que já estava no Sympla por scripts/descricoes.py. Pode ser editada à mão. Chave = id do evento. antes = introdução; casa, ingressos, entrada = linhas que entram nesses blocos; portaria = valor na hora, se o Caio informou antes das linhas padrão.",
  "eventos": {
   "s36e6fd": {
    "nome": "Festa do Michael Jackson em Porto Alegre - R. João Alfredo, 483",
@@ -32,16 +32,15 @@
     "<b>O LOCAL:</b> A Nuvem fica no coração de Porto Alegre, na Cidade Baixa, um casarão, pista de dança, mezanino, palco liberado, área aberta no rooftop e muita diversão."
    ],
    "ingressos": [
-    "<b>INGRESSOS ANTECIPADOS PISTA:</b> A partir de R$ 25 entrada.",
-    "",
-    "<b>Caso tenha ingressos na hora: R$ 60 pista.</b>"
+    "<b>INGRESSOS ANTECIPADOS PISTA:</b> A partir de R$ 25 entrada."
    ],
    "entrada": [
     "Entrada até 3h",
     "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": "R$ 60 pista"
   },
   "s379aed": {
    "nome": "ESTREIA: Festa do Michael Jackson em Juiz de Fora - Av. Eugênio do Nascimento, 815 (Cultural Bar)",
@@ -78,16 +77,15 @@
     "A pista é composta pela entrada onde você encontra os Backdrops de fotos, pela pista e pela área aberta, na área é área de fumantes. Existem banheiros localizados na pista. Todo consumo é pago a parte, existem bares localizados na pista.",
     "",
     "<b>INGRESSOS ANTECIPADOS CAMAROTE: </b>A partir de R$ 80.",
-    "<b>Inclui: </b>Entrada no evento, acesso a área de camarote com bar e sanitários exclusivos, área para sentar e vista elevada ao palco. Também tem acesso a área da pista. O camarote fica localizado no mezanino ao fundo da pista e tem vista de toda a pista, telão e palco. <b>Todo consumo é pago a parte.</b> O ambiente de camarote é único e coletivo, não são camarotes individuais.",
-    "",
-    "<b>Caso tenha ingressos na hora: R$ 60 pista ou R$ 120 camarote.</b>"
+    "<b>Inclui: </b>Entrada no evento, acesso a área de camarote com bar e sanitários exclusivos, área para sentar e vista elevada ao palco. Também tem acesso a área da pista. O camarote fica localizado no mezanino ao fundo da pista e tem vista de toda a pista, telão e palco. <b>Todo consumo é pago a parte.</b> O ambiente de camarote é único e coletivo, não são camarotes individuais."
    ],
    "entrada": [
     "Entrada até 3h",
     "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": "R$ 60 pista ou R$ 120 camarote"
   },
   "s37af86": {
    "nome": "LOVATIC EXPERIENCE - Edição SÃO PAULO - Augusta Hi-Fi: Rua Augusta, 591",
@@ -126,14 +124,15 @@
     "",
     "<b>COPO DA FESTA: </b>R$ 20. É necessário ter um copo, da festa ou seu, para consumir o Open Bar do Camarote. Caso compre bebidas avulsas no bar, não é obrigatório ter copo, somente no Open Bar é.",
     "",
-    "<b>REGRAS DO CAMAROTE OPEN BAR:</b> Com ingresso camarote você também tem acesso a pista. Você pode levar seu próprio copo, desde que o mesmo não seja de vidro ou louça, \"copão\" com mais de 500ml ou descartável. Recomendamos levar copo de plástico ou acrílico de até 500ml. Caso você não leve um copo, será necessário comprar um na hora. Não é permitido descer do camarote para a pista com bebida. O consumo das bebidas do Open Bar é limitado apenas ao camarote que se encontra na casa Augusta Hi-Fi. Não pode sair do camarote com a bebida do Open Bar. A determinação sobre os copos no Open Bar, <u>além de ecológica</u>, é LEI MUNICIPAL da Cidade de São Paulo nº 17.261, sancionada em 2020. Você pode comprar um copo na hora por R$ 20 ou trazer o seu."
+    "<b>REGRAS DO CAMAROTE OPEN BAR:</b> Com ingresso camarote você também tem acesso a pista. Você pode levar seu próprio copo, desde que o mesmo não seja de vidro ou louça, \"copão\" com mais de 500ml ou descartável. Caso você não leve um copo, será necessário comprar um na hora. Não é permitido descer do camarote para a pista com bebida. A determinação sobre os copos no Open Bar, <u>além de ecológica</u>, é LEI MUNICIPAL da Cidade de São Paulo nº 17.261, sancionada em 2020."
    ],
    "entrada": [
     "Entrada até 3h",
     "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s380079": {
    "nome": "Festa do Michael Jackson em São Paulo - Aquecimento The Jacksons no Brasil - Rua Augusta, 591",
@@ -170,20 +169,19 @@
    ],
    "ingressos": [
     "<b>INGRESSOS ANTECIPADOS PISTA:</b> A partir de R$ 30 entrada.",
-    "<b>INGRESSOS ANTECIPADOS CAMAROTE OPEN BAR: </b><u>A partir de R$ 100</u>. <b>(OBRIGATÓRIO POSSUIR COPO E É PROIBIDO DESCER COM BEBIDA PARA A PISTA)</b>",
+    "<b>INGRESSOS ANTECIPADOS CAMAROTE OPEN BAR: </b><u>A partir de R$ 100</u>.",
     "",
     "<b>OPEN BAR CAMAROTE:</b> Caipirinha (Até 0h), Água, Vodka nacional, Energético, Refrigerantes, Gin Nacional e Cerveja . Rodadas de Shot variado ao longo da festa.",
     "",
-    "<b>REGRAS DO CAMAROTE OPEN BAR:</b> Você pode levar seu próprio copo, desde que o mesmo não seja de vidro, maior que 500ml ou descartável. <b>Caso você não leve um copo, será necessário comprar um na hora. </b>Não é permitido descer do camarote para a pista com bebida. O consumo das bebidas do Open Bar é limitado apenas ao camarote. Não pode sair do camarote com a bebida do Open Bar.",
-    "",
-    "<b>Caso tenha ingressos na hora: R$ 60 pista ou R$ 160 camarote. Compre antecipado e economize.</b>"
+    "<b>REGRAS DO CAMAROTE OPEN BAR:</b> Você pode levar seu próprio copo, desde que o mesmo não seja de vidro, maior que 500ml ou descartável. <b>Caso você não leve um copo, será necessário comprar um na hora. </b>Não é permitido descer do camarote para a pista com bebida."
    ],
    "entrada": [
     "Entrada até 3h",
     "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": "R$ 60 pista ou R$ 160 camarote"
   },
   "s376df9": {
    "nome": "A Night To Remember edição RIO DE JANEIRO - R. Sacadura Cabral, 147",
@@ -221,7 +219,8 @@
     "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s37743c": {
    "nome": "A Night To Remember SÃO PAULO - Especial EX-ACTS - The Atro: Rua Rui Barbosa, 201",
@@ -267,7 +266,8 @@
     "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s37b5ae": {
    "nome": "Nostalgias 2000 - Especial Summer Eletrohits - Edição BELO HORIZONTE - Av. Barbacena, 33",
@@ -298,11 +298,10 @@
    "entrada": [
     "Entrada até 3h",
     "",
-    "Não compre ingressos de terceiros ou de revenda. Não é permitido revenda dos ingressos. Todos ingressos devem estar nominais na hora da entrada.",
-    "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s374863": {
    "nome": "Nostalgias 2000 A Festa: RÉVEILLON OPEN BAR 2027 - Edição SÃO PAULO - Rua Augusta, 591",
@@ -346,15 +345,16 @@
     "",
     "<b>OPEN BAR CAMAROTE: </b>Xeque-Mate (Até 23h), Caipirinha ou Caipiroska de Limão ou Maracujá (Até 1h), Rodada de Espumante (0h), Água, Vodka Nacional, Energético, Refrigerantes, Gin Nacional e Cerveja Amstel. Rodadas de Shot ao longo da festa.",
     "",
-    "<b>*REGRAS E LEI DE COPOS DO OPEN BAR: </b>Você pode levar seu próprio copo, desde que o mesmo não seja de vidro, ou maior que 600ml (independente do material) ou descartável. <b><u>Caso você não leve um copo, será necessário comprar um na hora.</u> PODE DESCER DO CAMAROTE PARA A PISTA COM BEBIDA. Consulte a Lei Municipal de São Paulo nº 17.261/2020. Não possuimos copos descartáveis nos bares.</b>",
+    "<b>*REGRAS E LEI DE COPOS DO OPEN BAR: </b>Você pode levar seu próprio copo, desde que o mesmo não seja de vidro, ou maior que 600ml (independente do material) ou descartável. <b>PODE DESCER DO CAMAROTE PARA A PISTA COM BEBIDA. Consulte a Lei Municipal de São Paulo nº 17.261/2020. Não possuimos copos descartáveis nos bares.</b>",
     "",
-    "<b>COPO COLECIONÁVEL: R$ 20</b> - RETIRADA APENAS NA FESTA, NÃO É POSSÍVEL RETIRAR O COPO SEM COMPARECER NO EVENTO. É NECESSÁRIO O INGRESSO DA FESTA ALÉM DO INGRESSO COPO. Haverá venda de copos na hora. <b>É NECESSÁRIO POSSUIR UM COPO PARA CONSUMIR NO OPEN BAR, VOCÊ PODE TRAZER O SEU OU COMPRAR UM NOSSO.</b>"
+    "<b>COPO COLECIONÁVEL: R$ 20</b> - RETIRADA APENAS NA FESTA, NÃO É POSSÍVEL RETIRAR O COPO SEM COMPARECER NO EVENTO. É NECESSÁRIO O INGRESSO DA FESTA ALÉM DO INGRESSO COPO."
    ],
    "entrada": [
     "Entrada até 3h",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s37b583": {
    "nome": "A Night To Remember - Edição BAIXADA SANTISTA - Al. Paulo Gonçalves, 680, Ilha Porchat",
@@ -386,13 +386,14 @@
     "<b>O LOCAL:</b> A AMUSE tem diversos ambientes, amplamente ventilados e com ar geladinho, sendo uma pista principal e uma segunda área com lounge e piscina."
    ],
    "ingressos": [
-    "<b>INGRESSOS ANTECIPADOS PISTA:</b> A partir de R$ 30 entrada. Direto na portaria R$ 80 entrada. Não temos listas, somente ingressos antecipados."
+    "<b>INGRESSOS ANTECIPADOS PISTA:</b> A partir de R$ 30 entrada. Não temos listas."
    ],
    "entrada": [
     "Entrada até 3h",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": "R$ 80 entrada"
   },
   "s37f7fe": {
    "nome": "Nostalgias 2000 - Edição PORTO ALEGRE - R. João Alfredo, 483 (Nuvem)",
@@ -429,7 +430,8 @@
     "Entrada até 3h",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s380ef0": {
    "nome": "A Night To Remember & Nostalgias 2000 (DUAS PISTAS) Edição BELO HORIZONTE - Av. Barbacena, 33",
@@ -472,11 +474,10 @@
    "entrada": [
     "Entrada até 3h",
     "",
-    "Não compre ingressos de terceiros ou de revenda. Não é permitido revenda dos ingressos. Todos ingressos devem estar nominais na hora da entrada.",
-    "",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   },
   "s37e83a": {
    "nome": "Nostalgias 2000 A Festa: Aquecimento Show Pitbull - Rua Augusta, 591 - Véspera de Feriado",
@@ -514,7 +515,7 @@
     "",
     "<b>OPEN BAR CAMAROTE: </b>Caipirinha (Até 0h), Água, Vodka Nacional, Energético, Refrigerantes, Gin Nacional e Cerveja Amstel. Rodadas de Shot de ao longo da festa servidas no balcão do bar do camarote.",
     "",
-    "<b>REGRAS DO CAMAROTE OPEN BAR: </b>Você pode levar seu próprio copo, desde que o mesmo não seja de vidro ou descartável, ou maior do que 700ml. <b>Caso você não leve um copo, será necessário comprar um na hora</b>. <u>Não é permitido descer do camarote para a pista com bebida</u>. O consumo das bebidas do Open Bar é limitado apenas ao camarote. <b><u>Não pode sair do camarote com a bebida do Open Bar.</u></b>",
+    "<b>REGRAS DO CAMAROTE OPEN BAR: </b>Você pode levar seu próprio copo, desde que o mesmo não seja de vidro ou descartável, ou maior do que 700ml. <b>Caso você não leve um copo, será necessário comprar um na hora</b>. <u>Não é permitido descer do camarote para a pista com bebida</u>.",
     "",
     "<b>COPO COLECIONÁVEL: R$ 20</b> - RETIRADA APENAS NA FESTA, NÃO É POSSÍVEL RETIRAR O COPO SEM COMPARECER NO EVENTO. É NECESSÁRIO O INGRESSO DA FESTA ALÉM DO INGRESSO COPO."
    ],
@@ -522,7 +523,8 @@
     "Entrada até 3h",
     "Não aceitamos cheques, vale-refeição ou alimentação. Aceitamos dinheiro, pix, débito e crédito no local.",
     "No rolê respeite geral, <b>preconceito e discriminação não serão tolerados</b>. Procure staffs da festa ou a segurança da casa caso presencie ou passe por alguma situação negativa."
-   ]
+   ],
+   "portaria": ""
   }
  }
 }

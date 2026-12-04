@@ -2,7 +2,7 @@
 """Lê as descrições atuais do Sympla (branch sympla-descricoes, arquivo atuais.json) e separa, de cada uma,
 o que é próprio do evento (introdução, casa, preços, open bar, regras). O que é padrão (aniversariante, taxa,
 documento, cancelamento, imagem) sai daqui e entra pelo texto padrão da página descricoes/index.html.
-Uso: python3 scripts/descricoes.py atuais.json  ->  grava descricoes/intros.json
+Uso: python3 scripts/descricoes.py atuais.json [--refazer]  ->  grava descricoes/intros.json (sem --refazer só acrescenta evento novo)
 Só processa descrição ainda no formato antigo (o formato novo já traz o link gnarly.cc/grupos)."""
 import json, re, sys, html, pathlib
 from html.parser import HTMLParser
@@ -12,9 +12,9 @@ FORA = [r"^aniversariantes", r"esse ingresso é intransferível", r"^desconto v�
  r"cada pessoa deve poss?ui", r"^(segunda|terça|quarta|quinta|sexta|s[áa]bado|domingo)\b.*\d{2}/\d{2}/\d{4}", r"^\d{1,2}h às \d",
  r"^(r\.|rua|av\.?|avenida:?|alameda|al\.)\s.*\d", r"^(augusta hi-fi|nuvem) - ", r"evento (somente|apenas) para maiores", r"^aviso\b",
  r"^ao adquirir", r"^uso de imagem", r"^não fornecimento", r"^esta autorização", r"^pol[ií]tica de entrega", r"^caso você não deseje ter sua imagem",
- r"^n[óo]s reservamos"]
+ r"^n[óo]s reservamos", r"revenda"]
 CASA = r"o local:|climatizad|chapelaria|guarda-volumes|metr[ôo]|local possui|estacionamento"
-ENTRADA = r"^entrada até|não aceitamos cheques|respeite geral|revenda"
+ENTRADA = r"^entrada até|não aceitamos cheques|respeite geral"
 
 class Limpa(HTMLParser):
     """mantém só negrito (inclusive o que o editor do Sympla grava como span com font-weight), itálico, sublinhado e links"""
@@ -73,12 +73,14 @@ def arruma(l):
     return r
 
 def separa(desc):
-    r={"antes":[],"casa":[],"ingressos":[],"entrada":[]}; depois=False; vistos=set(); onde="antes"
+    r={"antes":[],"casa":[],"ingressos":[],"entrada":[],"portaria":""}; depois=False; vistos=set(); onde="antes"
     for l,t in linhas(desc):
         if l=="---": depois=True; onde="ingressos"; continue
         if l=="": r[onde].append(""); continue
         tl=t.lower()
         if any(re.search(x,tl) for x in FORA): continue
+        m=re.search(r"caso tenha ingressos na hora:\s*([^.]+)",t,re.I)   # vira a frase padrão da portaria, com o valor
+        if m: r["portaria"]=m.group(1).strip(); continue
         ch=re.sub(r"\W+","",tl)
         if ch in vistos: continue
         vistos.add(ch)
@@ -87,7 +89,7 @@ def separa(desc):
         elif depois: onde="ingressos"
         else: onde="antes"
         r[onde].append(l)
-    return {k:arruma(v) for k,v in r.items()}
+    return {k:(arruma(v) if isinstance(v,list) else v) for k,v in r.items()}
 
 if __name__=="__main__":
     d=json.load(open(sys.argv[1])); raiz=pathlib.Path(__file__).resolve().parent.parent
@@ -95,6 +97,7 @@ if __name__=="__main__":
     evs=atual.get("eventos",{})
     for e in d["eventos"]:
         if not e.get("descricao") or "gnarly.cc/grupos" in e["descricao"]: continue
+        if e["id"] in evs and "--refazer" not in sys.argv: continue   # não apaga o que já foi ajustado à mão
         evs[e["id"]]=dict(nome=e["nome"],**separa(e["descricao"]))
-    json.dump({"_como_usar":"Parte própria de cada evento, tirada da descrição que já estava no Sympla por scripts/descricoes.py. Pode ser editada à mão. Chave = id do evento. antes = introdução; casa, ingressos, entrada = linhas que entram nesses blocos antes das linhas padrão.","eventos":evs},open(arq,"w"),ensure_ascii=False,indent=1)
+    json.dump({"_como_usar":"Parte própria de cada evento, tirada da descrição que já estava no Sympla por scripts/descricoes.py. Pode ser editada à mão. Chave = id do evento. antes = introdução; casa, ingressos, entrada = linhas que entram nesses blocos; portaria = valor na hora, se o Caio informou antes das linhas padrão.","eventos":evs},open(arq,"w"),ensure_ascii=False,indent=1)
     print(len(evs),"eventos")
