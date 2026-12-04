@@ -52,8 +52,8 @@ img{max-width:100%}
   --cinza: #a3a3ad;
   --linha: rgba(255,255,255,.16);
   --apagado: rgba(255,255,255,.07);
-  --era: #e8112d;      /* cor de destaque: muda com o disco escolhido */
-  --sobre: #ffffff;    /* texto em cima da cor de destaque */
+  --era: #c9b26b;      /* cor de destaque: abre no dourado (disco de 2014) e muda com o disco escolhido */
+  --sobre: #141003;    /* texto em cima da cor de destaque */
   --f-titulo: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --f-texto: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --f-neon: "Mr Dafoe", "Brush Script MT", "Segoe Script", cursive;
@@ -569,7 +569,7 @@ function era(i,quieto){
   document.querySelectorAll(".disco").forEach(function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false")});
   if(!quieto)track("abrir_janela",{janela:"era_"+e.ano});
 }
-era(6,true);
+era(14,true);   /* abre sempre no dourado (Xscape, 2014), pedido dos sócios em 04/12. Para outro disco, trocar o número (0 = primeiro da lista) e as cores --era/--sobre lá em cima. */
 
 /* ---------- cliques ---------- */
 document.addEventListener("click",function(e){
