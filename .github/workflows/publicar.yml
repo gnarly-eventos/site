@@ -47,7 +47,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir _site
-          cp index.html robots.txt atalhos.json og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg *.webp _site/
+          cp index.html robots.txt atalhos.json og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png *.webp _site/
           cp -r aniversario grupos fotos antr2k antr 2000 michael lovatic harry _site/
 
       - uses: actions/configure-pages@v5
