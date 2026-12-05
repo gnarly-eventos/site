@@ -213,7 +213,8 @@ html.galeria header,html.galeria #fluxo > :not(.grade){max-width:520px;width:100
 .acoes .nv-btn:not(.nv-pri){background:var(--caixa-fim,var(--caixa));border-color:var(--borda-btn,var(--linha));color:var(--na-caixa,var(--branco))}
 html:not([data-festa]) .acoes .nv-btn:not(.nv-pri),html[data-festa="michael"] .acoes .nv-btn:not(.nv-pri),html[data-festa="lovatic"] .acoes .nv-btn:not(.nv-pri){background:var(--branco);border-color:var(--branco);color:var(--preto)}
 .luz{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;touch-action:pan-y}
-.luz .foto{flex:1;min-height:0;display:grid;place-items:center}
+/* a grade precisa de trilha com tamanho definido (minmax(0,1fr)); sem isso, no computador a foto em HD abria no tamanho original e passava da tela */
+.luz .foto{flex:1;min-height:0;min-width:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
 .luz img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
 .luz .barra{order:-1;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;color:#fff;font:600 .95rem "Inter",system-ui,sans-serif}
 .luz .barra span{flex:1}
