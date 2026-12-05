@@ -6,13 +6,14 @@
 <title>Fotos · Gnarly Eventos</title>
 <meta name="description" content="Fotos das festas da Gnarly Eventos, por cidade e data.">
 <meta name="theme-color" content="#0A0A0A">
+<script>if(!/[?&]e=|#./.test(location.search+location.hash))document.querySelector('meta[name="theme-color"]').content="#000CFF"</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fotos · Gnarly Eventos">
 <meta property="og:description" content="As fotos de cada festa.">
-<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-2.jpg">
+<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-3.jpg">
 <meta property="og:url" content="https://gnarlyeventos.com.br/fotos/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%230A0A0A'/%3E%3Cpath d='M2 2h6v2.6H4.5v.8h1V4.2H8V8H2z' fill='%23C8FF1F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%23000CFF'/%3E%3Cpath d='M5 .9C5.4 3.4 6.6 4.6 9.1 5C6.6 5.4 5.4 6.6 5 9.1C4.6 6.6 3.4 5.4 .9 5C3.4 4.6 4.6 3.4 5 .9Z' fill='%23fff' stroke='%23000' stroke-width='.55' stroke-linejoin='round'/%3E%3C/svg%3E">
 <!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -45,9 +46,9 @@ function vestir(k){
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
 <style>
-/* Marca Gnarly: preto, branco e verde ácido. Cada festa aparece na própria cor; o resto é o carimbo da Gnarly.
+/* Marca Gnarly: azul, branco e preto (bloco "Marca Gnarly" mais abaixo). Cada festa aparece na própria cor; o resto é o carimbo da Gnarly.
    Uma coluna: festa, data, pergunta do mês e resultado, um passo embaixo do outro. */
 :root{
   --preto:#0A0A0A; --branco:#F4F4EF; --acido:#C8FF1F; --cinza:#a3a39d; --caixa:#161616; --linha:#2c2c2c;
@@ -219,6 +220,19 @@ html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;borde
 .luz .seta{position:absolute;top:50%;transform:translateY(-50%);font-size:1.5rem}
 .luz .ant{left:8px}.luz .prox{right:8px}
 @media (hover:none){.luz .seta{display:none}}
+/* ---------- Marca Gnarly (página sem festa escolhida): azul, branco e preto, no estilo da logo ---------- */
+html:not([data-festa]){--preto:#000CFF;--branco:#fff;--acido:#fff;--sobre:#0A0A0A;--cinza:#d5d8ff;--caixa:#fff;--na-caixa:#0A0A0A;--mudo-caixa:#55565e;--linha:#000;--borda:2.5px;--raio:14px;--raio-btn:999px;--sombra:3px 3px 0 #000;
+  --chip:#000CFF;--no-chip:#fff;--sel:#0A0A0A;--no-sel:#fff;--borda-sel:#000;--chip-sel:#fff;--no-chip-sel:#0A0A0A;--btn:#000CFF;--no-btn:#fff;--borda-btn:#000;--cor-preco:#000CFF;--link:#000CFF;--cor-h1:#fff;
+  --f-titulo:"Archivo","Inter",system-ui,sans-serif;color-scheme:light}
+html:not([data-festa]) .marca{width:min(62%,230px);margin-left:-6px}
+html:not([data-festa]) h1{margin-top:6px;font-style:italic;font-stretch:125%;font-size:clamp(1.45rem,7.4vw,2.4rem);letter-spacing:0;text-shadow:3px 3px 0 #000}
+html:not([data-festa]) .nv-preco{font-style:italic;font-stretch:125%;font-size:1.8rem}
+html:not([data-festa]) .nv-preco small{font-style:normal;font-stretch:100%}
+html:not([data-festa]) .passo h2 i,html:not([data-festa]) .nv-perg::before{border:2px solid #000;color:#000CFF}
+html:not([data-festa]) .festa{filter:drop-shadow(3px 3px 0 #000)}
+html:not([data-festa]) footer{border-top:4px solid #000}
+html:not([data-festa]) footer strong{font-family:var(--f-titulo);font-style:italic;font-stretch:125%;font-size:clamp(.8rem,4vw,1.05rem);color:#000CFF}
+
 footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--sobre,var(--preto));
   padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
 .rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
@@ -230,7 +244,7 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
 <main>
   <header>
     <img class="logo-festa" id="logo-festa" alt="" hidden>
-    <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><svg class="marca" viewBox="-4 -4 988 208" role="img" aria-label="Gnarly"><g fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="8" stroke-linejoin="round"><path transform='translate(0,0)' d='M0,0 L150,0 L150,66 L62,66 L62,134 L86,134 L86,90 L150,90 L150,200 L0,200Z'/><path transform='translate(174,0)' d='M0,0 L92,0 L92,125 L116,125 L116,0 L150,0 L150,200 L58,200 L58,75 L34,75 L34,200 L0,200Z'/><path transform='translate(348,0)' d='M0,60 L36,0 L114,0 L150,60 L150,200 L87,200 L87,122 L63,122 L63,200 L0,200ZM60,52 L90,52 L90,80 L60,80Z'/><path transform='translate(522,0)' d='M0,0 L150,0 L150,92 L112,92 L112,116 L150,116 L150,200 L87,200 L87,130 L63,130 L63,200 L0,200ZM58,48 L94,48 L94,74 L58,74Z'/><path transform='translate(696,0)' d='M0,0 L50,0 L50,150 L110,150 L110,200 L0,200Z'/><path transform='translate(830,0)' d='M0,0 L63,0 L63,78 L87,78 L87,0 L150,0 L150,70 L102,122 L102,200 L48,200 L48,122 L0,70Z'/></g></svg></a>
+    <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
     <h1>Fotos</h1>
     <p class="linha" id="linha">As fotos de cada festa.</p>
   </header>
