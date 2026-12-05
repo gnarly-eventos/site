@@ -332,6 +332,14 @@ function cabeca(f1,titulo,linha){
   document.title=titulo+" · "+f1.nome;
   $("#linha").textContent=linha;
 }
+/* voltar de um álbum para a página geral: tira a roupa da festa (antes ficava a página da festa vazia) */
+var TITULO=document.title,LINHA=$("#linha").textContent;
+function despir(){
+  var r=document.documentElement;if(!r.dataset.festa)return;
+  delete r.dataset.festa;
+  var lg=$("#logo-festa");lg.hidden=true;lg.removeAttribute("src");
+  document.title=TITULO;$("#linha").textContent=LINHA;
+}
 function pinta(){
   var fx=$("#fluxo"),mais=$("#mais"),raiz=document.documentElement;
   raiz.classList.toggle("galeria",!!ID);
@@ -343,6 +351,7 @@ function pinta(){
     mais.hidden=false;
     mais.innerHTML='<a href="'+f1.pagina+'">Ingressos e datas da festa ›</a><a href="./">Outras festas ›</a>';
   }else{
+    if(!ID)despir();
     mais.hidden=true;
     var ativas=FESTAS.filter(function(f){return !ALB||daFesta(f.k).length});
     $("#festas").className="festas"+(FESTA?" escolheu":"");
@@ -445,7 +454,7 @@ function baixar(u,nome){
 function ir(e){try{history.pushState({},"",ende(e))}catch(_){location.href=ende(e);return}doEndereco();pinta();scrollTo(0,0)}
 document.addEventListener("click",function(e){
   var t=e.target.closest("button.festa[data-festa]");
-  if(t){FESTA=t.dataset.festa;CID="";BUSCA="";pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
+  if(t){FESTA=t.dataset.festa;CID="";BUSCA="";try{history.replaceState({festa:FESTA},"")}catch(_){}pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
   var a=e.target.closest("a[data-album]");
   if(a){e.preventDefault();track("clique_album",{festa:FESTA,album:a.dataset.album});var al=album(a.dataset.album);ir(al&&FESTA?curto(al,FESTA):a.dataset.album);ID=a.dataset.album;pinta();return}
   a=e.target.closest("a[data-ir]");if(a){e.preventDefault();ir(a.dataset.ir);return}
@@ -493,7 +502,7 @@ function doEndereco(){
   SO=FESTA=k;CID=SIGLAS[c]||c;DIRETO=!!CID;DIA=CID?String(p[2]||"").replace(/\D/g,""):"";if(DIA.length!==4&&DIA.length!==6)DIA="";
   return true;
 }
-addEventListener("popstate",function(){if(N>=0){luz(-1);return}doEndereco();pinta()});
+addEventListener("popstate",function(e){if(N>=0){luz(-1);return}doEndereco();if(!SO&&!ID&&e.state&&festa(e.state.festa))FESTA=e.state.festa;pinta()});
 doEndereco();pinta();
 fetch(DADOS+"albuns.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   ALB=(d.albuns||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
