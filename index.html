@@ -61,6 +61,7 @@ body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
   -webkit-mask-image:linear-gradient(155deg,#000,transparent 38%,transparent 62%,#000);
           mask-image:linear-gradient(155deg,#000,transparent 38%,transparent 62%,#000)}
 main{max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:26px}
+.lado{display:contents}
 header{position:relative; display:grid; justify-items:center; gap:4px}
 h1{margin:0; width:100%}
 .marca{display:block; width:100%; height:auto; animation:entra .7s cubic-bezier(.2,1.4,.4,1) both}
@@ -184,6 +185,43 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
 .priv-data{margin-top:26px; opacity:.7; font-size:.9rem}
 .rodape-miolo{max-width:520px; margin:0 auto; width:100%; display:grid; gap:6px}
 
+/* ---------- computador: marca e atalhos fixos à esquerda, ingressos rolando à direita ---------- */
+@media (min-width:940px){
+  body{padding-top:0}
+  body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") 3% 86%/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") 97% 12%/96px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") 93% 90%/40px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") 46% 6%/30px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600'%3E%3Cg fill='none' transform='rotate(-12 500 300)'%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23000' stroke-width='10'/%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23fff' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E") -340px 110%/900px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600'%3E%3Cg fill='none' transform='rotate(-12 500 300)'%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23000' stroke-width='10'/%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23fff' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 380px) -160px/1000px no-repeat}
+  main{display:grid; grid-template-columns:minmax(0,430px) minmax(0,560px); justify-content:center; align-items:start; column-gap:clamp(40px,6vw,96px); max-width:1180px; padding-block:44px 30px}
+  .lado{display:flex; flex-direction:column; gap:26px; position:sticky; top:max(28px,calc(50vh - 330px))}
+  .lista{gap:20px}
+  .ingresso{grid-template-columns:1fr 112px; min-height:158px;
+    -webkit-mask:
+      radial-gradient(circle 13px at calc(100% - 112px) 0,#0000 98%,#000) top/100% 51% no-repeat,
+      radial-gradient(circle 13px at calc(100% - 112px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+            mask:
+      radial-gradient(circle 13px at calc(100% - 112px) 0,#0000 98%,#000) top/100% 51% no-repeat,
+      radial-gradient(circle 13px at calc(100% - 112px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+  .lista li{filter:drop-shadow(7px 7px 0 #000); transition:transform .18s ease}
+  .lista li:nth-child(odd):hover{transform:rotate(-1.2deg) scale(1.02)}
+  .lista li:nth-child(even):hover{transform:rotate(1.2deg) scale(1.02)}
+  .ingresso:hover{transform:none}
+  .corpo img{max-width:340px}
+  .canhoto b{font-size:.76rem}
+  .canhoto i{width:42px; height:42px; font-size:1.3rem}
+  .prox{font-size:.86rem}
+  .atalho{transition:transform .12s, box-shadow .12s}
+  .atalho:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 #000}
+  .atalho.insta:hover{box-shadow:0 0 0 2.5px #000,6px 6px 0 2.5px #000}
+  .atalho b{font-size:.98rem}
+  .atalho.insta b{font-size:1.25rem}
+  .assinatura{font-size:1.3rem}
+  footer{margin-top:20px}
+  .rodape-miolo{max-width:1086px; grid-template-columns:1fr auto; column-gap:40px; align-items:start}
+  .rodape-miolo > *{grid-column:1}
+  .rodape-miolo .legal{grid-column:2; grid-row:1 / span 3; margin:0; padding:0; text-align:right}
+  footer .brilho{right:max(18px,calc(50% - 560px))}
+}
+@media (min-width:940px) and (prefers-reduced-motion:reduce){.lista li:hover{transform:none!important}.atalho:hover{transform:none}}
 @media (max-width:380px){
   .ingresso{grid-template-columns:1fr 76px; min-height:108px;
     -webkit-mask:
@@ -199,6 +237,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
 <body>
 
 <main>
+  <div class="lado">
   <header>
     <h1><img class="marca" src="gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></h1>
     <p class="assinatura">Festas de fãs para fãs</p>
@@ -213,6 +252,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     <li><a class="atalho" href="https://wa.me/5511957293333" data-atalho="atendimento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v-2a7 7 0 0 1 14 0v2"/><path d="M3.500 13h3v5h-3zM17.500 13h3v5h-3zM19 18c0 2-2 3-5 3"/></svg><span><b>Atendimento</b><small>Fale com a gente</small></span></a></li>
     <li class="largo"><a class="atalho insta" href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" data-atalho="instagram"><span><b>@gnarly.eventos</b><small>Nosso Instagram</small></span><i>Seguir ›</i></a></li>
   </ul>
+  </div>
 
   <ul class="lista">
     <li>
