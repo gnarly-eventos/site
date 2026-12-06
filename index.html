@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel dos sócios · Gnarly Eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
+<style>
+/* Plano: estrutura do app do Sympla (capa, título, status, local, data, três números) nas 3 cores da Gnarly. Branco = base, preto = contraste, azul = destaque (botões e o número de vendidos). */
+:root{color-scheme:light;--base:#fff;--preto:#0A0A0A;--azul:#000CFF;
+  --fundo:#f1f1f1;--suave:rgba(10,10,10,.6);--linha:rgba(10,10,10,.13);--trilho:rgba(10,10,10,.12);--claro:rgba(255,255,255,.7);--sombra:0 1px 2px rgba(10,10,10,.08),0 6px 18px rgba(10,10,10,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--fundo);color:var(--preto);font:16px/1.4 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+button,input{font-family:inherit;color:inherit}
+.col{max-width:600px;margin:0 auto;padding-inline:14px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:16px;font-weight:800;letter-spacing:.02em;padding:15px 12px;border-radius:12px;border:0;background:var(--azul);color:var(--base);cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--preto)}
+.bt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--preto)}
+.bt.b2{background:var(--base);color:var(--preto);border:2px solid var(--preto);box-shadow:none}
+svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!--DADOS-->
+</head>
+<body>
+
+
+<style>
+#painel{padding-bottom:96px}
+.topo{background:var(--preto);color:var(--base)}
+.topo .col{display:flex;align-items:center;gap:12px;padding-block:14px}
+.topo div.q{flex:1;min-width:0}
+.topo small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--claro)}
+.topo b{font-size:20px;font-weight:800}
+#sair{text-decoration:none;font-size:13px;font-weight:800;padding:9px 14px;border-radius:99px;border:2px solid var(--claro);background:transparent;color:var(--base);cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--preto);padding:8px 0 10px}
+.nav .col{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nav button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.02em;padding:13px 2px;border-radius:12px;border:0;background:transparent;color:var(--claro);cursor:pointer}
+.nav svg.i{width:18px;height:18px}
+.nav button[aria-pressed=true]{background:var(--base);color:var(--preto)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--base);border-radius:14px;padding:5px;box-shadow:var(--sombra);margin:14px 0}
+.seg button{font-size:14px;font-weight:800;line-height:1.15;padding:11px 2px;border-radius:10px;border:0;background:transparent;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--preto);color:var(--base)}
+</style>
+<section id="painel">
+  <div class="topo"><div class="col"><div class="q"><small>GNARLY EVENTOS</small><b id="ola">Olá</b></div><a id="sair" href="/cdn-cgi/access/logout">SAIR</a></div></div>
+
+<style>
+.resumo{background:var(--preto);color:var(--base);border-radius:0 0 20px 20px;margin:0 -14px;padding:4px 18px 18px}
+.resumo .r3{display:grid;grid-template-columns:auto auto 1fr;gap:0 18px;align-items:end}
+.resumo span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--claro)}
+.resumo b{display:block;font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.resumo .r3 div:last-child{text-align:right}
+.resumo p{margin:10px 0 0;font-size:12px;color:var(--claro)}
+.lista{display:grid;gap:16px}
+.ev{background:var(--base);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
+.capa{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1.91/1;border:0;padding:0;background:var(--preto);cursor:pointer;overflow:hidden}
+.capa img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa .logos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;padding:34px 28px 30px}
+.capa .logos img{max-width:78%;max-height:100%;min-height:0;object-fit:contain}
+.capa .logos.duas img{max-height:46%}
+.capa .chip{position:absolute;left:10px;top:10px;background:var(--base);color:var(--preto);font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:8px;padding:5px 9px}
+.capa .semfoto{color:#fff;font-size:22px;font-weight:800;text-align:center;padding:0 20px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:14px 16px 12px}
+.info h2{margin:0;font-size:15px;font-weight:800;text-transform:uppercase;line-height:1.25}
+.data{grid-row:1/4;grid-column:2;align-self:start;border:2px solid var(--preto);border-radius:10px;text-align:center;width:50px;overflow:hidden;line-height:1}
+.data span{display:block;font-size:11px;font-weight:800;background:var(--preto);color:var(--base);padding:4px 0}
+.data b{display:block;font-size:21px;font-weight:800;padding:5px 0 6px}
+.st{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--azul)}
+.loc{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--suave);min-width:0}
+.loc svg{width:13px;height:16px;flex:0 0 auto;fill:currentColor}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--linha);margin:0 16px}
+.nums div{padding:12px 2px 13px;display:grid;gap:3px;text-align:center;align-content:start}
+.nums div+div{border-left:1px solid var(--linha)}
+.rot{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--suave);text-transform:uppercase}
+.nums b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.nums b.vd{color:var(--azul)}
+.nums b.ok{font-size:13px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;padding-top:4px}
+.din{padding:6px 16px 0}
+.din div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--linha)}
+.din span{font-size:14px;font-weight:600}
+.din b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.din .lucro{border-bottom:0;margin:8px -8px 0;padding:10px 8px;border-radius:10px;background:var(--preto);color:var(--base)}
+.din .lucro b{font-size:19px}
+.din .falta{border-bottom:0;margin:8px -8px 0;padding:8px 6px;border-radius:10px;border:2px solid var(--preto)}
+.din+.trilho{margin:10px 16px 0}
+.trilho{height:10px;border-radius:99px;background:var(--trilho);overflow:hidden;margin:8px 0 0}
+.trilho i{display:block;height:100%;border-radius:99px;background:var(--preto)}
+.ev>.bt{width:calc(100% - 32px);margin:14px 16px 18px}
+.selo{display:inline-block;background:var(--preto);color:var(--base);font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:2px 8px}
+.vazio{padding:40px 0;font-weight:600;text-align:center}
+</style>
+  <div class="col" id="tela-vendas">
+    <p class="quando" id="atual"></p>
+    <div class="seg" id="filtro">
+      <button type="button" data-f="" aria-pressed="true">Todas</button>
+      <button type="button" data-f="antr" aria-pressed="false">A Night To Remember</button>
+      <button type="button" data-f="n2000" aria-pressed="false">Nostalgias 2000</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </div>
+
+<style>
+#tela-evento .ev{margin-top:14px}
+.volta{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;padding:10px 14px 10px 10px;border-radius:99px;border:0;background:var(--base);color:var(--preto);cursor:pointer;box-shadow:var(--sombra)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quad>div{background:var(--base);border-radius:14px;box-shadow:var(--sombra);padding:12px 14px 14px;display:grid;gap:2px}
+.quad b{font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.quad b.vd{color:var(--azul)}
+.quad b.tx{font-size:16px;text-transform:uppercase;padding:6px 0 4px}
+.quad .larga{grid-column:1/3;background:var(--preto);color:var(--base)}
+.quad .larga .rot{color:var(--claro)}
+.quad .larga b{font-size:clamp(30px,10vw,42px)}
+.quad .larga .trilho{background:rgba(255,255,255,.25);margin:8px 0 6px}
+.quad .larga .trilho i{background:var(--base)}
+.quad .larga p{margin:0;font-size:14px}
+.quad .larga p.res{margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);font-size:15px}
+.quad .larga p.res b{font-size:28px;display:block;white-space:nowrap;margin-top:6px;font-family:"Archivo","Inter",sans-serif;font-style:italic;font-weight:900;font-stretch:125%}
+.quad .larga .selo{background:var(--base);color:var(--preto);margin-right:6px}
+.bloco{background:var(--base);border-radius:14px;box-shadow:var(--sombra);margin-top:12px;padding:4px 16px 6px}
+.bloco h3{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:12px 0 10px;font-size:16px;font-weight:800;border-bottom:2px solid var(--preto)}
+.bloco h3 span{font-size:11px;letter-spacing:.05em;color:var(--suave)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--linha)}
+.li:last-child{border-bottom:0}
+.li .n{font-size:15px;font-weight:600}
+.li .q{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.li .v{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:104px;text-align:right}
+.li .p{grid-column:1/4;height:5px;border-radius:99px;background:var(--trilho);overflow:hidden}
+.li .p i{display:block;height:100%;background:var(--preto);border-radius:99px}
+.li.tot .n,.li.tot .v{font-weight:800}
+.li.tot .q{color:var(--azul)}
+.nota{font-size:13px;color:var(--suave);margin:14px 2px}
+</style>
+  <div class="col" id="tela-evento" hidden></div>
+
+<style>
+.busca{position:relative;margin:16px 0 12px}
+.busca input{width:100%;font-size:17px;font-weight:600;padding:15px 14px 15px 46px;border-radius:14px;border:2px solid var(--preto);background:var(--base)}
+.busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats button{display:grid;gap:8px;justify-items:start;text-align:left;background:var(--base);border:0;border-radius:16px;box-shadow:var(--sombra);padding:14px 14px 13px;cursor:pointer}
+.cats button .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--preto);color:var(--base)}
+.cats button b{font-size:16px;font-weight:800;line-height:1.2}
+.cats button small{font-size:13px;color:var(--suave)}
+.cats button.dest{grid-column:1/3;background:var(--azul);color:var(--base);grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;box-shadow:0 3px 0 var(--preto)}
+.cats button.dest .ic{grid-row:1/3;background:var(--base);color:var(--azul)}
+.cats button.dest small{color:var(--claro)}
+.lk-top{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
+.lk-top h1{flex:1;margin:0;font-size:22px;font-weight:800;line-height:1.15}
+.lk-top .bt{width:auto;padding:11px 14px;font-size:14px}
+.grp{margin:18px 2px 8px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.grp small{display:block;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--suave)}
+.lk{background:var(--base);border-radius:14px;box-shadow:var(--sombra);padding:13px 14px 14px;margin-bottom:10px}
+.lk b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.lk span{display:block;font-size:14px;color:var(--suave);overflow-wrap:anywhere;margin-top:2px}
+.lk .acoes{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:11px}
+.lk .bt{padding:12px 8px;font-size:15px}
+.lk .bt.ok{background:var(--preto)}
+a.bt{text-decoration:none}
+</style>
+  <div class="col" id="tela-links" hidden>
+    <div class="busca"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="q" hidden>Procurar link</label><input id="q" type="search" placeholder="Procurar: cidade ou assunto" autocomplete="off"></div>
+    <div id="lk-inicio"><div class="cats" id="cats"></div></div>
+    <div id="lk-lista" hidden>
+      <div class="lk-top"><button type="button" class="bt b2" id="lk-volta">‹ VOLTAR</button><h1 id="lk-tit"></h1></div>
+      <div class="seg" id="lk-festa">
+        <button type="button" data-f="" aria-pressed="true">Todas</button>
+        <button type="button" data-f="antr" aria-pressed="false">A Night To Remember</button>
+        <button type="button" data-f="2000" aria-pressed="false">Nostalgias 2000</button>
+      </div>
+      <div id="lk-itens"></div>
+    </div>
+  </div>
+
+<style>
+.ag-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.ag-top div{border-radius:14px;padding:12px 14px 13px;background:var(--base);box-shadow:var(--sombra)}
+.ag-top div:first-child{background:var(--preto);color:var(--base)}
+.ag-top div:first-child .rot{color:var(--claro)}
+.ag-top b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.mes{margin:20px 2px 8px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--base);border-radius:14px;box-shadow:var(--sombra);padding:12px 14px;margin-bottom:10px}
+.ag .data{grid-row:1/4;grid-column:1;width:54px}
+.ag .data small{display:block;font-size:10px;font-weight:800;color:var(--suave);padding-bottom:5px}
+.ag .data b{padding-bottom:1px}
+.ag h3{margin:0;font-size:17px;font-weight:800;line-height:1.2}
+.ag p{margin:0;font-size:14px;color:var(--suave)}
+.ag .tag{justify-self:start;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:3px 8px;border:2px solid var(--preto)}
+.ag .tag.v{background:var(--preto);color:var(--base)}
+.ag .bt{grid-column:1/3;margin-top:8px;padding:12px;font-size:15px}
+</style>
+  <div class="col" id="tela-agenda" hidden>
+    <div class="ag-top"><div><span class="rot">À venda</span><b id="ag-v">0</b></div><div><span class="rot">Falta lançar</span><b id="ag-l">0</b></div></div>
+    <div class="seg" id="ag-filtro">
+      <button type="button" data-f="" aria-pressed="true">Todas</button>
+      <button type="button" data-f="v" aria-pressed="false">À venda</button>
+      <button type="button" data-f="l" aria-pressed="false">Falta lançar</button>
+    </div>
+    <div class="seg seg2" id="ag-modo">
+      <button type="button" data-m="lista" aria-pressed="true">Lista</button>
+      <button type="button" data-m="cal" aria-pressed="false">Calendário</button>
+    </div>
+    <div id="agenda"></div>
+  </div>
+
+  <nav class="nav" aria-label="Menu"><div class="col">
+    <button type="button" id="nv-vendas" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>VENDAS</button>
+    <button type="button" id="nv-links" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>LINKS</button>
+    <button type="button" id="nv-agenda" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>AGENDA</button>
+  </div></nav>
+</section>
+
+<style>
+#snack{position:fixed;left:14px;right:14px;bottom:92px;z-index:30;background:var(--preto);color:var(--base);border:2px solid var(--base);border-radius:12px;padding:13px 15px;font-weight:600;max-width:572px;margin:0 auto;overflow-wrap:anywhere}
+</style>
+<div id="snack" hidden role="status" aria-live="polite"></div>
+<style>
+.seg.seg2{grid-template-columns:1fr 1fr;margin-top:0}
+.cal{background:var(--base);border:2px solid var(--preto);border-radius:16px;box-shadow:4px 4px 0 var(--preto);padding:12px 12px 14px}
+.cal-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-top b{flex:1;text-align:center;font-family:"Archivo","Inter",sans-serif;font-style:italic;font-weight:900;font-stretch:125%;font-size:17px;color:var(--azul)}
+.cal-top button{width:46px;height:46px;border-radius:12px;border:2px solid var(--preto);background:var(--base);box-shadow:2px 2px 0 var(--preto);font-size:22px;font-weight:800;cursor:pointer}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-g span.s{text-align:center;font-size:11px;font-weight:800;color:var(--suave);padding:2px 0 4px}
+.cal-g .d{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:15px;font-weight:600;border:2px solid transparent;background:transparent;color:var(--suave);padding:0}
+.cal-g button.d{cursor:pointer;font-weight:800;border-color:var(--preto);color:var(--preto)}
+.cal-g button.d.v{background:var(--verde);color:var(--base)}
+.cal-g button.d.l{background:var(--amarelo)}
+.cal-g button.d[aria-pressed=true]{box-shadow:3px 3px 0 var(--preto);transform:translate(-2px,-2px);outline:3px solid var(--azul);outline-offset:1px}
+.cal-g .d.hoje{border:2px dashed var(--preto);color:var(--preto)}
+.cal-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:13px}
+.cal-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--preto);vertical-align:-2px;margin-right:5px}
+</style>
+<style>
+/* ===== Tema Gnarly: azul da marca com retícula, cartões de adesivo (contorno preto e sombra dura), verde = já se pagou, amarelo = atenção ===== */
+:root{--azul:#000CFF;--verde:#0A8A52;--amarelo:#FFD60A;--fundo:#E8EBFF;--pontos:radial-gradient(rgba(255,255,255,.22) 1.3px,transparent 1.5px);--sombra:4px 4px 0 var(--preto);--arch:"Archivo","Inter",sans-serif}
+body{background:var(--fundo) radial-gradient(rgba(0,12,255,.11) 1.2px,transparent 1.4px) 0 0/14px 14px}
+.lk-top h1,.resumo b,.quad .larga>b,.ag-top b{font-family:var(--arch);font-style:italic;font-weight:900;font-stretch:125%;letter-spacing:-.01em}
+.marca{display:inline-block;justify-self:start;background:var(--amarelo);color:var(--preto);border:2px solid var(--preto);border-radius:99px;padding:3px 10px;transform:rotate(-2deg)}
+.topo,.resumo{background:var(--azul) var(--pontos) 0 0/14px 14px}
+.topo small{color:var(--amarelo)}
+.resumo{border-bottom:3px solid var(--preto);box-shadow:0 5px 0 rgba(10,10,10,.18)}
+.resumo b{font-size:clamp(17px,5.6vw,25px)}
+.resumo .r3{gap:0 12px}
+.bt{border:2px solid var(--preto);box-shadow:3px 3px 0 var(--preto);background:var(--azul) linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)}
+.bt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--preto)}
+.bt.b2{background:var(--base);box-shadow:3px 3px 0 var(--preto)}
+.ev,.bloco,.quad>div,.lk,.ag,.cats button,.seg,.ag-top div{border:2px solid var(--preto);box-shadow:var(--sombra)}
+.seg button[aria-pressed=true]{background:var(--azul);color:var(--base)}
+.quem button[aria-pressed=true]{background:var(--azul);color:var(--base)}
+.capa{border-bottom:2px solid var(--preto);background:var(--preto) radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.4px) 0 0/12px 12px}
+.capa .chip{background:var(--amarelo);border:2px solid var(--preto);box-shadow:2px 2px 0 var(--preto);transform:rotate(-2deg);left:12px;top:12px}
+.capa .fst{position:absolute;right:12px;top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;border:2px solid var(--preto);border-radius:99px;padding:4px 10px;box-shadow:2px 2px 0 var(--preto)}
+.fst.antr{background:#B0122E;color:#FFE08A}.fst.n2000{background:#6B1FD1;color:#FFE55C}.fst.duas{background:var(--base);color:var(--preto)}
+.st i{background:var(--verde);box-shadow:0 0 0 3px rgba(10,138,82,.2)}
+.data span{background:var(--azul)}
+.trilho{height:12px;border:2px solid var(--preto);background:var(--base)}
+.trilho i{background:var(--azul);border-radius:0}
+.trilho.ok i{background:var(--verde)}
+.din .lucro{background:var(--verde);border:2px solid var(--preto);align-items:center}
+.din .lucro{flex-wrap:wrap}
+.din .lucro small{flex:0 0 100%;font-size:12.5px;line-height:1.35;font-weight:400;opacity:.95;margin-top:4px;padding-top:7px;border-top:1px solid rgba(255,255,255,.35)}
+.quando{margin:14px 2px 0;font-size:13px;color:var(--suave)}
+.din .falta{background:var(--amarelo)}
+.quad .larga{background:var(--azul) var(--pontos) 0 0/14px 14px;color:var(--base)}
+.quad .larga .trilho{background:rgba(255,255,255,.3);border-color:var(--preto)}
+.quad .larga .trilho i{background:var(--amarelo)}
+.quad .larga .trilho.ok i{background:#3DF0A0}
+.quad .larga .selo{background:#3DF0A0;color:var(--preto)}
+.quad .larga p.res small{display:block;font-size:12.5px;color:var(--claro);margin-top:4px}
+.li .p i{background:var(--azul)}
+.cats button .ic{background:var(--azul);border:2px solid var(--preto)}
+.cats button.dest{background:var(--azul) var(--pontos) 0 0/14px 14px;box-shadow:var(--sombra)}
+.cats button.dest .ic{background:var(--amarelo);color:var(--preto)}
+.busca input{box-shadow:var(--sombra)}
+.lk .bt.ok{background:var(--verde)}
+.nav{border-top:3px solid var(--azul)}
+.nav button[aria-pressed=true]{background:var(--amarelo);color:var(--preto)}
+.ag-top div:first-child{background:var(--verde)}
+.ag-top div:last-child{background:var(--amarelo)}
+.ag .tag.v{background:var(--verde);border-color:var(--preto)}
+.ag .tag:not(.v){background:var(--amarelo)}
+.mes,.grp{font-family:var(--arch);font-style:italic;font-weight:900;font-stretch:125%;font-size:15px;color:var(--azul)}
+.grp small{font-family:"Inter",sans-serif;font-style:normal;font-stretch:100%}
+#snack{background:var(--preto);border-color:var(--amarelo)}
+</style>
+
+<script>
+const __P=window.__P||{evs:[],ag:[],gerado:new Date().toISOString(),nome:''};
+const GERADO=__P.gerado,EVS=__P.evs,AG=__P.ag;
+const LINKS=[{"g":"festa","f":"antr","r":"Comprar ingresso","u":"https://gnarly.cc/antr/sp","h":"A Night To Remember · São Paulo","hs":"12/12 · Especial Ex-Acts · The Atro","k":"compraringressohttpsgnarlyccantrspingressocomprarsymplaanighttoremembersaopauloantranighttorememberdisneyhsm"},{"g":"festa","f":"antr","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3634236","h":"A Night To Remember · São Paulo","hs":"12/12 · Especial Ex-Acts · The Atro","k":"aniversariantedestafestahttpsgnarlyccbday3634236aniversariobdayanighttoremembersaopauloantranighttorememberdisneyhsm"},{"g":"festa","f":"antr","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/GI06CmMvsLjJXLYwCa09Bh","h":"A Night To Remember · São Paulo","hs":"12/12 · Especial Ex-Acts · The Atro","k":"grupodewhatsappdacidadehttpschatwhatsappcomgi06cmmvsljjxlywca09bhgrupowhatsappzapanighttoremembersaopauloantranighttorememberdisneyhsm"},{"g":"festa","f":"antr","r":"Fotos das festas passadas na cidade","u":"https://gnarly.cc/fotos/antr/sp","h":"A Night To Remember · São Paulo","hs":"12/12 · Especial Ex-Acts · The Atro","k":"fotosdasfestaspassadasnacidadehttpsgnarlyccfotosantrspfotosalbumanighttoremembersaopauloantranighttorememberdisneyhsm"},{"g":"festa","f":"2000","r":"Comprar ingresso","u":"https://gnarly.cc/2000/bh","h":"Nostalgias 2000 · Belo Horizonte","hs":"19/12 · Summer Eletrohits · DOM Multieventos","k":"compraringressohttpsgnarlycc2000bhingressocomprarsymplanostalgias2000belohorizontenostalgias2000anos"},{"g":"festa","f":"2000","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3650990","h":"Nostalgias 2000 · Belo Horizonte","hs":"19/12 · Summer Eletrohits · DOM Multieventos","k":"aniversariantedestafestahttpsgnarlyccbday3650990aniversariobdaynostalgias2000belohorizontenostalgias2000anos"},{"g":"festa","f":"2000","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/C03DYVbWFGA7GcT8cLTdvK","h":"Nostalgias 2000 · Belo Horizonte","hs":"19/12 · Summer Eletrohits · DOM Multieventos","k":"grupodewhatsappdacidadehttpschatwhatsappcomc03dyvbwfga7gct8cltdvkgrupowhatsappzapnostalgias2000belohorizontenostalgias2000anos"},{"g":"festa","f":"2000","r":"Comprar ingresso","u":"https://gnarly.cc/2000/reveillon","h":"Nostalgias 2000 · Réveillon São Paulo","hs":"31/12 · Open Bar · Augusta Hi-Fi","k":"compraringressohttpsgnarlycc2000reveilloningressocomprarsymplanostalgias2000reveillonsaopaulonostalgias2000anos"},{"g":"festa","f":"2000","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3623011","h":"Nostalgias 2000 · Réveillon São Paulo","hs":"31/12 · Open Bar · Augusta Hi-Fi","k":"aniversariantedestafestahttpsgnarlyccbday3623011aniversariobdaynostalgias2000reveillonsaopaulonostalgias2000anos"},{"g":"festa","f":"2000","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/GI06CmMvsLjJXLYwCa09Bh","h":"Nostalgias 2000 · Réveillon São Paulo","hs":"31/12 · Open Bar · Augusta Hi-Fi","k":"grupodewhatsappdacidadehttpschatwhatsappcomgi06cmmvsljjxlywca09bhgrupowhatsappzapnostalgias2000reveillonsaopaulonostalgias2000anos"},{"g":"festa","f":"2000","r":"Fotos das festas passadas na cidade","u":"https://gnarly.cc/fotos/2000/sp","h":"Nostalgias 2000 · Réveillon São Paulo","hs":"31/12 · Open Bar · Augusta Hi-Fi","k":"fotosdasfestaspassadasnacidadehttpsgnarlyccfotos2000spfotosalbumnostalgias2000reveillonsaopaulonostalgias2000anos"},{"g":"festa","f":"antr","r":"Comprar ingresso","u":"https://gnarly.cc/antr/baixada","h":"A Night To Remember · Baixada Santista","hs":"22/01 · AMUSE Beach Club","k":"compraringressohttpsgnarlyccantrbaixadaingressocomprarsymplaanighttorememberbaixadasantistaantranighttorememberdisneyhsm"},{"g":"festa","f":"antr","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3650947","h":"A Night To Remember · Baixada Santista","hs":"22/01 · AMUSE Beach Club","k":"aniversariantedestafestahttpsgnarlyccbday3650947aniversariobdayanighttorememberbaixadasantistaantranighttorememberdisneyhsm"},{"g":"festa","f":"antr","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/JWJkebYv5wVJ8J8bDMX3Pz","h":"A Night To Remember · Baixada Santista","hs":"22/01 · AMUSE Beach Club","k":"grupodewhatsappdacidadehttpschatwhatsappcomjwjkebyv5wvj8j8bdmx3pzgrupowhatsappzapanighttorememberbaixadasantistaantranighttorememberdisneyhsm"},{"g":"festa","f":"antr","r":"Fotos das festas passadas na cidade","u":"https://gnarly.cc/fotos/antr/baixada","h":"A Night To Remember · Baixada Santista","hs":"22/01 · AMUSE Beach Club","k":"fotosdasfestaspassadasnacidadehttpsgnarlyccfotosantrbaixadafotosalbumanighttorememberbaixadasantistaantranighttorememberdisneyhsm"},{"g":"festa","f":"2000","r":"Comprar ingresso","u":"https://gnarly.cc/2000/poa","h":"Nostalgias 2000 · Porto Alegre","hs":"23/01 · Nuvem","k":"compraringressohttpsgnarlycc2000poaingressocomprarsymplanostalgias2000portoalegrenostalgias2000anos"},{"g":"festa","f":"2000","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3667966","h":"Nostalgias 2000 · Porto Alegre","hs":"23/01 · Nuvem","k":"aniversariantedestafestahttpsgnarlyccbday3667966aniversariobdaynostalgias2000portoalegrenostalgias2000anos"},{"g":"festa","f":"2000","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/FvKsdd1EHim02ppoxKDZIx","h":"Nostalgias 2000 · Porto Alegre","hs":"23/01 · Nuvem","k":"grupodewhatsappdacidadehttpschatwhatsappcomfvksdd1ehim02ppoxkdzixgrupowhatsappzapnostalgias2000portoalegrenostalgias2000anos"},{"g":"festa","f":"2000","r":"Fotos das festas passadas na cidade","u":"https://gnarly.cc/fotos/2000/poa","h":"Nostalgias 2000 · Porto Alegre","hs":"23/01 · Nuvem","k":"fotosdasfestaspassadasnacidadehttpsgnarlyccfotos2000poafotosalbumnostalgias2000portoalegrenostalgias2000anos"},{"g":"festa","f":"duas","r":"Comprar ingresso","u":"https://gnarly.cc/antr/bh","h":"ANTR + Nostalgias 2000 · Belo Horizonte","hs":"23/01 · Duas pistas · DOM Multieventos","k":"compraringressohttpsgnarlyccantrbhingressocomprarsymplaantrnostalgias2000belohorizonteantranighttoremembernostalgias2000"},{"g":"festa","f":"duas","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3673840","h":"ANTR + Nostalgias 2000 · Belo Horizonte","hs":"23/01 · Duas pistas · DOM Multieventos","k":"aniversariantedestafestahttpsgnarlyccbday3673840aniversariobdayantrnostalgias2000belohorizonteantranighttoremembernostalgias2000"},{"g":"festa","f":"duas","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/C03DYVbWFGA7GcT8cLTdvK","h":"ANTR + Nostalgias 2000 · Belo Horizonte","hs":"23/01 · Duas pistas · DOM Multieventos","k":"grupodewhatsappdacidadehttpschatwhatsappcomc03dyvbwfga7gct8cltdvkgrupowhatsappzapantrnostalgias2000belohorizonteantranighttoremembernostalgias2000"},{"g":"festa","f":"duas","r":"Fotos das festas passadas na cidade","u":"https://gnarly.cc/fotos/antr/bh","h":"ANTR + Nostalgias 2000 · Belo Horizonte","hs":"23/01 · Duas pistas · DOM Multieventos","k":"fotosdasfestaspassadasnacidadehttpsgnarlyccfotosantrbhfotosalbumantrnostalgias2000belohorizonteantranighttoremembernostalgias2000"},{"g":"festa","f":"2000","r":"Comprar ingresso","u":"https://gnarly.cc/2000/pitbull","h":"Nostalgias 2000 · São Paulo","hs":"24/01 · Aquecimento Show Pitbull · Augusta Hi-Fi","k":"compraringressohttpsgnarlycc2000pitbullingressocomprarsymplanostalgias2000saopaulonostalgias2000anos"},{"g":"festa","f":"2000","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3663930","h":"Nostalgias 2000 · São Paulo","hs":"24/01 · Aquecimento Show Pitbull · Augusta Hi-Fi","k":"aniversariantedestafestahttpsgnarlyccbday3663930aniversariobdaynostalgias2000saopaulonostalgias2000anos"},{"g":"festa","f":"2000","r":"Grupo de WhatsApp da cidade","u":"https://chat.whatsapp.com/GI06CmMvsLjJXLYwCa09Bh","h":"Nostalgias 2000 · São Paulo","hs":"24/01 · Aquecimento Show Pitbull · Augusta Hi-Fi","k":"grupodewhatsappdacidadehttpschatwhatsappcomgi06cmmvsljjxlywca09bhgrupowhatsappzapnostalgias2000saopaulonostalgias2000anos"},{"g":"festa","f":"2000","r":"Fotos das festas passadas na cidade","u":"https://gnarly.cc/fotos/2000/sp","h":"Nostalgias 2000 · São Paulo","hs":"24/01 · Aquecimento Show Pitbull · Augusta Hi-Fi","k":"fotosdasfestaspassadasnacidadehttpsgnarlyccfotos2000spfotosalbumnostalgias2000saopaulonostalgias2000anos"},{"g":"grupo","f":"antr","r":"Todos os grupos da ANTR (página)","u":"https://gnarly.cc/grupos/antr","h":"Páginas com todos os grupos","hs":"","k":"todososgruposdaantrpaginahttpsgnarlyccgruposantrgrupowhatsapppaginascomtodososgruposantranighttorememberdisneyhsm"},{"g":"grupo","f":"2000","r":"Todos os grupos da Nostalgias (página)","u":"https://gnarly.cc/grupos/2000","h":"Páginas com todos os grupos","hs":"","k":"todososgruposdanostalgiaspaginahttpsgnarlyccgrupos2000grupowhatsapppaginascomtodososgruposnostalgias2000anos"},{"g":"grupo","f":"","r":"Grupos de todas as festas (página)","u":"https://gnarly.cc/grupos","h":"Páginas com todos os grupos","hs":"","k":"gruposdetodasasfestaspaginahttpsgnarlyccgruposgrupowhatsapppaginascomtodososgrupos"},{"g":"grupo","f":"duas","r":"Grupo Americana","u":"https://chat.whatsapp.com/BFALQxZq1IV0bZ815Z2nbO","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupoamericanahttpschatwhatsappcombfalqxzq1iv0bz815z2nbogrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Baixada Santista","u":"https://chat.whatsapp.com/JWJkebYv5wVJ8J8bDMX3Pz","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupobaixadasantistahttpschatwhatsappcomjwjkebyv5wvj8j8bdmx3pzgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Balneário Camboriú","u":"https://chat.whatsapp.com/DX1QBRuppqHGS0pVOS0RBr","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupobalneariocamboriuhttpschatwhatsappcomdx1qbruppqhgs0pvos0rbrgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Belém","u":"https://chat.whatsapp.com/DUeB3BBgyaK3VB4AUZ6hTI","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupobelemhttpschatwhatsappcomdueb3bbgyak3vb4auz6htigrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Belo Horizonte","u":"https://chat.whatsapp.com/C03DYVbWFGA7GcT8cLTdvK","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupobelohorizontehttpschatwhatsappcomc03dyvbwfga7gct8cltdvkgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Brasília","u":"https://chat.whatsapp.com/DXGfxS2KDBt55b2iGboIqY","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupobrasiliahttpschatwhatsappcomdxgfxs2kdbt55b2igboiqygrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Campinas","u":"https://chat.whatsapp.com/HjDTizyopJU5d9yORZQIc1","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupocampinashttpschatwhatsappcomhjdtizyopju5d9yorzqic1grupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Curitiba","u":"https://chat.whatsapp.com/Cysygm3NUmlIXIJ5xm0nzG","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupocuritibahttpschatwhatsappcomcysygm3numlixij5xm0nzggrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Florianópolis","u":"https://chat.whatsapp.com/C37W4jXDsgUDftx05MpIEC","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupoflorianopolishttpschatwhatsappcomc37w4jxdsgudftx05mpiecgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Fortaleza","u":"https://chat.whatsapp.com/GH9I9d8MQ3VCQ0CCLYN8XJ","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupofortalezahttpschatwhatsappcomgh9i9d8mq3vcq0cclyn8xjgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Goiânia","u":"https://chat.whatsapp.com/HDKonDPElGS0ef3zFKLzc0","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupogoianiahttpschatwhatsappcomhdkondpelgs0ef3zfklzc0grupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Manaus","u":"https://chat.whatsapp.com/JYuVzOhm1pSH9nlcp8h8CI","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupomanaushttpschatwhatsappcomjyuvzohm1psh9nlcp8h8cigrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Maringá","u":"https://chat.whatsapp.com/ETtZMIQZF4qAlugEF92og3","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupomaringahttpschatwhatsappcomettzmiqzf4qalugef92og3grupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Porto Alegre","u":"https://chat.whatsapp.com/FvKsdd1EHim02ppoxKDZIx","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupoportoalegrehttpschatwhatsappcomfvksdd1ehim02ppoxkdzixgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Recife","u":"https://chat.whatsapp.com/E8HmRrSa8ce07y1OgBKWqj","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruporecifehttpschatwhatsappcome8hmrrsa8ce07y1ogbkwqjgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Rio de Janeiro","u":"https://chat.whatsapp.com/FJFXNLUJpTJ3k2hwBvVzBB","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruporiodejaneirohttpschatwhatsappcomfjfxnlujptj3k2hwbvvzbbgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Salvador","u":"https://chat.whatsapp.com/CRiCLFSV0155x3KdVoYlQo","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruposalvadorhttpschatwhatsappcomcriclfsv0155x3kdvoylqogrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo São José do Rio Preto","u":"https://chat.whatsapp.com/BUpcmUbRvo75XaPALjS1EM","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruposaojosedoriopretohttpschatwhatsappcombupcmubrvo75xapaljs1emgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo São Luís","u":"https://chat.whatsapp.com/Drm8jp1NsEd74nGltVhVSY","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruposaoluishttpschatwhatsappcomdrm8jp1nsed74ngltvhvsygrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo São Paulo","u":"https://chat.whatsapp.com/GI06CmMvsLjJXLYwCa09Bh","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruposaopaulohttpschatwhatsappcomgi06cmmvsljjxlywca09bhgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"duas","r":"Grupo Vila Velha","u":"https://chat.whatsapp.com/KLYH6xl9kC39vwS8IsHfHF","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"grupovilavelhahttpschatwhatsappcomklyh6xl9kc39vws8ishfhfgrupowhatsappzapgrupodecadacidadeantranighttoremembernostalgias2000"},{"g":"grupo","f":"antr","r":"Grupo Soy Luna & Violetta","u":"https://chat.whatsapp.com/Eh8gQv7xBEZ9Yxf9S2TB0w","h":"Grupo de cada cidade","hs":"Os grupos são os mesmos para a ANTR e a Nostalgias 2000","k":"gruposoylunaviolettahttpschatwhatsappcomeh8gqv7xbez9yxf9s2tb0wgrupowhatsappzapgrupodecadacidadeantranighttorememberdisneyhsm"},{"g":"grupo","f":"duas","r":"Canal no WhatsApp","u":"https://whatsapp.com/channel/0029Vb6FRAdGJP8QMR1uz12I","h":"Canal","hs":"","k":"canalnowhatsapphttpswhatsappcomchannel0029vb6fradgjp8qmr1uz12icanalwhatsappcanalantranighttoremembernostalgias2000"},{"g":"niver","f":"antr","r":"Aniversariante ANTR","u":"https://gnarly.cc/bday/antr","h":"Geral","hs":"Mostra todas as datas da festa","k":"aniversarianteantrhttpsgnarlyccbdayantraniversariobdaygeralantranighttorememberdisneyhsm"},{"g":"niver","f":"2000","r":"Aniversariante Nostalgias 2000","u":"https://gnarly.cc/bday/2000","h":"Geral","hs":"Mostra todas as datas da festa","k":"aniversariantenostalgias2000httpsgnarlyccbday2000aniversariobdaygeralnostalgias2000anos"},{"g":"niver","f":"","r":"Aniversariante de todas as festas","u":"https://gnarly.cc/bday","h":"Geral","hs":"Mostra todas as datas da festa","k":"aniversariantedetodasasfestashttpsgnarlyccbdayaniversariobdaygeral"},{"g":"niver","f":"antr","r":"Aniversariante ANTR · São Paulo","u":"https://gnarly.cc/bday/antr/sp","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversarianteantrsaopaulohttpsgnarlyccbdayantrspaniversariobdaysaopauloporcidadeantranighttorememberdisneyhsm"},{"g":"niver","f":"antr","r":"Aniversariante ANTR · Baixada Santista","u":"https://gnarly.cc/bday/antr/baixada","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversarianteantrbaixadasantistahttpsgnarlyccbdayantrbaixadaaniversariobdaybaixadasantistaporcidadeantranighttorememberdisneyhsm"},{"g":"niver","f":"antr","r":"Aniversariante ANTR · Belo Horizonte","u":"https://gnarly.cc/bday/antr/bh","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversarianteantrbelohorizontehttpsgnarlyccbdayantrbhaniversariobdaybelohorizonteporcidadeantranighttorememberdisneyhsm"},{"g":"niver","f":"2000","r":"Aniversariante Nostalgias · São Paulo","u":"https://gnarly.cc/bday/2000/sp","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversariantenostalgiassaopaulohttpsgnarlyccbday2000spaniversariobdaysaopauloporcidadenostalgias2000anos"},{"g":"niver","f":"2000","r":"Aniversariante Nostalgias · Belo Horizonte","u":"https://gnarly.cc/bday/2000/bh","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversariantenostalgiasbelohorizontehttpsgnarlyccbday2000bhaniversariobdaybelohorizonteporcidadenostalgias2000anos"},{"g":"niver","f":"2000","r":"Aniversariante Nostalgias · Porto Alegre","u":"https://gnarly.cc/bday/2000/poa","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversariantenostalgiasportoalegrehttpsgnarlyccbday2000poaaniversariobdayportoalegreporcidadenostalgias2000anos"},{"g":"foto","f":"antr","r":"Fotos da ANTR (todas)","u":"https://gnarly.cc/fotos/antr","h":"Geral","hs":"","k":"fotosdaantrtodashttpsgnarlyccfotosantrfotosalbumgeralantranighttorememberdisneyhsm"},{"g":"foto","f":"2000","r":"Fotos da Nostalgias 2000 (todas)","u":"https://gnarly.cc/fotos/2000","h":"Geral","hs":"","k":"fotosdanostalgias2000todashttpsgnarlyccfotos2000fotosalbumgeralnostalgias2000anos"},{"g":"foto","f":"","r":"Fotos de todas as festas","u":"https://gnarly.cc/fotos","h":"Geral","hs":"","k":"fotosdetodasasfestashttpsgnarlyccfotosfotosalbumgeral"},{"g":"foto","f":"antr","r":"Fotos ANTR · Americana","u":"https://gnarly.cc/fotos/antr/americana","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantramericanahttpsgnarlyccfotosantramericanafotosalbumamericanaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Baixada Santista","u":"https://gnarly.cc/fotos/antr/baixada","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrbaixadasantistahttpsgnarlyccfotosantrbaixadafotosalbumbaixadasantistaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Belo Horizonte","u":"https://gnarly.cc/fotos/antr/bh","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrbelohorizontehttpsgnarlyccfotosantrbhfotosalbumbelohorizonteporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Belém","u":"https://gnarly.cc/fotos/antr/belem","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrbelemhttpsgnarlyccfotosantrbelemfotosalbumbelemporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Brasília","u":"https://gnarly.cc/fotos/antr/bsb","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrbrasiliahttpsgnarlyccfotosantrbsbfotosalbumbrasiliaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Campinas","u":"https://gnarly.cc/fotos/antr/campinas","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrcampinashttpsgnarlyccfotosantrcampinasfotosalbumcampinasporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Curitiba","u":"https://gnarly.cc/fotos/antr/cwb","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrcuritibahttpsgnarlyccfotosantrcwbfotosalbumcuritibaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Florianópolis","u":"https://gnarly.cc/fotos/antr/floripa","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrflorianopolishttpsgnarlyccfotosantrfloripafotosalbumflorianopolisporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Fortaleza","u":"https://gnarly.cc/fotos/antr/fortaleza","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrfortalezahttpsgnarlyccfotosantrfortalezafotosalbumfortalezaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Manaus","u":"https://gnarly.cc/fotos/antr/manaus","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrmanaushttpsgnarlyccfotosantrmanausfotosalbummanausporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Maringá","u":"https://gnarly.cc/fotos/antr/maringa","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrmaringahttpsgnarlyccfotosantrmaringafotosalbummaringaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Porto Alegre","u":"https://gnarly.cc/fotos/antr/poa","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrportoalegrehttpsgnarlyccfotosantrpoafotosalbumportoalegreporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Recife","u":"https://gnarly.cc/fotos/antr/rec","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrrecifehttpsgnarlyccfotosantrrecfotosalbumrecifeporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Rio de Janeiro","u":"https://gnarly.cc/fotos/antr/rj","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrriodejaneirohttpsgnarlyccfotosantrrjfotosalbumriodejaneiroporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Salvador","u":"https://gnarly.cc/fotos/antr/ssa","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrsalvadorhttpsgnarlyccfotosantrssafotosalbumsalvadorporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · São José do Rio Preto","u":"https://gnarly.cc/fotos/antr/sjrp","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrsaojosedoriopretohttpsgnarlyccfotosantrsjrpfotosalbumsaojosedoriopretoporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · São Luís","u":"https://gnarly.cc/fotos/antr/saoluis","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrsaoluishttpsgnarlyccfotosantrsaoluisfotosalbumsaoluisporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · São Paulo","u":"https://gnarly.cc/fotos/antr/sp","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrsaopaulohttpsgnarlyccfotosantrspfotosalbumsaopauloporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"antr","r":"Fotos ANTR · Vitória","u":"https://gnarly.cc/fotos/antr/vitoria","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosantrvitoriahttpsgnarlyccfotosantrvitoriafotosalbumvitoriaporcidadeantranighttorememberdisneyhsm"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Baixada Santista","u":"https://gnarly.cc/fotos/2000/baixada","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiasbaixadasantistahttpsgnarlyccfotos2000baixadafotosalbumbaixadasantistaporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Belém","u":"https://gnarly.cc/fotos/2000/belem","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiasbelemhttpsgnarlyccfotos2000belemfotosalbumbelemporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Campinas","u":"https://gnarly.cc/fotos/2000/campinas","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiascampinashttpsgnarlyccfotos2000campinasfotosalbumcampinasporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Manaus","u":"https://gnarly.cc/fotos/2000/manaus","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiasmanaushttpsgnarlyccfotos2000manausfotosalbummanausporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Porto Alegre","u":"https://gnarly.cc/fotos/2000/poa","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiasportoalegrehttpsgnarlyccfotos2000poafotosalbumportoalegreporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Rio de Janeiro","u":"https://gnarly.cc/fotos/2000/rj","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiasriodejaneirohttpsgnarlyccfotos2000rjfotosalbumriodejaneiroporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · São Paulo","u":"https://gnarly.cc/fotos/2000/sp","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiassaopaulohttpsgnarlyccfotos2000spfotosalbumsaopauloporcidadenostalgias2000anos"},{"g":"foto","f":"2000","r":"Fotos Nostalgias · Vitória","u":"https://gnarly.cc/fotos/2000/vitoria","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotosnostalgiasvitoriahttpsgnarlyccfotos2000vitoriafotosalbumvitoriaporcidadenostalgias2000anos"},{"g":"site","f":"antr","r":"Ingressos ANTR","u":"https://gnarly.cc/antr","h":"","hs":"","k":"ingressosantrhttpsgnarlyccantringressositepaginaantranighttorememberdisneyhsm"},{"g":"site","f":"2000","r":"Ingressos Nostalgias 2000","u":"https://gnarly.cc/2000","h":"","hs":"","k":"ingressosnostalgias2000httpsgnarlycc2000ingressositepaginanostalgias2000anos"},{"g":"site","f":"duas","r":"Ingressos das duas (escolhe a festa)","u":"https://gnarly.cc/antr2k","h":"","hs":"","k":"ingressosdasduasescolheafestahttpsgnarlyccantr2kingressositepaginaantranighttoremembernostalgias2000"},{"g":"site","f":"","r":"Todas as festas da Gnarly","u":"https://gnarly.cc/eventos","h":"","hs":"","k":"todasasfestasdagnarlyhttpsgnarlycceventosingressositepagina"},{"g":"ajuda","f":"","r":"WhatsApp de atendimento","u":"https://gnarly.cc/whats","h":"Atendimento","hs":"","k":"whatsappdeatendimentohttpsgnarlyccwhatsatendimentowhatsappduvidaatendimento"},{"g":"ajuda","f":"","r":"Políticas da Gnarly","u":"https://gnarly.cc/politicas","h":"Atendimento","hs":"","k":"politicasdagnarlyhttpsgnarlyccpoliticasregraspoliticaatendimento"},{"g":"ajuda","f":"","r":"Reembolso (regras do Sympla)","u":"https://gnarly.cc/reembolso","h":"Atendimento","hs":"","k":"reembolsoregrasdosymplahttpsgnarlyccreembolsoreembolsodevolucaocancelaratendimento"},{"g":"ajuda","f":"","r":"Central de ajuda do Sympla","u":"https://gnarly.cc/ajuda","h":"Atendimento","hs":"","k":"centraldeajudadosymplahttpsgnarlyccajudaajudasymplaatendimento"},{"g":"ajuda","f":"antr","r":"Instagram da ANTR","u":"https://instagram.com/d1sneypartybr","h":"Redes","hs":"","k":"instagramdaantrhttpsinstagramcomd1sneypartybrinstagraminstaredesantranighttorememberdisneyhsm"},{"g":"ajuda","f":"2000","r":"Instagram da Nostalgias 2000","u":"https://instagram.com/nostalgias2000.party","h":"Redes","hs":"","k":"instagramdanostalgias2000httpsinstagramcomnostalgias2000partyinstagraminstaredesnostalgias2000anos"}];
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],SEM=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+const PIN='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2A2.3 2.3 0 1 1 6 3.6a2.3 2.3 0 0 1 0 4.6z"/></svg>';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// até as 6h da manhã a festa da noite anterior continua na lista
+function hoje(){const t=new Date();if(t.getHours()<6)t.setDate(t.getDate()-1);return iso(t)}
+const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function cat(t){const n=norm(t[0]);if(/copo/.test(n)&&/apenas|nao e/.test(n))return 'copo';if(t[2]===0||/cortesia|convidad|gratuit/.test(n))return 'gratis';return 'ing'}
+function soma(e){const s={ing:{q:0,v:0,l:[]},copo:{q:0,v:0,l:[]},gratis:{q:0,v:0,l:[]}};
+  e.tipos.forEach(t=>{const k=s[cat(t)];k.q+=t[1];k.v+=t[2];k.l.push(t)});
+  Object.values(s).forEach(k=>k.l.sort((a,b)=>b[1]-a[1]));
+  s.falta=s.ing.v>=e.meta?0:Math.ceil((e.meta-s.ing.v)/e.pm);s.esg=Math.max(0,e.lot-s.ing.q);s.lucro=(s.ing.v-e.meta)*(e.mg||.65);return s}
+function barra(e,s){const tr=el('div','trilho'+(s.ing.v>=e.meta?' ok':'')),i=el('i');i.style.width=Math.min(100,e.meta?s.ing.v/e.meta*100:100)+'%';tr.append(i);return tr}
+// capa: no painel de verdade entra a foto do evento no Sympla (e.foto); na prévia, o logo da festa
+function capa(e,tag){const c=el(tag,'capa'),nome=e.duas?'ANTR + NOSTALGIAS 2000':e.m==='antr'?'A NIGHT TO REMEMBER':'NOSTALGIAS 2000';
+  if(e.foto){const im=el('img','foto');im.src=e.foto;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>{im.remove();c.prepend(el('b','semfoto',nome))};c.append(im)}
+  else c.append(el('b','semfoto',nome));
+  return c}
+function cabeca(e){const dt=new Date(e.d+'T12:00:00'),info=el('div','info'),data=el('div','data');
+  data.append(el('span',null,MES[dt.getMonth()]),el('b',null,e.d.slice(8,10)));
+  const st=el('div','st');st.append(el('i'),'Publicado');const loc=el('div','loc');loc.innerHTML=PIN;loc.append(el('span',null,e.l+' - '+e.c+', '+e.uf));
+  info.append(el('h2',null,e.n),data,st,loc);return info}
+function dinheiro(e,s){const d=el('div','din'),ln=(r,v,c)=>{const x=el('div',c||null);x.append(el('span',null,r),el('b',null,brl(v)));return x};
+  d.append(ln('Faturou em ingressos',s.ing.v),ln('Mínimo para se pagar',e.meta));
+  const u=s.lucro>=0?ln('Lucro do evento até agora',s.lucro,'lucro'):ln('Ainda falta para se pagar',e.meta-s.ing.v,'falta');
+  if(s.lucro>=0)u.append(el('small',null,'Só uma prévia, não é o fechamento final. Ainda será dividido entre todos os sócios. Não conta lojinha nem vendas na porta.'));d.append(u);return d}
+function caixa(rot,val,cls,zero){const d=el('div');d.append(el('span','rot',rot));d.append(val===0&&zero?el('b','ok',zero):el('b',cls||null,fmt(val)));return d}
+
+let FILTRO='',TELA='vendas';
+function render(){
+  const g=new Date(GERADO),h=hoje();
+  $('atual').textContent='Vendas do Sympla · atualizado em '+g.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})+' às '+g.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+  const L=$('lista');L.textContent='';
+  const evs=EVS.filter(e=>e.d>=h&&(!FILTRO||e.m===FILTRO||e.duas));
+  if(!evs.length){L.append(el('div','vazio','Nenhuma festa à venda agora.'));return}
+  evs.forEach(e=>{
+    const s=soma(e),dt=new Date(e.d+'T12:00:00'),c=el('article','ev');
+    const cp=capa(e,'button');cp.type='button';cp.setAttribute('aria-label','Ver vendidos e valores de '+e.n);cp.onclick=()=>abrir(e);
+    cp.append(el('span','chip',SEM[dt.getDay()]+' · '+e.d.slice(8,10)+' '+MES[dt.getMonth()]),el('span','fst '+(e.duas?'duas':e.m),e.duas?'ANTR + 2000':e.m==='antr'?'ANTR':'NOSTALGIAS 2000'));
+    const nums=el('div','nums');nums.append(caixa('Vendidos',s.ing.q,'vd'),caixa('P/ sair do prejuízo',s.falta,null,'Saiu do prejuízo'),caixa('P/ esgotar',s.esg,null,'Esgotado'));
+    const meta=el('div');meta.append(dinheiro(e,s),barra(e,s));
+    const ver=el('button','bt','VER VENDIDOS E VALORES');ver.type='button';ver.onclick=()=>abrir(e);
+    c.append(cp,cabeca(e),nums,meta,ver);L.append(c)});
+}
+function linha(n,q,v,pct,tot){const d=el('div','li'+(tot?' tot':''));d.append(el('span','n',n),el('span','q',fmt(q)),el('span','v',v===null?'':brl(v)));
+  if(pct!==null){const p=el('div','p'),i=el('i');i.style.width=Math.max(2,pct)+'%';p.append(i);d.append(p)}return d}
+function bloco(tit,col){const b=el('div','bloco'),h=el('h3');h.append(tit,el('span',null,col));b.append(h);return b}
+function abrir(e){
+  const s=soma(e),T=$('tela-evento');T.textContent='';
+  const card=el('article','ev'),cp=capa(e,'div'),v1=el('button','volta');v1.type='button';v1.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';v1.append('VOLTAR');v1.onclick=()=>ir('vendas');
+  cp.append(v1);card.append(cp,cabeca(e));T.append(card);
+  const q=el('div','quad'),fat=el('div','larga');fat.append(el('span','rot','Faturou em ingressos'),el('b',null,brl(s.ing.v)),barra(e,s));
+  const p=el('p');p.append('Mínimo para se pagar: '+brl(e.meta));fat.append(p);
+  const p2=el('p','res');if(s.lucro>=0)p2.append(el('span','selo','JÁ SE PAGOU'),'Lucro do evento até agora: ',el('b',null,brl(s.lucro)),el('small',null,'Só uma prévia, não é o fechamento final. Ainda será dividido entre todos os sócios. Não conta lojinha nem vendas na porta.'));else p2.append('Ainda falta para se pagar: ',el('b',null,brl(e.meta-s.ing.v)));fat.append(p2);
+  const cx=(rot,val,cls,zero)=>{const d=el('div');d.append(el('span','rot',rot),val===0&&zero?el('b','tx',zero):el('b',cls||null,fmt(val)));return d};
+  q.append(fat,cx('Vendidos',s.ing.q,'vd'),cx('P/ sair do prejuízo',s.falta,null,'Saiu do prejuízo'),cx('P/ esgotar',s.esg,null,'Esgotado'),cx('Copos vendidos',s.copo.q));T.append(q);
+  if(!e.tipos.length)T.append(el('p','nota','Ainda não vendeu nenhum ingresso.'));
+  else{
+    const bi=bloco('Ingressos por tipo','QTD · VALOR'),mx=Math.max(...s.ing.l.map(r=>r[1]),1);
+    s.ing.l.forEach(r=>bi.append(linha(r[0],r[1],r[2],r[1]/mx*100)));bi.append(linha('Total de ingressos',s.ing.q,s.ing.v,null,true));T.append(bi);
+    if(s.copo.q){const bc=bloco('Copos','QTD · VALOR');bc.append(linha('Copo da festa',s.copo.q,s.copo.v,null,true));T.append(bc)}
+    if(s.gratis.q){const bg=bloco('Cortesias','QTD');s.gratis.l.forEach(r=>bg.append(linha(r[0],r[1],null,null)));T.append(bg)}
+    const bt=bloco('Total geral','');bt.append(linha('Ingressos + copos',s.ing.q+s.copo.q,s.ing.v+s.copo.v,null,true));T.append(bt);
+    T.append(el('p','nota','Valores que o Sympla repassa, já sem a taxa. O lucro é só uma prévia do evento inteiro, não é o fechamento final, e ainda será dividido entre todos os sócios. A conta: ingressos vendidos no Sympla menos a parte da casa (ou o aluguel), o imposto e os custos já lançados na planilha. Não entram lojinha, copos, cortesias nem vendas na porta.'))}
+  const v2=el('button','bt b2','‹ VOLTAR PARA AS FESTAS');v2.type='button';v2.onclick=()=>ir('vendas');T.append(v2);
+  ir('evento')}
+
+// ===== links =====
+const ICO={festa:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',grupo:'<path d="M4 5h16v11H9l-5 4z"/>',niver:'<path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-4 0-5-5-2-5 2 0 2 5 2 5zM12 7c4 0 5-5 2-5-2 0-2 5-2 5z"/>',foto:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ajuda:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 3-6 3"/>'};
+const CATS=[['festa','Festas marcadas','Os links de cada festa que está à venda',1],['grupo','Grupos de WhatsApp','Um por cidade'],['niver','Aniversariante','Geral e por cidade'],['foto','Fotos','Álbuns por cidade'],['site','Ingressos e sites','Páginas das festas'],['ajuda','Atendimento e redes','WhatsApp, regras, Instagram']];
+const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>';
+let snackT=0;function snack(t){$('snack').textContent=t;$('snack').hidden=false;clearTimeout(snackT);snackT=setTimeout(()=>{$('snack').hidden=true},6000)}
+async function copiar(txt,bt){let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(_){
+    try{const ta=el('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){}}
+  if(ok){bt.textContent='COPIADO';bt.classList.add('ok');setTimeout(()=>{bt.textContent='COPIAR';bt.classList.remove('ok')},2500)}
+  else snack('Não consegui copiar. O link é: '+txt)}
+const curto=u=>u.replace(/^https:\/\/(www\.)?/,'');
+function cartao(x){const d=el('div','lk'),txt=/^https:\/\/gnarly\.cc\//.test(x.u)?curto(x.u):x.u;
+  d.append(el('b',null,x.r),el('span',null,curto(x.u)));
+  const ac=el('div','acoes'),bt=el('button','bt','COPIAR');bt.type='button';bt.setAttribute('aria-label','Copiar o link '+x.r);bt.onclick=()=>copiar(txt,bt);
+  const a=el('a','bt b2','ABRIR');a.href=x.u;a.target='_blank';a.rel='noopener';ac.append(bt,a);d.append(ac);return d}
+let LCAT='',LFESTA='';
+function listar(itens){const B=$('lk-itens');B.textContent='';let g=null;
+  if(!itens.length){B.append(el('p','vazio','Não achei nenhum link com isso.'));return}
+  itens.forEach(x=>{if(x.h&&x.h!==g){g=x.h;const t=el('p','grp',x.h);if(x.hs)t.append(el('small',null,x.hs));B.append(t)}B.append(cartao(x))})}
+function mostrar(){
+  const q=norm($('q').value.trim());
+  if(!q&&!LCAT){$('lk-inicio').hidden=false;$('lk-lista').hidden=true;return}
+  $('lk-inicio').hidden=true;$('lk-lista').hidden=false;
+  let it=LINKS.filter(x=>(!LFESTA||!x.f||x.f===LFESTA||x.f==='duas'));
+  if(q){const ps=q.split(/\s+/);it=it.filter(x=>ps.every(p=>x.k.includes(p)));$('lk-tit').textContent=it.length+(it.length===1?' link achado':' links achados')}
+  else{it=it.filter(x=>x.g===LCAT);$('lk-tit').textContent=CATS.find(c=>c[0]===LCAT)[1]}
+  listar(it)}
+function montaCats(){const C=$('cats');C.textContent='';CATS.forEach(c=>{const b=el('button',c[3]?'dest':null);b.type='button';const ic=el('span','ic');ic.innerHTML=svg(c[0]);
+  const n=LINKS.filter(x=>x.g===c[0]).length;b.append(ic,el('b',null,c[1]),el('small',null,c[2]+' · '+n+' links'));b.onclick=()=>{LCAT=c[0];mostrar();window.scrollTo(0,0)};C.append(b)})}
+$('q').addEventListener('input',mostrar);
+$('lk-volta').onclick=()=>{LCAT='';$('q').value='';mostrar();window.scrollTo(0,0)};
+$('lk-festa').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;LFESTA=b.dataset.f;[...$('lk-festa').children].forEach(x=>x.setAttribute('aria-pressed',x===b));mostrar()});
+
+// ===== agenda (vem junto com os dados) =====
+const MESES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+let AGF='',AGM='lista',CALM=null,CALD='';
+function cartaoAg(a){const dt=new Date(a[0]+'T12:00:00'),r=el('div','ag'),d=el('div','data');d.append(el('span',null,MES[dt.getMonth()]),el('b',null,a[0].slice(8,10)),el('small',null,SEM[dt.getDay()]));
+  r.append(d,el('h3',null,a[1]),el('p',null,a[2]+(a[3]?' · '+a[3]:'')),el('span','tag'+(a[4]?' v':''),a[4]?'À VENDA':'FALTA LANÇAR'));
+  const ev=a[4]&&EVS.find(e=>e.d===a[0]&&(norm(a[3]).includes(norm(e.l))));
+  if(ev){const b=el('button','bt','VER VENDAS');b.type='button';b.onclick=()=>abrir(ev);r.append(b)}
+  return r}
+function calendario(B,it){
+  if(!CALM){const f=it[0]?new Date(it[0][0]+'T12:00:00'):new Date();CALM=new Date(f.getFullYear(),f.getMonth(),1)}
+  const y=CALM.getFullYear(),m=CALM.getMonth(),pre=y+'-'+String(m+1).padStart(2,'0')+'-',doMes=it.filter(a=>a[0].startsWith(pre));
+  const c=el('div','cal'),top=el('div','cal-top'),ant=el('button',null,'‹'),prox=el('button',null,'›');
+  ant.type=prox.type='button';ant.setAttribute('aria-label','Mês anterior');prox.setAttribute('aria-label','Próximo mês');
+  ant.onclick=()=>{CALM=new Date(y,m-1,1);CALD='';agenda()};prox.onclick=()=>{CALM=new Date(y,m+1,1);CALD='';agenda()};
+  top.append(ant,el('b',null,MESES[m]+' '+y),prox);
+  const g=el('div','cal-g');['D','S','T','Q','Q','S','S'].forEach(x=>g.append(el('span','s',x)));
+  for(let i=0;i<new Date(y,m,1).getDay();i++)g.append(el('span','d',''));
+  const n=new Date(y,m+1,0).getDate(),h=iso(new Date());
+  for(let d=1;d<=n;d++){const dia=pre+String(d).padStart(2,'0'),evs=doMes.filter(a=>a[0]===dia);
+    if(evs.length){const b=el('button','d '+(evs.some(a=>a[4])?'v':'l'),d);b.type='button';b.setAttribute('aria-pressed',CALD===dia);b.setAttribute('aria-label','Dia '+d+', '+evs.length+(evs.length===1?' festa':' festas'));
+      b.onclick=()=>{CALD=CALD===dia?'':dia;agenda()};g.append(b)}
+    else g.append(el('span','d'+(dia===h?' hoje':''),d))}
+  const leg=el('div','cal-leg');[['var(--verde)','À venda'],['var(--amarelo)','Falta lançar']].forEach(([cor,t])=>{const s=el('span'),i=el('i');i.style.background=cor;s.append(i,t);leg.append(s)});
+  c.append(top,g,leg);B.append(c);
+  const mostra=CALD?doMes.filter(a=>a[0]===CALD):doMes;
+  B.append(el('p','mes',CALD?'DIA '+CALD.slice(8,10)+'/'+CALD.slice(5,7):doMes.length?'FESTAS DE '+MESES[m]:'NENHUMA FESTA EM '+MESES[m]));
+  mostra.forEach(a=>B.append(cartaoAg(a)))}
+function agenda(){const B=$('agenda');B.textContent='';const h=hoje(),fut=AG.filter(a=>a[0]>=h);let mes='';
+  $('ag-v').textContent=fut.filter(a=>a[4]).length;$('ag-l').textContent=fut.filter(a=>!a[4]).length;
+  const it=fut.filter(a=>!AGF||(AGF==='v')===!!a[4]);
+  if(AGM==='cal'){calendario(B,it);return}
+  if(!it.length){B.append(el('p','vazio','Nada por aqui.'));return}
+  it.forEach(a=>{const dt=new Date(a[0]+'T12:00:00'),m=MESES[dt.getMonth()]+' '+dt.getFullYear();if(m!==mes){mes=m;B.append(el('p','mes',m))}B.append(cartaoAg(a))})}
+$('ag-filtro').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;AGF=b.dataset.f;[...$('ag-filtro').children].forEach(x=>x.setAttribute('aria-pressed',x===b));agenda()});
+$('ag-modo').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;AGM=b.dataset.m;[...$('ag-modo').children].forEach(x=>x.setAttribute('aria-pressed',x===b));agenda()});
+
+// ===== telas e filtro =====
+function ir(t){TELA=t;$('tela-vendas').hidden=t!=='vendas';$('tela-evento').hidden=t!=='evento';$('tela-links').hidden=t!=='links';$('tela-agenda').hidden=t!=='agenda';
+  $('nv-vendas').setAttribute('aria-pressed',t==='vendas'||t==='evento');$('nv-links').setAttribute('aria-pressed',t==='links');$('nv-agenda').setAttribute('aria-pressed',t==='agenda');
+  try{const h=t==='evento'?'#festa':t==='links'?'#links':t==='agenda'?'#agenda':'';if(location.hash!==h)location.hash=h}catch(_){}
+  window.scrollTo(0,0)}
+// o botão voltar do celular fecha a festa aberta
+addEventListener('hashchange',()=>{if(TELA==='evento'&&location.hash!=='#festa')ir(location.hash==='#links'?'links':location.hash==='#agenda'?'agenda':'vendas')});
+$('nv-vendas').onclick=()=>ir('vendas');$('nv-links').onclick=()=>ir('links');$('nv-agenda').onclick=()=>ir('agenda');
+$('filtro').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;FILTRO=b.dataset.f;[...$('filtro').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('ola').textContent=__P.nome?'Olá, '+__P.nome:'Olá';render();montaCats();mostrar();agenda();ir(location.hash==='#links'?'links':location.hash==='#agenda'?'agenda':'vendas');
+</script>
+</body>
+</html>
