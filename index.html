@@ -103,6 +103,32 @@ h1{margin:0; width:100%}
 @media (max-width:359px){.atalho.insta{flex-direction:row; align-items:center}}
 @media (max-width:359px){.atalho{flex-direction:column; align-items:flex-start; gap:7px}}
 
+/* próximas festas: fileira de cartões com a capa de cada evento (a arte do Sympla) */
+.col{display:flex; flex-direction:column; gap:26px; min-width:0}
+.agenda[hidden]{display:none}
+.agenda{min-width:0}
+.agenda h2{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 12px;
+  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; text-transform:uppercase;
+  font-size:clamp(1rem,5vw,1.3rem); line-height:1; color:#fff; text-shadow:2px 2px 0 #000}
+.agenda h2 small{font-family:var(--f-marca); font-style:normal; font-stretch:100%; font-weight:900; font-size:.72rem; letter-spacing:.1em; text-shadow:none}
+.fileira{display:flex; gap:14px; margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))); padding:0 max(16px,env(safe-area-inset-left,0px)) 8px; list-style:none;
+  overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:max(16px,env(safe-area-inset-left,0px)); -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.fileira::-webkit-scrollbar{display:none}
+.fileira li{flex:0 0 min(82%,400px); min-width:0; scroll-snap-align:start; display:flex}
+.fileira li:only-child{flex-basis:100%}
+.festa{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; border:2.5px solid #000; border-radius:14px; box-shadow:4px 4px 0 #000;
+  background:#fff; color:var(--preto); text-decoration:none; transition:transform .08s, box-shadow .08s}
+.festa:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000}
+.festa:focus-visible{outline:3px solid #fff; outline-offset:3px}
+.arte{display:grid; place-items:center; aspect-ratio:1600/838; overflow:hidden; border-bottom:2.5px solid #000; background:linear-gradient(135deg,var(--a,#000),var(--b,#000))}
+.arte img{display:block; width:100%; height:100%; object-fit:cover}
+.arte img.logo{width:74%; height:auto; max-height:76%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.quando{flex:1; display:flex; align-items:center; gap:9px; padding:9px 10px 9px 9px; min-width:0}
+.quando b{flex:none; padding:7px 10px 6px; border:2px solid #000; border-radius:8px; background:var(--azul); color:#fff;
+  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.78rem; line-height:1; white-space:nowrap}
+.quando span{flex:1; min-width:0; font-size:.92rem; font-weight:900; line-height:1.15; overflow-wrap:anywhere}
+.quando i{flex:none; display:grid; place-items:center; width:28px; height:28px; border:2px solid #000; border-radius:50%; background:var(--azul); color:#fff; font-style:normal; font-weight:900; font-size:.95rem; line-height:1}
+
 .lista{display:flex; flex-direction:column; gap:14px; margin:0; padding:0; list-style:none}
 .ingresso{
   --a:#000; --b:#000; --t:#fff; --s:#fff;
@@ -196,6 +222,13 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
   main{display:grid; grid-template-columns:minmax(0,430px) minmax(0,560px); justify-content:center; align-items:start; column-gap:clamp(40px,6vw,96px); max-width:1180px; padding-block:44px 30px}
   .lado{display:flex; flex-direction:column; gap:26px; position:sticky; top:max(28px,calc(50vh - 330px))}
   .lista{gap:20px}
+  .fileira{margin:0; padding:0 6px 12px 0; scroll-padding-inline:0; scrollbar-width:thin; scrollbar-color:#fff rgba(0,0,0,.35)}
+  .fileira::-webkit-scrollbar{display:block; height:10px}
+  .fileira::-webkit-scrollbar-track{background:rgba(0,0,0,.35); border-radius:5px}
+  .fileira::-webkit-scrollbar-thumb{background:#fff; border:2px solid #000; border-radius:5px}
+  .fileira li{flex-basis:calc((100% - 14px) / 2)}
+  .festa{transition:transform .12s, box-shadow .12s}
+  .festa:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 #000}
   .ingresso{grid-template-columns:1fr 112px; min-height:158px;
     -webkit-mask:
       radial-gradient(circle 13px at calc(100% - 112px) 0,#0000 98%,#000) top/100% 51% no-repeat,
@@ -233,7 +266,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       radial-gradient(circle 10px at calc(100% - 76px) 0,#0000 98%,#000) top/100% 51% no-repeat,
       radial-gradient(circle 10px at calc(100% - 76px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;}
 }
-@media (prefers-reduced-motion:reduce){.ingresso{transition:none}.ingresso:hover{transform:none}.marca,.assinatura,.brilho,.atalho.insta::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.festa{transition:none}.festa:hover{transform:none}.ingresso{transition:none}.ingresso:hover{transform:none}.marca,.assinatura,.brilho,.atalho.insta::before{animation:none}}
 </style>
 </head>
 <body>
@@ -255,6 +288,12 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     <li class="largo"><a class="atalho insta" href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" data-atalho="instagram"><span><b>@gnarly.eventos</b><small>Nosso Instagram</small></span><i>Seguir ›</i></a></li>
   </ul>
   </div>
+
+  <div class="col">
+  <section class="agenda" id="agenda" hidden aria-labelledby="agenda-t">
+    <h2 id="agenda-t"><span>Próximas festas</span><small id="agenda-dica"></small></h2>
+    <ul class="fileira" id="fileira"></ul>
+  </section>
 
   <ul class="lista">
     <li>
@@ -288,6 +327,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       </a>
     </li>
   </ul>
+  </div>
 </main>
 <footer>
   <svg class="brilho b3" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
@@ -394,8 +434,48 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
   Object.keys(ORIGEM).forEach(function(k){
     busca(ORIGEM[k][0]).then(function(l){pinta(k,l)}).catch(function(){if(previa&&previa[k])pinta(k,previa[k])});
   });
+
+  /* Próximas festas: todas as datas à venda, em ordem, com a capa de cada evento.
+     A capa é a cópia reduzida que o robô guarda em /capas; sem ela, a imagem direto do Sympla;
+     sem nenhuma (ou se não carregar), o logo da festa. */
+  var FESTAS=[["antr",/night\s*to\s*remem/i,"logo-antr.webp"],["nost",/nostalgias/i,"logo-nostalgias.webp"],["mj",/michael/i,"logo-michael.webp"],["lov",/lovatic/i,"logo-lovatic.webp"],["hs",/harry/i,"logo-harry.webp"]];
+  function sympla(id){id=String(id);return "https://www.sympla.com.br/evento__"+(/^s/.test(id)?parseInt(id.slice(1),16):id)}
+  function agenda(listas){
+    var agora=Date.now(),vistos={},todos=[];
+    listas.forEach(function(l){l.forEach(function(e){
+      if(vistos[e.id]||e.publicado===false||e.cancelado||!e.inicio||new Date(e.fim||e.inicio).getTime()<=agora)return;
+      var f=FESTAS.filter(function(x){return x[1].test(e.nome||"")})[0];if(!f)return;
+      vistos[e.id]=1;todos.push({e:e,f:f});
+    })});
+    todos.sort(function(a,b){return new Date(a.e.inicio)-new Date(b.e.inicio)});
+    todos=todos.slice(0,12);
+    var ul=document.getElementById("fileira"),sec=document.getElementById("agenda");if(!ul||!todos.length)return;
+    todos.forEach(function(x){
+      var e=x.e,d=new Date(e.inicio),quando=f(d,{weekday:"short"})+" "+f(d,{day:"2-digit"})+" "+f(d,{month:"short"});
+      var li=document.createElement("li"),a=document.createElement("a");
+      a.className="festa";a.href=e.link||sympla(e.id);a.target="_blank";a.rel="noopener";
+      a.dataset.id=e.id;a.dataset.cidade=e.cidade||"";a.dataset.festa=x.f[0];
+      a.setAttribute("aria-label",(e.nome||"")+", "+quando+": ingressos");
+      var arte=document.createElement("span");arte.className="arte "+x.f[0];
+      var img=document.createElement("img");img.alt="";img.decoding="async";img.loading="lazy";
+      function logo(){img.onerror=null;img.className="logo";img.src=x.f[2]}
+      var capa=e.capa||e.imagem||"";
+      if(capa){img.width=960;img.height=503;img.onerror=logo;img.src=capa}else logo();
+      arte.appendChild(img);a.appendChild(arte);
+      var q=document.createElement("span");q.className="quando";
+      var b=document.createElement("b");b.textContent=quando;q.appendChild(b);
+      var c=document.createElement("span");c.textContent=e.cidade||"";q.appendChild(c);
+      var i=document.createElement("i");i.textContent="→";i.setAttribute("aria-hidden","true");q.appendChild(i);
+      a.appendChild(q);li.appendChild(a);ul.appendChild(li);
+    });
+    document.getElementById("agenda-dica").textContent=todos.length>1?"ARRASTE ›":"";
+    sec.hidden=false;
+  }
+  var enderecos=Object.keys(ORIGEM).map(function(k){return ORIGEM[k][0]}).filter(function(u,i,l){return l.indexOf(u)===i});
+  Promise.all(enderecos.map(function(u){return busca(u).catch(function(){return []})})).then(agenda);
 })();
 document.addEventListener("click",function(e){var t=e.target.closest(".atalho");if(t)try{if(window.gtag)gtag("event","clique_atalho",{atalho:t.dataset.atalho,origem:"gnarly"})}catch(_){}
+var fe=e.target.closest(".festa");if(fe)try{if(window.gtag)gtag("event","clique_ingresso",{festa:fe.dataset.festa,cidade:fe.dataset.cidade,evento_id:fe.dataset.id,origem:"gnarly_agenda"})}catch(_){}
 var a=e.target.closest(".ingresso");if(!a)return;try{if(window.gtag)gtag("event","clique_festa",{festa:a.classList[1],festa_origem:"gnarly"})}catch(_){}
 if(e.target.closest('footer a[href*="wa.me"]'))try{gtag("event","clique_whatsapp",{origem:"gnarly"})}catch(_){}});
 </script>

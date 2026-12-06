@@ -11,7 +11,9 @@
    "cancelado": false,
    "cidade": "São Paulo",
    "local": "Augusta Hi-Fi",
-   "link": ""
+   "link": "",
+   "imagem": "https://images.sympla.com.br/6af2334177c0e.jpg",
+   "capa": "capas/6af2334177c0e.jpg"
   }
  ]
 }

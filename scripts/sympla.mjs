@@ -67,7 +67,8 @@ for (const p of PAGINAS) {
       cancelado: sim(e.cancelled),
       cidade: (e.address && e.address.city) || "",
       local: (e.address && e.address.name) || "",
-      link: e.url || ""
+      link: e.url || "",
+      imagem: typeof e.image === "string" && /^https:\/\//.test(e.image) ? e.image : ""
     }))
     .filter(e => p.filtro.test(e.nome) && e.publicado && !e.cancelado && e.inicio)
     .filter(e => !(ajustes[e.id] && ajustes[e.id].ocultar))

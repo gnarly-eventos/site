@@ -120,6 +120,14 @@ section{position:relative;scroll-margin-top:0}
 .data .c{flex:1;display:flex;align-items:center;justify-content:center;padding:7px 4px 2px;font-family:var(--f-time);font-size:15px;line-height:1.05;text-align:center;text-transform:uppercase;min-height:40px}
 .data .b{padding:3px 4px 7px;font-size:12px;font-weight:900;text-align:center;color:var(--vermelho)}
 .data.off .b{color:var(--cinza)}
+/* capa do evento (a arte do Sympla): miniatura na agenda, cartaz inteiro no mural */
+.trilho.capas .data{flex-basis:calc((100% - 8px) / 2)}
+.data .mini{display:block;aspect-ratio:1600/838;background:var(--tinta);border-bottom:3px solid var(--tinta);overflow:hidden}
+.data .mini img,.capa img{display:block;width:100%;height:100%;object-fit:cover}
+.trilho.capas .data .c{min-height:0;padding:7px 4px 3px}
+.capa{grid-column:1/-1;display:block;aspect-ratio:1600/838;overflow:hidden;background:var(--tinta);border:3px solid var(--tinta);border-radius:4px;box-shadow:0 3px 0 rgba(40,20,0,.3)}
+.virada .capa{border-color:#3b2416;border-radius:8px;box-shadow:none}
+.virada .capa img{height:100%}
 .rolagem-h{position:relative;height:9px;margin:4px 2px 0;border-radius:5px;background:rgba(28,18,20,.35);box-shadow:0 0 0 1px rgba(255,255,255,.45);pointer-events:none}
 .rolagem-h i{position:absolute;top:0;bottom:0;left:0;min-width:36px;border-radius:5px;background:var(--dourado);box-shadow:0 0 0 1.500px var(--tinta)}
 .quadra{position:relative;z-index:1;flex:1 0 132px;overflow:hidden;border-top:6px solid var(--branco);display:grid;place-items:center;
@@ -536,6 +544,14 @@ function limparTitulo(ev){
   return {titulo:s,estreia:estreia};
 }
 var EVENTOS=[],VIRADAS=[];
+/* Capa do evento: a cópia reduzida que o robô guarda em /capas; sem ela, a imagem direto do Sympla.
+   Se a imagem não carregar, o evento aparece sem capa. */
+function capaDe(e){return e.capa?"../"+e.capa:(e.imagem||"")}
+function capaHtml(src,classe,url,ev,id){
+  if(!src)return "";
+  var img='<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" width="960" height="503" onerror="this.parentNode.remove()">';
+  return url?'<a class="'+classe+'" href="'+esc(url)+'" target="_blank" rel="noopener" data-capa="1" data-ev="'+esc(ev)+'" data-id="'+esc(id)+'" aria-label="Comprar: '+esc(ev)+'">'+img+'</a>':'<span class="'+classe+'">'+img+'</span>';
+}
 function prepara(lista,aj,filtro){
   var agora=Date.now();
   return lista.filter(function(e){return e.publicado&&!e.cancelado&&(filtro?filtro(e):/night\s*to\s*remem/i.test(e.nome))&&new Date(e.fim).getTime()>agora})
@@ -543,7 +559,7 @@ function prepara(lista,aj,filtro){
       var t=limparTitulo(e),a=aj[e.id]||{},ini=new Date(e.inicio);
       return {id:e.id,nome:e.nome,cidade:e.cidade,local:e.local.trim(),titulo:a.titulo||t.titulo,estreia:t.estreia,selo:a.selo||"",ocultar:a.ocultar,ini:ini.getTime(),niver:a.aniversario||e.aniversario||null,
         dia:fmt(ini,{day:"2-digit"}),mes:fmt(ini,{month:"short"}).replace(".","").toUpperCase(),sem:fmt(ini,{weekday:"short"}).replace(".","").toUpperCase(),
-        hora:fmt(ini,{hour:"2-digit",minute:"2-digit"}).replace(":00","h").replace(":","h").toUpperCase(),url:e.link||linkSympla(e.id)};
+        hora:fmt(ini,{hour:"2-digit",minute:"2-digit"}).replace(":00","h").replace(":","h").toUpperCase(),url:e.link||linkSympla(e.id),capa:capaDe(e)};
     }).filter(function(e){return !e.ocultar}).sort(function(a,b){return a.ini-b.ini});
 }
 /* fim da semana atual (domingo, virando para segunda às 6h, horário de São Paulo) */
@@ -561,7 +577,7 @@ function pinta(){
   $("#placar-l").innerHTML=n?mostra.map(function(e){return '<span class="l">'+esc(e.cidade.toUpperCase())+'<small>'+e.sem+' '+e.dia+' '+e.mes+' · '+e.hora+'</small></span>'}).join(""):'<span class="l">NOVAS DATAS</span>';
   $("#folhas").innerHTML=n?EVENTOS.map(function(e){
     var off=e.selo==="esgotado";
-    return '<li class="folha"><div class="dia" aria-label="'+e.sem+' '+e.dia+' '+e.mes+', '+e.hora+'"><span class="w">'+e.sem+'</span><span class="d">'+e.dia+'</span><span class="m">'+e.mes+'</span><span class="h">'+e.hora+'</span></div>'+
+    return '<li class="folha">'+capaHtml(e.capa,"capa",off?"":e.url,e.cidade,e.id)+'<div class="dia" aria-label="'+e.sem+' '+e.dia+' '+e.mes+', '+e.hora+'"><span class="w">'+e.sem+'</span><span class="d">'+e.dia+'</span><span class="m">'+e.mes+'</span><span class="h">'+e.hora+'</span></div>'+
       '<div class="info">'+(e.ini<limite?'<span class="estrela">★ ESTA SEMANA</span>':'')+
       '<h3 class="cidade">'+esc(e.cidade)+'</h3>'+(e.titulo?'<span class="sub">'+esc(e.titulo)+'</span>':'')+'<span class="onde">'+esc(e.local)+'</span>'+
       '<div class="pe">'+(e.estreia?'<span class="selo">Estreia</span>':'')+(e.selo==="ultimos"?'<span class="selo">Últimos ingressos</span>':'')+
@@ -570,10 +586,12 @@ function pinta(){
   var resto=semana.length?EVENTOS.filter(function(e){return semana.indexOf(e)<0}):EVENTOS.slice(1);
   if(!resto.length&&n>1)resto=EVENTOS;
   $("#agenda").hidden=!resto.length;
-  $("#agenda-dica").textContent=resto.length>3?"ARRASTE ›":"";
+  var comCapa=resto.some(function(e){return e.capa});
+  $("#trilho").classList.toggle("capas",comCapa);
+  $("#agenda-dica").textContent=resto.length>(comCapa?2:3)?"ARRASTE ›":"";
   $("#trilho").innerHTML=resto.map(function(e){
     var off=e.selo==="esgotado";
-    return '<a class="data'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-agenda="1" data-ev="'+esc(e.cidade)+'" data-id="'+esc(e.id)+'" aria-label="'+esc(e.cidade)+', '+e.sem+' '+e.dia+' '+e.mes+'"><span class="q">'+e.sem+' '+e.dia+' '+e.mes+'</span><span class="c">'+esc(e.cidade)+'</span><span class="b">'+(off?'ESGOTADO':'COMPRAR ↗')+'</span></a>';
+    return '<a class="data'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-agenda="1" data-ev="'+esc(e.cidade)+'" data-id="'+esc(e.id)+'" aria-label="'+esc(e.cidade)+', '+e.sem+' '+e.dia+' '+e.mes+'">'+capaHtml(e.capa,"mini")+'<span class="q">'+e.sem+' '+e.dia+' '+e.mes+'</span><span class="c">'+esc(e.cidade)+'</span><span class="b">'+(off?'ESGOTADO':'COMPRAR ↗')+'</span></a>';
   }).join("");
   setTimeout(function(){medeRolagem();medeAgenda()},60);setTimeout(medeAgenda,700);
 }
@@ -715,9 +733,10 @@ function pintaGrupos(){
 
 /* ---------- cliques ---------- */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-agenda],[data-ir],[data-foto],[data-rede],[data-lista],[data-grupo],.comprar,#transfere,#album,#sympla-geral,#ir-nost,#armario-nost");
+  var t=e.target.closest("[data-agenda],[data-capa],[data-ir],[data-foto],[data-rede],[data-lista],[data-grupo],.comprar,#transfere,#album,#sympla-geral,#ir-nost,#armario-nost");
   if(!t)return;
   if(t.dataset.agenda)return track("clique_ingresso",{cidade:t.dataset.ev,evento_id:t.dataset.id,origem:"agenda"});
+  if(t.dataset.capa)return track("clique_ingresso",{cidade:t.dataset.ev,evento_id:t.dataset.id,origem:"capa"});
   if(t.dataset.ir){
     var id=t.dataset.ir;
     if(t.classList.contains("armario")&&!reduz){t.classList.add("abrindo");setTimeout(function(){ir(id)},420);setTimeout(function(){t.classList.remove("abrindo")},1200)}
@@ -753,7 +772,7 @@ function pintaVirada(lista,aj){
   box.innerHTML=v.map(function(e){
     var a=aj[e.id]||{},ini=new Date(e.inicio),off=a.selo==="esgotado";
     var quando=fmt(ini,{weekday:"short"}).replace(".","").toUpperCase()+" "+fmt(ini,{day:"2-digit"})+" "+fmt(ini,{month:"short"}).replace(".","").toUpperCase()+" · "+fmt(ini,{hour:"2-digit",minute:"2-digit"}).replace(":00","h").replace(":","h");
-    return '<div class="virada"><span class="faixa">★ RÉVEILLON</span><img src="../antr2k/logo-nostalgias.webp" alt="Nostalgias 2000"><div class="info">'+
+    return '<div class="virada"><span class="faixa">★ RÉVEILLON</span>'+capaHtml(capaDe(e),"capa",off?"":(e.link||linkSympla(e.id)),e.cidade+" Réveillon",e.id)+'<img src="../antr2k/logo-nostalgias.webp" alt="Nostalgias 2000"><div class="info">'+
       '<h3 class="cidade">'+esc(e.cidade)+'</h3><span class="sub">'+esc(a.titulo||(/open\s*bar/i.test(e.nome)?"Open bar":"Nostalgias 2000"))+'</span><span class="onde">'+quando+" · "+esc(e.local.trim())+'</span>'+
       '<div class="pe">'+(a.selo==="ultimos"?'<span class="selo">Últimos ingressos</span>':'')+'<a class="comprar'+(off?' off':'')+'" href="'+esc(e.link||linkSympla(e.id))+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+' Réveillon" data-id="'+esc(e.id)+'"'+(off?' aria-disabled="true"':'')+'>'+(off?'Esgotado':'Comprar ↗')+'</a></div></div></div>';
   }).join("");

@@ -11,7 +11,9 @@
    "cancelado": false,
    "cidade": "Porto Alegre",
    "local": "Nuvem",
-   "link": ""
+   "link": "",
+   "imagem": "https://images.sympla.com.br/6abad5fae7934.jpg",
+   "capa": "capas/6abad5fae7934.jpg"
   },
   {
    "id": "s379aed",
@@ -22,7 +24,9 @@
    "cancelado": false,
    "cidade": "Juiz de Fora",
    "local": "Cultural Bar",
-   "link": ""
+   "link": "",
+   "imagem": "https://images.sympla.com.br/6aeba1db51a58.jpg",
+   "capa": "capas/6aeba1db51a58.jpg"
   },
   {
    "id": "s380079",
@@ -33,7 +37,9 @@
    "cancelado": false,
    "cidade": "São Paulo",
    "local": "Augusta Hi-Fi",
-   "link": ""
+   "link": "",
+   "imagem": "https://images.sympla.com.br/6b0c89bc3dbcb.jpg",
+   "capa": "capas/6b0c89bc3dbcb.jpg"
   }
  ]
 }

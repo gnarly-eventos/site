@@ -35,6 +35,13 @@ jobs:
           SYMPLA_TOKEN_2: ${{ secrets.SYMPLA_TOKEN_2 }}
         run: node scripts/sympla.mjs
 
+      # Capas dos eventos (a arte do Sympla), reduzidas para o site. Se falhar, as páginas ficam como antes.
+      - name: Reduzir as capas dos eventos
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund sharp@0.33
+          node scripts/capas-site.mjs
+
       # Álbuns de fotos das páginas do Facebook (gnarly.cc/fotos). Se falhar, a página usa a lista que já estava.
       - name: Buscar álbuns de fotos no Facebook
         continue-on-error: true
@@ -47,8 +54,9 @@ jobs:
       - name: Montar o site
         run: |
           mkdir _site
+          mkdir -p capas
           cp index.html robots.txt atalhos.json og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
-          cp -r aniversario grupos fotos antr2k antr 2000 michael lovatic harry _site/
+          cp -r aniversario grupos fotos capas antr2k antr 2000 michael lovatic harry _site/
 
       - uses: actions/configure-pages@v5
 
