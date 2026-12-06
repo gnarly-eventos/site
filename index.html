@@ -308,7 +308,7 @@ function cat(t){const n=norm(t[0]);if(/copo/.test(n)&&/apenas|nao e/.test(n))ret
 function soma(e){const s={ing:{q:0,v:0,l:[]},copo:{q:0,v:0,l:[]},gratis:{q:0,v:0,l:[]}};
   e.tipos.forEach(t=>{const k=s[cat(t)];k.q+=t[1];k.v+=t[2];k.l.push(t)});
   Object.values(s).forEach(k=>k.l.sort((a,b)=>b[1]-a[1]));
-  s.falta=s.ing.v>=e.meta?0:Math.ceil((e.meta-s.ing.v)/e.pm);s.esg=Math.max(0,e.lot-s.ing.q);s.lucro=(s.ing.v-e.meta)*(e.mg||.65);return s}
+  s.falta=typeof e.faltaIng==='number'?e.faltaIng:(s.ing.v>=e.meta?0:Math.ceil((e.meta-s.ing.v)/e.pm));s.esg=typeof e.esgotar==='number'?e.esgotar:Math.max(0,e.lot-s.ing.q);s.lucro=typeof e.lucro==='number'?e.lucro:(s.ing.v-e.meta)*(e.mg||.65);return s}
 function barra(e,s){const tr=el('div','trilho'+(s.ing.v>=e.meta?' ok':'')),i=el('i');i.style.width=Math.min(100,e.meta?s.ing.v/e.meta*100:100)+'%';tr.append(i);return tr}
 // capa: no painel de verdade entra a foto do evento no Sympla (e.foto); na prévia, o logo da festa
 function capa(e,tag){const c=el(tag,'capa'),nome=e.duas?'ANTR + NOSTALGIAS 2000':e.m==='antr'?'A NIGHT TO REMEMBER':'NOSTALGIAS 2000';
