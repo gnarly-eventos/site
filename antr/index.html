@@ -127,6 +127,11 @@ section{position:relative;scroll-margin-top:0}
 .trilho.capas .data .c{min-height:0;padding:7px 4px 3px}
 .capa{grid-column:1/-1;display:block;aspect-ratio:1600/838;overflow:hidden;background:var(--tinta);border:3px solid var(--tinta);border-radius:4px;box-shadow:0 3px 0 rgba(40,20,0,.3)}
 .virada .capa{border-color:#3b2416;border-radius:8px;box-shadow:none}
+/* no placar: a capa do evento em cima, cidade, data e botão embaixo */
+.placar .capa-p{display:block;aspect-ratio:1600/838;overflow:hidden;margin:0 0 12px;border-radius:8px;background:#000;box-shadow:0 0 0 2px #4a4a4a}
+.placar .capa-p img{display:block;width:100%;height:100%;object-fit:cover}
+.placar .l ~ .capa-p{margin-top:14px}
+.placar .rot[hidden]{display:none}
 .virada .capa img{height:100%}
 .rolagem-h{position:relative;height:9px;margin:4px 2px 0;border-radius:5px;background:rgba(28,18,20,.35);box-shadow:0 0 0 1px rgba(255,255,255,.45);pointer-events:none}
 .rolagem-h i{position:absolute;top:0;bottom:0;left:0;min-width:36px;border-radius:5px;background:var(--dourado);box-shadow:0 0 0 1.500px var(--tinta)}
@@ -573,8 +578,9 @@ function pinta(){
   var n=EVENTOS.length,limite=fimDaSemana();
   var semana=EVENTOS.filter(function(e){return e.ini<limite}).slice(0,3);
   var mostra=semana.length?semana:EVENTOS.slice(0,1);
-  $("#placar-rot").textContent=semana.length?"ESTA SEMANA":n?"PRÓXIMA DATA":"EM BREVE";
-  $("#placar-l").innerHTML=n?mostra.map(function(e){return '<span class="l">'+esc(e.cidade.toUpperCase())+'<small>'+e.sem+' '+e.dia+' '+e.mes+' · '+e.hora+'</small></span>'}).join(""):'<span class="l">NOVAS DATAS</span>';
+  var rot=semana.length?"ESTA SEMANA":n?"PRÓXIMA DATA":"EM BREVE",rotNaCapa=n&&!!mostra[0].capa;
+  $("#placar-rot").textContent=rot;$("#placar-rot").hidden=rotNaCapa;
+  $("#placar-l").innerHTML=n?mostra.map(function(e,i){return capaHtml(e.capa,"capa-p")+(i===0&&rotNaCapa?'<span class="rot">'+rot+'</span>':'')+'<span class="l">'+esc(e.cidade.toUpperCase())+'<small>'+e.sem+' '+e.dia+' '+e.mes+' · '+e.hora+'</small></span>'}).join(""):'<span class="l">NOVAS DATAS</span>';
   $("#folhas").innerHTML=n?EVENTOS.map(function(e){
     var off=e.selo==="esgotado";
     return '<li class="folha">'+capaHtml(e.capa,"capa",off?"":e.url,e.cidade,e.id)+'<div class="dia" aria-label="'+e.sem+' '+e.dia+' '+e.mes+', '+e.hora+'"><span class="w">'+e.sem+'</span><span class="d">'+e.dia+'</span><span class="m">'+e.mes+'</span><span class="h">'+e.hora+'</span></div>'+

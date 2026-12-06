@@ -103,33 +103,51 @@ h1{margin:0; width:100%}
 @media (max-width:359px){.atalho.insta{flex-direction:row; align-items:center}}
 @media (max-width:359px){.atalho{flex-direction:column; align-items:flex-start; gap:7px}}
 
-/* próximas festas: fileira de cartões com a capa de cada evento (a arte do Sympla) */
-.col{display:flex; flex-direction:column; gap:26px; min-width:0}
+/* próximas festas: o feed da página. Um cartão por evento, com a capa (a arte do Sympla) em cima
+   e data, cidade, local e botão embaixo. Os meses filtram a lista. */
+.col{display:contents}
+header{order:1} .agenda{order:2} .festas{order:3} .atalhos{order:4}
 .agenda[hidden]{display:none}
-.agenda{min-width:0}
-.agenda h2{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 12px;
+.agenda,.festas{min-width:0}
+.tit{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 12px;
   font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; text-transform:uppercase;
   font-size:clamp(1rem,5vw,1.3rem); line-height:1; color:#fff; text-shadow:2px 2px 0 #000}
-.agenda h2 small{font-family:var(--f-marca); font-style:normal; font-stretch:100%; font-weight:900; font-size:.72rem; letter-spacing:.1em; text-shadow:none}
-.fileira{display:flex; gap:14px; margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))); padding:0 max(16px,env(safe-area-inset-left,0px)) 8px; list-style:none;
-  overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:max(16px,env(safe-area-inset-left,0px)); -webkit-overflow-scrolling:touch; scrollbar-width:none}
-.fileira::-webkit-scrollbar{display:none}
-.fileira li{flex:0 0 min(82%,400px); min-width:0; scroll-snap-align:start; display:flex}
-.fileira li:only-child{flex-basis:100%}
-.festa{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; border:2.5px solid #000; border-radius:14px; box-shadow:4px 4px 0 #000;
+.tit small{font-family:var(--f-marca); font-style:normal; font-stretch:100%; font-weight:900; font-size:.72rem; letter-spacing:.1em; text-shadow:none}
+.meses{display:flex; gap:8px; margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 14px; padding:0 max(16px,env(safe-area-inset-left,0px)) 5px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.meses::-webkit-scrollbar{display:none}
+.meses[hidden]{display:none}
+.mes{flex:none; display:flex; align-items:center; gap:7px; min-height:40px; padding:0 14px; border:2.5px solid #000; border-radius:999px; box-shadow:3px 3px 0 #000;
+  background:#0009cf; color:#fff; font:900 .8rem/1 var(--f-marca); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.mes em{font-style:normal; display:grid; place-items:center; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:#fff; color:var(--azul); font-size:.7rem; letter-spacing:0}
+.mes[aria-pressed="true"]{background:#fff; color:var(--azul)}
+.mes[aria-pressed="true"] em{background:var(--azul); color:#fff}
+.mes:focus-visible{outline:3px solid #fff; outline-offset:2px}
+.feed{display:grid; grid-template-columns:minmax(0,1fr); gap:18px; margin:0; padding:0; list-style:none}
+.feed li{display:flex; min-width:0}
+.feed li[hidden]{display:none}
+.festa{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden; border:2.5px solid #000; border-radius:14px; box-shadow:5px 5px 0 #000;
   background:#fff; color:var(--preto); text-decoration:none; transition:transform .08s, box-shadow .08s}
-.festa:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000}
+.festa:active{transform:translate(2px,2px); box-shadow:3px 3px 0 #000}
 .festa:focus-visible{outline:3px solid #fff; outline-offset:3px}
 .arte{display:grid; place-items:center; aspect-ratio:1600/838; overflow:hidden; border-bottom:2.5px solid #000; background:linear-gradient(135deg,var(--a,#000),var(--b,#000))}
 .arte img{display:block; width:100%; height:100%; object-fit:cover}
 .arte img.logo{width:74%; height:auto; max-height:76%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.quando{flex:1; display:flex; align-items:center; gap:9px; padding:9px 10px 9px 9px; min-width:0}
-.quando b{flex:none; padding:7px 10px 6px; border:2px solid #000; border-radius:8px; background:var(--azul); color:#fff;
-  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.78rem; line-height:1; white-space:nowrap}
-.quando span{flex:1; min-width:0; font-size:.92rem; font-weight:900; line-height:1.15; overflow-wrap:anywhere}
-.quando i{flex:none; display:grid; place-items:center; width:28px; height:28px; border:2px solid #000; border-radius:50%; background:var(--azul); color:#fff; font-style:normal; font-weight:900; font-size:.95rem; line-height:1}
+.quando{flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:11px 11px 12px; min-width:0}
+.quando b{flex:none; padding:8px 10px 7px; border:2px solid #000; border-radius:8px; background:var(--azul); color:#fff;
+  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.8rem; line-height:1; white-space:nowrap}
+.quando span{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.quando strong{font-size:1rem; font-weight:900; line-height:1.15; overflow-wrap:anywhere}
+.quando small{font-size:.78rem; font-weight:600; line-height:1.2; color:#44454d; overflow-wrap:anywhere}
+.quando i{flex:1 0 100%; display:flex; align-items:center; justify-content:center; gap:8px; min-height:42px; border:2px solid #000; border-radius:10px; background:var(--azul); color:#fff;
+  font-style:normal; font-weight:900; font-size:.86rem; letter-spacing:.1em; text-transform:uppercase}
 
-.lista{display:flex; flex-direction:column; gap:14px; margin:0; padding:0; list-style:none}
+/* as festas: os ingressos de cada uma, em fileira de arrastar */
+.lista{display:flex; gap:14px; margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))); padding:2px max(16px,env(safe-area-inset-left,0px)) 10px; list-style:none;
+  overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:max(16px,env(safe-area-inset-left,0px)); -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.lista::-webkit-scrollbar{display:none}
+.lista li{flex:0 0 min(84%,420px); min-width:0; scroll-snap-align:start}
+
 .ingresso{
   --a:#000; --b:#000; --t:#fff; --s:#fff;
   position:relative; display:grid; grid-template-columns:1fr 88px; min-height:124px;
@@ -221,14 +239,18 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600'%3E%3Cg fill='none' transform='rotate(-12 500 300)'%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23000' stroke-width='10'/%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23fff' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E") -340px 110%/900px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600'%3E%3Cg fill='none' transform='rotate(-12 500 300)'%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23000' stroke-width='10'/%3E%3Cellipse cx='500' cy='300' rx='470' ry='190' stroke='%23fff' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 380px) -160px/1000px no-repeat}
   main{display:grid; grid-template-columns:minmax(0,430px) minmax(0,560px); justify-content:center; align-items:start; column-gap:clamp(40px,6vw,96px); max-width:1180px; padding-block:44px 30px}
   .lado{display:flex; flex-direction:column; gap:26px; position:sticky; top:max(28px,calc(50vh - 330px))}
-  .lista{gap:20px}
-  .fileira{margin:0; padding:0 6px 12px 0; scroll-padding-inline:0; scrollbar-width:thin; scrollbar-color:#fff rgba(0,0,0,.35)}
-  .fileira::-webkit-scrollbar{display:block; height:10px}
-  .fileira::-webkit-scrollbar-track{background:rgba(0,0,0,.35); border-radius:5px}
-  .fileira::-webkit-scrollbar-thumb{background:#fff; border:2px solid #000; border-radius:5px}
-  .fileira li{flex-basis:calc((100% - 14px) / 2)}
+  .col{display:flex; flex-direction:column; gap:34px; min-width:0}
+  .meses{margin:0 0 16px; padding:0 4px 5px 0; flex-wrap:wrap; overflow:visible}
+  .feed{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+  .feed li:only-child{grid-column:1/-1}
   .festa{transition:transform .12s, box-shadow .12s}
-  .festa:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 #000}
+  .festa:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 #000}
+  .mes:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 #000}
+  .lista{margin:0; padding:8px 8px 14px 4px; scroll-padding-inline:4px; scrollbar-width:thin; scrollbar-color:#fff rgba(0,0,0,.35)}
+  .lista::-webkit-scrollbar{display:block; height:10px}
+  .lista::-webkit-scrollbar-track{background:rgba(0,0,0,.35); border-radius:5px}
+  .lista::-webkit-scrollbar-thumb{background:#fff; border:2px solid #000; border-radius:5px}
+  .lista li{flex-basis:74%}
   .ingresso{grid-template-columns:1fr 112px; min-height:158px;
     -webkit-mask:
       radial-gradient(circle 13px at calc(100% - 112px) 0,#0000 98%,#000) top/100% 51% no-repeat,
@@ -266,7 +288,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       radial-gradient(circle 10px at calc(100% - 76px) 0,#0000 98%,#000) top/100% 51% no-repeat,
       radial-gradient(circle 10px at calc(100% - 76px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;}
 }
-@media (prefers-reduced-motion:reduce){.festa{transition:none}.festa:hover{transform:none}.ingresso{transition:none}.ingresso:hover{transform:none}.marca,.assinatura,.brilho,.atalho.insta::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.festa,.mes{transition:none}.festa:hover,.mes:hover{transform:none}.ingresso{transition:none}.ingresso:hover{transform:none}.marca,.assinatura,.brilho,.atalho.insta::before{animation:none}}
 </style>
 </head>
 <body>
@@ -291,10 +313,13 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
 
   <div class="col">
   <section class="agenda" id="agenda" hidden aria-labelledby="agenda-t">
-    <h2 id="agenda-t"><span>Próximas festas</span><small id="agenda-dica"></small></h2>
-    <ul class="fileira" id="fileira"></ul>
+    <h2 class="tit" id="agenda-t">Próximas festas</h2>
+    <div class="meses" id="meses" hidden></div>
+    <ul class="feed" id="feed"></ul>
   </section>
 
+  <section class="festas" aria-labelledby="festas-t">
+  <h2 class="tit" id="festas-t"><span>Nossas festas</span><small>ARRASTE ›</small></h2>
   <ul class="lista">
     <li>
       <a class="ingresso antr" href="antr/" aria-label="A Night To Remember: ingressos">
@@ -327,6 +352,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       </a>
     </li>
   </ul>
+  </section>
   </div>
 </main>
 <footer>
@@ -436,7 +462,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
   });
 
   /* Próximas festas: todas as datas à venda, em ordem, com a capa de cada evento.
-     A capa é a cópia reduzida que o robô guarda em /capas; sem ela, a imagem direto do Sympla;
+     Os botões de mês filtram a lista. A capa é a cópia reduzida que o robô guarda em /capas; sem ela, a imagem direto do Sympla;
      sem nenhuma (ou se não carregar), o logo da festa. */
   var FESTAS=[["antr",/night\s*to\s*remem/i,"logo-antr.webp"],["nost",/nostalgias/i,"logo-nostalgias.webp"],["mj",/michael/i,"logo-michael.webp"],["lov",/lovatic/i,"logo-lovatic.webp"],["hs",/harry/i,"logo-harry.webp"]];
   function sympla(id){id=String(id);return "https://www.sympla.com.br/evento__"+(/^s/.test(id)?parseInt(id.slice(1),16):id)}
@@ -448,11 +474,16 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       vistos[e.id]=1;todos.push({e:e,f:f});
     })});
     todos.sort(function(a,b){return new Date(a.e.inicio)-new Date(b.e.inicio)});
-    todos=todos.slice(0,12);
-    var ul=document.getElementById("fileira"),sec=document.getElementById("agenda");if(!ul||!todos.length)return;
+    var ul=document.getElementById("feed"),sec=document.getElementById("agenda");if(!ul||!todos.length)return;
+    var meses=[];
     todos.forEach(function(x){
       var e=x.e,d=new Date(e.inicio),quando=f(d,{weekday:"short"})+" "+f(d,{day:"2-digit"})+" "+f(d,{month:"short"});
+      var chave=f(d,{year:"numeric"})+"-"+f(d,{month:"2-digit"});
+      var m=meses.filter(function(y){return y.k===chave})[0];
+      if(!m){m={k:chave,r:f(d,{month:"short"}),n:0};meses.push(m)}m.n++;
+      var hora=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}).format(d).replace(":00","h").replace(":","h");
       var li=document.createElement("li"),a=document.createElement("a");
+      li.dataset.mes=chave;
       a.className="festa";a.href=e.link||sympla(e.id);a.target="_blank";a.rel="noopener";
       a.dataset.id=e.id;a.dataset.cidade=e.cidade||"";a.dataset.festa=x.f[0];
       a.setAttribute("aria-label",(e.nome||"")+", "+quando+": ingressos");
@@ -464,11 +495,30 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       arte.appendChild(img);a.appendChild(arte);
       var q=document.createElement("span");q.className="quando";
       var b=document.createElement("b");b.textContent=quando;q.appendChild(b);
-      var c=document.createElement("span");c.textContent=e.cidade||"";q.appendChild(c);
-      var i=document.createElement("i");i.textContent="→";i.setAttribute("aria-hidden","true");q.appendChild(i);
+      var c=document.createElement("span");
+      var st=document.createElement("strong");st.textContent=e.cidade||"";c.appendChild(st);
+      var sm=document.createElement("small");sm.textContent=[(e.local||"").trim(),hora].filter(Boolean).join(" · ");c.appendChild(sm);
+      q.appendChild(c);
+      var i=document.createElement("i");i.textContent="Ingressos →";q.appendChild(i);
       a.appendChild(q);li.appendChild(a);ul.appendChild(li);
     });
-    document.getElementById("agenda-dica").textContent=todos.length>1?"ARRASTE ›":"";
+    /* meses: filtram o feed (só aparecem se houver festa em mais de um mês) */
+    var caixa=document.getElementById("meses");
+    function botao(k,rot,n){
+      var bt=document.createElement("button");bt.type="button";bt.className="mes";bt.dataset.mes=k;bt.setAttribute("aria-pressed",k?"false":"true");
+      bt.appendChild(document.createTextNode(rot));var em=document.createElement("em");em.textContent=n;bt.appendChild(em);caixa.appendChild(bt);
+    }
+    if(meses.length>1){
+      botao("","Todas",todos.length);
+      meses.forEach(function(m){botao(m.k,m.r,m.n)});
+      caixa.hidden=false;
+      caixa.addEventListener("click",function(ev){
+        var bt=ev.target.closest(".mes");if(!bt)return;
+        [].forEach.call(caixa.children,function(o){o.setAttribute("aria-pressed",o===bt?"true":"false")});
+        [].forEach.call(ul.children,function(li){li.hidden=!!bt.dataset.mes&&li.dataset.mes!==bt.dataset.mes});
+        try{if(window.gtag)gtag("event","filtro_mes",{mes:bt.dataset.mes||"todas",origem:"gnarly"})}catch(_){}
+      });
+    }
     sec.hidden=false;
   }
   var enderecos=Object.keys(ORIGEM).map(function(k){return ORIGEM[k][0]}).filter(function(u,i,l){return l.indexOf(u)===i});
