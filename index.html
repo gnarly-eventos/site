@@ -159,6 +159,10 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
   overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:max(16px,env(safe-area-inset-left,0px)); -webkit-overflow-scrolling:touch; scrollbar-width:none}
 .lista::-webkit-scrollbar{display:none}
 .lista li{flex:0 0 min(84%,420px); min-width:0; scroll-snap-align:start}
+/* todos os ingressos da fileira com a mesma altura; o logo de cada festa cabe numa caixa de altura igual */
+.lista li{display:flex}
+.lista .ingresso{flex:1 1 auto; width:100%}
+.lista li .corpo img{width:auto; max-width:100%; height:auto; max-height:118px; object-fit:contain}
 
 .ingresso{
   --a:#000; --b:#000; --t:#fff; --s:#fff;
