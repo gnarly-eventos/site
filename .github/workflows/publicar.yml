@@ -56,7 +56,7 @@ jobs:
           mkdir _site
           mkdir -p capas
           cp index.html robots.txt atalhos.json og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
-          cp -r aniversario grupos fotos capas antr2k antr 2000 michael lovatic harry _site/
+          cp -r aniversario grupos fotos noticias capas antr2k antr 2000 michael lovatic harry _site/
 
       - uses: actions/configure-pages@v5
 

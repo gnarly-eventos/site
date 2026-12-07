@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notícias · Gnarly Eventos</title>
+<meta name="description" content="Novidades da Gnarly Eventos.">
+<meta name="theme-color" content="#000CFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notícias · Gnarly Eventos">
+<meta property="og:description" content="Novidades da Gnarly Eventos.">
+<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-3.jpg">
+<meta property="og:url" content="https://gnarlyeventos.com.br/noticias/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="https://gnarlyeventos.com.br/icone-gnarly.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/icone-aba.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-aba-192.png">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
+<style>
+/* Marca Gnarly: azul, branco e preto (bloco "Marca Gnarly" mais abaixo). Cada festa aparece na própria cor; o resto é o carimbo da Gnarly.
+   Uma coluna: festa, data, pergunta do mês e resultado, um passo embaixo do outro. */
+:root{
+  --preto:#0A0A0A; --branco:#F4F4EF; --acido:#C8FF1F; --cinza:#a3a39d; --caixa:#161616; --linha:#2c2c2c;
+  --f-marca:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo,var(--preto));color:var(--branco);font-family:var(--f-marca);font-weight:600;font-size:16px;line-height:1.45;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acido);outline-offset:2px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.marca{display:block;width:118px;height:auto;color:var(--branco)}
+h1{margin:14px 0 0;font-family:var(--f-titulo,var(--f-marca));font-weight:900;font-size:clamp(2rem,10.5vw,3rem);line-height:.98;letter-spacing:-.03em;color:var(--cor-h1,var(--acido));overflow-wrap:anywhere}
+.linha{margin:8px 0 0;color:var(--branco)}
+.passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.passo h2{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+.passo h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--preto);font-size:.9rem;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* festas */
+.festas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.festa{--a:#000;--b:#000;position:relative;display:grid;place-items:center;min-height:86px;padding:12px 10px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));transition:opacity .15s,transform .15s}
+.festa img{display:block;width:100%;max-width:200px;height:auto;max-height:62px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.festa[aria-pressed="true"]{box-shadow:0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
+.festas.escolheu .festa[aria-pressed="false"]{opacity:.45}
+.festa:active{transform:scale(.98)}
+.antr{--a:#7d0a1c;--b:#c8102e}
+.nost{background:radial-gradient(60% 90% at 50% 50%,rgba(255,143,199,.85),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 50%,#ffd60a 0 10deg,#ffe873 10deg 20deg)}
+.mj{--a:#050506;--b:#050506;box-shadow:inset 0 0 0 1px #2c2c31,inset 0 -3px 0 #c9b26b}
+.mj[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #c9b26b,0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
+.lov{--a:#0b0709;--b:#5a0d3a}
+.hs{background:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/16px 16px}
+.hs img{background:#fff3df;border-radius:8px;padding:6px}
+
+/* fluxo (vem de niver.js; aqui só o visual). Os passos são numerados pelo CSS.
+   As variáveis com reserva (--sobre, --chip, --sel, --na-caixa, --borda, --raio, --sombra...) são trocadas pelos temas das festas. */
+#fluxo{counter-reset:passo 1;gap:14px}
+html[data-festa] #fluxo{counter-reset:passo 0}
+.nv-perg{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
+.nv-perg::before{counter-increment:passo;content:counter(passo);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--sobre,var(--preto));font-size:.9rem;letter-spacing:0}
+.nv-opcs{display:flex;flex-direction:column;gap:9px;margin-top:-4px}
+.nv-opc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:var(--borda,2px) solid var(--linha);border-radius:var(--raio,12px);background:var(--caixa);color:var(--na-caixa,var(--branco));box-shadow:var(--sombra,none)}
+.nv-q{flex:none;min-width:86px;text-align:center;font-weight:900;font-size:.82rem;letter-spacing:.04em;line-height:1;white-space:nowrap;background:var(--chip,var(--branco));color:var(--no-chip,var(--preto));border-radius:7px;padding:8px 8px 7px}
+.nv-c{min-width:0;font-weight:900;font-size:1.05rem;line-height:1.1;overflow-wrap:anywhere}
+.nv-c small{display:block;margin-top:3px;font-weight:600;font-size:.82rem;line-height:1.2;color:var(--mudo-caixa,var(--cinza))}
+.nv-opc[aria-pressed="true"]{border-color:var(--borda-sel,var(--acido));background:var(--sel,#1d2408);color:var(--no-sel,var(--branco))}
+.nv-opc[aria-pressed="true"] .nv-q{background:var(--chip-sel,var(--acido));color:var(--no-chip-sel,var(--no-chip,var(--preto)))}
+.nv-opc[aria-pressed="true"] small{color:inherit;opacity:.85}
+.nv-simnao{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nv-simnao .nv-opc{justify-content:center;font-weight:900;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;padding-block:14px}
+.nv-passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.nv-fim{gap:12px;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa-fim,var(--caixa));border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco));box-shadow:var(--sombra,none)}
+.nv-preco{margin:0;font-family:var(--f-titulo,var(--f-marca));font-weight:900;font-size:2.1rem;line-height:1;letter-spacing:-.02em;color:var(--cor-preco,var(--acido))}
+.nv-preco small{display:block;margin-top:6px;font-family:var(--f-marca);font-weight:600;font-size:.95rem;letter-spacing:0;line-height:1.3;color:var(--na-caixa,var(--branco))}
+.nv-regra{margin:0}
+.nv-regra b{font-weight:900}
+.nv-regra a{color:var(--link,var(--acido));font-weight:900}
+.nv-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;border-radius:var(--raio-btn,var(--raio,12px));border:2px solid var(--na-caixa,var(--branco));background:transparent;color:var(--na-caixa,var(--branco));font-weight:900;font-size:1rem;letter-spacing:.04em;line-height:1.15;text-align:center;text-transform:uppercase;text-decoration:none;box-shadow:var(--sombra,none)}
+.nv-btn.nv-pri{background:var(--btn,var(--acido));border-color:var(--borda-btn,var(--btn,var(--acido)));color:var(--no-btn,var(--sobre,var(--preto)))}
+.nv-btn.nv-zap{background:#1fae4f;border-color:var(--borda-btn,#1fae4f);color:#fff}
+.nv-btn:active{transform:translateY(2px)}
+.nv-nota{margin:4px 0 0;font-size:.9rem;color:var(--mudo-caixa,var(--cinza))}
+.nv-copias{display:flex;flex-wrap:wrap;gap:8px}
+.nv-copiar{font-weight:900;font-size:.88rem;padding:9px 12px;border:1px solid var(--mudo-caixa,var(--cinza));border-radius:9px;background:transparent;color:var(--na-caixa,var(--branco))}
+.nv-copias input{flex:1 1 100%;min-width:0;font:600 .85rem var(--f-marca);padding:9px;border:1px solid var(--mudo-caixa,var(--cinza));border-radius:9px;background:transparent;color:var(--na-caixa,var(--branco))}
+#fluxo > .nv-regra,.vazio{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
+
+/* ---------- uma festa só (gnarly.cc/bday/michael, /bday/antr...): a página veste as cores da festa ---------- */
+.logo-festa{display:block;margin:0 auto;width:min(74%,300px);height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
+html[data-festa] header{text-align:center;padding-top:10px}
+html[data-festa] .marca-link,html[data-festa] #p-festa{display:none}
+html[data-festa] h1{margin-top:16px;font-size:clamp(1.7rem,8.6vw,2.5rem);letter-spacing:0}
+.mais{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;font-size:.95rem}
+.mais a{font-weight:900;text-underline-offset:3px}
+html[data-festa="michael"]{--preto:#050506;--branco:#f4f1ea;--acido:#c9b26b;--sobre:#141003;--cinza:#a09d95;--caixa:#0e0e10;--linha:#2c2c31;--borda:1px;--raio:3px;--chip:transparent;--no-chip:#f4f1ea;--sel:#c9b26b;--no-sel:#141003;--chip-sel:transparent;--no-chip-sel:#141003;--cor-h1:#f4f1ea;
+  --f-titulo:"Archivo","Arial Black",Arial,sans-serif;--f-marca:"Archivo",system-ui,sans-serif;--fundo:radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.13),transparent 62%) no-repeat,#050506}
+html[data-festa="michael"] h1,html[data-festa="michael"] .nv-perg,html[data-festa="michael"] .nv-preco{font-stretch:118%;text-transform:uppercase}
+html[data-festa="michael"] .nv-q{border:1px solid currentColor}
+html[data-festa="michael"] h1{font-size:clamp(1.3rem,7.1vw,2.2rem);overflow-wrap:normal}
+/* Michael: o fundo da página tem cor (chumbo, como o bloco de grupos do site) e grão de filme; os cartões são mais escuros que o fundo, com relevo, para destacar (pedido do Caio em 04/12) */
+html[data-festa="michael"]{--preto:#2a2a31;--caixa:#0d0d0f;--linha:rgba(255,255,255,.2);
+  --fundo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.12),transparent 62%) no-repeat,#2a2a31}
+@supports (color:color-mix(in srgb,red,blue)){html[data-festa="michael"]{--preto:#2a2a31;--fundo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.12),transparent 62%) no-repeat,#2a2a31}}
+html[data-festa="michael"] .nv-opc,html[data-festa="michael"] .filtro,html[data-festa="michael"] .nv-fim,html[data-festa="michael"] .abrindo{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 62%),repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #000,0 8px 14px -10px #000}
+html[data-festa="michael"] .nv-opc[aria-pressed="true"],html[data-festa="michael"] .nv-btn.nv-pri,html[data-festa="michael"] .entrar{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 50%,rgba(0,0,0,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 3px 0 rgba(0,0,0,.65)}
+html[data-festa="lovatic"]{--preto:#0b0709;--branco:#fff3f8;--acido:#ff2d95;--sobre:#fff;--cinza:#d9b8c9;--caixa:rgba(255,255,255,.06);--linha:rgba(255,255,255,.24);--borda:1.5px;--raio:8px;--raio-btn:999px;--chip:#0b0709;--no-chip:#ff9fd0;--sel:#ff2d95;--no-sel:#fff;--chip-sel:#0b0709;--cor-preco:#ff9fd0;--link:#ff9fd0;--cor-h1:#fff;
+  --f-titulo:"Anton",Impact,"Arial Narrow",sans-serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:radial-gradient(90% 420px at 10% 0,rgba(255,45,149,.38),transparent 62%) no-repeat,radial-gradient(90% 420px at 95% 40px,rgba(138,43,226,.32),transparent 62%) no-repeat,#0b0709}
+html[data-festa="lovatic"] h1{font-weight:400;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 20px rgba(255,45,149,.75)}
+html[data-festa="lovatic"] .nv-preco{font-weight:400;letter-spacing:.02em}
+html[data-festa="lovatic"] .nv-q{border:1.5px solid #ff2d95}
+html[data-festa="antr"]{color-scheme:light;--preto:#1b2a6b;--branco:#fffdf7;--acido:#f2b632;--sobre:#1c1214;--cinza:#d9d6ea;--caixa:#f6efe0;--caixa-fim:#fffdf7;--linha:#1c1214;--borda:3px;--raio:8px;--sombra:0 3px 0 #1c1214;--chip:#f2b632;--no-chip:#1c1214;--sel:#c8102e;--no-sel:#fffdf7;--borda-sel:#1c1214;--chip-sel:#f2b632;--na-caixa:#1c1214;--mudo-caixa:#6b6a6f;--cor-preco:#c8102e;--link:#c8102e;--btn:#c8102e;--no-btn:#fffdf7;--borda-btn:#1c1214;--cor-h1:#f2b632;
+  --f-titulo:"Graduate","Rockwell",Georgia,serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:radial-gradient(#f2b632 1.6px,transparent 2.2px) 6px 10px/46px 46px,radial-gradient(#fffdf7 1.2px,transparent 1.8px) 18px 4px/31px 31px,radial-gradient(#ff8fa0 1.6px,transparent 2.2px) 30px 34px/58px 58px,#1b2a6b}
+html[data-festa="antr"] h1,html[data-festa="antr"] .nv-perg,html[data-festa="antr"] .nv-preco,html[data-festa="antr"] .nv-c,html[data-festa="antr"] .nv-q{font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+html[data-festa="antr"] .nv-c small{font-family:var(--f-marca);font-weight:800;text-transform:none;letter-spacing:0}
+html[data-festa="antr"] .nv-q{border:2px solid #1c1214}
+html[data-festa="antr"] header .linha,html[data-festa="antr"] #fluxo > .nv-perg,html[data-festa="antr"] .nv-passo:not(.nv-fim) > .nv-perg{align-self:flex-start;padding:4px 10px 3px;border-radius:8px;background:#1b2a6b}
+html[data-festa="antr"] header .linha{display:inline-block}
+html[data-festa="nostalgias"]{color-scheme:light;--preto:#ffd60a;--branco:#3b2416;--acido:#7b2cbf;--sobre:#fff;--cinza:#5c4630;--caixa:#fff;--linha:#3b2416;--borda:2.5px;--raio:10px;--sombra:3px 3px 0 #3b2416;--chip:#ffd60a;--no-chip:#3b2416;--sel:#7b2cbf;--no-sel:#fff;--borda-sel:#3b2416;--chip-sel:#ffd60a;--na-caixa:#3b2416;--mudo-caixa:#6b5540;--cor-preco:#ff2e4d;--borda-btn:#3b2416;--cor-h1:#7b2cbf;
+  --f-titulo:"Bungee",Impact,sans-serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:radial-gradient(70% 300px at 50% 150px,rgba(255,143,199,.95),rgba(255,143,199,0) 72%) no-repeat,repeating-conic-gradient(from 0deg at 50% 150px,#ffd60a 0 9deg,#ffe873 9deg 18deg)}
+html[data-festa="nostalgias"] h1{font-weight:400;text-shadow:2px 2px 0 #fff}
+html[data-festa="nostalgias"] .nv-preco{font-weight:400}
+html[data-festa="nostalgias"] .nv-q{border:2px solid #3b2416}
+html[data-festa="harry"]{color-scheme:light;--preto:#fff3df;--branco:#3a1430;--acido:#e63b2e;--sobre:#fff;--cinza:#7a5a70;--caixa:#fff;--linha:#3a1430;--borda:2.5px;--raio:16px;--sombra:3px 3px 0 #3a1430;--chip:#ffc93c;--no-chip:#3a1430;--sel:#e63b2e;--no-sel:#fff;--borda-sel:#3a1430;--chip-sel:#ffc93c;--na-caixa:#3a1430;--mudo-caixa:#7a5a70;--borda-btn:#3a1430;--cor-h1:#ff5fa2;
+  --f-titulo:"Shrikhand",Georgia,serif;--f-marca:"Nunito",system-ui,sans-serif;
+  --fundo:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/22px 22px repeat-x,#fff3df}
+html[data-festa="harry"] body{padding-top:44px}
+html[data-festa="harry"] h1{font-weight:400;text-shadow:2px 2px 0 #3a1430}
+html[data-festa="harry"] .nv-preco{font-weight:400}
+html[data-festa="harry"] .nv-q{border:2px solid #3a1430}
+html[data-festa="nostalgias"] footer,html[data-festa="harry"] footer,html[data-festa="antr"] footer{color:var(--sobre)}
+html[data-festa="nostalgias"] footer a,html[data-festa="harry"] footer a,html[data-festa="michael"] footer a,html[data-festa="lovatic"] footer a,html[data-festa="michael"] footer,html[data-festa="lovatic"] footer{color:var(--sobre)}
+
+/* grupos: cartões que levam ao WhatsApp */
+#fluxo .nv-opcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+a.nv-opc{text-decoration:none;min-height:54px;box-sizing:border-box}
+a.nv-opc.tudo{grid-column:1/-1;justify-content:space-between;border-color:var(--borda-sel,var(--acido))}
+a.nv-opc .nv-c{font-size:1rem}
+a.nv-opc .nv-c small{color:var(--cor-data,var(--mudo-caixa,var(--cinza)));font-weight:800;letter-spacing:.04em}
+.entrar{flex:none;padding:9px 13px 8px;border-radius:var(--raio-btn,7px);background:var(--btn,var(--acido));color:var(--no-btn,var(--sobre,var(--preto)));font-weight:900;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+html[data-festa="antr"] a.nv-opc .nv-c small,html[data-festa="antr"] .entrar{font-family:var(--f-marca);font-weight:900;letter-spacing:.04em}
+html[data-festa="antr"] a.nv-opc{padding-inline:9px}
+html[data-festa="antr"] a.nv-opc .nv-c{font-size:.84rem;letter-spacing:0}
+.nv-perg.sem-n::before{display:none}
+/* ---------- Marca Gnarly (página sem festa escolhida): azul, branco e preto, no estilo da logo ---------- */
+html:not([data-festa]){--preto:#000CFF;--branco:#fff;--acido:#fff;--sobre:#0A0A0A;--cinza:#d5d8ff;--caixa:#fff;--na-caixa:#0A0A0A;--mudo-caixa:#55565e;--linha:#000;--borda:2.5px;--raio:14px;--raio-btn:999px;--sombra:3px 3px 0 #000;
+  --chip:#000CFF;--no-chip:#fff;--sel:#0A0A0A;--no-sel:#fff;--borda-sel:#000;--chip-sel:#fff;--no-chip-sel:#0A0A0A;--btn:#000CFF;--no-btn:#fff;--borda-btn:#000;--cor-preco:#000CFF;--link:#000CFF;--cor-h1:#fff;
+  --f-titulo:"Archivo","Inter",system-ui,sans-serif;color-scheme:light}
+html:not([data-festa]) .marca{width:min(62%,230px);margin-left:-6px}
+html:not([data-festa]) h1{margin-top:6px;font-style:italic;font-stretch:125%;font-size:clamp(1.45rem,7.4vw,2.4rem);letter-spacing:0;text-shadow:3px 3px 0 #000}
+html:not([data-festa]) .nv-preco{font-style:italic;font-stretch:125%;font-size:1.8rem}
+html:not([data-festa]) .nv-preco small{font-style:normal;font-stretch:100%}
+html:not([data-festa]) .passo h2 i,html:not([data-festa]) .nv-perg::before{border:2px solid #000;color:#000CFF}
+html:not([data-festa]) .festa{filter:drop-shadow(3px 3px 0 #000)}
+html:not([data-festa]) footer{border-top:4px solid #000}
+html:not([data-festa]) footer strong{font-family:var(--f-titulo);font-style:italic;font-stretch:125%;font-size:clamp(.8rem,4vw,1.05rem);color:#000CFF}
+/* botões: branco com retícula azul no canto e setinha; os em destaque vão no estilo da logo (azul, contorno branco e preto, brilho) */
+html:not([data-festa]){--pontos:radial-gradient(circle,rgba(0,12,255,.24) 1.2px,transparent 1.8px);--pontos-b:radial-gradient(circle,rgba(255,255,255,.3) 1.2px,transparent 1.8px);--brilho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html:not([data-festa]) .nv-opc,html:not([data-festa]) .nv-fim,html:not([data-festa]) footer{background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),var(--pontos) 0 0/8px 8px,#fff}
+html:not([data-festa]) .busca{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='none' stroke='%23000CFF' stroke-width='2.4'/%3E%3Cpath d='M13 13l5 5' stroke='%23000CFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") right 13px center/18px no-repeat,#fff}
+html:not([data-festa]) .nv-opc{position:relative;transition:transform .08s,box-shadow .08s}
+html:not([data-festa]) .nv-opc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+html:not([data-festa]) a.nv-opc:has(small){background:linear-gradient(100deg,#000CFF 38%,rgba(0,12,255,0)),var(--pontos-b) 0 0/8px 8px,linear-gradient(180deg,#3d49ff,#000CFF 55%,#0009cf);color:#fff;border-color:#fff;box-shadow:0 0 0 2.5px #000,4px 4px 0 2.5px #000}
+html:not([data-festa]) a.nv-opc:has(small):active{box-shadow:0 0 0 2.5px #000,1px 1px 0 2.5px #000}
+html:not([data-festa]) a.nv-opc:has(small) small{color:#e3e5ff}
+html:not([data-festa]) a.nv-opc:has(small) .nv-q,html:not([data-festa]) a.nv-opc:has(small) .entrar{background:#fff;color:#000CFF}
+html:not([data-festa]) a.nv-opc:has(small)::before{content:"";position:absolute;top:-13px;right:-9px;width:28px;height:28px;background:var(--brilho) center/contain no-repeat;animation:pisca 2.6s ease-in-out infinite;pointer-events:none}
+html:not([data-festa]) #fluxo .nv-opc[aria-pressed="true"]{background:#0A0A0A;color:#fff;border-color:#fff;box-shadow:0 0 0 2.5px #000,3px 3px 0 2.5px #000}
+html:not([data-festa]) #fluxo .nv-opc[aria-pressed="true"] .nv-q{background:#fff;color:#0A0A0A}
+html:not([data-festa]) .nv-btn.nv-pri,html:not([data-festa]) .entrar{background:linear-gradient(180deg,#4551ff,#000CFF 55%,#0009cf);border:2.5px solid #000;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),3px 3px 0 #000}
+html:not([data-festa]) .nv-fim{position:relative}
+html:not([data-festa]) .nv-fim::before{content:"";position:absolute;top:-15px;right:14px;width:32px;height:32px;background:var(--brilho) center/contain no-repeat;animation:pisca 2.6s .6s ease-in-out infinite;pointer-events:none}
+@keyframes pisca{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.62) rotate(18deg)}}
+
+footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--sobre,var(--preto));
+  padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
+.rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
+footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+footer a{color:var(--sobre,var(--preto));font-weight:900}
+</style>
+<style>
+/* Notícias: cada post do Instagram num cartão. O post só é carregado do Instagram depois do toque em "Mostrar os posts". */
+.notas{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.nota{position:relative;padding:14px;border:2.5px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;color:#0A0A0A;
+  background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),radial-gradient(circle,rgba(0,12,255,.24) 1.2px,transparent 1.8px) 0 0/8px 8px,#fff}
+.nota h2{margin:0 0 10px;font:italic 900 1.05rem/1.15 "Archivo","Inter",system-ui,sans-serif;font-stretch:125%;color:#000CFF;text-transform:none;letter-spacing:0}
+.nota .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.nota .instagram-media,.nota iframe{margin:0 auto 12px!important;max-width:100%!important;min-width:0!important;width:100%!important}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2.5px solid #000;border-radius:999px;font:900 .9rem/1 "Inter",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #000}
+.botao.azul{background:linear-gradient(180deg,#4551ff,#000CFF 55%,#0009cf);color:#fff}
+.botao.branco{background:#fff;color:#0A0A0A}
+.botao:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.topo{display:grid;gap:10px;margin:0 0 20px}
+.topo p{margin:0;font-size:.86rem;color:#d5d8ff}
+.vazio{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
+    <h1>Notícias</h1>
+    <p class="linha">Novidades da Gnarly, direto do <a href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" style="color:inherit">@gnarly.eventos</a>.</p>
+  </header>
+
+  <div class="topo" id="topo" hidden>
+    <button class="botao azul" type="button" id="mostrar">Mostrar os posts</button>
+    <p>Os posts são carregados do Instagram, que pode usar cookies próprios.</p>
+  </div>
+  <ul class="notas" id="notas"><li class="vazio">Carregando…</li></ul>
+</main>
+<footer>
+  <div class="rodape-miolo">
+    <strong>PARA MAIORES DE 18 ANOS</strong>
+    <span>Obrigatório apresentação de documento original com foto</span>
+    <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
+    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},L=[],aberto=false;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  /* só aceita endereço de post ou reel do Instagram, sem os parâmetros do link de compartilhamento */
+  function limpa(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}
+  function lembrado(){try{return localStorage.getItem("gnarly_noticias")==="sim"}catch(_){return false}}
+  function pinta(){
+    var ul=$("#notas");
+    if(!L.length){ul.innerHTML='<li class="vazio">Ainda não tem notícia por aqui.</li>';$("#topo").hidden=true;return}
+    $("#topo").hidden=aberto;
+    ul.innerHTML=L.map(function(n){
+      var post=aberto?'<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="'+n.link+'" data-instgrm-version="14"></blockquote>':"";
+      return '<li class="nota">'+(n.titulo?"<h2>"+esc(n.titulo)+"</h2>":(aberto?"":"<h2>Post de @gnarly.eventos</h2>"))+post+
+        '<div class="acoes"><a class="botao branco" href="'+n.link+'" target="_blank" rel="noopener" data-nota="'+n.link+'">Abrir no Instagram ›</a></div></li>'}).join("");
+    if(aberto){
+      if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
+      else if(!$("script[data-insta]")){var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";s.setAttribute("data-insta","");document.body.appendChild(s)}
+    }
+  }
+  $("#mostrar").addEventListener("click",function(){aberto=true;try{localStorage.setItem("gnarly_noticias","sim")}catch(_){}
+    try{if(window.gtag)gtag("event","noticias_mostrar",{origem:"gnarly"})}catch(_){}pinta()});
+  document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-nota]"):null;if(a)try{if(window.gtag)gtag("event","clique_noticia",{link:a.getAttribute("data-nota"),origem:"gnarly"})}catch(_){}});
+  aberto=lembrado();
+  fetch("noticias.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    L=(d.noticias||[]).map(function(n){return{link:limpa(n.link),titulo:n.titulo||""}}).filter(function(n){return n.link});pinta()
+  }).catch(function(){L=[];pinta()});
+})();
+</script>
+
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+</body>
+</html>
