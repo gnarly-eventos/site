@@ -263,6 +263,9 @@ var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function track(ev,d){try{d=d||{};d.festa_origem="grupos";if(window.gtag)gtag("event",ev,d)}catch(e){}}
 function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat("pt-BR",o).format(d)}
+/* ordem das cidades: primeiro quem tem festa à venda (pela data), depois as mais importantes nesta ordem, e o resto em ordem alfabética */
+var ORDEM_CIDADES=["sao paulo","rio de janeiro","belo horizonte","porto alegre","curitiba","baixada santista","santos"];
+function pesoCidade(c){var i=ORDEM_CIDADES.indexOf(semAcento(c));return i<0?99:i}
 function semAcento(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
 var EVENTOS=[],FESTA="",SO="";
 
@@ -277,6 +280,7 @@ function lista(k){
     if(a.esp!==b.esp)return a.esp?1:-1;
     if(!!a.ini!==!!b.ini)return a.ini?-1:1;
     if(a.ini!==b.ini)return a.ini-b.ini;
+    if(pesoCidade(a.c)!==pesoCidade(b.c))return pesoCidade(a.c)-pesoCidade(b.c);
     return a.c.localeCompare(b.c,"pt-BR");
   });
 }
