@@ -118,7 +118,9 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .nota-link{display:flex; align-items:center; justify-content:center; min-height:46px; border:2.5px solid #000; border-radius:999px; background:var(--azul); color:#fff; box-shadow:3px 3px 0 #000;
   font-weight:900; font-size:.86rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none}
 .notas-mais[hidden]{display:none}
-.notas-mais{display:flex; width:max-content; margin:18px auto 0; padding:0 20px; background:#fff; color:var(--preto)}
+.notas-mais{display:flex; width:max-content; margin:18px auto 0; padding:0 26px; background:#fff; color:var(--preto); font-family:inherit; cursor:pointer}
+.notas-mais:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #000}
+.nota[hidden]{display:none}
 .agenda[hidden]{display:none}
 .agenda,.festas{min-width:0}
 .tit{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 12px;
@@ -333,6 +335,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     <h2 class="tit" id="agenda-t">Próximas festas</h2>
     <div class="meses" id="meses" hidden></div>
     <ul class="feed" id="feed"></ul>
+    <button class="nota-link notas-mais" type="button" id="feed-mais" hidden>Mostrar mais</button>
   </section>
 
   <section class="festas" aria-labelledby="festas-t">
@@ -374,7 +377,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
   <section class="noticias" id="noticias" hidden aria-labelledby="noticias-t">
     <h2 class="tit" id="noticias-t"><span>Notícias</span></h2>
     <ul class="notas" id="notas"></ul>
-    <a class="nota-link notas-mais" id="notas-mais" href="noticias/" hidden>Todas as notícias ›</a>
+    <button class="nota-link notas-mais" type="button" id="notas-mais" hidden>Mostrar mais</button>
   </section>
   </div>
 </main>
@@ -527,6 +530,15 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       var i=document.createElement("i");i.textContent="Ingressos →";q.appendChild(i);
       a.appendChild(q);li.appendChild(a);ul.appendChild(li);
     });
+    /* aparecem 8 festas por vez; "Mostrar mais" libera as 8 seguintes. Trocar de mês volta para as 8 primeiras */
+    var PASSO=8,limite=PASSO,mes="",mais=document.getElementById("feed-mais");
+    function mostra(){
+      var n=0;
+      [].forEach.call(ul.children,function(li){var doMes=!mes||li.dataset.mes===mes;if(doMes)n++;li.hidden=!doMes||n>limite});
+      mais.hidden=n<=limite;
+    }
+    mais.addEventListener("click",function(){limite+=PASSO;mostra();try{if(window.gtag)gtag("event","feed_mostrar_mais",{origem:"gnarly"})}catch(_){}});
+    mostra();
     /* meses: filtram o feed (só aparecem se houver festa em mais de um mês) */
     var caixa=document.getElementById("meses");
     function botao(k,rot,n){
@@ -540,7 +552,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       caixa.addEventListener("click",function(ev){
         var bt=ev.target.closest(".mes");if(!bt)return;
         [].forEach.call(caixa.children,function(o){o.setAttribute("aria-pressed",o===bt?"true":"false")});
-        [].forEach.call(ul.children,function(li){li.hidden=!!bt.dataset.mes&&li.dataset.mes!==bt.dataset.mes});
+        mes=bt.dataset.mes||"";limite=PASSO;mostra();
         try{if(window.gtag)gtag("event","filtro_mes",{mes:bt.dataset.mes||"todas",origem:"gnarly"})}catch(_){}
       });
     }
@@ -557,23 +569,30 @@ if(e.target.closest('footer a[href*="wa.me"]'))try{gtag("event","clique_whatsapp
 <script>
 /* Notícias: posts do Instagram listados em noticias/noticias.json; a incorporação só é pedida ao Instagram quando a seção está chegando na tela */
 (function(){
-  var sec=document.getElementById("noticias"),ul=document.getElementById("notas"),MAX=4;
+  var sec=document.getElementById("noticias"),ul=document.getElementById("notas"),mais=document.getElementById("notas-mais"),PASSO=5,limite=PASSO,perto=false;
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function limpa(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}
   function carrega(){
-    Array.prototype.forEach.call(ul.querySelectorAll("[data-post]"),function(d){var l=d.getAttribute("data-post");d.removeAttribute("data-post");
+    Array.prototype.forEach.call(ul.querySelectorAll("li:not([hidden]) [data-post]"),function(d){var l=d.getAttribute("data-post");d.removeAttribute("data-post");
       d.innerHTML='<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="'+l+'" data-instgrm-version="14">'+d.innerHTML+"</blockquote>"});
     if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
-    else{var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";document.body.appendChild(s)}
+    else if(!document.querySelector("script[data-insta]")){var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";s.setAttribute("data-insta","");document.body.appendChild(s)}
   }
+  /* aparecem 5 notícias por vez; "Mostrar mais" libera as 5 seguintes */
+  function mostra(){
+    var n=0;[].forEach.call(ul.children,function(li){n++;li.hidden=n>limite});
+    mais.hidden=ul.children.length<=limite;
+    if(perto)carrega();
+  }
+  mais.addEventListener("click",function(){limite+=PASSO;perto=true;mostra();try{if(window.gtag)gtag("event","noticias_mostrar_mais",{origem:"gnarly"})}catch(_){}});
   fetch("noticias/noticias.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     var L=(d.noticias||[]).map(function(n){return{link:limpa(n.link),titulo:n.titulo||""}}).filter(function(n){return n.link});
     if(!L.length)return;
-    ul.innerHTML=L.slice(0,MAX).map(function(n){return '<li class="nota">'+(n.titulo?"<h3>"+esc(n.titulo)+"</h3>":"")+'<div data-post="'+n.link+'"><a class="nota-link" href="'+n.link+'" target="_blank" rel="noopener">Ver no Instagram ›</a></div></li>'}).join("");
-    document.getElementById("notas-mais").hidden=L.length<=MAX;
+    ul.innerHTML=L.map(function(n){return '<li class="nota">'+(n.titulo?"<h3>"+esc(n.titulo)+"</h3>":"")+'<div data-post="'+n.link+'"><a class="nota-link" href="'+n.link+'" target="_blank" rel="noopener">Ver no Instagram ›</a></div></li>'}).join("");
+    mostra();
     sec.hidden=false;
-    if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();carrega()}},{rootMargin:"700px 0px"});o.observe(sec)}
-    else carrega();
+    if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();perto=true;carrega()}},{rootMargin:"700px 0px"});o.observe(sec)}
+    else{perto=true;carrega()}
   }).catch(function(){});
 })();
 </script>
