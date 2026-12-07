@@ -323,7 +323,7 @@ function cat(t){const n=norm(t[0]);if(/copo/.test(n)&&/apenas|nao e/.test(n))ret
 function soma(e){const s={ing:{q:0,v:0,l:[]},copo:{q:0,v:0,l:[]},gratis:{q:0,v:0,l:[]}};
   e.tipos.forEach(t=>{const k=s[cat(t)];k.q+=t[1];k.v+=t[2];k.l.push(t)});
   Object.values(s).forEach(k=>k.l.sort((a,b)=>b[1]-a[1]));
-  s.falta=typeof e.faltaIng==='number'?e.faltaIng:(s.ing.v>=e.meta?0:Math.ceil((e.meta-s.ing.v)/e.pm));s.esg=typeof e.esgotar==='number'?e.esgotar:Math.max(0,e.lot-s.ing.q);s.lucro=typeof e.lucro==='number'?e.lucro:(s.ing.v-e.meta)*(e.mg||.65);return s}
+  s.falta=typeof e.faltaIng==='number'?e.faltaIng:(s.ing.v>=e.meta?0:Math.ceil((e.meta-s.ing.v)/e.pm));s.esg=typeof e.esgotar==='number'?e.esgotar:(typeof e.lot==='number'?Math.max(0,e.lot-s.ing.q):null);s.lucro=typeof e.lucro==='number'?e.lucro:(s.ing.v-e.meta)*(e.mg||.65);return s}
 function barra(e,s){const tr=el('div','trilho'+(s.ing.v>=e.meta?' ok':'')),i=el('i');i.style.width=Math.min(100,e.meta?s.ing.v/e.meta*100:100)+'%';tr.append(i);return tr}
 // capa: no painel de verdade entra a foto do evento no Sympla (e.foto); na prévia, o logo da festa
 function capa(e,tag){const c=el(tag,'capa'),nome=e.duas?'ANTR + NOSTALGIAS 2000':e.m==='antr'?'A NIGHT TO REMEMBER':'NOSTALGIAS 2000';
@@ -341,7 +341,7 @@ function dinheiro(e,s){const d=el('div','din'),ln=(r,v,c)=>{const x=el('div',c||
   const u=s.lucro>=0?ln(e._p?'Lucro do evento':'Lucro do evento até agora',s.lucro,'lucro'):ln(e._p?'Faltou para se pagar':'Ainda falta para se pagar',e.meta-s.ing.v,'falta');
   if(s.lucro<0)u.append(el('small',null,e._p?alertaP(s):alerta(s)));
   if(s.lucro>=0)u.append(el('small',null,'Só uma prévia, não é o fechamento final. Ainda será dividido entre todos os sócios. Não conta lojinha nem vendas na porta.'));d.append(u);return d}
-function caixa(rot,val,cls,zero){const d=el('div');d.append(el('span','rot',rot));d.append(val===0&&zero?el('b','ok',zero):el('b',cls||null,fmt(val)));return d}
+function caixa(rot,val,cls,zero){const d=el('div');d.append(el('span','rot',rot));d.append(val===0&&zero?el('b','ok',zero):el('b',cls||null,val==null?'—':fmt(val)));return d}
 
 let FILTRO='',TELA='vendas',QUANDO='';
 function passadas(h){const m=new Map();PAS.concat(EVS).forEach(e=>{if(e.d<h)m.set(e.id,Object.assign({},e,{_p:1}))});return [...m.values()].sort((a,b)=>a.d<b.d?1:-1)}
@@ -371,7 +371,7 @@ function abrir(e){
   const q=el('div','quad'),fat=el('div','larga');fat.append(el('span','rot','Faturou em ingressos'),el('b',null,brl(s.ing.v)),barra(e,s));
   const p=el('p');p.append('Mínimo para se pagar: '+brl(e.meta));fat.append(p);
   const p2=el('p','res');if(s.lucro>=0)p2.append(el('span','selo','JÁ SE PAGOU'),(e._p?'Lucro do evento: ':'Lucro do evento até agora: '),el('b',null,brl(s.lucro)),el('small',null,'Só uma prévia, não é o fechamento final. Ainda será dividido entre todos os sócios. Não conta lojinha nem vendas na porta.'));else{fat.classList.add('neg');p2.append(el('span','selo',e._p?'NÃO SE PAGOU':'NO PREJUÍZO'),(e._p?'Faltou para se pagar: ':'Ainda falta para se pagar: '),el('b',null,brl(e.meta-s.ing.v)),el('small',null,e._p?alertaP(s):alerta(s)))}fat.append(p2);
-  const cx=(rot,val,cls,zero)=>{const d=el('div');d.append(el('span','rot',rot),val===0&&zero?el('b','tx',zero):el('b',cls||null,fmt(val)));return d};
+  const cx=(rot,val,cls,zero)=>{const d=el('div');d.append(el('span','rot',rot),val===0&&zero?el('b','tx',zero):el('b',cls||null,val==null?'—':fmt(val)));return d};
   if(e._p)q.append(fat,cx('Vendidos',s.ing.q,'vd'),cx('Copos vendidos',s.copo.q));else q.append(fat,cx('Vendidos',s.ing.q,'vd'),cx('P/ sair do prejuízo',s.falta,'pj','Saiu do prejuízo'),cx('P/ esgotar',s.esg,null,'Esgotado'),cx('Copos vendidos',s.copo.q));T.append(q);
   if(!e.tipos.length)T.append(el('p','nota','Ainda não vendeu nenhum ingresso.'));
   else{
