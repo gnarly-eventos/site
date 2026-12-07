@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"   # de hora em hora, puxa o Sympla de novo
+    - cron: "17 * * * *"   # hora cheia: Sympla, capas, fotos do Facebook e notícias do Instagram
+    - cron: "47 * * * *"   # meia hora: só Sympla e capas; fotos e notícias vêm da rodada anterior
   workflow_dispatch:        # botão "Run workflow" para atualizar na hora
 
 permissions:
@@ -42,8 +43,33 @@ jobs:
           npm install --no-save --no-audit --no-fund sharp@0.33
           node scripts/capas-site.mjs
 
+      # Fotos e notícias são lidas do Facebook e do Instagram uma vez por hora. A rodada da meia hora
+      # reaproveita o que a rodada anterior guardou. Se não houver nada guardado, lê de novo.
+      - name: Recuperar fotos e notícias da rodada anterior
+        if: github.event.schedule == '47 * * * *'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            fotos/albuns.json
+            fotos/a
+            noticias/noticias.json
+            noticias/img
+          key: redes-${{ github.run_id }}
+          restore-keys: redes-
+
+      - name: Decidir se lê o Facebook e o Instagram
+        id: tem
+        run: |
+          if [ "${{ github.event.schedule }}" = "47 * * * *" ] && [ -n "$(ls fotos/a 2>/dev/null | head -1)" ]; then
+            echo "redes=guardado" >> "$GITHUB_OUTPUT"; echo "Fotos e notícias: usando o que a rodada anterior guardou."
+          else
+            echo "redes=ler" >> "$GITHUB_OUTPUT"
+          fi
+
       # Álbuns de fotos das páginas do Facebook (gnarly.cc/fotos). Se falhar, a página usa a lista que já estava.
       - name: Buscar álbuns de fotos no Facebook
+        if: steps.tem.outputs.redes == 'ler'
         continue-on-error: true
         env:
           FB_PAGINAS: ${{ secrets.FB_PAGINAS }}
@@ -51,10 +77,43 @@ jobs:
 
       # Notícias: posts do Instagram @gnarly.eventos, com a imagem guardada no site. Se falhar, ficam as que já estavam.
       - name: Buscar notícias no Instagram
+        if: steps.tem.outputs.redes == 'ler'
         continue-on-error: true
         env:
           IG_CONTAS: ${{ secrets.IG_CONTAS }}
         run: node scripts/instagram.mjs
+
+      - name: Conferir se as fotos vieram
+        id: novo
+        if: steps.tem.outputs.redes == 'ler'
+        run: |
+          if [ -n "$(ls fotos/a 2>/dev/null | head -1)" ]; then echo "ok=sim" >> "$GITHUB_OUTPUT"; else echo "ok=nao" >> "$GITHUB_OUTPUT"; echo "::warning::O Facebook não devolveu as fotos nesta rodada. Usando a última leitura boa, se houver."; fi
+
+      # Facebook fora do ar: em vez de publicar a galeria vazia, usa a última leitura boa.
+      - name: Usar a última leitura boa das fotos
+        if: steps.tem.outputs.redes == 'ler' && steps.novo.outputs.ok == 'nao'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            fotos/albuns.json
+            fotos/a
+            noticias/noticias.json
+            noticias/img
+          key: redes-${{ github.run_id }}
+          restore-keys: redes-
+
+      - name: Guardar fotos e notícias para a próxima rodada
+        if: steps.tem.outputs.redes == 'ler' && steps.novo.outputs.ok == 'sim'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            fotos/albuns.json
+            fotos/a
+            noticias/noticias.json
+            noticias/img
+          key: redes-${{ github.run_id }}
 
       # Página inicial + uma pasta por página (cada pasta vira gnarlyeventos.com.br/<pasta>).
       # Pasta nova precisa entrar nesta linha.
