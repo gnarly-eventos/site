@@ -210,6 +210,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lista-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lista-g li{display:flex;min-width:0}
 .lista-g li.todo{grid-column:1/-1}
+/* aparecem o Grupo Brasil e 6 cidades (as com festa à venda primeiro); o botão mostra as outras */
+.lista-g li[hidden]{display:none}
+.mais-g{display:block;margin:14px auto 0;font-family:inherit;cursor:pointer}
 .cidade-g{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:56px;box-sizing:border-box;padding:9px 12px;border:1px solid var(--linha);border-radius:3px;background:var(--palco);font-weight:700;font-size:16px;line-height:1.15;overflow-wrap:anywhere;transition:border-color .15s}
 .cidade-g small{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
 .cidade-g.tem{border-color:var(--era)}
@@ -358,6 +361,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="col">
     <div class="cab"><h2 class="caps">Grupos</h2><span class="rotulo">Por cidade</span></div>
     <ul class="lista-g" id="lista-g"></ul>
+    <button class="go cheio mais-g" type="button" id="mais-g" hidden>Ver todas as cidades</button>
   </div>
 </section>
 
@@ -523,10 +527,19 @@ function pintaGrupos(EV){
     if(a.ev&&b.ev&&a.ev.ini!==b.ev.ini)return a.ev.ini-b.ev.ini;
     return a.c.localeCompare(b.c,"pt-BR");
   });
+  var VISIVEIS=6,aberto=pintaGrupos.aberto||false,bt=$("#mais-g"),n=0;
+  pintaGrupos.ev=EV;
   $("#lista-g").innerHTML=l.map(function(g){
-    return '<li'+(g.geral?' class="todo"':'')+'><a class="cidade-g'+(g.ev?' tem':'')+(g.geral?' brasil':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'">'+
+    if(!g.geral)n++;
+    return '<li'+(g.geral?' class="todo"':'')+(!g.geral&&n>VISIVEIS&&!aberto?' hidden':'')+'><a class="cidade-g'+(g.ev?' tem':'')+(g.geral?' brasil':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'">'+
       (g.geral?'<span>'+esc(g.c)+'<small>Todas as cidades</small></span><b>Entrar ›</b>':esc(g.c)+(g.ev?'<small>'+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</small>':''))+'</a></li>';
   }).join("");
+  bt.hidden=n<=VISIVEIS;
+  bt.textContent=aberto?"Mostrar menos":"Ver todas as cidades";
+  bt.onclick=function(){
+    pintaGrupos.aberto=!aberto;try{track("grupos_ver_todas",{aberto:!aberto})}catch(_){}pintaGrupos(pintaGrupos.ev);
+    if(aberto)$("#grupos").scrollIntoView({block:"start"});   /* ao recolher, volta para o começo da lista */
+  };
 }
 pintaGrupos([]);
 var NIVER="https://gnarlyeventos.com.br/aniversario/";

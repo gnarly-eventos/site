@@ -454,6 +454,9 @@ a{color:inherit}
 .g-wrap{display:flex;flex-direction:column;gap:12px;padding:14px}
 .g-wrap p{margin:0;font-weight:800;font-size:15px}
 .g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g-grid .btn[hidden]{display:none}
+.g-mais{display:flex;margin:12px auto 0;cursor:pointer;font-family:inherit}
+.g-mais[hidden]{display:none}
 .g-grid{align-content:start}
 .g-grid .btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:46px;padding:7px 12px;text-align:left;overflow-wrap:anywhere}
 .g-grid small{font-weight:900;font-size:12px;color:#ffd60a}
@@ -941,10 +944,27 @@ function corpoGrupos(){
     const ev = evs.find(e => { const t = sa(e.nome + " " + e.cidade); return nomes.some(n => t.includes(n)); });
     return {c:g.c, u:W + g.u, ini: ev ? new Date(ev.inicio) : null};
   }).sort((a, b) => (!!b.ini - !!a.ini) || (a.ini && b.ini && a.ini - b.ini) || a.c.localeCompare(b.c, "pt-BR"));
+  /* aparecem 6 cidades (as com festa à venda primeiro); o botão mostra as outras */
+  const VISIVEIS = 6;
+  const itens = l.map((g, i) => {
+    const a = el("a", {class:"btn" + (g.ini ? " tem" : ""), href:g.u, target:"_blank", rel:"noopener", onclick:() => track("clique_grupo", {festa, cidade:g.c})},
+      el("span", {}, g.c), g.ini ? el("small", {}, "★ " + (fmt(g.ini, {weekday:"short"}) + " " + fmt(g.ini, {day:"2-digit"}) + " " + fmt(g.ini, {month:"short"})).replace(/\./g, "").toUpperCase()) : null);
+    if (i >= VISIVEIS) a.hidden = true;
+    return a;
+  });
+  let aberto = false;
+  const mais = el("button", {class:"btn g-mais", type:"button"}, "Ver todas as cidades");
+  mais.hidden = l.length <= VISIVEIS;
+  mais.addEventListener("click", () => {
+    aberto = !aberto;
+    itens.forEach((a, i) => { a.hidden = !aberto && i >= VISIVEIS; });
+    mais.textContent = aberto ? "Mostrar menos" : "Ver todas as cidades";
+    track("grupos_ver_todas", {festa, aberto});
+  });
   return el("div", {class:"g-wrap"},
     el("p", {}, "O grupo de WhatsApp da festa na sua cidade."),
-    el("div", {class:"g-grid"}, l.map(g => el("a", {class:"btn" + (g.ini ? " tem" : ""), href:g.u, target:"_blank", rel:"noopener", onclick:() => track("clique_grupo", {festa, cidade:g.c})},
-      el("span", {}, g.c), g.ini ? el("small", {}, "★ " + (fmt(g.ini, {weekday:"short"}) + " " + fmt(g.ini, {day:"2-digit"}) + " " + fmt(g.ini, {month:"short"})).replace(/\./g, "").toUpperCase()) : null))));
+    el("div", {class:"g-grid"}, itens),
+    mais);
 }
 
 function corpoFotos(){
