@@ -202,6 +202,12 @@ a.bt{text-decoration:none}
 .vend b{font:italic 900 clamp(54px,19vw,76px)/1 var(--arch);font-stretch:125%;font-variant-numeric:tabular-nums}
 .prox{margin:14px 16px 0;border:2px solid var(--preto);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:800;background:var(--amarelo)}
 .prox.ok{background:var(--verde);color:#fff}
+.prox.alarme{background:#D32F2F;color:#fff;padding:12px 12px 14px;display:grid;gap:4px;box-shadow:var(--sombra)}
+.prox.alarme .selo{justify-self:start;background:#fff;color:var(--preto);font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:2px 8px}
+.prox.alarme b{font:italic 900 24px/1.15 var(--arch);font-stretch:125%}
+.prox.alarme small{font-size:14px;line-height:1.4;font-weight:600}
+.prox.alarme .trilho{background:rgba(255,255,255,.3)}
+.prox.alarme .trilho i{background:#fff}
 .prox .trilho{margin:8px 0 0;background:rgba(10,10,10,.18)}
 .metas{margin:14px 16px 16px}
 .metas h3{font:italic 900 17px/1.1 var(--arch);font-stretch:125%;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -319,7 +325,10 @@ function cabeca(e){const dt=new Date(e.d+'T12:00:00'),info=el('div','info'),data
 function metas(e){const f=document.createDocumentFragment(),ms=(e.metas||[]).slice().sort((a,b)=>a.q-b.q),v=e.vendidos,px=ms.find(m=>v<m.q);
   if(!ms.length)return f;
   const p=el('div','prox'+(px?'':' ok'));
-  if(px){const ant=ms.filter(m=>v>=m.q).pop(),de=ant?ant.q:0;p.append('Faltam '+fmt(px.q-v)+' ingressos para o cachê subir'+(px.cache!=null?' para '+brl(px.cache).replace(',00',''):''));const tr=el('div','trilho'),i=el('i');i.style.width=Math.max(3,Math.min(100,(v-de)/(px.q-de)*100))+'%';tr.append(i);p.append(tr)}
+  if(px&&ms.length>1&&v<ms[1].q){const m1=ms[1].q,ft=m1-v;p.className='prox alarme';
+    p.append(el('span','selo','ABAIXO DO MÍNIMO'),el('b',null,'Ainda faltam '+fmt(ft)+(ft===1?' ingresso':' ingressos')),el('small',null,'para chegarmos ao mínimo de '+fmt(m1)+' ingressos. Vamos tentar vender isso para fazer uma experiência boa para os lovatics e não ficar com a casa vazia.'));
+    const tr=el('div','trilho'),i=el('i');i.style.width=Math.max(3,Math.min(100,v/m1*100))+'%';tr.append(i);p.append(tr)}
+  else if(px){const ant=ms.filter(m=>v>=m.q).pop(),de=ant?ant.q:0;p.append('Faltam '+fmt(px.q-v)+' ingressos para o cachê subir'+(px.cache!=null?' para '+brl(px.cache).replace(',00',''):''));const tr=el('div','trilho'),i=el('i');i.style.width=Math.max(3,Math.min(100,(v-de)/(px.q-de)*100))+'%';tr.append(i);p.append(tr)}
   else p.append('Faixa máxima do cachê');
   const b=el('div','metas'),h=el('h3');h.append('METAS DO CACHÊ');if(e.exemplo)h.append(el('small',null,'NÚMEROS DE EXEMPLO'));b.append(h);
   const atual=ms.filter(m=>v>=m.q).pop();ms.forEach((m,n)=>{const ok=v>=m.q,r=el('div','mt'+(ok?' ok':'')+(atual===m?' atual':'')),t=el('div');t.append(el('b',null,m.cache!=null?'Cachê '+brl(m.cache).replace(',00',''):fmt(m.q)+' ingressos'),el('span',null,(m.q?'A partir de '+fmt(m.q)+' ingressos':'Cachê inicial')+(m.r?' · '+m.r:'')));
