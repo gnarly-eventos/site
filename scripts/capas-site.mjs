@@ -4,7 +4,7 @@
 // direto do Sympla (ou aparece sem capa, como antes).
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 
-const PASTAS = ["antr2k", "michael", "lovatic", "harry"];
+const PASTAS = ["antr2k", "michael", "lovatic", "harry", "parceiras"];
 const LARGURA = 960;
 const raiz = new URL("../", import.meta.url);
 const aviso = msg => console.log(`::warning::${msg}`);
@@ -15,11 +15,12 @@ try { sharp = (await import("sharp")).default; } catch { aviso("Capas: sem o red
 await mkdir(new URL("capas/", raiz), { recursive: true });
 const feitas = new Map();   // endereço no Sympla -> caminho no site
 
-async function reduz(endereco) {
+async function reduz(endereco, nomeFixo) {
   if (feitas.has(endereco)) return feitas.get(endereco);
   let caminho = "";
   try {
-    const nome = (new URL(endereco).pathname.split("/").pop() || "").replace(/\.[a-z0-9]+$/i, "").replace(/[^a-z0-9_-]/gi, "");
+    // festa parceira: a capa vem de outro site e o endereço nem sempre tem nome de arquivo próprio; usa o id do evento
+    const nome = (nomeFixo || new URL(endereco).pathname.split("/").pop() || "").replace(/\.[a-z0-9]+$/i, "").replace(/[^a-z0-9_-]/gi, "");
     if (!nome) throw new Error("endereço sem nome de arquivo");
     const r = await fetch(endereco, { signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -41,7 +42,7 @@ for (const pasta of PASTAS) {
   for (const e of dados.eventos || []) {
     if (e.capa) { delete e.capa; mudou = true; }
     if (!sharp || !/^https:\/\//.test(e.imagem || "")) continue;
-    const caminho = await reduz(e.imagem);
+    const caminho = await reduz(e.imagem, e.parceira ? String(e.id || "") : "");
     if (caminho) { e.capa = caminho; mudou = true; }
   }
   if (mudou) await writeFile(arquivo, JSON.stringify(dados, null, 1) + "\n");

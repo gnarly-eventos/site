@@ -1,0 +1,16 @@
+{
+ "_": "Festas parceiras: eventos de outros produtores que aparecem no feed da página inicial com a marcação FESTA PARCEIRA. Lista feita à mão (o robô só reduz a capa).",
+ "eventos": [
+  {
+   "id": "p-baile-rebelde-sp-2027-01-30",
+   "parceira": true,
+   "nome": "Baile Rebelde",
+   "cidade": "São Paulo",
+   "local": "Augusta Hi-Fi",
+   "inicio": "2027-01-30T23:00:00-03:00",
+   "fim": "2027-01-31T06:00:00-03:00",
+   "link": "https://cheers.com.br/evento/baile-rebelde-ed-sao-paulo-301-38809",
+   "imagem": "https://cheers.com.br/evento/baile-rebelde-ed-sao-paulo-301-38809/opengraph-image?v=fvc9e0"
+  }
+ ]
+}

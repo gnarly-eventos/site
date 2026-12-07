@@ -146,6 +146,12 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .festa:focus-visible{outline:3px solid #fff; outline-offset:3px}
 .arte{display:grid; place-items:center; aspect-ratio:1600/838; overflow:hidden; border-bottom:2.5px solid #000; background:linear-gradient(135deg,var(--a,#000),var(--b,#000))}
 .arte img{display:block; width:100%; height:100%; object-fit:cover}
+.arte{position:relative}
+/* festa parceira: evento de outro produtor, com a marcação por cima da capa */
+.selo-parc{position:absolute; left:10px; top:10px; z-index:1; padding:7px 12px 6px; border:2.5px solid #000; border-radius:999px; background:#fff; color:var(--azul); box-shadow:3px 3px 0 #000; transform:rotate(-3deg);
+  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.72rem; line-height:1; letter-spacing:.03em; text-transform:uppercase}
+.arte.parc{--a:#000CFF; --b:#0009cf}
+.arte .nome-parc{padding:0 16px; text-align:center; color:#fff; font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:1.5rem; line-height:1.1; text-transform:uppercase; text-shadow:3px 3px 0 #000}
 .arte img.logo{width:74%; height:auto; max-height:76%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .quando{flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:11px 11px 12px; min-width:0}
 .quando b{flex:none; padding:8px 10px 7px; border:2px solid #000; border-radius:8px; background:var(--azul); color:#fff;
@@ -498,7 +504,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     var agora=Date.now(),vistos={},todos=[];
     listas.forEach(function(l){l.forEach(function(e){
       if(vistos[e.id]||e.publicado===false||e.cancelado||!e.inicio||new Date(e.fim||e.inicio).getTime()<=agora)return;
-      var f=FESTAS.filter(function(x){return x[1].test(e.nome||"")})[0];if(!f)return;
+      var f=e.parceira?["parc",null,""]:FESTAS.filter(function(x){return x[1].test(e.nome||"")})[0];if(!f)return;
       vistos[e.id]=1;todos.push({e:e,f:f});
     })});
     todos.sort(function(a,b){return new Date(a.e.inicio)-new Date(b.e.inicio)});
@@ -517,15 +523,18 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       a.setAttribute("aria-label",(e.nome||"")+", "+quando+": ingressos");
       var arte=document.createElement("span");arte.className="arte "+x.f[0];
       var img=document.createElement("img");img.alt="";img.decoding="async";img.loading="lazy";
-      function logo(){img.onerror=null;img.className="logo";img.src=x.f[2]}
+      function logo(){img.onerror=null;
+        if(e.parceira){img.remove();var nm=document.createElement("span");nm.className="nome-parc";nm.textContent=e.nome||"";arte.appendChild(nm);return}
+        img.className="logo";img.src=x.f[2]}
+      if(e.parceira){var selo=document.createElement("span");selo.className="selo-parc";selo.textContent="Festa parceira";arte.appendChild(selo)}
       var capa=e.capa||e.imagem||"";
       if(capa){img.width=960;img.height=503;img.onerror=logo;img.src=capa}else logo();
       arte.appendChild(img);a.appendChild(arte);
       var q=document.createElement("span");q.className="quando";
       var b=document.createElement("b");b.textContent=quando;q.appendChild(b);
       var c=document.createElement("span");
-      var st=document.createElement("strong");st.textContent=e.cidade||"";c.appendChild(st);
-      var sm=document.createElement("small");sm.textContent=[(e.local||"").trim(),hora].filter(Boolean).join(" · ");c.appendChild(sm);
+      var st=document.createElement("strong");st.textContent=e.parceira?(e.nome||""):(e.cidade||"");c.appendChild(st);
+      var sm=document.createElement("small");sm.textContent=[e.parceira?e.cidade:"",(e.local||"").trim(),hora].filter(Boolean).join(" · ");c.appendChild(sm);
       q.appendChild(c);
       var i=document.createElement("i");i.textContent="Ingressos →";q.appendChild(i);
       a.appendChild(q);li.appendChild(a);ul.appendChild(li);
@@ -559,6 +568,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     sec.hidden=false;
   }
   var enderecos=Object.keys(ORIGEM).map(function(k){return ORIGEM[k][0]}).filter(function(u,i,l){return l.indexOf(u)===i});
+  enderecos.push("parceiras/eventos.json");   /* festas parceiras (lista feita à mão) */
   Promise.all(enderecos.map(function(u){return busca(u).catch(function(){return []})})).then(agenda);
 })();
 document.addEventListener("click",function(e){var t=e.target.closest(".atalho");if(t)try{if(window.gtag)gtag("event","clique_atalho",{atalho:t.dataset.atalho,origem:"gnarly"})}catch(_){}
