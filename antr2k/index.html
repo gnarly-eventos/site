@@ -184,8 +184,6 @@ a{color:inherit}
 .m-nost .m-go{background:var(--n-purple);color:var(--n-yellow);font-family:var(--f-nost);font-weight:400;border-color:var(--n-brown);box-shadow:0 4px 0 var(--n-brown)}
 .escolha .idade{flex:none;margin:0;padding:7px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#0d0d14;color:#cfcbe0;font-size:11.500px;line-height:1.35}
 .escolha .idade b{color:#fff}
-.escolha .idade{padding-bottom:4px}
-.escolha .legal{flex:none;margin:0;max-width:none;padding:0 12px calc(9px + env(safe-area-inset-bottom,0px));background:#0d0d14;color:#cfcbe0}
 @media (max-height:640px){ .m-flam{width:min(52%,220px)} .m-logo{width:min(50%,210px)} .metade{gap:7px} }
 /* Tela larga (computador, celular deitado): em vez de uma festa em cima da outra, ficam lado a lado,
    com o título numa faixa reta no alto. Empilhadas, a faixa do meio cobria os botões. */
@@ -315,11 +313,11 @@ a{color:inherit}
 .taxa{margin:0;padding:8px 12px 10px;font-size:12.5px;line-height:1.35;opacity:.8}
 .ev-empty{padding:28px 16px;text-align:center;opacity:.75}
 .status{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;font-size:11.5px;border-top:1px solid rgba(0,0,0,.12);opacity:.8}
-/* Dados da empresa: faixa roxa abaixo da barra de tarefas, aparece ao rolar a tela para baixo */
-.app:has(.desk:not([hidden])){overflow-y:auto}
+/* Dados da empresa: faixa abaixo da tela (roxa na Nostalgias, escura na escolha da festa), só aparece ao rolar para baixo */
+.app{overflow-y:auto}
 .desk-pe{position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font:400 12px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--n-purple);color:#f3e9ff}
 .desk-pe a{color:inherit;text-decoration:underline}
-.desk[hidden] ~ .desk-pe{display:none}
+.desk[hidden] ~ .desk-pe{background:#0d0d14;color:#cfcbe0}
 .desk[data-festa="nost"] .status{border-top:2px solid var(--n-brown);opacity:1;background:#ffeab3}
 
 /* bate-papo */
@@ -487,7 +485,6 @@ a{color:inherit}
       </button>
     </div>
     <p class="idade"><b>PARA MAIORES DE 18 ANOS</b>Obrigatório apresentação de documento original com foto</p>
-    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
     <canvas id="login-sky" aria-hidden="true"></canvas>
   </section>
 

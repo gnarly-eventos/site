@@ -241,7 +241,6 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
     <strong>PARA MAIORES DE 18 ANOS</strong>
     <span>Obrigatório apresentação de documento original com foto</span>
     <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
-    <p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
   </div>
 </footer>
 
@@ -335,6 +334,8 @@ Promise.all(ORIGENS.map(function(o){return le(o+"eventos.json")})).then(function
 });
 })();
 </script>
+<!-- Dados da empresa: faixa depois do fim da página, sempre abaixo da primeira tela (só aparece rolando para baixo) -->
+<p class="legal legal-fim">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
 <!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
 <style>
 .legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
@@ -344,6 +345,8 @@ Promise.all(ORIGENS.map(function(o){return le(o+"eventos.json")})).then(function
 .ck a{color:inherit;text-decoration:underline}
 .ck div{display:flex;gap:6px;flex:none}
 .ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+body{position:relative;min-height:100vh;min-height:100lvh}
+.legal.legal-fim{position:absolute;top:100%;left:0;right:0;margin:0;max-width:none;box-sizing:border-box;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#0a0a0a;color:#e9e9ee;opacity:1}
 </style>
 <script>
 (function(){
