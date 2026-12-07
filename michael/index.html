@@ -126,6 +126,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- faixa (linha de evento) ---------- */
 .faixa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 2px;border-bottom:1px solid var(--linha)}
+/* capa do evento (a arte do Sympla), em cima de cada data */
+.faixa .capa-ev{grid-column:1/-1;display:block;aspect-ratio:1600/838;overflow:hidden;border-radius:6px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 14px 30px -16px var(--era)}
+.faixa .capa-ev img{display:block;width:100%;height:100%;object-fit:cover}
+.faixa.off .capa-ev img{filter:grayscale(1) brightness(.7)}
 .faixa .n{font-family:var(--f-titulo);font-weight:500;font-size:15px;font-variant-numeric:tabular-nums;color:var(--cinza);width:24px}
 .faixa .quando{display:flex;flex-direction:column;align-items:center;width:46px;line-height:1;font-weight:700;font-size:11.5px;letter-spacing:.14em;color:var(--cinza)}
 .faixa .quando b{font-family:var(--f-titulo);font-stretch:100%;font-weight:800;font-size:30px;letter-spacing:0;color:var(--branco);margin:3px 0 2px;font-variant-numeric:tabular-nums}
@@ -456,7 +460,8 @@ function prepara(ev,ajuste){
     id:ev.id, nome:ev.nome, cidade:ev.cidade, sub:ajuste.titulo||partes.join(" · "), local:titulo((ev.local||"").trim()),
     dia:d[3], mes:MES[+d[2]-1], sem:SEM[dt.getDay()], hora:(+d[4])+"h"+(d[5]!=="00"?d[5]:""),
     estreia:/^\s*estreia/i.test(ev.nome), selo:ajuste.selo||"", ini:new Date(ev.inicio).getTime(), fim:new Date(ev.fim).getTime(),
-    url:ev.link||ev.url||("https://www.sympla.com.br/event__"+num)
+    url:ev.link||ev.url||("https://www.sympla.com.br/event__"+num),
+    capa:ev.capa?"../"+ev.capa:(ev.imagem||"")
   };
 }
 /* fim da semana atual (domingo, virando para segunda às 6h, horário de São Paulo) */
@@ -473,7 +478,8 @@ function tags(e,semana){
 function faixa(e,frente,opt){
   var off=e.selo==="esgotado";
   var onde=esc(e.local)+' · '+e.hora;
-  return '<li><a class="faixa'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" data-origem="'+(opt.capa?'capa':'agenda')+'">'+frente+
+  return '<li><a class="faixa'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" data-origem="'+(opt.capa?'capa':'agenda')+'">'+
+    (e.capa?'<span class="capa-ev"><img src="'+esc(e.capa)+'" alt="" loading="lazy" decoding="async" width="960" height="503" onerror="this.parentNode.remove()"></span>':'')+frente+
     '<span class="t"><b>'+esc(e.cidade)+'</b><small>'+onde+(e.sub&&!opt.capa?'<br>'+esc(e.sub):'')+'</small>'+tags(e,opt.semana)+'</span>'+
     '<span class="go'+(opt.capa&&!off?' cheio':'')+'">'+(off?'Esgotado':'Comprar')+'</span></a></li>';
 }

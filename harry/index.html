@@ -128,6 +128,9 @@ button{font:inherit;color:inherit}
 .titulo{margin:0 0 12px;font-family:var(--f-show);font-weight:400;font-size:1.9rem;line-height:1;color:var(--tinta)}
 .lista{display:grid;gap:12px}
 .linha{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:10px 12px;box-shadow:4px 4px 0 var(--tinta)}
+/* capa do evento (a arte do Sympla), em cima de cada data */
+.capa-ev{grid-column:1/-1;display:block;box-sizing:border-box;width:100%;min-width:0;aspect-ratio:1600/838;overflow:hidden;border:3px solid var(--tinta);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--tinta)}
+.capa-ev img{display:block;width:100%;height:100%;object-fit:cover}
 .linha .b-data{min-width:64px;padding:7px 6px;border-radius:12px}
 .linha .b-data .dia{font-size:2rem}
 .linha .b-data .mes{font-size:.9rem}
@@ -332,8 +335,14 @@ function prepara(ev,ajuste){
     selo:ajuste.selo||"",
     inicio:new Date(ev.inicio).getTime(),
     fim:new Date(ev.fim).getTime(),
-    url:ev.link||("https://www.sympla.com.br/evento__"+num)
+    url:ev.link||("https://www.sympla.com.br/evento__"+num),
+    capa:ev.capa?"../"+ev.capa:(ev.imagem||"")
   };
+}
+function capa(e){
+  if(!e.capa)return "";
+  var img='<img src="'+esc(e.capa)+'" alt="" loading="lazy" decoding="async" width="960" height="503" onerror="this.parentNode.remove()">';
+  return e.selo==="esgotado"?'<span class="capa-ev">'+img+'</span>':'<a class="capa-ev" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" aria-label="Comprar: '+esc(e.cidade)+'">'+img+'</a>';
 }
 function miolo(e){
   var selos=(e.estreia?'<span class="selo">ESTREIA</span>':'')+(e.selo==="esgotado"?'<span class="selo esgotado">ESGOTADO</span>':e.selo==="ultimos"?'<span class="selo ultimos">ÚLTIMOS INGRESSOS</span>':'');
@@ -351,10 +360,10 @@ function pinta(EVENTOS){
   if(!EVENTOS.length){d.innerHTML='<div class="vazio">Nenhuma data à venda agora.<br>Novas cidades em breve.</div>';$("#mais").hidden=true;return}
   var p=EVENTOS[0];
   var semana=p.inicio-Date.now()<7*864e5;
-  d.innerHTML='<div class="etiqueta">'+(semana?"ESTA SEMANA":"PRÓXIMA DATA")+'</div><article class="bilhete">'+miolo(p)+botao(p,"Comprar ingresso")+'</article>';
+  d.innerHTML='<div class="etiqueta">'+(semana?"ESTA SEMANA":"PRÓXIMA DATA")+'</div><article class="bilhete">'+capa(p)+miolo(p)+botao(p,"Comprar ingresso")+'</article>';
   var resto=EVENTOS.slice(1);
   $("#mais").hidden=!resto.length;
-  $("#lista").innerHTML=resto.map(function(e){return '<article class="linha">'+miolo(e)+botao(e,"Comprar")+'</article>'}).join("");
+  $("#lista").innerHTML=resto.map(function(e){return '<article class="linha">'+capa(e)+miolo(e)+botao(e,"Comprar")+'</article>'}).join("");
 }
 function carrega(){
   var previa=[];try{previa=JSON.parse($("#previa").textContent)}catch(e){}
@@ -435,12 +444,13 @@ document.addEventListener("keydown",function(e){
 
 /* ---------- Cliques ---------- */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-tela],[data-foto],[data-rede],.comprar,#transfere,#album");
+  var t=e.target.closest("[data-tela],[data-foto],[data-rede],.comprar,a.capa-ev,#transfere,#album");
   if(!t)return;
   if(t.dataset.tela)return abre(t.dataset.tela);
   if(t.dataset.foto)return abreVisor(+t.dataset.foto);
   if(t.dataset.rede)return track(t.dataset.rede==="playlist"?"clique_playlist":"clique_rede",{rede:t.dataset.rede});
   if(t.classList.contains("comprar"))return track("clique_ingresso",{cidade:t.dataset.ev});
+  if(t.classList.contains("capa-ev"))return track("clique_ingresso",{cidade:t.dataset.ev,origem:"capa"});
   if(t.id==="transfere")return track("clique_whatsapp",{origem:"transfere"});
   if(t.id==="album")return track("clique_album");
 });
