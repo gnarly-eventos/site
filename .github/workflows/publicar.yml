@@ -4,9 +4,14 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"   # hora cheia: Sympla, capas, fotos do Facebook e notícias do Instagram
-    - cron: "47 * * * *"   # meia hora: só Sympla e capas; fotos e notícias vêm da rodada anterior
-  workflow_dispatch:        # botão "Run workflow" para atualizar na hora
+    # Reserva: quem dispara de verdade, a cada 30 minutos, é o Worker robo-site da Cloudflare
+    # (o agendamento do GitHub atrasa e pula rodadas). Este fica para o caso de o Worker parar.
+    - cron: "17 */3 * * *"
+  workflow_dispatch:        # botão "Run workflow" e o Worker robo-site
+    inputs:
+      redes:
+        description: "ler = lê Facebook e Instagram; guardado = reaproveita a rodada anterior"
+        default: "ler"
 
 permissions:
   contents: write   # só para guardar as descrições atuais na branch sympla-descricoes
@@ -44,9 +49,9 @@ jobs:
           node scripts/capas-site.mjs
 
       # Fotos e notícias são lidas do Facebook e do Instagram uma vez por hora. A rodada da meia hora
-      # reaproveita o que a rodada anterior guardou. Se não houver nada guardado, lê de novo.
+      # (disparada com redes=guardado) reaproveita o que a rodada anterior guardou. Sem nada guardado, lê de novo.
       - name: Recuperar fotos e notícias da rodada anterior
-        if: github.event.schedule == '47 * * * *'
+        if: inputs.redes == 'guardado'
         continue-on-error: true
         uses: actions/cache/restore@v4
         with:
@@ -61,7 +66,7 @@ jobs:
       - name: Decidir se lê o Facebook e o Instagram
         id: tem
         run: |
-          if [ "${{ github.event.schedule }}" = "47 * * * *" ] && [ -n "$(ls fotos/a 2>/dev/null | head -1)" ]; then
+          if [ "${{ inputs.redes }}" = "guardado" ] && [ -n "$(ls fotos/a 2>/dev/null | head -1)" ]; then
             echo "redes=guardado" >> "$GITHUB_OUTPUT"; echo "Fotos e notícias: usando o que a rodada anterior guardou."
           else
             echo "redes=ler" >> "$GITHUB_OUTPUT"
