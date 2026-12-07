@@ -310,7 +310,7 @@ function chave(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[
 function track(ev,d){try{d=d||{};d.festa_origem="fotos";if(window.gtag)gtag("event",ev,d)}catch(e){}}
 var ALB=null,FESTA="",SO="",CID="",DIA="",ID="",BUSCA="",DIRETO=false,ERRO=false,FOTOS={},N=-1;
 /* no endereço de teste o robô não roda: os dados vêm da branch onde o teste do robô guarda o resultado */
-var DADOS=/^teste\./.test(location.hostname)?"https://raw.githubusercontent.com/gnarly-eventos/site/fotos-teste-dados/":"";
+var DADOS=/^teste\./.test(location.hostname)?"https://"+"gnarlyeventos.com.br/fotos/":"";
 
 function daFesta(k){return (ALB||[]).filter(function(a){return a.f.indexOf(k)>=0})}
 function dataCurta(d){return d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(2,4)}

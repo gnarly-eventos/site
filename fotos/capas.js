@@ -9,7 +9,7 @@
 "use strict";
 var eu=document.currentScript,PAG=new URL("./",eu&&eu.src?eu.src:"https://gnarlyeventos.com.br/fotos/capas.js").href;
 /* no endereço de teste o robô não roda: os dados vêm da branch onde o teste do robô guarda o resultado */
-var DADOS=/^teste\./.test(location.hostname)?"https://raw.githubusercontent.com/gnarly-eventos/site/fotos-teste-dados/":PAG;
+var DADOS=/^teste\./.test(location.hostname)?"https://"+"gnarlyeventos.com.br/fotos/":PAG;
 var ALB=null,pedido=null;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var st=document.createElement("style");
