@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Lovatic · Gnarly Eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
+<style>
+/* Plano: estrutura do app do Sympla (capa, título, status, local, data, três números) nas 3 cores da Gnarly. Branco = base, preto = contraste, azul = destaque (botões e o número de vendidos). */
+:root{color-scheme:light;--base:#fff;--preto:#0A0A0A;--azul:#000CFF;
+  --fundo:#f1f1f1;--suave:rgba(10,10,10,.6);--linha:rgba(10,10,10,.13);--trilho:rgba(10,10,10,.12);--claro:rgba(255,255,255,.7);--sombra:0 1px 2px rgba(10,10,10,.08),0 6px 18px rgba(10,10,10,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--fundo);color:var(--preto);font:16px/1.4 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+button,input{font-family:inherit;color:inherit}
+.col{max-width:600px;margin:0 auto;padding-inline:14px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:16px;font-weight:800;letter-spacing:.02em;padding:15px 12px;border-radius:12px;border:0;background:var(--azul);color:var(--base);cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--preto)}
+.bt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--preto)}
+.bt.b2{background:var(--base);color:var(--preto);border:2px solid var(--preto);box-shadow:none}
+svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!--DADOS-->
+</head>
+<body>
+
+
+<style>
+#painel{padding-bottom:96px}
+.topo{background:var(--preto);color:var(--base)}
+.topo .col{display:flex;align-items:center;gap:12px;padding-block:14px}
+.topo div.q{flex:1;min-width:0}
+.topo small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--claro)}
+.topo b{font-size:20px;font-weight:800}
+#sair{text-decoration:none;font-size:13px;font-weight:800;padding:9px 14px;border-radius:99px;border:2px solid var(--claro);background:transparent;color:var(--base);cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--preto);padding:8px 0 10px}
+.nav .col{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nav button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.02em;padding:13px 2px;border-radius:12px;border:0;background:transparent;color:var(--claro);cursor:pointer}
+.nav svg.i{width:18px;height:18px}
+.nav button[aria-pressed=true]{background:var(--base);color:var(--preto)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--base);border-radius:14px;padding:5px;box-shadow:var(--sombra);margin:14px 0}
+.seg button{font-size:14px;font-weight:800;line-height:1.15;padding:11px 2px;border-radius:10px;border:0;background:transparent;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--preto);color:var(--base)}
+</style>
+<section id="painel">
+  <div class="topo"><div class="col"><div class="q"><small>GNARLY EVENTOS</small><b id="ola">Olá</b></div><a id="sair" href="/cdn-cgi/access/logout">SAIR</a></div></div>
+
+<style>
+.resumo{background:var(--preto);color:var(--base);border-radius:0 0 20px 20px;margin:0 -14px;padding:4px 18px 18px}
+.resumo .r3{display:grid;grid-template-columns:auto auto 1fr;gap:0 18px;align-items:end}
+.resumo span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--claro)}
+.resumo b{display:block;font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.resumo .r3 div:last-child{text-align:right}
+.resumo p{margin:10px 0 0;font-size:12px;color:var(--claro)}
+.lista{display:grid;gap:16px}
+.ev{background:var(--base);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
+.capa{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1.91/1;border:0;padding:0;background:var(--preto);cursor:pointer;overflow:hidden}
+.capa img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa .logos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;padding:34px 28px 30px}
+.capa .logos img{max-width:78%;max-height:100%;min-height:0;object-fit:contain}
+.capa .logos.duas img{max-height:46%}
+.capa .chip{position:absolute;left:10px;top:10px;background:var(--base);color:var(--preto);font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:8px;padding:5px 9px}
+.capa .semfoto{color:#fff;font-size:22px;font-weight:800;text-align:center;padding:0 20px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:14px 16px 12px}
+.info h2{margin:0;font-size:15px;font-weight:800;text-transform:uppercase;line-height:1.25}
+.data{grid-row:1/4;grid-column:2;align-self:start;border:2px solid var(--preto);border-radius:10px;text-align:center;width:50px;overflow:hidden;line-height:1}
+.data span{display:block;font-size:11px;font-weight:800;background:var(--preto);color:var(--base);padding:4px 0}
+.data b{display:block;font-size:21px;font-weight:800;padding:5px 0 6px}
+.st{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--azul)}
+.loc{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--suave);min-width:0}
+.loc svg{width:13px;height:16px;flex:0 0 auto;fill:currentColor}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--linha);margin:0 16px}
+.nums div{padding:12px 2px 13px;display:grid;gap:3px;text-align:center;align-content:start}
+.nums div+div{border-left:1px solid var(--linha)}
+.rot{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--suave);text-transform:uppercase}
+.nums b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.nums b.vd{color:var(--azul)}
+.nums b.ok{font-size:13px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;padding-top:4px}
+.din{padding:6px 16px 0}
+.din div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--linha)}
+.din span{font-size:14px;font-weight:600}
+.din b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.din .lucro{border-bottom:0;margin:8px -8px 0;padding:10px 8px;border-radius:10px;background:var(--preto);color:var(--base)}
+.din .lucro b{font-size:19px}
+.din .falta{border-bottom:0;margin:8px -8px 0;padding:8px 6px;border-radius:10px;border:2px solid var(--preto)}
+.din+.trilho{margin:10px 16px 0}
+.trilho{height:10px;border-radius:99px;background:var(--trilho);overflow:hidden;margin:8px 0 0}
+.trilho i{display:block;height:100%;border-radius:99px;background:var(--preto)}
+.ev>.bt{width:calc(100% - 32px);margin:14px 16px 18px}
+.selo{display:inline-block;background:var(--preto);color:var(--base);font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:2px 8px}
+.vazio{padding:40px 0;font-weight:600;text-align:center}
+</style>
+  <div class="col" id="tela-vendas">
+    <p class="quando" id="atual"></p>
+        <div class="lista" id="lista"></div>
+  </div>
+
+<style>
+#tela-evento .ev{margin-top:14px}
+.volta{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;padding:10px 14px 10px 10px;border-radius:99px;border:0;background:var(--base);color:var(--preto);cursor:pointer;box-shadow:var(--sombra)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quad>div{background:var(--base);border-radius:14px;box-shadow:var(--sombra);padding:12px 14px 14px;display:grid;gap:2px}
+.quad b{font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.quad b.vd{color:var(--azul)}
+.quad b.tx{font-size:16px;text-transform:uppercase;padding:6px 0 4px}
+.quad .larga{grid-column:1/3;background:var(--preto);color:var(--base)}
+.quad .larga .rot{color:var(--claro)}
+.quad .larga b{font-size:clamp(30px,10vw,42px)}
+.quad .larga .trilho{background:rgba(255,255,255,.25);margin:8px 0 6px}
+.quad .larga .trilho i{background:var(--base)}
+.quad .larga p{margin:0;font-size:14px}
+.quad .larga p.res{margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);font-size:15px}
+.quad .larga p.res b{font-size:28px;display:block;white-space:nowrap;margin-top:6px;font-family:"Archivo","Inter",sans-serif;font-style:italic;font-weight:900;font-stretch:125%}
+.quad .larga .selo{background:var(--base);color:var(--preto);margin-right:6px}
+.bloco{background:var(--base);border-radius:14px;box-shadow:var(--sombra);margin-top:12px;padding:4px 16px 6px}
+.bloco h3{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:12px 0 10px;font-size:16px;font-weight:800;border-bottom:2px solid var(--preto)}
+.bloco h3 span{font-size:11px;letter-spacing:.05em;color:var(--suave)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--linha)}
+.li:last-child{border-bottom:0}
+.li .n{font-size:15px;font-weight:600}
+.li .q{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.li .v{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:104px;text-align:right}
+.li .p{grid-column:1/4;height:5px;border-radius:99px;background:var(--trilho);overflow:hidden}
+.li .p i{display:block;height:100%;background:var(--preto);border-radius:99px}
+.li.tot .n,.li.tot .v{font-weight:800}
+.li.tot .q{color:var(--azul)}
+.nota{font-size:13px;color:var(--suave);margin:14px 2px}
+</style>
+  <div class="col" id="tela-evento" hidden></div>
+
+<style>
+.busca{position:relative;margin:16px 0 12px}
+.busca input{width:100%;font-size:17px;font-weight:600;padding:15px 14px 15px 46px;border-radius:14px;border:2px solid var(--preto);background:var(--base)}
+.busca svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats button{display:grid;gap:8px;justify-items:start;text-align:left;background:var(--base);border:0;border-radius:16px;box-shadow:var(--sombra);padding:14px 14px 13px;cursor:pointer}
+.cats button .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--preto);color:var(--base)}
+.cats button b{font-size:16px;font-weight:800;line-height:1.2}
+.cats button small{font-size:13px;color:var(--suave)}
+.cats button.dest{grid-column:1/3;background:var(--azul);color:var(--base);grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;box-shadow:0 3px 0 var(--preto)}
+.cats button.dest .ic{grid-row:1/3;background:var(--base);color:var(--azul)}
+.cats button.dest small{color:var(--claro)}
+.lk-top{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
+.lk-top h1{flex:1;margin:0;font-size:22px;font-weight:800;line-height:1.15}
+.lk-top .bt{width:auto;padding:11px 14px;font-size:14px}
+.grp{margin:18px 2px 8px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.grp small{display:block;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--suave)}
+.lk{background:var(--base);border-radius:14px;box-shadow:var(--sombra);padding:13px 14px 14px;margin-bottom:10px}
+.lk b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.lk span{display:block;font-size:14px;color:var(--suave);overflow-wrap:anywhere;margin-top:2px}
+.lk .acoes{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:11px}
+.lk .bt{padding:12px 8px;font-size:15px}
+.lk .bt.ok{background:var(--preto)}
+a.bt{text-decoration:none}
+</style>
+  <div class="col" id="tela-links" hidden>
+    <div class="busca"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="q" hidden>Procurar link</label><input id="q" type="search" placeholder="Procurar link" autocomplete="off"></div>
+    <div id="lk-inicio"><div class="cats" id="cats"></div></div>
+    <div id="lk-lista" hidden>
+      <div class="lk-top"><button type="button" class="bt b2" id="lk-volta">‹ VOLTAR</button><h1 id="lk-tit"></h1></div>
+            <div id="lk-itens"></div>
+    </div>
+  </div>
+
+<style>
+.ag-top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.ag-top div{border-radius:14px;padding:12px 14px 13px;background:var(--base);box-shadow:var(--sombra)}
+.ag-top div:first-child{background:var(--preto);color:var(--base)}
+.ag-top div:first-child .rot{color:var(--claro)}
+.ag-top b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.mes{margin:20px 2px 8px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--base);border-radius:14px;box-shadow:var(--sombra);padding:12px 14px;margin-bottom:10px}
+.ag .data{grid-row:1/4;grid-column:1;width:54px}
+.ag .data small{display:block;font-size:10px;font-weight:800;color:var(--suave);padding-bottom:5px}
+.ag .data b{padding-bottom:1px}
+.ag h3{margin:0;font-size:17px;font-weight:800;line-height:1.2}
+.ag p{margin:0;font-size:14px;color:var(--suave)}
+.ag .tag{justify-self:start;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:3px 8px;border:2px solid var(--preto)}
+.ag .tag.v{background:var(--preto);color:var(--base)}
+.ag .bt{grid-column:1/3;margin-top:8px;padding:12px;font-size:15px}
+</style>
+  <nav class="nav" aria-label="Menu"><div class="col">
+    <button type="button" id="nv-vendas" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>VENDAS</button>
+    <button type="button" id="nv-links" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>LINKS</button>
+      </div></nav>
+</section>
+
+<style>
+#snack{position:fixed;left:14px;right:14px;bottom:92px;z-index:30;background:var(--preto);color:var(--base);border:2px solid var(--base);border-radius:12px;padding:13px 15px;font-weight:600;max-width:572px;margin:0 auto;overflow-wrap:anywhere}
+</style>
+<style>
+/* painel Lovatic */
+.nav .col{grid-template-columns:repeat(2,1fr)}
+.fst.lovatic{background:#0A0A0A;color:#FF3D9A}
+.vend{margin:14px 16px 0;background:var(--azul) var(--pontos) 0 0/14px 14px;color:#fff;border:2px solid var(--preto);border-radius:14px;box-shadow:var(--sombra);padding:14px 16px 16px;display:grid;gap:2px}
+.vend span{font-size:13px;font-weight:800;letter-spacing:.08em}
+.vend b{font:italic 900 clamp(54px,19vw,76px)/1 var(--arch);font-stretch:125%;font-variant-numeric:tabular-nums}
+.prox{margin:14px 16px 0;border:2px solid var(--preto);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:800;background:var(--amarelo)}
+.prox.ok{background:var(--verde);color:#fff}
+.prox .trilho{margin:8px 0 0;background:rgba(10,10,10,.18)}
+.metas{margin:14px 16px 16px}
+.metas h3{font:italic 900 17px/1.1 var(--arch);font-stretch:125%;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.metas h3 small{font:800 10px/1 Inter,sans-serif;letter-spacing:.08em;background:var(--amarelo);border:2px solid var(--preto);border-radius:99px;padding:4px 8px}
+.mt{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
+.mt i{width:30px;height:30px;border-radius:50%;border:2px solid var(--preto);display:grid;place-items:center;font:800 14px/1 Inter,sans-serif;font-style:normal;background:#fff}
+.mt.ok i{background:var(--verde);color:#fff}
+.mt b{font-size:17px;font-weight:800;display:block}
+.mt span{font-size:13px;color:var(--suave)}
+.mt em{font:800 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:.05em;border:2px solid var(--preto);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.mt.ok em{background:var(--verde);color:#fff}
+.mt.atual{background:#E9FFF4;margin:0 -8px;padding:10px 8px;border-radius:10px;border-top-color:transparent}
+.mt.atual em{background:var(--preto)}
+.cupom{background:var(--amarelo);border:2px solid var(--preto);border-radius:16px;box-shadow:var(--sombra);padding:14px;margin:0 0 16px;display:grid;gap:4px}
+.cupom small{font-size:11px;font-weight:800;letter-spacing:.1em}
+.cupom b{font:italic 900 24px/1.1 var(--arch);font-stretch:125%}
+.cupom span{font-size:15px;font-weight:600;word-break:break-all}
+.cupom .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+</style>
+<div id="snack" hidden role="status" aria-live="polite"></div>
+<style>
+.seg.seg2{grid-template-columns:1fr 1fr;margin-top:0}
+.cal{background:var(--base);border:2px solid var(--preto);border-radius:16px;box-shadow:4px 4px 0 var(--preto);padding:12px 12px 14px}
+.cal-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-top b{flex:1;text-align:center;font-family:"Archivo","Inter",sans-serif;font-style:italic;font-weight:900;font-stretch:125%;font-size:17px;color:var(--azul)}
+.cal-top button{width:46px;height:46px;border-radius:12px;border:2px solid var(--preto);background:var(--base);box-shadow:2px 2px 0 var(--preto);font-size:22px;font-weight:800;cursor:pointer}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-g span.s{text-align:center;font-size:11px;font-weight:800;color:var(--suave);padding:2px 0 4px}
+.cal-g .d{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:15px;font-weight:600;border:2px solid transparent;background:transparent;color:var(--suave);padding:0}
+.cal-g button.d{cursor:pointer;font-weight:800;border-color:var(--preto);color:var(--preto)}
+.cal-g button.d.v{background:var(--verde);color:var(--base)}
+.cal-g button.d.l{background:var(--amarelo)}
+.cal-g button.d[aria-pressed=true]{box-shadow:3px 3px 0 var(--preto);transform:translate(-2px,-2px);outline:3px solid var(--azul);outline-offset:1px}
+.cal-g .d.hoje{border:2px dashed var(--preto);color:var(--preto)}
+.cal-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:13px}
+.cal-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--preto);vertical-align:-2px;margin-right:5px}
+</style>
+<style>
+/* ===== Tema Gnarly: azul da marca com retícula, cartões de adesivo (contorno preto e sombra dura), verde = já se pagou, amarelo = atenção ===== */
+:root{--azul:#000CFF;--verde:#0A8A52;--amarelo:#FFD60A;--fundo:#E8EBFF;--pontos:radial-gradient(rgba(255,255,255,.22) 1.3px,transparent 1.5px);--sombra:4px 4px 0 var(--preto);--arch:"Archivo","Inter",sans-serif}
+body{background:var(--fundo) radial-gradient(rgba(0,12,255,.11) 1.2px,transparent 1.4px) 0 0/14px 14px}
+.lk-top h1,.resumo b,.quad .larga>b,.ag-top b{font-family:var(--arch);font-style:italic;font-weight:900;font-stretch:125%;letter-spacing:-.01em}
+.marca{display:inline-block;justify-self:start;background:var(--amarelo);color:var(--preto);border:2px solid var(--preto);border-radius:99px;padding:3px 10px;transform:rotate(-2deg)}
+.topo,.resumo{background:var(--azul) var(--pontos) 0 0/14px 14px}
+.topo small{color:var(--amarelo)}
+.resumo{border-bottom:3px solid var(--preto);box-shadow:0 5px 0 rgba(10,10,10,.18)}
+.resumo b{font-size:clamp(17px,5.6vw,25px)}
+.resumo .r3{gap:0 12px}
+.bt{border:2px solid var(--preto);box-shadow:3px 3px 0 var(--preto);background:var(--azul) linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)}
+.bt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--preto)}
+.bt.b2{background:var(--base);box-shadow:3px 3px 0 var(--preto)}
+.ev,.bloco,.quad>div,.lk,.ag,.cats button,.seg,.ag-top div{border:2px solid var(--preto);box-shadow:var(--sombra)}
+.seg button[aria-pressed=true]{background:var(--azul);color:var(--base)}
+.quem button[aria-pressed=true]{background:var(--azul);color:var(--base)}
+.capa{border-bottom:2px solid var(--preto);background:var(--preto) radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.4px) 0 0/12px 12px}
+.capa .chip{background:var(--amarelo);border:2px solid var(--preto);box-shadow:2px 2px 0 var(--preto);transform:rotate(-2deg);left:12px;top:12px}
+.capa .fst{position:absolute;right:12px;top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;border:2px solid var(--preto);border-radius:99px;padding:4px 10px;box-shadow:2px 2px 0 var(--preto)}
+.fst.antr{background:#B0122E;color:#FFE08A}.fst.n2000{background:#6B1FD1;color:#FFE55C}.fst.duas{background:var(--base);color:var(--preto)}
+.st i{background:var(--verde);box-shadow:0 0 0 3px rgba(10,138,82,.2)}
+.data span{background:var(--azul)}
+.trilho{height:12px;border:2px solid var(--preto);background:var(--base)}
+.trilho i{background:var(--azul);border-radius:0}
+.trilho.ok i{background:var(--verde)}
+.din .lucro{background:var(--verde);border:2px solid var(--preto);align-items:center}
+.din .lucro{flex-wrap:wrap}
+.din .lucro small{flex:0 0 100%;font-size:12.5px;line-height:1.35;font-weight:400;opacity:.95;margin-top:4px;padding-top:7px;border-top:1px solid rgba(255,255,255,.35)}
+.quando{margin:14px 2px 0;font-size:13px;color:var(--suave)}
+.din .falta{background:var(--amarelo)}
+.quad .larga{background:var(--azul) var(--pontos) 0 0/14px 14px;color:var(--base)}
+.quad .larga .trilho{background:rgba(255,255,255,.3);border-color:var(--preto)}
+.quad .larga .trilho i{background:var(--amarelo)}
+.quad .larga .trilho.ok i{background:#3DF0A0}
+.quad .larga .selo{background:#3DF0A0;color:var(--preto)}
+.quad .larga p.res small{display:block;font-size:12.5px;color:var(--claro);margin-top:4px}
+.li .p i{background:var(--azul)}
+.cats button .ic{background:var(--azul);border:2px solid var(--preto)}
+.cats button.dest{background:var(--azul) var(--pontos) 0 0/14px 14px;box-shadow:var(--sombra)}
+.cats button.dest .ic{background:var(--amarelo);color:var(--preto)}
+.busca input{box-shadow:var(--sombra)}
+.lk .bt.ok{background:var(--verde)}
+.nav{border-top:3px solid var(--azul)}
+.nav button[aria-pressed=true]{background:var(--amarelo);color:var(--preto)}
+.ag-top div:first-child{background:var(--verde)}
+.ag-top div:last-child{background:var(--amarelo)}
+.ag .tag.v{background:var(--verde);border-color:var(--preto)}
+.ag .tag:not(.v){background:var(--amarelo)}
+.mes,.grp{font-family:var(--arch);font-style:italic;font-weight:900;font-stretch:125%;font-size:15px;color:var(--azul)}
+.grp small{font-family:"Inter",sans-serif;font-style:normal;font-stretch:100%}
+#snack{background:var(--preto);border-color:var(--amarelo)}
+</style>
+
+<script>
+const __P=window.__P||{evs:[],gerado:new Date().toISOString(),nome:''};
+const GERADO=__P.gerado,EVS=__P.evs,CUPOM={r:'DLBR',u:'https://gnarly.cc/lovatic/dlbr'};
+const LINKS=[{"g":"festa","f":"","r":"Comprar ingresso","u":"https://gnarly.cc/lovatic/sp","h":"Lovatic Experience · São Paulo","hs":"09/01 · Augusta Hi-Fi","k":"compraringressohttpsgnarlycclovaticspfestalovaticexperiencesaopaulo"},{"g":"festa","f":"","r":"Ingresso com o cupom DLBR","u":"https://gnarly.cc/lovatic/dlbr","h":"Lovatic Experience · São Paulo","hs":"09/01 · Augusta Hi-Fi","k":"ingressocomocupomdlbrhttpsgnarlycclovaticdlbrfestalovaticexperiencesaopaulo"},{"g":"festa","f":"","r":"Aniversariante desta festa","u":"https://gnarly.cc/bday/3649414","h":"Lovatic Experience · São Paulo","hs":"09/01 · Augusta Hi-Fi","k":"aniversariantedestafestahttpsgnarlyccbday3649414festalovaticexperiencesaopaulo"},{"g":"festa","f":"","r":"Grupo de WhatsApp","u":"https://chat.whatsapp.com/HiHO7pa8foBBN3knsBuvw3","h":"Lovatic Experience · São Paulo","hs":"09/01 · Augusta Hi-Fi","k":"grupodewhatsapphttpschatwhatsappcomhiho7pa8fobbn3knsbuvw3festalovaticexperiencesaopaulo"},{"g":"festa","f":"","r":"Fotos das festas passadas em São Paulo","u":"https://gnarly.cc/fotos/lovatic/sp","h":"Lovatic Experience · São Paulo","hs":"09/01 · Augusta Hi-Fi","k":"fotosdasfestaspassadasemsaopaulohttpsgnarlyccfotoslovaticspfestalovaticexperiencesaopaulo"},{"g":"grupo","f":"","r":"Grupo de WhatsApp da Lovatic","u":"https://chat.whatsapp.com/HiHO7pa8foBBN3knsBuvw3","h":"","hs":"","k":"grupodewhatsappdalovatichttpschatwhatsappcomhiho7pa8fobbn3knsbuvw3grupo"},{"g":"grupo","f":"","r":"Página do grupo","u":"https://gnarly.cc/grupos/lovatic","h":"","hs":"","k":"paginadogrupohttpsgnarlyccgruposlovaticgrupo"},{"g":"niver","f":"","r":"Aniversariante Lovatic","u":"https://gnarly.cc/bday/lovatic","h":"Geral","hs":"Mostra todas as datas da festa","k":"aniversariantelovatichttpsgnarlyccbdaylovaticnivergeral"},{"g":"niver","f":"","r":"Aniversariante Lovatic · São Paulo","u":"https://gnarly.cc/bday/lovatic/sp","h":"Por cidade","hs":"Sempre abre a próxima data da cidade","k":"aniversariantelovaticsaopaulohttpsgnarlyccbdaylovaticspniverporcidade"},{"g":"foto","f":"","r":"Fotos da Lovatic (todas)","u":"https://gnarly.cc/fotos/lovatic","h":"Geral","hs":"","k":"fotosdalovatictodashttpsgnarlyccfotoslovaticfotogeral"},{"g":"foto","f":"","r":"Fotos Lovatic · São Paulo","u":"https://gnarly.cc/fotos/lovatic/sp","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotoslovaticsaopaulohttpsgnarlyccfotoslovaticspfotoporcidade"},{"g":"foto","f":"","r":"Fotos Lovatic · Rio de Janeiro","u":"https://gnarly.cc/fotos/lovatic/rj","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotoslovaticriodejaneirohttpsgnarlyccfotoslovaticrjfotoporcidade"},{"g":"foto","f":"","r":"Fotos Lovatic · Americana","u":"https://gnarly.cc/fotos/lovatic/americana","h":"Por cidade","hs":"Abre os álbuns daquela cidade","k":"fotoslovaticamericanahttpsgnarlyccfotoslovaticamericanafotoporcidade"},{"g":"site","f":"","r":"Ingressos Lovatic","u":"https://gnarly.cc/lovatic","h":"","hs":"","k":"ingressoslovatichttpsgnarlycclovaticsite"},{"g":"site","f":"","r":"Todas as festas da Gnarly","u":"https://gnarly.cc/eventos","h":"","hs":"","k":"todasasfestasdagnarlyhttpsgnarlycceventossite"},{"g":"ajuda","f":"","r":"WhatsApp de atendimento","u":"https://gnarly.cc/whats","h":"Atendimento","hs":"","k":"whatsappdeatendimentohttpsgnarlyccwhatsajudaatendimento"},{"g":"ajuda","f":"","r":"Políticas da Gnarly","u":"https://gnarly.cc/politicas","h":"Atendimento","hs":"","k":"politicasdagnarlyhttpsgnarlyccpoliticasajudaatendimento"},{"g":"ajuda","f":"","r":"Reembolso (regras do Sympla)","u":"https://gnarly.cc/reembolso","h":"Atendimento","hs":"","k":"reembolsoregrasdosymplahttpsgnarlyccreembolsoajudaatendimento"},{"g":"ajuda","f":"","r":"Central de ajuda do Sympla","u":"https://gnarly.cc/ajuda","h":"Atendimento","hs":"","k":"centraldeajudadosymplahttpsgnarlyccajudaajudaatendimento"},{"g":"ajuda","f":"","r":"Instagram da Lovatic","u":"https://www.instagram.com/lovaticparty/","h":"Redes","hs":"","k":"instagramdalovatichttpswwwinstagramcomlovaticpartyajudaredes"},{"g":"ajuda","f":"","r":"TikTok da Lovatic","u":"https://www.tiktok.com/@lovaticparty","h":"Redes","hs":"","k":"tiktokdalovatichttpswwwtiktokcomlovaticpartyajudaredes"}];
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+const brl=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],SEM=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+const PIN='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0zm0 8.2A2.3 2.3 0 1 1 6 3.6a2.3 2.3 0 0 1 0 4.6z"/></svg>';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// até as 6h da manhã a festa da noite anterior continua na lista
+function hoje(){const t=new Date();if(t.getHours()<6)t.setDate(t.getDate()-1);return iso(t)}
+const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+function capa(e,tag){const c=el(tag,'capa');
+  if(e.foto){const im=el('img','foto');im.src=e.foto;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>{im.remove();c.prepend(el('b','semfoto','LOVATIC EXPERIENCE'))};c.append(im)}
+  else c.append(el('b','semfoto','LOVATIC EXPERIENCE'));
+  return c}
+function cabeca(e){const dt=new Date(e.d+'T12:00:00'),info=el('div','info'),data=el('div','data');
+  data.append(el('span',null,MES[dt.getMonth()]),el('b',null,e.d.slice(8,10)));
+  const st=el('div','st');st.append(el('i'),'Publicado');const loc=el('div','loc');loc.innerHTML=PIN;loc.append(el('span',null,e.l+' - '+e.c+', '+e.uf));
+  info.append(el('h2',null,e.n),data,st,loc);return info}
+function metas(e){const f=document.createDocumentFragment(),ms=(e.metas||[]).slice().sort((a,b)=>a.q-b.q),v=e.vendidos,px=ms.find(m=>v<m.q);
+  if(!ms.length)return f;
+  const p=el('div','prox'+(px?'':' ok'));
+  if(px){const ant=ms.filter(m=>v>=m.q).pop(),de=ant?ant.q:0;p.append('Faltam '+fmt(px.q-v)+' ingressos para o cachê subir'+(px.cache!=null?' para '+brl(px.cache).replace(',00',''):''));const tr=el('div','trilho'),i=el('i');i.style.width=Math.max(3,Math.min(100,(v-de)/(px.q-de)*100))+'%';tr.append(i);p.append(tr)}
+  else p.append('Faixa máxima do cachê');
+  const b=el('div','metas'),h=el('h3');h.append('METAS DO CACHÊ');if(e.exemplo)h.append(el('small',null,'NÚMEROS DE EXEMPLO'));b.append(h);
+  const atual=ms.filter(m=>v>=m.q).pop();ms.forEach((m,n)=>{const ok=v>=m.q,r=el('div','mt'+(ok?' ok':'')+(atual===m?' atual':'')),t=el('div');t.append(el('b',null,m.cache!=null?'Cachê '+brl(m.cache).replace(',00',''):fmt(m.q)+' ingressos'),el('span',null,(m.q?'A partir de '+fmt(m.q)+' ingressos':'Cachê inicial')+(m.r?' · '+m.r:'')));
+    r.append(el('i',null,ok?'✓':String(n+1)),t,el('em',null,atual===m?'CACHÊ ATUAL':ok?'BATIDA':'FALTAM '+fmt(m.q-v)));b.append(r)});
+  f.append(p,b);return f}
+function render(){
+  const g=new Date(GERADO),h=hoje();
+  $('atual').textContent='Vendas do Sympla · atualizado em '+g.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})+' às '+g.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+  const L=$('lista');L.textContent='';
+  const evs=EVS.filter(e=>e.d>=h);
+  if(!evs.length){L.append(el('div','vazio','Nenhuma festa à venda agora.'));return}
+  evs.forEach(e=>{const dt=new Date(e.d+'T12:00:00'),c=el('article','ev'),cp=capa(e,'div');
+    cp.append(el('span','chip',SEM[dt.getDay()]+' · '+e.d.slice(8,10)+' '+MES[dt.getMonth()]),el('span','fst lovatic','LOVATIC'));
+    const vd=el('div','vend');vd.append(el('span',null,'INGRESSOS VENDIDOS'),el('b',null,fmt(e.vendidos)));
+    c.append(cp,cabeca(e),vd,metas(e));L.append(c)});
+}
+// ===== links =====
+const ICO={festa:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',grupo:'<path d="M4 5h16v11H9l-5 4z"/>',niver:'<path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-4 0-5-5-2-5 2 0 2 5 2 5zM12 7c4 0 5-5 2-5-2 0-2 5-2 5z"/>',foto:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ajuda:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 3-6 3"/>'};
+const CATS=[['festa','Festas marcadas','Os links da festa que está à venda',1],['grupo','Grupos de WhatsApp','Grupo geral da Lovatic'],['niver','Aniversariante','Geral e por cidade'],['foto','Fotos','Álbuns por cidade'],['site','Ingressos e sites','Páginas das festas'],['ajuda','Atendimento e redes','WhatsApp, regras, redes']];
+const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>';
+let snackT=0;function snack(t){$('snack').textContent=t;$('snack').hidden=false;clearTimeout(snackT);snackT=setTimeout(()=>{$('snack').hidden=true},6000)}
+async function copiar(txt,bt){let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(_){
+    try{const ta=el('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){}}
+  if(ok){bt.textContent='COPIADO';bt.classList.add('ok');setTimeout(()=>{bt.textContent='COPIAR';bt.classList.remove('ok')},2500)}
+  else snack('Não consegui copiar. O link é: '+txt)}
+const curto=u=>u.replace(/^https:\/\/(www\.)?/,'');
+function cartao(x){const d=el('div','lk'),txt=/^https:\/\/gnarly\.cc\//.test(x.u)?curto(x.u):x.u;
+  d.append(el('b',null,x.r),el('span',null,curto(x.u)));
+  const ac=el('div','acoes'),bt=el('button','bt','COPIAR');bt.type='button';bt.setAttribute('aria-label','Copiar o link '+x.r);bt.onclick=()=>copiar(txt,bt);
+  const a=el('a','bt b2','ABRIR');a.href=x.u;a.target='_blank';a.rel='noopener';ac.append(bt,a);d.append(ac);return d}
+let LCAT='',LFESTA='';
+function listar(itens){const B=$('lk-itens');B.textContent='';let g=null;
+  if(!itens.length){B.append(el('p','vazio','Não achei nenhum link com isso.'));return}
+  itens.forEach(x=>{if(x.h&&x.h!==g){g=x.h;const t=el('p','grp',x.h);if(x.hs)t.append(el('small',null,x.hs));B.append(t)}B.append(cartao(x))})}
+function mostrar(){
+  const q=norm($('q').value.trim());
+  if(!q&&!LCAT){$('lk-inicio').hidden=false;$('lk-lista').hidden=true;return}
+  $('lk-inicio').hidden=true;$('lk-lista').hidden=false;
+  let it=LINKS.slice();
+  if(q){const ps=q.split(/\s+/);it=it.filter(x=>ps.every(p=>x.k.includes(p)));$('lk-tit').textContent=it.length+(it.length===1?' link achado':' links achados')}
+  else{it=it.filter(x=>x.g===LCAT);$('lk-tit').textContent=CATS.find(c=>c[0]===LCAT)[1]}
+  listar(it)}
+function montaCats(){const C=$('cats');C.textContent='';CATS.forEach(c=>{const b=el('button',c[3]?'dest':null);b.type='button';const ic=el('span','ic');ic.innerHTML=svg(c[0]);
+  const n=LINKS.filter(x=>x.g===c[0]).length;b.append(ic,el('b',null,c[1]),el('small',null,c[2]+' · '+n+' links'));b.onclick=()=>{LCAT=c[0];mostrar();window.scrollTo(0,0)};C.append(b)})}
+$('q').addEventListener('input',mostrar);
+$('lk-volta').onclick=()=>{LCAT='';$('q').value='';mostrar();window.scrollTo(0,0)};
+
+function ir(t){$('tela-vendas').hidden=t!=='vendas';$('tela-links').hidden=t!=='links';
+  $('nv-vendas').setAttribute('aria-pressed',t==='vendas');$('nv-links').setAttribute('aria-pressed',t==='links');
+  try{const h=t==='links'?'#links':'';if(location.hash!==h)location.hash=h}catch(_){}
+  window.scrollTo(0,0)}
+$('nv-vendas').onclick=()=>ir('vendas');$('nv-links').onclick=()=>ir('links');
+(function(){const c=el('div','cupom'),ac=el('div','acoes'),bt=el('button','bt','COPIAR'),a=el('a','bt b2','ABRIR');
+  bt.type='button';bt.onclick=()=>copiar(curto(CUPOM.u),bt);a.href=CUPOM.u;a.target='_blank';a.rel='noopener';ac.append(bt,a);
+  c.append(el('small',null,'SEU CUPOM'),el('b',null,CUPOM.r),el('span',null,curto(CUPOM.u)),ac);$('lk-inicio').prepend(c)})();
+$('ola').textContent=__P.nome?'Olá, '+__P.nome:'Olá';render();montaCats();mostrar();ir(location.hash==='#links'?'links':'vendas');
+</script>
+</body>
+</html>
