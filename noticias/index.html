@@ -208,13 +208,14 @@ footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
 footer a{color:var(--sobre,var(--preto));font-weight:900}
 </style>
 <style>
-/* Notícias: cada post do Instagram num cartão. O post só é carregado do Instagram depois do toque em "Mostrar os posts". */
+/* Notícias: cada post do Instagram num cartão, incorporado pelo próprio Instagram */
 .notas{display:grid;gap:18px;margin:0;padding:0;list-style:none}
 .nota{position:relative;padding:14px;border:2.5px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;color:#0A0A0A;
   background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),radial-gradient(circle,rgba(0,12,255,.24) 1.2px,transparent 1.8px) 0 0/8px 8px,#fff}
 .nota h2{margin:0 0 10px;font:italic 900 1.05rem/1.15 "Archivo","Inter",system-ui,sans-serif;font-stretch:125%;color:#000CFF;text-transform:none;letter-spacing:0}
 .nota .acoes{display:flex;flex-wrap:wrap;gap:8px}
-.nota .instagram-media,.nota iframe{margin:0 auto 12px!important;max-width:100%!important;min-width:0!important;width:100%!important}
+.nota blockquote{padding:0;border:0;background:none}
+.nota .instagram-media,.nota iframe{margin:0 auto!important;max-width:100%!important;min-width:0!important;width:100%!important}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2.5px solid #000;border-radius:999px;font:900 .9rem/1 "Inter",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #000}
 .botao.azul{background:linear-gradient(180deg,#4551ff,#000CFF 55%,#0009cf);color:#fff}
 .botao.branco{background:#fff;color:#0A0A0A}
@@ -232,10 +233,6 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
     <p class="linha">Novidades da Gnarly, direto do <a href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" style="color:inherit">@gnarly.eventos</a>.</p>
   </header>
 
-  <div class="topo" id="topo" hidden>
-    <button class="botao azul" type="button" id="mostrar">Mostrar os posts</button>
-    <p>Os posts são carregados do Instagram, que pode usar cookies próprios.</p>
-  </div>
   <ul class="notas" id="notas"><li class="vazio">Carregando…</li></ul>
 </main>
 <footer>
@@ -249,28 +246,20 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
 
 <script>
 (function(){
-  var $=function(s){return document.querySelector(s)},L=[],aberto=false;
+  var $=function(s){return document.querySelector(s)},L=[];
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   /* só aceita endereço de post ou reel do Instagram, sem os parâmetros do link de compartilhamento */
   function limpa(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}
-  function lembrado(){try{return localStorage.getItem("gnarly_noticias")==="sim"}catch(_){return false}}
   function pinta(){
     var ul=$("#notas");
-    if(!L.length){ul.innerHTML='<li class="vazio">Ainda não tem notícia por aqui.</li>';$("#topo").hidden=true;return}
-    $("#topo").hidden=aberto;
+    if(!L.length){ul.innerHTML='<li class="vazio">Ainda não tem notícia por aqui.</li>';return}
     ul.innerHTML=L.map(function(n){
-      var post=aberto?'<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="'+n.link+'" data-instgrm-version="14"></blockquote>':"";
-      return '<li class="nota">'+(n.titulo?"<h2>"+esc(n.titulo)+"</h2>":(aberto?"":"<h2>Post de @gnarly.eventos</h2>"))+post+
-        '<div class="acoes"><a class="botao branco" href="'+n.link+'" target="_blank" rel="noopener" data-nota="'+n.link+'">Abrir no Instagram ›</a></div></li>'}).join("");
-    if(aberto){
-      if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
-      else if(!$("script[data-insta]")){var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";s.setAttribute("data-insta","");document.body.appendChild(s)}
-    }
+      return '<li class="nota">'+(n.titulo?"<h2>"+esc(n.titulo)+"</h2>":"")+
+        '<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="'+n.link+'" data-instgrm-version="14"><a class="botao azul" href="'+n.link+'" target="_blank" rel="noopener" data-nota="'+n.link+'">Ver no Instagram ›</a></blockquote></li>'}).join("");
+    if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
+    else{var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";document.body.appendChild(s)}
   }
-  $("#mostrar").addEventListener("click",function(){aberto=true;try{localStorage.setItem("gnarly_noticias","sim")}catch(_){}
-    try{if(window.gtag)gtag("event","noticias_mostrar",{origem:"gnarly"})}catch(_){}pinta()});
   document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-nota]"):null;if(a)try{if(window.gtag)gtag("event","clique_noticia",{link:a.getAttribute("data-nota"),origem:"gnarly"})}catch(_){}});
-  aberto=lembrado();
   fetch("noticias.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
     L=(d.noticias||[]).map(function(n){return{link:limpa(n.link),titulo:n.titulo||""}}).filter(function(n){return n.link});pinta()
   }).catch(function(){L=[];pinta()});

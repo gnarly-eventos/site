@@ -106,7 +106,19 @@ h1{margin:0; width:100%}
 /* próximas festas: o feed da página. Um cartão por evento, com a capa (a arte do Sympla) em cima
    e data, cidade, local e botão embaixo. Os meses filtram a lista. */
 .col{display:contents}
-header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4}
+header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{order:5}
+/* notícias: posts do Instagram @gnarly.eventos, carregados quando a pessoa chega perto da seção */
+.noticias{min-width:0}
+.notas{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:18px; margin:0; padding:0; list-style:none; align-items:start}
+.nota{min-width:0; padding:12px; border:2.5px solid #000; border-radius:14px; box-shadow:5px 5px 0 #000; color:var(--preto);
+  background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),radial-gradient(circle,rgba(0,12,255,.24) 1.2px,transparent 1.8px) 0 0/8px 8px,#fff}
+.nota h3{margin:2px 2px 10px; font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:1rem; line-height:1.15; color:var(--azul)}
+.nota .instagram-media,.nota iframe{margin:0 auto!important; max-width:100%!important; min-width:0!important; width:100%!important}
+.nota blockquote{padding:0; border:0; background:none; box-shadow:none}
+.nota-link{display:flex; align-items:center; justify-content:center; min-height:46px; border:2.5px solid #000; border-radius:999px; background:var(--azul); color:#fff; box-shadow:3px 3px 0 #000;
+  font-weight:900; font-size:.86rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none}
+.notas-mais[hidden]{display:none}
+.notas-mais{display:flex; width:max-content; margin:18px auto 0; padding:0 20px; background:#fff; color:var(--preto)}
 .agenda[hidden]{display:none}
 .agenda,.festas{min-width:0}
 .tit{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 12px;
@@ -307,7 +319,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     <li><a class="atalho" href="aniversario/" data-atalho="aniversario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7C10 3 6 4 7.500 7M12 7c2-4 6-3 4.500 0"/></svg><span><b>Aniversário</b><small>Desconto no mês da festa</small></span></a></li>
     <li><a class="atalho" href="grupos/" data-atalho="grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-5"/></svg><span><b>Grupos</b><small>WhatsApp de cada cidade</small></span></a></li>
     <li><a class="atalho" href="https://wa.me/5511957293333" data-atalho="atendimento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v-2a7 7 0 0 1 14 0v2"/><path d="M3.500 13h3v5h-3zM17.500 13h3v5h-3zM19 18c0 2-2 3-5 3"/></svg><span><b>Atendimento</b><small>Fale com a gente</small></span></a></li>
-    <li class="largo"><a class="atalho" href="noticias/" data-atalho="noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.500 9h6M7.500 12.500h6M7.500 16h3.500"/></svg><span><b>Notícias</b><small>Novidades da Gnarly</small></span></a></li>
+    <li class="largo"><a class="atalho" href="#noticias" data-atalho="noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.500 9h6M7.500 12.500h6M7.500 16h3.500"/></svg><span><b>Notícias</b><small>Novidades da Gnarly</small></span></a></li>
     <li class="largo"><a class="atalho insta" href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" data-atalho="instagram"><span><b>@gnarly.eventos</b><small>Nosso Instagram</small></span><i>Seguir ›</i></a></li>
   </ul>
   </div>
@@ -353,6 +365,12 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       </a>
     </li>
   </ul>
+  </section>
+
+  <section class="noticias" id="noticias" hidden aria-labelledby="noticias-t">
+    <h2 class="tit" id="noticias-t"><span>Notícias</span></h2>
+    <ul class="notas" id="notas"></ul>
+    <a class="nota-link notas-mais" id="notas-mais" href="noticias/" hidden>Todas as notícias ›</a>
   </section>
   </div>
 </main>
@@ -417,6 +435,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     <ul>
       <li><b>Contagem de visitas (só se você aceitar).</b> Usamos o Google Analytics para saber quantas pessoas visitam as páginas e em quais botões clicam. Ele registra as páginas vistas, os cliques, o tipo de aparelho e a cidade aproximada, por meio de cookies. Se você recusar, nada disso é carregado.</li>
       <li><b>Funcionamento das páginas.</b> Para a página abrir, a hospedagem (GitHub) e o serviço de fontes (Google Fonts) recebem o endereço IP do seu aparelho. Guardamos também um cookie com a sua escolha sobre cookies, por 6 meses.</li>
+      <li><b>Posts do Instagram.</b> As notícias mostram posts do nosso Instagram dentro da página. Para isso o Instagram (Meta) recebe o endereço IP do seu aparelho e pode gravar cookies dele, conforme a política do próprio Instagram.</li>
       <li><b>Compra de ingressos.</b> A venda acontece no Sympla, que recebe seus dados e o pagamento conforme a política de privacidade dele. Nós recebemos do Sympla os dados do pedido, como nome, e-mail e ingresso comprado, para controlar a entrada no evento e atender você.</li>
       <li><b>Atendimento.</b> Quando você nos chama no WhatsApp ou por e-mail, recebemos seu nome, seu contato e as mensagens, e usamos só para responder.</li>
       <li><b>Fotos e vídeos dos eventos.</b> Conforme o item "Fotos e vídeos" acima.</li>
@@ -427,9 +446,10 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
 
     <h3>Cookies</h3>
     <p>Usamos um cookie necessário (o que guarda a sua escolha) e, só com o seu aceite, os cookies de contagem de visitas do Google Analytics. Você pode mudar de ideia quando quiser.</p>
+    <p>Os posts do Instagram que aparecem nas notícias são carregados pelo próprio Instagram, que pode gravar cookies dele. Esses cookies não são nossos e não dependem da escolha acima.</p>
     <p><button class="priv-botao" type="button" data-cookies>Mudar minha escolha de cookies</button></p>
 
-    <p class="priv-data">Atualizado em 4 de dezembro de 2026.</p>
+    <p class="priv-data">Atualizado em 6 de dezembro de 2026.</p>
   </div>
 </section>
 <script>if (location.hash === "#privacidade") location.replace("#politicas");</script>
@@ -530,6 +550,30 @@ var fe=e.target.closest(".festa");if(fe)try{if(window.gtag)gtag("event","clique_
 var a=e.target.closest(".ingresso");if(!a)return;try{if(window.gtag)gtag("event","clique_festa",{festa:a.classList[1],festa_origem:"gnarly"})}catch(_){}
 if(e.target.closest('footer a[href*="wa.me"]'))try{gtag("event","clique_whatsapp",{origem:"gnarly"})}catch(_){}});
 </script>
+<script>
+/* Notícias: posts do Instagram listados em noticias/noticias.json; a incorporação só é pedida ao Instagram quando a seção está chegando na tela */
+(function(){
+  var sec=document.getElementById("noticias"),ul=document.getElementById("notas"),MAX=4;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function limpa(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}
+  function carrega(){
+    Array.prototype.forEach.call(ul.querySelectorAll("[data-post]"),function(d){var l=d.getAttribute("data-post");d.removeAttribute("data-post");
+      d.innerHTML='<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="'+l+'" data-instgrm-version="14">'+d.innerHTML+"</blockquote>"});
+    if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
+    else{var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";document.body.appendChild(s)}
+  }
+  fetch("noticias/noticias.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    var L=(d.noticias||[]).map(function(n){return{link:limpa(n.link),titulo:n.titulo||""}}).filter(function(n){return n.link});
+    if(!L.length)return;
+    ul.innerHTML=L.slice(0,MAX).map(function(n){return '<li class="nota">'+(n.titulo?"<h3>"+esc(n.titulo)+"</h3>":"")+'<div data-post="'+n.link+'"><a class="nota-link" href="'+n.link+'" target="_blank" rel="noopener">Ver no Instagram ›</a></div></li>'}).join("");
+    document.getElementById("notas-mais").hidden=L.length<=MAX;
+    sec.hidden=false;
+    if("IntersectionObserver" in window){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();carrega()}},{rootMargin:"700px 0px"});o.observe(sec)}
+    else carrega();
+  }).catch(function(){});
+})();
+</script>
+
 <!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
 <style>
 .legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
