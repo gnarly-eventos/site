@@ -514,7 +514,9 @@ function carrega(){
     montaNiver(EV);
   });
 }
-/* grupos: Grupo Brasil primeiro; depois cidade com data à venda (com a data) e o resto em ordem alfabética */
+/* grupos: Grupo Brasil primeiro; depois cidade com data à venda (pela data), as cidades mais importantes nesta ordem, e o resto em ordem alfabética */
+var ORDEM_CIDADES=["sao paulo","rio de janeiro","belo horizonte","porto alegre","curitiba","baixada santista","santos"];
+function pesoCidade(c){var i=ORDEM_CIDADES.indexOf(semAcento(c));return i<0?99:i}
 function semAcento(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function pintaGrupos(EV){
   var l=GRUPOS.map(function(g){
@@ -525,6 +527,7 @@ function pintaGrupos(EV){
     if(a.geral!==b.geral)return a.geral?-1:1;
     if(!!a.ev!==!!b.ev)return a.ev?-1:1;
     if(a.ev&&b.ev&&a.ev.ini!==b.ev.ini)return a.ev.ini-b.ev.ini;
+    if(pesoCidade(a.c)!==pesoCidade(b.c))return pesoCidade(a.c)-pesoCidade(b.c);
     return a.c.localeCompare(b.c,"pt-BR");
   });
   var VISIVEIS=6,aberto=pintaGrupos.aberto||false,bt=$("#mais-g"),n=0;

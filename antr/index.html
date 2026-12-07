@@ -723,7 +723,9 @@ function pintaNiver(){
   GnarlyNiver.monta({alvo:$("#niver"),eventos:lista,festaNome:NOME,whats:WHATS,linksUrl:NIVER+"links.json",classes:{btn:"btn",pri:"verm",zap:"zap"},track:track,depois:function(){setTimeout(medeRolagem,60)}});
 }
 
-/* ---------- grupos por cidade (quem tem data à venda aparece primeiro) ---------- */
+/* ---------- grupos por cidade: primeiro quem tem data à venda (pela data), depois as cidades mais importantes nesta ordem, e o resto em ordem alfabética ---------- */
+var ORDEM_CIDADES=["sao paulo","rio de janeiro","belo horizonte","porto alegre","curitiba","baixada santista","santos"];
+function pesoCidade(c){var i=ORDEM_CIDADES.indexOf(semAcento(c));return i<0?99:i}
 function pintaGrupos(){
   var lista=GRUPOS.map(function(g){
     var nomes=[semAcento(g.c)].concat(g.b||[]);
@@ -733,6 +735,7 @@ function pintaGrupos(){
     if(a.esp!==b.esp)return a.esp?1:-1;
     if(!!a.ev!==!!b.ev)return a.ev?-1:1;
     if(a.ev&&b.ev&&a.ev.ini!==b.ev.ini)return a.ev.ini-b.ev.ini;
+    if(pesoCidade(a.c)!==pesoCidade(b.c))return pesoCidade(a.c)-pesoCidade(b.c);
     return a.c.localeCompare(b.c,"pt-BR");
   });
   var VISIVEIS=6,aberto=pintaGrupos.aberto||false,bt=$("#mais-g");

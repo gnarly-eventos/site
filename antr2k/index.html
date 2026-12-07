@@ -935,7 +935,8 @@ function corpoNiver(){
   return alvo;
 }
 
-/* grupos: cidade com data à venda aparece primeiro, com a data; o resto em ordem alfabética */
+/* grupos: cidade com data à venda aparece primeiro (pela data); depois as cidades mais importantes nesta ordem; o resto em ordem alfabética */
+const ORDEM_CIDADES = ["sao paulo","rio de janeiro","belo horizonte","porto alegre","curitiba","baixada santista","santos"];
 function corpoGrupos(){
   const sa = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const evs = eventosDa(festa);
@@ -943,7 +944,9 @@ function corpoGrupos(){
     const nomes = [sa(g.c)].concat(g.b || []);
     const ev = evs.find(e => { const t = sa(e.nome + " " + e.cidade); return nomes.some(n => t.includes(n)); });
     return {c:g.c, u:W + g.u, ini: ev ? new Date(ev.inicio) : null};
-  }).sort((a, b) => (!!b.ini - !!a.ini) || (a.ini && b.ini && a.ini - b.ini) || a.c.localeCompare(b.c, "pt-BR"));
+  });
+  const peso = c => { const i = ORDEM_CIDADES.indexOf(sa(c)); return i < 0 ? 99 : i; };
+  l.sort((a, b) => (!!b.ini - !!a.ini) || (a.ini && b.ini && a.ini - b.ini) || (peso(a.c) - peso(b.c)) || a.c.localeCompare(b.c, "pt-BR"));
   /* aparecem 6 cidades (as com festa à venda primeiro); o botão mostra as outras */
   const VISIVEIS = 6;
   const itens = l.map((g, i) => {
