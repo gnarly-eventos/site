@@ -41,6 +41,12 @@ jobs:
           SYMPLA_TOKEN_2: ${{ secrets.SYMPLA_TOKEN_2 }}
         run: node scripts/sympla.mjs
 
+      # Links curtos por evento (gnarly.cc/FESTA/CIDADE): completa o atalhos.json com os eventos à venda.
+      # Se falhar, o atalhos.json vai como está no repositório.
+      - name: Montar os links curtos por evento
+        continue-on-error: true
+        run: node scripts/atalhos.mjs
+
       # Capas dos eventos (a arte do Sympla), reduzidas para o site. Se falhar, as páginas ficam como antes.
       - name: Reduzir as capas dos eventos
         continue-on-error: true
