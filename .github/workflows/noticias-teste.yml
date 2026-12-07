@@ -1,0 +1,35 @@
+name: Teste das notícias
+
+# Só para a prévia: lê os posts do Instagram e guarda o resultado no próprio ramo de teste,
+# para o endereço teste.gnarlyeventos.com.br mostrar as notícias de verdade. Não publica nada no site oficial.
+on:
+  push:
+    branches: [enderecos-novos]
+    paths: ["scripts/instagram.mjs", ".github/workflows/noticias-teste.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ler os posts do Instagram
+        env:
+          IG_CONTAS: ${{ secrets.IG_CONTAS }}
+        run: |
+          npm install --no-save --no-audit --no-fund sharp@0.33
+          node scripts/instagram.mjs
+      - name: Guardar o resultado no ramo de teste
+        run: |
+          git config user.name "robo-gnarly"
+          git config user.email "atendimento@gnarlyeventos.com.br"
+          git add -f noticias/noticias.json noticias/img
+          git diff --cached --quiet && exit 0
+          git commit -qm "Notícias lidas do Instagram (teste)"
+          git push -q origin HEAD:enderecos-novos

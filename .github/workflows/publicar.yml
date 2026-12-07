@@ -49,6 +49,13 @@ jobs:
           FB_PAGINAS: ${{ secrets.FB_PAGINAS }}
         run: node scripts/facebook.mjs
 
+      # Notícias: posts do Instagram @gnarly.eventos, com a imagem guardada no site. Se falhar, ficam as que já estavam.
+      - name: Buscar notícias no Instagram
+        continue-on-error: true
+        env:
+          IG_CONTAS: ${{ secrets.IG_CONTAS }}
+        run: node scripts/instagram.mjs
+
       # Página inicial + uma pasta por página (cada pasta vira gnarlyeventos.com.br/<pasta>).
       # Pasta nova precisa entrar nesta linha.
       - name: Montar o site
