@@ -189,6 +189,9 @@ button{font:inherit;color:inherit}
 /* Ingressos */
 .evento{display:grid;grid-template-columns:68px 1fr;gap:12px;padding-bottom:12px;border-bottom:2px dashed var(--linha)}
 .evento:last-child{border-bottom:0;padding-bottom:0}
+/* capa do evento (a arte do Sympla), em cima de cada data */
+.capa-ev{grid-column:1/-1;display:block;aspect-ratio:1600/838;overflow:hidden;border-radius:6px;background:#000;box-shadow:0 0 0 2px var(--rosa),0 0 18px -2px var(--rosa)}
+.capa-ev img{display:block;width:100%;height:100%;object-fit:cover}
 .data{display:grid;justify-items:center;align-content:center;gap:2px;background:#000;color:#fff;border-radius:4px;padding:9px 4px;align-self:start;box-shadow:inset 0 0 0 1px var(--rosa),0 0 14px -2px var(--rosa)}
 .data .dia{font-family:var(--f-show);font-size:2rem;line-height:1;color:var(--rosa)}
 .data .mes{font-weight:900;font-size:.85rem;letter-spacing:.06em}
@@ -384,7 +387,8 @@ function prepara(ev,ajuste){
     estreia:/^\s*estreia/i.test(ev.nome),
     selo:ajuste.selo||"",
     fim:new Date(ev.fim).getTime(),
-    url:ev.link||("https://www.sympla.com.br/event__"+num)
+    url:ev.link||("https://www.sympla.com.br/event__"+num),
+    capa:ev.capa?"../"+ev.capa:(ev.imagem||"")
   };
 }
 var EVENTOS=[];
@@ -422,7 +426,9 @@ var TELAS={
     return EVENTOS.map(function(e){
       var selo=e.selo==="esgotado"?'<span class="selo esgotado">ESGOTADO</span>':e.selo==="ultimos"?'<span class="selo ultimos">ÚLTIMOS</span>':"";
       if(e.estreia)selo='<span class="selo">ESTREIA</span>'+selo;
-      return '<article class="evento">'+
+      var img=e.capa?'<img src="'+esc(e.capa)+'" alt="" loading="lazy" decoding="async" width="960" height="503" onerror="this.parentNode.remove()">':"";
+      var capa=!img?"":e.selo==="esgotado"?'<span class="capa-ev">'+img+'</span>':'<a class="capa-ev" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" aria-label="Comprar: '+esc(e.cidade)+'">'+img+'</a>';
+      return '<article class="evento">'+capa+
         '<div class="data" aria-label="'+e.dia+' '+e.mes+'"><span class="dia">'+e.dia+'</span><span class="mes">'+e.mes+'</span><span class="sem">'+e.sem+'</span></div>'+
         '<div class="ev-info"><div class="ev-topo"><h3 class="cidade">'+esc(e.cidade)+'</h3>'+selo+'</div>'+
         (e.sub?'<div class="sub">'+esc(e.sub)+'</div>':'')+
@@ -491,12 +497,13 @@ document.addEventListener("keydown",function(e){if($("#visor").hidden)return;if(
 
 /* ---------- Cliques ---------- */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-tela],[data-foto],[data-rede],.comprar,#transfere,#album,#ouvir");
+  var t=e.target.closest("[data-tela],[data-foto],[data-rede],.comprar,a.capa-ev,#transfere,#album,#ouvir");
   if(!t)return;
   if(t.dataset.tela)return abre(t.dataset.tela);
   if(t.dataset.foto)return abreVisor(+t.dataset.foto);
   if(t.dataset.rede)return track("clique_rede",{rede:t.dataset.rede});
   if(t.classList.contains("comprar"))return track("clique_ingresso",{cidade:t.dataset.ev});
+  if(t.classList.contains("capa-ev"))return track("clique_ingresso",{cidade:t.dataset.ev,origem:"capa"});
   if(t.id==="transfere")return track("clique_whatsapp",{origem:"transfere"});
   if(t.id==="album")return track("clique_album");
   if(t.id==="ouvir")return track("clique_playlist");

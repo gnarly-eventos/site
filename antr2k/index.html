@@ -275,6 +275,10 @@ a{color:inherit}
 .ev-list{list-style:none;margin:0;padding:6px 10px 4px;display:flex;flex-direction:column}
 .ev{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px 2px;border-bottom:1px dashed rgba(0,0,0,.18)}
 .ev:last-child{border-bottom:0}
+/* capa do evento (a arte do Sympla), em cima de cada data, como uma foto da página */
+.ev-capa{grid-column:1/-1;display:block;aspect-ratio:1600/838;overflow:hidden;border:2px solid var(--n-brown);border-radius:8px;background:#fff;box-shadow:3px 3px 0 var(--n-brown)}
+.ev-capa img{display:block;width:100%;height:100%;object-fit:cover}
+.ev.destaque .ev-capa{margin-top:4px}
 /* evento em destaque (Réveillon ou "destaque": true no ajustes.json) */
 .ev.destaque{position:relative;margin:14px 0 8px;padding:20px 10px 12px;border:3px solid var(--n-brown);border-radius:12px;background:var(--n-yellow);box-shadow:5px 5px 0 var(--n-brown)}
 .ev.destaque .faixa{position:absolute;left:10px;top:-13px;padding:4px 10px 3px;border:2px solid var(--n-brown);border-radius:999px;background:var(--n-red);color:#fff;font-family:var(--f-nost);font-size:12px;letter-spacing:.04em;transform:rotate(-2deg);animation:pisca-dest 1.6s ease-in-out infinite alternate}
@@ -846,8 +850,19 @@ function corpoIngressos(){
         onclick:() => track("clique_ingresso", {festa, cidade:e.cidade, evento_id:e.id})}, esgotado ? "Esgotado" : "Comprar ↗")
     );
     const dest = e.reveillon || e.destaque;
+    /* capa: a cópia reduzida que o robô guarda em /capas; sem ela, a imagem direto do Sympla. Se não carregar, o evento fica sem capa */
+    const srcCapa = e.capa ? "../" + e.capa : (e.imagem || "");
+    let capa = null;
+    if (srcCapa){
+      const im = el("img", {src:srcCapa, alt:"", loading:"lazy", decoding:"async", width:"960", height:"503"});
+      capa = esgotado ? el("span", {class:"ev-capa"}, im)
+        : el("a", {class:"ev-capa", href: e.link || linkSympla(e.id), target:"_blank", rel:"noopener", "aria-label":"Comprar: " + e.cidade,
+            onclick:() => track("clique_ingresso", {festa, cidade:e.cidade, evento_id:e.id, origem:"capa"})}, im);
+      im.addEventListener("error", () => capa.remove());
+    }
     ul.append(el("li", {class:"ev" + (dest ? " destaque" : "")},
       dest ? el("span", {class:"faixa"}, e.reveillon ? "★ Réveillon" : "★ Destaque") : null,
+      capa,
       el("div", {class:"date", "aria-label": fmt(ini, {weekday:"long", day:"numeric", month:"long"})},
         el("span", {class:"d"}, dia), el("span", {class:"m"}, mes), el("span", {class:"w"}, sem)),
       el("div", {class:"ev-main"},
