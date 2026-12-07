@@ -12,6 +12,7 @@ const raiz = new URL("../", import.meta.url);
 const ARQ = new URL("noticias/noticias.json", raiz);
 const CONTA = "gnarly.eventos";
 const QUANTOS = 30;      // posts mais recentes
+const DESDE = "2026-12-01";   // o perfil tem posts antigos (2025) de divulgação de festas que já passaram; notícia é o que saiu a partir daqui
 const LARGURA = 960;
 const API = "https://graph.facebook.com/v27.0/";
 const lerJson = async u => JSON.parse(await readFile(u, "utf8").catch(() => "{}"));
@@ -72,7 +73,7 @@ async function imagem(post) {
 const noticias = [];
 for (const p of posts) {
   const cod = codigo(p.permalink), aj = ajustes[cod] || ajustes[p.id] || {};
-  if (aj.ocultar || !p.permalink) continue;
+  if (aj.ocultar || !p.permalink || (p.timestamp || "") < DESDE) continue;
   const foto = await imagem(p);
   noticias.push({
     id: p.id, cod, link: p.permalink, data: p.timestamp,

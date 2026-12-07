@@ -208,20 +208,6 @@ footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
 footer a{color:var(--sobre,var(--preto));font-weight:900}
 </style>
 <style>
-/* Notícias: cada post do Instagram num cartão, incorporado pelo próprio Instagram */
-.notas{display:grid;gap:18px;margin:0;padding:0;list-style:none}
-.nota{position:relative;padding:14px;border:2.5px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;color:#0A0A0A;
-  background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),radial-gradient(circle,rgba(0,12,255,.24) 1.2px,transparent 1.8px) 0 0/8px 8px,#fff}
-.nota h2{margin:0 0 10px;font:italic 900 1.05rem/1.15 "Archivo","Inter",system-ui,sans-serif;font-stretch:125%;color:#000CFF;text-transform:none;letter-spacing:0}
-.nota .acoes{display:flex;flex-wrap:wrap;gap:8px}
-.nota blockquote{padding:0;border:0;background:none}
-.nota .instagram-media,.nota iframe{margin:0 auto!important;max-width:100%!important;min-width:0!important;width:100%!important}
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2.5px solid #000;border-radius:999px;font:900 .9rem/1 "Inter",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #000}
-.botao.azul{background:linear-gradient(180deg,#4551ff,#000CFF 55%,#0009cf);color:#fff}
-.botao.branco{background:#fff;color:#0A0A0A}
-.botao:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.topo{display:grid;gap:10px;margin:0 0 20px}
-.topo p{margin:0;font-size:.86rem;color:#d5d8ff}
 .vazio{color:#fff}
 </style>
 </head>
@@ -244,25 +230,12 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
   </div>
 </footer>
 
+<script src="noticias.js"></script>
 <script>
 (function(){
-  var $=function(s){return document.querySelector(s)},L=[];
-  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  /* só aceita endereço de post ou reel do Instagram, sem os parâmetros do link de compartilhamento */
-  function limpa(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}
-  function pinta(){
-    var ul=$("#notas");
-    if(!L.length){ul.innerHTML='<li class="vazio">Ainda não tem notícia por aqui.</li>';return}
-    ul.innerHTML=L.map(function(n){
-      return '<li class="nota">'+(n.titulo?"<h2>"+esc(n.titulo)+"</h2>":"")+
-        '<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="'+n.link+'" data-instgrm-version="14"><a class="botao azul" href="'+n.link+'" target="_blank" rel="noopener" data-nota="'+n.link+'">Ver no Instagram ›</a></blockquote></li>'}).join("");
-    if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
-    else{var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";document.body.appendChild(s)}
-  }
-  document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-nota]"):null;if(a)try{if(window.gtag)gtag("event","clique_noticia",{link:a.getAttribute("data-nota"),origem:"gnarly"})}catch(_){}});
-  fetch("noticias.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-    L=(d.noticias||[]).map(function(n){return{link:limpa(n.link),titulo:n.titulo||""}}).filter(function(n){return n.link});pinta()
-  }).catch(function(){L=[];pinta()});
+  var ul=document.getElementById("notas");
+  GnarlyNoticias.monta(ul,{base:"../"}).then(function(n){if(!n)ul.innerHTML='<li class="vazio">Ainda não tem notícia por aqui.</li>'})
+    .catch(function(){ul.innerHTML='<li class="vazio">Não deu para carregar as notícias agora.</li>'});
 })();
 </script>
 
