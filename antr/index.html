@@ -257,6 +257,10 @@ section{position:relative;scroll-margin-top:0}
 .grupo .c{font-family:var(--f-time);font-size:15px;line-height:1.08;text-transform:uppercase;overflow-wrap:anywhere}
 .grupo .q{font-size:12.5px;font-weight:900;letter-spacing:.04em;color:var(--vermelho)}
 .grupo.tem{background:#fff3a6}
+/* aparecem 6 cidades (as com festa à venda primeiro); o botão mostra as outras */
+.lista-g li[hidden]{display:none}
+.mais-g{align-self:center;min-height:46px;padding:0 22px;border:3px solid var(--tinta);border-radius:999px;background:#1c8f43;color:#fff;box-shadow:0 4px 0 var(--tinta);font-family:var(--f-time);font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.mais-g:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
 
 /* ---------- anuário (fotos) ---------- */
 .anuario{background:var(--creme);padding-block:24px 26px;border-top:10px solid var(--vinho);border-bottom:10px solid var(--vinho)}
@@ -410,13 +414,14 @@ section{position:relative;scroll-margin-top:0}
       <h2 class="titulo"><span>Grupos</span></h2>
       <p class="linha">o grupo de WhatsApp da festa na sua cidade</p>
       <ul class="lista-g" id="lista-g"></ul>
+      <button class="mais-g" type="button" id="mais-g" hidden>Ver todas as cidades</button>
     </div>
   </section>
 
   <section class="anuario" id="fotos">
     <div class="dentro">
       <h2 class="titulo"><span>Anuário</span></h2>
-      <p class="turma">a turma da festa</p>
+      <p class="turma">A turma da festa</p>
       <div class="fotos" id="grade" hidden></div>
       <div data-capas="antr" style="--gc-vao:14px 9px;--gc-raio:0;--gc-moldura:5px 5px 6px;--gc-fundo:var(--branco);--gc-sombra:0 0 0 2px var(--tinta),3px 4px 0 var(--vinho)"></div>
       <a class="btn verm" id="album" href="https://gnarlyeventos.com.br/fotos/?e=antr" target="_blank" rel="noopener">Todos os álbuns ↗</a>
@@ -730,10 +735,17 @@ function pintaGrupos(){
     if(a.ev&&b.ev&&a.ev.ini!==b.ev.ini)return a.ev.ini-b.ev.ini;
     return a.c.localeCompare(b.c,"pt-BR");
   });
-  $("#lista-g").innerHTML=lista.map(function(g){
-    return '<li'+(g.esp?' class="todo"':'')+'><a class="grupo'+(g.ev?' tem':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'"><span class="c">'+esc(g.c)+'</span>'+
+  var VISIVEIS=6,aberto=pintaGrupos.aberto||false,bt=$("#mais-g");
+  $("#lista-g").innerHTML=lista.map(function(g,i){
+    return '<li'+(g.esp?' class="todo"':'')+(i>=VISIVEIS&&!aberto?' hidden':'')+'><a class="grupo'+(g.ev?' tem':'')+'" href="'+g.u+'" target="_blank" rel="noopener" data-grupo="'+esc(g.c)+'"><span class="c">'+esc(g.c)+'</span>'+
       (g.ev?'<span class="q">★ '+g.ev.sem+' '+g.ev.dia+' '+g.ev.mes+'</span>':g.esp?'<span class="q">EDIÇÃO ESPECIAL</span>':'')+'</a></li>';
   }).join("");
+  bt.hidden=lista.length<=VISIVEIS;
+  bt.textContent=aberto?"Mostrar menos":"Ver todas as cidades";
+  bt.onclick=function(){
+    pintaGrupos.aberto=!aberto;track("grupos_ver_todas",{aberto:!aberto});pintaGrupos();
+    if(aberto)$("#grupos").scrollIntoView({block:"start"});   /* ao recolher, volta para o começo da lista */
+  };
   setTimeout(medeRolagem,60);
 }
 
