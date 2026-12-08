@@ -155,6 +155,7 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 .lk span{display:block;font-size:14px;color:var(--suave);overflow-wrap:anywhere;margin-top:2px}
 .lk span.u{color:var(--preto);font-weight:700}
 .lk .acoes{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:11px}
+.lk span.rot{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
 .lk .bt{padding:12px 8px;font-size:15px}
 .lk .bt.ok{background:var(--preto)}
 a.bt{text-decoration:none}
@@ -348,7 +349,7 @@ function render(){
 }
 // ===== links =====
 const ICO={curto:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',festa:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',grupo:'<path d="M4 5h16v11H9l-5 4z"/>',niver:'<path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-4 0-5-5-2-5 2 0 2 5 2 5zM12 7c4 0 5-5 2-5-2 0-2 5-2 5z"/>',foto:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ajuda:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 3-6 3"/>'};
-const CATS=[['festa','Festas marcadas','Os links da festa que está à venda',1],['curto','Link curto de cada festa','Um por evento, em ordem de data'],['grupo','Grupos de WhatsApp','Grupo geral da Lovatic'],['niver','Aniversariante','Geral e por cidade'],['foto','Fotos','Álbuns por cidade'],['site','Ingressos e sites','Páginas das festas'],['ajuda','Atendimento e redes','WhatsApp, regras, redes']];
+const CATS=[['festa','Festas marcadas','Os links da festa que está à venda',1],['curto','Link curto de cada festa','Ingressos e aniversariante de cada evento'],['grupo','Grupos de WhatsApp','Grupo geral da Lovatic'],['niver','Aniversariante','Geral e por cidade'],['foto','Fotos','Álbuns por cidade'],['site','Ingressos e sites','Páginas das festas'],['ajuda','Atendimento e redes','WhatsApp, regras, redes']];
 const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>';
 let snackT=0;function snack(t){$('snack').textContent=t;$('snack').hidden=false;clearTimeout(snackT);snackT=setTimeout(()=>{$('snack').hidden=true},6000)}
 async function copiar(txt,bt){let ok=false;
@@ -358,9 +359,13 @@ async function copiar(txt,bt){let ok=false;
   else snack('Não consegui copiar. O link é: '+txt)}
 const curto=u=>u.replace(/^https:\/\/(www\.)?/,'');
 function cartao(x){const d=el('div','lk'),txt=/^https:\/\/gnarly\.cc\//.test(x.u)?curto(x.u):x.u;
-  d.append(el('b',null,x.r));if(x.n)d.append(el('span',null,x.n));d.append(el('span',x.n?'u':null,curto(x.u)));
+  d.append(el('b',null,x.r));if(x.n)d.append(el('span',null,x.n));if(x.u2)d.append(el('span','rot','Ingressos'));d.append(el('span',x.n?'u':null,curto(x.u)));
   const ac=el('div','acoes'),bt=el('button','bt','COPIAR');bt.type='button';bt.setAttribute('aria-label','Copiar o link '+x.r);bt.onclick=()=>copiar(txt,bt);
-  const a=el('a','bt b2','ABRIR');a.href=x.u;a.target='_blank';a.rel='noopener';ac.append(bt,a);d.append(ac);return d}
+  const a=el('a','bt b2','ABRIR');a.href=x.u;a.target='_blank';a.rel='noopener';ac.append(bt,a);d.append(ac);
+  if(x.u2){const t2=curto(x.u2),ac2=el('div','acoes'),b2=el('button','bt','COPIAR');d.append(el('span','rot','Aniversariante'),el('span','u',t2));
+    b2.type='button';b2.setAttribute('aria-label','Copiar o link de aniversariante '+x.r);b2.onclick=()=>copiar(t2,b2);
+    const a2=el('a','bt b2','ABRIR');a2.href=x.u2;a2.target='_blank';a2.rel='noopener';ac2.append(b2,a2);d.append(ac2)}
+  return d}
 let LCAT='',LFESTA='';
 function listar(itens){const B=$('lk-itens');B.textContent='';let g=null;
   if(!itens.length){B.append(el('p','vazio',LCAT==='curto'&&!$('q').value.trim()?CURTO_MSG:'Não achei nenhum link com isso.'));return}
@@ -380,10 +385,16 @@ const CURTO_FESTAS=['lovatic'];let CURTO_MSG='Carregando os links…';
 async function carregaCurtos(){
   try{const r=await fetch('https://gnarlyeventos.com.br/atalhos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const pe=(await r.json()).por_evento;if(!Array.isArray(pe))throw 0;
+    // aniversariante: só os eventos com link cadastrado em aniversario/links.json (chave = s + id do Sympla em hexadecimal). Formato do link: gnarly.cc/bday/FESTA/CIDADE
+    let nv={};try{const r2=await fetch('https://gnarlyeventos.com.br/aniversario/links.json?t='+Date.now(),{cache:'no-store'});if(r2.ok)nv=(await r2.json()).eventos||{}}catch(_){}
+    // o link de aniversariante abre a próxima data da cidade: com duas datas na mesma cidade, só a primeira mostra (Caio, 07/12/2026)
+    const usados=new Set(),bday=e=>{const n=Number(e.id),p=String(e.atalho).split('/');if(!(n>0&&p.length>=2&&p[0]&&p[1]&&Object.prototype.hasOwnProperty.call(nv,'s'+n.toString(16))))return'';
+      const u='https://gnarly.cc/bday/'+p[0]+'/'+p[1];if(usados.has(u))return'';usados.add(u);return u};
     const it=pe.filter(e=>e&&CURTO_FESTAS.includes(e.festa)&&/^[a-z0-9][a-z0-9\/_-]*$/i.test(String(e.atalho||'')))
       .sort((a,b)=>CURTO_FESTAS.indexOf(a.festa)-CURTO_FESTAS.indexOf(b.festa)||(Date.parse(a.inicio)||0)-(Date.parse(b.inicio)||0))
       .map(e=>{const i=String(e.inicio||''),dt=/^\d{4}-\d\d-\d\d/.test(i)?i.slice(8,10)+'/'+i.slice(5,7):'',u='https://gnarly.cc/'+e.atalho,r=[e.cidade,dt].filter(Boolean).join(' · ')||String(e.atalho);
-        return{g:'curto',f:e.festa,r,n:String(e.evento||''),u,h:String(e.festa_nome||e.festa),hs:'',k:norm([r,e.evento,e.festa_nome,e.festa,u,'link curto'].join(' '))}});
+        const u2=bday(e);
+        return{g:'curto',f:e.festa,r,n:String(e.evento||''),u,u2,h:String(e.festa_nome||e.festa),hs:'',k:norm([r,e.evento,e.festa_nome,e.festa,u,'link curto',u2?u2+' aniversariante aniversario bday':''].join(' '))}});
     for(let i=LINKS.length-1;i>=0;i--)if(LINKS[i].g==='curto')LINKS.splice(i,1);
     LINKS.push(...it);CURTO_MSG='Nenhuma festa com link curto agora.'
   }catch(_){if(!LINKS.some(x=>x.g==='curto'))CURTO_MSG='Não consegui carregar a lista agora. Toque em LINKS de novo para tentar.'}
