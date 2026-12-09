@@ -15,7 +15,14 @@
     '.nota.aberta p{display:block}'+
     '.nota-mais{align-self:flex-start;padding:2px 0;border:0;background:none;color:#000CFF;font:900 .86rem/1.2 "Inter",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'+
     '.nota-ir{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:2px;border:2.5px solid #000;border-radius:999px;background:#000CFF;color:#fff;box-shadow:3px 3px 0 #000;font-weight:900;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}'+
-    '.nota-ir:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}';
+    '.nota-ir:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}'+
+    '.notas-pag{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 0;font-family:"Inter",system-ui,sans-serif}'+
+    '.notas-pag[hidden]{display:none}'+
+    '.notas-pag button{display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:2.5px solid #000;border-radius:999px;background:#000CFF;color:#fff;box-shadow:3px 3px 0 #000;cursor:pointer}'+
+    '.notas-pag button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}'+
+    '.notas-pag button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}'+
+    '.notas-pag button:disabled{background:#fff;color:#9a9ca8;box-shadow:none;cursor:default}'+
+    '.notas-pag span{min-width:62px;padding:8px 12px 7px;border:2.5px solid #000;border-radius:999px;background:#fff;text-align:center;font-weight:900;font-size:1rem;line-height:1;color:#0A0A0A}';
   var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
 
   function quando(iso){
@@ -60,12 +67,49 @@
   }
   function link(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel|tv)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}
 
-  /* monta(ul, {base, passo, mais}): passo = quantas aparecem por vez; mais = botão "Mostrar mais" */
+  /* monta(ul, {base, passo, mais, paginas}): passo = quantas aparecem por vez; mais = botão "Mostrar mais";
+     paginas = quantas por página, com setas embaixo que trocam a página deslizando para o lado */
   window.GnarlyNoticias={monta:function(ul,o){
-    o=o||{};var base=o.base||"",passo=o.passo||0,limite=passo||1e9,mais=o.mais;
+    o=o||{};var base=o.base||"",passo=o.passo||0,limite=passo||1e9,mais=o.mais,pag=o.paginas||0,atual=0,nav,ant,prox,cont,ocupado=false;
+    var seta=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>'};
+    if(pag){
+      nav=document.createElement("div");nav.className="notas-pag";nav.hidden=true;
+      ant=document.createElement("button");ant.type="button";ant.setAttribute("aria-label","Notícias anteriores");ant.innerHTML=seta(-1);
+      prox=document.createElement("button");prox.type="button";prox.setAttribute("aria-label","Próximas notícias");prox.innerHTML=seta(1);
+      cont=document.createElement("span");cont.setAttribute("aria-live","polite");
+      nav.appendChild(ant);nav.appendChild(cont);nav.appendChild(prox);ul.parentNode.insertBefore(nav,ul.nextSibling);
+      ant.addEventListener("click",function(){vai(-1)});prox.addEventListener("click",function(){vai(1)});
+      /* arrastar o dedo para o lado também troca a página */
+      var x0=null,y0=0;
+      ul.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+      ul.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)vai(dx<0?1:-1)},{passive:true});
+    }
+    function total(){return Math.max(1,Math.ceil(ul.children.length/pag))}
     function mostra(){
+      if(pag){
+        var t=total();if(atual>t-1)atual=t-1;
+        [].forEach.call(ul.children,function(li,i){li.hidden=i<atual*pag||i>=(atual+1)*pag;if(!li.hidden&&li._mede)li._mede()});
+        nav.hidden=t<2;cont.textContent=(atual+1)+" de "+t;ant.disabled=atual===0;prox.disabled=atual===t-1;
+        return;
+      }
       var n=0;[].forEach.call(ul.children,function(li){n++;li.hidden=n>limite;if(!li.hidden&&li._mede)li._mede()});
       if(mais)mais.hidden=ul.children.length<=limite;
+    }
+    function vai(d){
+      var novo=atual+d;if(ocupado||novo<0||novo>total()-1)return;
+      var calmo=!ul.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+      try{if(window.gtag)gtag("event","noticias_pagina",{pagina:novo+1,origem:"gnarly"})}catch(_){}
+      var troca=function(){
+        atual=novo;mostra();
+        /* se o começo das notícias ficou acima da tela, volta até ele */
+        var sec=ul.closest("section")||ul;if(sec.getBoundingClientRect().top<0)sec.scrollIntoView({behavior:calmo?"auto":"smooth",block:"start"});
+      };
+      if(calmo){troca();return}
+      ocupado=true;
+      ul.animate([{transform:"none",opacity:1},{transform:"translateX("+(-d*70)+"px)",opacity:0}],{duration:170,easing:"ease-in"}).finished.then(function(){
+        troca();
+        return ul.animate([{transform:"translateX("+(d*70)+"px)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"}).finished;
+      }).catch(function(){}).then(function(){ocupado=false});
     }
     if(mais)mais.addEventListener("click",function(){limite+=passo;mostra();try{if(window.gtag)gtag("event","noticias_mostrar_mais",{origem:"gnarly"})}catch(_){}});
     ul.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-nota]"):null;if(a)try{if(window.gtag)gtag("event","clique_noticia",{post:a.getAttribute("data-nota"),origem:"gnarly"})}catch(_){}});

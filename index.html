@@ -375,7 +375,6 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
   <section class="noticias" id="noticias" hidden aria-labelledby="noticias-t">
     <h2 class="tit" id="noticias-t"><span>Notícias</span></h2>
     <ul class="notas" id="notas"></ul>
-    <button class="nota-link notas-mais" type="button" id="notas-mais" hidden>Mostrar mais</button>
   </section>
   </div>
 </main>
@@ -567,10 +566,10 @@ if(e.target.closest('footer a[href*="wa.me"]'))try{gtag("event","clique_whatsapp
 </script>
 <script src="noticias/noticias.js"></script>
 <script>
-/* Notícias: 5 por vez, com "Mostrar mais". Sem notícia no arquivo, a seção não aparece. */
+/* Notícias: 4 por página, com setas embaixo para passar para o lado. Sem notícia no arquivo, a seção não aparece. */
 (function(){
   var sec=document.getElementById("noticias");
-  GnarlyNoticias.monta(document.getElementById("notas"),{passo:5,mais:document.getElementById("notas-mais")})
+  GnarlyNoticias.monta(document.getElementById("notas"),{paginas:4})
     .then(function(n){sec.hidden=!n;dispatchEvent(new Event("resize"))}).catch(function(){});   /* o resize refaz a medida do "Ler mais" agora que a seção apareceu */
 })();
 </script>
