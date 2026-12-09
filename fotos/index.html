@@ -292,6 +292,7 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
 /* Os álbuns vêm de albuns.json e as fotos de cada um de a/<id>.json; o robô monta tudo de hora em hora
    lendo as páginas do Facebook (scripts/facebook.mjs). As fotos aparecem aqui mesmo, porque link de álbum não abre no app do Facebook.
    ?e=FESTA  lista da festa      ?e=FESTA/CIDADE  fotos da última festa na cidade (ou a lista da cidade, se tiver mais de um álbum na data)
+   ?e=FESTA/CIDADE/todos  lista com todos os álbuns da cidade (gnarly.cc/fotos/michael/sp/todos)
    ?e=FESTA/CIDADE/DD-MM  as fotos daquela data (gnarly.cc/fotos/antr/sp/24-10; com ano se não for a mais recente: 24-10-25)
    ?e=NÚMERO  um álbum pelo número dele no Facebook */
 var FESTAS=[
@@ -502,6 +503,8 @@ function doEndereco(){
   if(k==="2000")k="nostalgias";if(k==="disney")k="antr";
   if(!festa(k)){SO=FESTA="";return false}
   SO=FESTA=k;CID=SIGLAS[c]||c;DIRETO=!!CID;DIA=CID?String(p[2]||"").replace(/\D/g,""):"";if(DIA.length!==4&&DIA.length!==6)DIA="";
+  /* FESTA/CIDADE/todos: lista com todos os álbuns da cidade, em vez de abrir o último */
+  if(CID&&/^tod[oa]s$/.test(p[2]||"")){DIRETO=false;DIA=""}
   return true;
 }
 addEventListener("popstate",function(e){if(N>=0){luz(-1);return}doEndereco();if(!SO&&!ID&&e.state&&festa(e.state.festa))FESTA=e.state.festa;pinta()});
