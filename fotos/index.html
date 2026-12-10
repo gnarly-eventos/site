@@ -124,7 +124,8 @@ html[data-festa] #fluxo{counter-reset:passo 0}
 #fluxo > .nv-regra,.vazio{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
 
 /* ---------- uma festa só (gnarly.cc/bday/michael, /bday/antr...): a página veste as cores da festa ---------- */
-.logo-festa{display:block;margin:0 auto;width:min(74%,300px);height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
+#logo-link{display:block;width:min(74%,300px);margin:0 auto}#logo-link[hidden]{display:none}
+.logo-festa{display:block;margin:0 auto;width:100%;height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
 html[data-festa] header{text-align:center;padding-top:10px}
 html[data-festa] .marca-link,html[data-festa] #p-festa{display:none}
 html[data-festa] h1{margin-top:16px;font-size:clamp(1.7rem,8.6vw,2.5rem);letter-spacing:0}
@@ -265,7 +266,7 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
 <body>
 <main>
   <header>
-    <img class="logo-festa" id="logo-festa" alt="" hidden>
+    <a id="logo-link" hidden><img class="logo-festa" id="logo-festa" alt=""></a>
     <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
     <h1>Fotos</h1>
     <p class="linha" id="linha">As fotos de cada festa.</p>
@@ -331,7 +332,9 @@ function cartao(a){
 }
 function cabeca(f1,titulo,linha){
   vestir(f1.k);
-  var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome;lg.hidden=false}
+  var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome}
+  /* tocar na logo leva à página da festa */
+  var ll=$("#logo-link");ll.href=f1.pagina;ll.setAttribute("aria-label",f1.nome+": página da festa");ll.hidden=false;
   document.title=titulo+" · "+f1.nome;
   $("#linha").textContent=linha;
 }
@@ -340,7 +343,7 @@ var TITULO=document.title,LINHA=$("#linha").textContent;
 function despir(){
   var r=document.documentElement;if(!r.dataset.festa)return;
   delete r.dataset.festa;
-  var lg=$("#logo-festa");lg.hidden=true;lg.removeAttribute("src");
+  var lg=$("#logo-festa");lg.removeAttribute("src");var ll=$("#logo-link");ll.hidden=true;ll.removeAttribute("href");
   document.title=TITULO;$("#linha").textContent=LINHA;
 }
 function pinta(){
@@ -413,7 +416,8 @@ function pintaAlbum(a){
   fx.hidden=false;mais.hidden=false;
   mais.innerHTML='<a href="'+ende(FESTA)+'" data-ir="'+FESTA+'">Outras datas e cidades ›</a><a href="'+f1.pagina+'">Ingressos da festa ›</a>';
   var irmaos=daFesta(FESTA).filter(function(x){return x.c===a.c&&x.d===a.d&&x.id!==a.id});
-  var botoes='<button class="nv-btn nv-pri" type="button" data-acao="compartilhar">Compartilhar álbum</button><button class="nv-btn" type="button" data-acao="copiar">Copiar link</button>';
+  /* onde o aparelho não tem a tela de compartilhar (ex.: navegador de dentro do Instagram), o botão só copiaria o link: fica só o Copiar link */
+  var botoes=(navigator.share?'<button class="nv-btn nv-pri" type="button" data-acao="compartilhar">Compartilhar álbum</button><button class="nv-btn" type="button" data-acao="copiar">Copiar link</button>':'<button class="nv-btn nv-pri" type="button" data-acao="copiar">Copiar link</button>');
   var topo='<p class="nome-album">'+esc(a.n)+'</p><div class="acoes">'+botoes+'</div>'+
     (irmaos.length?'<div class="nv-opcs">'+irmaos.map(cartao).join("")+'</div>':'');
   var pe='<div class="acoes">'+botoes+'<a class="nv-btn" href="'+esc(a.u)+'" target="_blank" rel="noopener" id="no-fb">Ver no Facebook</a></div>';
