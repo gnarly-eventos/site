@@ -1,6 +1,6 @@
 /* Notícias da Gnarly: monta os cartões a partir de noticias/noticias.json (posts do Instagram @gnarly.eventos,
    lidos pelo robô scripts/instagram.mjs). Usado pela página inicial e por /noticias/.
-   Nada é carregado do Instagram: a imagem é a cópia guardada no site e o botão leva ao post. */
+   Nada é carregado do Instagram: a imagem e o vídeo são cópias guardadas no site e o botão leva ao post. */
 (function(){
   var CSS='.notas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin:0;padding:0;list-style:none;align-items:start}'+
     '.nota{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:2.5px solid #000;border-radius:14px;box-shadow:5px 5px 0 #000;background:#fff;color:#0A0A0A;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}'+
@@ -8,6 +8,10 @@
     '.nota-img{position:relative;display:block;border-bottom:2.5px solid #000;background:#000CFF}'+
     '.nota-img img{display:block;width:100%;height:auto}'+
     '.nota-img i{position:absolute;right:10px;top:10px;padding:6px 10px 5px;border:2px solid #000;border-radius:999px;background:#fff;color:#000CFF;box-shadow:2px 2px 0 #000;font-style:normal;font-weight:900;font-size:.68rem;line-height:1;letter-spacing:.06em;text-transform:uppercase}'+
+    '.nota-play{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:74px;height:74px;margin:-37px 0 0 -37px;padding:0;border:3px solid #000;border-radius:999px;background:#000CFF;color:#fff;box-shadow:4px 4px 0 #000;cursor:pointer}'+
+    '.nota-play svg{width:30px;height:30px;margin-left:5px;fill:currentColor}'+
+    '.nota-play:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}'+
+    '.nota-img video{display:block;width:100%;height:auto;background:#000}'+
     '.nota-txt{display:flex;flex-direction:column;gap:9px;padding:13px 13px 14px;background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),radial-gradient(circle,rgba(0,12,255,.2) 1.2px,transparent 1.8px) 0 0/8px 8px,#fff}'+
     '.nota-data{align-self:flex-start;padding:6px 9px 5px;border:2px solid #000;border-radius:8px;background:#000CFF;color:#fff;font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:900;font-style:italic;font-stretch:125%;font-size:.72rem;line-height:1;text-transform:uppercase}'+
     '.nota h3{margin:0;font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:900;font-style:italic;font-stretch:125%;font-size:1.06rem;line-height:1.18;color:#000CFF;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}'+
@@ -45,7 +49,22 @@
   }
   function cartao(n,base){
     var li=document.createElement("li");li.className="nota";
-    if(n.img){
+    if(n.img&&n.video){
+      /* vídeo: a capa com o botão de play; ao tocar, o vídeo roda no próprio cartão */
+      var v=document.createElement("div");v.className="nota-img";
+      var iv=document.createElement("img");iv.alt="";iv.loading="lazy";iv.decoding="async";if(n.w&&n.h){iv.width=n.w;iv.height=n.h}
+      iv.src=(base||"")+n.img;v.appendChild(iv);
+      var bp=document.createElement("button");bp.type="button";bp.className="nota-play";bp.setAttribute("aria-label","Assistir o vídeo");
+      bp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg>';v.appendChild(bp);
+      bp.addEventListener("click",function(){
+        var vd=document.createElement("video");vd.src=(base||"")+n.video;vd.poster=iv.src;vd.controls=true;vd.playsInline=true;vd.setAttribute("playsinline","");vd.preload="auto";
+        if(n.w&&n.h){vd.width=n.w;vd.height=n.h}
+        vd.addEventListener("play",function(){[].forEach.call(document.querySelectorAll(".nota-img video"),function(o){if(o!==vd)o.pause()})});
+        v.innerHTML="";v.appendChild(vd);var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){});
+        try{if(window.gtag)gtag("event","noticia_video",{post:n.cod||n.link,origem:"gnarly"})}catch(_){}
+      });
+      li.appendChild(v);
+    }else if(n.img){
       var a=document.createElement("a");a.className="nota-img";a.href=n.link;a.target="_blank";a.rel="noopener";a.setAttribute("data-nota",n.cod||n.link);a.setAttribute("aria-label","Ver o post no Instagram");
       var im=document.createElement("img");im.alt="";im.loading="lazy";im.decoding="async";if(n.w&&n.h){im.width=n.w;im.height=n.h}
       im.onerror=function(){a.remove()};im.src=(base||"")+n.img;a.appendChild(im);
@@ -81,14 +100,14 @@
       ant.addEventListener("click",function(){vai(-1)});prox.addEventListener("click",function(){vai(1)});
       /* arrastar o dedo para o lado também troca a página */
       var x0=null,y0=0;
-      ul.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+      ul.addEventListener("touchstart",function(e){if(e.target.closest&&e.target.closest("video")){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
       ul.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)vai(dx<0?1:-1)},{passive:true});
     }
     function total(){return Math.max(1,Math.ceil(ul.children.length/pag))}
     function mostra(){
       if(pag){
         var t=total();if(atual>t-1)atual=t-1;
-        [].forEach.call(ul.children,function(li,i){li.hidden=i<atual*pag||i>=(atual+1)*pag;if(!li.hidden&&li._mede)li._mede()});
+        [].forEach.call(ul.children,function(li,i){li.hidden=i<atual*pag||i>=(atual+1)*pag;if(!li.hidden&&li._mede)li._mede();if(li.hidden){var vd=li.querySelector("video");if(vd)vd.pause()}});
         nav.hidden=t<2;cont.textContent=(atual+1)+" de "+t;ant.disabled=atual===0;prox.disabled=atual===t-1;
         return;
       }

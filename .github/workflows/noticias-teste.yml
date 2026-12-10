@@ -23,13 +23,13 @@ jobs:
         env:
           IG_CONTAS: ${{ secrets.IG_CONTAS }}
         run: |
-          npm install --no-save --no-audit --no-fund sharp@0.33
+          npm install --no-save --no-audit --no-fund sharp@0.33 ffmpeg-static@5
           node scripts/instagram.mjs
       - name: Guardar o resultado no ramo de teste
         run: |
           git config user.name "robo-gnarly"
           git config user.email "atendimento@gnarlyeventos.com.br"
-          git add -f noticias/noticias.json noticias/img
+          git add -fA noticias/noticias.json noticias/img noticias/vid
           git diff --cached --quiet && exit 0
           git commit -qm "Notícias lidas do Instagram (teste)"
           git push -q origin HEAD:enderecos-novos

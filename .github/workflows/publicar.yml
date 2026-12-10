@@ -51,7 +51,7 @@ jobs:
       - name: Reduzir as capas dos eventos
         continue-on-error: true
         run: |
-          npm install --no-save --no-audit --no-fund sharp@0.33
+          npm install --no-save --no-audit --no-fund sharp@0.33 ffmpeg-static@5
           node scripts/capas-site.mjs
 
       # Fotos e notícias são lidas do Facebook e do Instagram uma vez por hora. A rodada da meia hora
@@ -66,6 +66,7 @@ jobs:
             fotos/a
             noticias/noticias.json
             noticias/img
+            noticias/vid
           key: redes-${{ github.run_id }}
           restore-keys: redes-
 
@@ -86,6 +87,16 @@ jobs:
           FB_PAGINAS: ${{ secrets.FB_PAGINAS }}
         run: node scripts/facebook.mjs
 
+      # Vídeos das notícias já reduzidos nas rodadas anteriores: o robô só baixa os novos.
+      - name: Recuperar os vídeos das notícias
+        if: steps.tem.outputs.redes == 'ler'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: noticias/vid
+          key: videos-${{ github.run_id }}
+          restore-keys: videos-
+
       # Notícias: posts do Instagram @gnarly.eventos, com a imagem guardada no site. Se falhar, ficam as que já estavam.
       - name: Buscar notícias no Instagram
         if: steps.tem.outputs.redes == 'ler'
@@ -93,6 +104,14 @@ jobs:
         env:
           IG_CONTAS: ${{ secrets.IG_CONTAS }}
         run: node scripts/instagram.mjs
+
+      - name: Guardar os vídeos das notícias
+        if: steps.tem.outputs.redes == 'ler'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: noticias/vid
+          key: videos-${{ github.run_id }}
 
       - name: Conferir se as fotos vieram
         id: novo
@@ -111,6 +130,7 @@ jobs:
             fotos/a
             noticias/noticias.json
             noticias/img
+            noticias/vid
           key: redes-${{ github.run_id }}
           restore-keys: redes-
 
@@ -124,6 +144,7 @@ jobs:
             fotos/a
             noticias/noticias.json
             noticias/img
+            noticias/vid
           key: redes-${{ github.run_id }}
 
       # Página inicial + uma pasta por página (cada pasta vira gnarlyeventos.com.br/<pasta>).
