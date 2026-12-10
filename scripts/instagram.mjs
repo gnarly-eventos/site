@@ -45,7 +45,7 @@ async function api(caminho, params) {
 let posts;
 try {
   const r = await api(`${pagina.instagram_business_account.id}/media`, {
-    fields: "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}",
+    fields: "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}",
     limit: String(QUANTOS),
   });
   posts = r.data || [];
@@ -107,12 +107,8 @@ async function tituloDaArte(jpg) {
 const ajustes = (await lerJson(new URL("noticias/ajustes.json", raiz))).posts || {};
 const codigo = link => ((/\/(?:p|reel|tv)\/([\w-]+)/.exec(link || "") || [])[1] || "");
 
-async function imagem(post) {
-  // foto: a própria; carrossel: a primeira; vídeo/reel: a capa do vídeo
-  const k = post.children && post.children.data && post.children.data[0];
-  const origem = post.media_type === "VIDEO" ? post.thumbnail_url
-    : post.media_type === "CAROUSEL_ALBUM" && k ? (k.media_type === "VIDEO" ? k.thumbnail_url : k.media_url)
-    : post.media_url;
+// baixa e reduz uma imagem; nome = arquivo em noticias/img/
+async function baixaImg(origem, nome, cod) {
   if (!sharp || !origem) return null;
   try {
     const r = await fetch(origem, { signal: AbortSignal.timeout(25000) });
@@ -120,21 +116,19 @@ async function imagem(post) {
     const original = Buffer.from(await r.arrayBuffer());
     const img = sharp(original).rotate().resize({ width: LARGURA, withoutEnlargement: true });
     const { data, info } = await img.jpeg({ quality: 78, mozjpeg: true }).toBuffer({ resolveWithObject: true });
-    const caminho = `noticias/img/${post.id}.jpg`;
+    const caminho = `noticias/img/${nome}.jpg`;
     await writeFile(new URL(caminho, raiz), data);
     return { img: caminho, w: info.width, h: info.height, jpg: data };
-  } catch (err) { aviso(`Notícias: imagem do post ${codigo(post.permalink)} não baixou (${limpa(err.message)}).`); return null; }
+  } catch (err) { aviso(`Notícias: imagem do post ${cod} não baixou (${limpa(err.message)}).`); return null; }
 }
 
 const existe = async u => { try { return (await stat(u)).size > 0; } catch { return false; } };
-async function video(post) {
-  const k = post.children && post.children.data && post.children.data[0];
-  const origem = post.media_type === "VIDEO" ? post.media_url
-    : post.media_type === "CAROUSEL_ALBUM" && k && k.media_type === "VIDEO" ? k.media_url : null;
+// baixa e reduz um vídeo; nome = arquivo em noticias/vid/. Vídeo já guardado não é baixado de novo.
+async function baixaVid(origem, nome, cod) {
   if (!origem || !temFfmpeg) return null;
-  const caminho = `noticias/vid/${post.id}.mp4`, destino = new URL(caminho, raiz);
+  const caminho = `noticias/vid/${nome}.mp4`, destino = new URL(caminho, raiz);
   if (await existe(destino)) return { video: caminho };
-  const bruto = new URL(`noticias/vid/${post.id}.bruto`, raiz);
+  const bruto = new URL(`noticias/vid/${nome}.bruto`, raiz);
   try {
     const r = await fetch(origem, { signal: AbortSignal.timeout(90000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -144,18 +138,36 @@ async function video(post) {
       "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", fileURLToPath(destino)], { timeout: 300000 });
     return { video: caminho };
   } catch (err) {
-    aviso(`Notícias: vídeo do post ${codigo(post.permalink)} não baixou (${limpa(err.message)}).`);
+    aviso(`Notícias: vídeo do post ${cod} não baixou (${limpa(err.message)}).`);
     await rm(destino, { force: true });
     return null;
   } finally { await rm(bruto, { force: true }); }
+}
+
+// foto: a própria; vídeo/reel: a capa e o vídeo; carrossel: cada item (até 10), o primeiro vira a capa do cartão
+const capaDe = m => m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url;
+async function midia(post) {
+  const cod = codigo(post.permalink);
+  const filhos = post.media_type === "CAROUSEL_ALBUM" ? ((post.children && post.children.data) || []).slice(0, 10) : [post];
+  const itens = [];
+  for (let i = 0; i < filhos.length; i++) {
+    const m = filhos[i], nome = i ? `${post.id}-${i}` : post.id;
+    const foto = await baixaImg(capaDe(m), nome, cod);
+    if (!foto) { if (!i) return null; continue; }
+    const vid = m.media_type === "VIDEO" ? await baixaVid(m.media_url, nome, cod) : null;
+    itens.push({ ...foto, ...(vid || {}) });
+  }
+  if (!itens.length) return null;
+  const primeiro = itens[0], jpg = primeiro.jpg;
+  for (const it of itens) delete it.jpg;
+  return { ...primeiro, jpg, ...(itens.length > 1 ? { itens } : {}) };
 }
 
 const noticias = [];
 for (const p of posts) {
   const cod = codigo(p.permalink), aj = ajustes[cod] || ajustes[p.id] || {};
   if (aj.ocultar || !p.permalink || (p.timestamp || "") < DESDE) continue;
-  const foto = await imagem(p);
-  const vid = foto ? await video(p) : null;
+  const foto = await midia(p);
   const ant = anteriores[p.id];
   let arte = ant && "titulo_da_arte" in ant ? ant.titulo_da_arte : "";
   if (foto && !(ant && "titulo_da_arte" in ant)) arte = await tituloDaArte(foto.jpg);
@@ -164,14 +176,14 @@ for (const p of posts) {
     id: p.id, cod, link: p.permalink, data: p.timestamp,
     tipo: p.media_type === "VIDEO" ? "video" : p.media_type === "CAROUSEL_ALBUM" ? "carrossel" : "foto",
     titulo: aj.titulo || arte || "", ...(foto && temOcr ? { titulo_da_arte: arte } : {}), texto: (p.caption || "").trim(),
-    ...(foto || {}), ...(vid || {}),
+    ...(foto || {}),
   });
 }
 if (!noticias.length) { aviso("Notícias: o Instagram não devolveu nenhum post. As notícias ficam como estavam."); process.exit(0); }
 
 await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), conta: CONTA, noticias }, null, 1) + "\n");
 // vídeos guardados de posts que saíram da lista são apagados
-const usados = new Set(noticias.filter(n => n.video).map(n => n.video.split("/").pop()));
+const usados = new Set(noticias.flatMap(n => [n, ...(n.itens || [])]).filter(n => n.video).map(n => n.video.split("/").pop()));
 for (const f of await (await import("node:fs/promises")).readdir(new URL("noticias/vid/", raiz)))
   if (!usados.has(f)) await rm(new URL(`noticias/vid/${f}`, raiz), { force: true });
-console.log(`Notícias: ${noticias.length} posts de @${CONTA}, ${noticias.filter(n => n.img).length} com imagem, ${noticias.filter(n => n.video).length} com vídeo, ${noticias.filter(n => n.titulo_da_arte).length} com título lido da arte.`);
+console.log(`Notícias: ${noticias.length} posts de @${CONTA}, ${noticias.filter(n => n.img).length} com imagem, ${noticias.filter(n => n.video || (n.itens || []).some(i => i.video)).length} com vídeo, ${noticias.filter(n => n.itens).length} carrosséis, ${noticias.filter(n => n.titulo_da_arte).length} com título lido da arte.`);
