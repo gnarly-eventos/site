@@ -49,6 +49,7 @@
       iv.src=(base||"")+n.img;v.appendChild(iv);
       var bp=document.createElement("button");bp.type="button";bp.className="nota-play";bp.setAttribute("aria-label","Assistir o vídeo");
       bp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg>';v.appendChild(bp);
+      var tg=document.createElement("i");tg.textContent="Vídeo";v.appendChild(tg);
       bp.addEventListener("click",function(){
         var vd=document.createElement("video");vd.src=(base||"")+n.video;vd.poster=iv.src;vd.controls=true;vd.playsInline=true;vd.setAttribute("playsinline","");vd.preload="auto";
         if(n.w&&n.h){vd.width=n.w;vd.height=n.h}
