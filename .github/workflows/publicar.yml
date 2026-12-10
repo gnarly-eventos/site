@@ -97,6 +97,11 @@ jobs:
           key: videos-${{ github.run_id }}
           restore-keys: videos-
 
+      - name: Instalar o leitor do título das artes
+        if: steps.tem.outputs.redes == 'ler'
+        continue-on-error: true
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por >/dev/null
+
       # Notícias: posts do Instagram @gnarly.eventos, com a imagem guardada no site. Se falhar, ficam as que já estavam.
       - name: Buscar notícias no Instagram
         if: steps.tem.outputs.redes == 'ler'

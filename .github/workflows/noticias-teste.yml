@@ -5,7 +5,7 @@ name: Teste das notícias
 on:
   push:
     branches: [enderecos-novos]
-    paths: ["scripts/instagram.mjs", ".github/workflows/noticias-teste.yml"]
+    paths: ["scripts/instagram.mjs", "noticias/ajustes.json", ".github/workflows/noticias-teste.yml"]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Instalar o leitor do título das artes
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-por >/dev/null
       - name: Ler os posts do Instagram
         env:
           IG_CONTAS: ${{ secrets.IG_CONTAS }}

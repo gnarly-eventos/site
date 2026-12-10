@@ -6,6 +6,8 @@
 // Se o Instagram falhar, o noticias.json que já estava continua valendo.
 // Vídeos (reels e carrossel que começa com vídeo): o vídeo é baixado, reduzido (até 720 px, com ffmpeg) e guardado em
 // noticias/vid/<id>.mp4, para tocar no próprio cartão quando a pessoa aperta o play. Vídeo que já está guardado não é baixado de novo.
+// Título: é o que está escrito na arte do post (a frase grande, sem o chapéu em maiúsculas), lido com o tesseract.
+// Se não der para ler com segurança, o cartão fica sem título (não inventa a partir da legenda). Título lido uma vez fica guardado.
 // Correções à mão: noticias/ajustes.json  ->  {"posts": {"<código do post, ex. DgnklyxxVbs>": {"ocultar": true, "titulo": "..."}}}
 import { readFile, writeFile, mkdir, stat, rm } from "node:fs/promises";
 import { execFile } from "node:child_process";
@@ -61,6 +63,44 @@ const roda = promisify(execFile);
 let temFfmpeg = true;
 try { await roda(FFMPEG, ["-version"]); } catch { temFfmpeg = false; aviso("Notícias: sem o ffmpeg; os vídeos entram só com a capa."); }
 
+// leitura do título da arte (OCR). Só o texto branco da metade de baixo da imagem.
+let temOcr = true;
+try { await roda("tesseract", ["--version"]); } catch { temOcr = false; aviso("Notícias: sem o tesseract; os cartões novos ficam sem título."); }
+const anteriores = Object.fromEntries(((await lerJson(ARQ)).noticias || []).map(n => [n.id, n]));
+async function tituloDaArte(jpg) {
+  if (!temOcr || !sharp) return "";
+  const tmp = new URL("noticias/vid/ocr.png", raiz);
+  try {
+    const meta = await sharp(jpg).metadata();
+    const y0 = Math.round(meta.height * 0.35), h = Math.round(meta.height * 0.6);
+    const { data, info } = await sharp(jpg).extract({ left: 0, top: y0, width: meta.width, height: h }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const m = Buffer.alloc(info.width * info.height);
+    for (let i = 0, j = 0; j < m.length; i += 3, j++) {
+      const a = data[i], b = data[i + 1], c = data[i + 2], mn = Math.min(a, b, c), mx = Math.max(a, b, c);
+      m[j] = mn > 205 && mx - mn < 40 ? 0 : 255;   // branco vira preto (letra), o resto fica branco
+    }
+    await sharp(m, { raw: { width: info.width, height: info.height, channels: 1 } }).resize({ width: info.width * 2 }).png().toFile(fileURLToPath(tmp));
+    const { stdout } = await roda("tesseract", [fileURLToPath(tmp), "-", "-l", "por", "--psm", "4", "tsv"], { timeout: 60000 });
+    const linhas = new Map();
+    for (const l of stdout.split("\n").slice(1)) {
+      const c = l.split("\t"); if (c[0] !== "5" || !(c[11] || "").trim()) continue;
+      const k = c.slice(2, 5).join("-");
+      if (!linhas.has(k)) linhas.set(k, { top: +c[7], conf: [], txt: [] });
+      const L = linhas.get(k); L.top = Math.min(L.top, +c[7]); L.conf.push(+c[10]); L.txt.push(c[11].trim());
+    }
+    const L = [...linhas.values()].sort((a, b) => a.top - b.top)
+      .map(l => ({ txt: l.txt.join(" "), conf: l.conf.reduce((x, y) => x + y, 0) / l.conf.length }));
+    // pula o chapéu (linha toda em maiúsculas) e pega as linhas seguidas de texto normal, bem lidas
+    let i = L.findIndex(l => l.conf >= 80 && /\p{Ll}/u.test(l.txt));
+    if (i < 0) return "";
+    const t = [];
+    for (; i < L.length && L[i].conf >= 80 && /\p{Ll}/u.test(L[i].txt); i++) t.push(L[i].txt);
+    const titulo = t.join(" ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
+    return titulo.length >= 20 && titulo.length <= 160 ? titulo : "";
+  } catch (err) { aviso(`Notícias: não deu para ler o título da arte (${limpa(err.message)}).`); return ""; }
+  finally { await rm(tmp, { force: true }); }
+}
+
 const ajustes = (await lerJson(new URL("noticias/ajustes.json", raiz))).posts || {};
 const codigo = link => ((/\/(?:p|reel|tv)\/([\w-]+)/.exec(link || "") || [])[1] || "");
 
@@ -79,7 +119,7 @@ async function imagem(post) {
     const { data, info } = await img.jpeg({ quality: 78, mozjpeg: true }).toBuffer({ resolveWithObject: true });
     const caminho = `noticias/img/${post.id}.jpg`;
     await writeFile(new URL(caminho, raiz), data);
-    return { img: caminho, w: info.width, h: info.height };
+    return { img: caminho, w: info.width, h: info.height, jpg: data };
   } catch (err) { aviso(`Notícias: imagem do post ${codigo(post.permalink)} não baixou (${limpa(err.message)}).`); return null; }
 }
 
@@ -113,10 +153,14 @@ for (const p of posts) {
   if (aj.ocultar || !p.permalink || (p.timestamp || "") < DESDE) continue;
   const foto = await imagem(p);
   const vid = foto ? await video(p) : null;
+  const ant = anteriores[p.id];
+  let arte = ant && "titulo_arte" in ant ? ant.titulo_arte : "";
+  if (foto && !(ant && "titulo_arte" in ant)) arte = await tituloDaArte(foto.jpg);
+  if (foto) delete foto.jpg;
   noticias.push({
     id: p.id, cod, link: p.permalink, data: p.timestamp,
     tipo: p.media_type === "VIDEO" ? "video" : p.media_type === "CAROUSEL_ALBUM" ? "carrossel" : "foto",
-    titulo: aj.titulo || "", texto: (p.caption || "").trim(),
+    titulo: aj.titulo || arte || "", ...(foto && temOcr ? { titulo_arte: arte } : {}), texto: (p.caption || "").trim(),
     ...(foto || {}), ...(vid || {}),
   });
 }
@@ -127,4 +171,4 @@ await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), c
 const usados = new Set(noticias.filter(n => n.video).map(n => n.video.split("/").pop()));
 for (const f of await (await import("node:fs/promises")).readdir(new URL("noticias/vid/", raiz)))
   if (!usados.has(f)) await rm(new URL(`noticias/vid/${f}`, raiz), { force: true });
-console.log(`Notícias: ${noticias.length} posts de @${CONTA}, ${noticias.filter(n => n.img).length} com imagem, ${noticias.filter(n => n.video).length} com vídeo.`);
+console.log(`Notícias: ${noticias.length} posts de @${CONTA}, ${noticias.filter(n => n.img).length} com imagem, ${noticias.filter(n => n.video).length} com vídeo, ${noticias.filter(n => n.titulo_arte).length} com título lido da arte.`);
