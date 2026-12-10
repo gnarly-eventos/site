@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-10T04:07:25.014Z",
+ "atualizado_em": "2026-12-10T04:33:21.529Z",
  "conta": "gnarly.eventos",
  "noticias": [
   {
@@ -27,7 +27,21 @@
    "img": "noticias/img/18105007481553952.jpg",
    "w": 720,
    "h": 900,
-   "video": "noticias/vid/18105007481553952.mp4"
+   "video": "noticias/vid/18105007481553952.mp4",
+   "itens": [
+    {
+     "img": "noticias/img/18105007481553952.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18105007481553952.mp4"
+    },
+    {
+     "img": "noticias/img/18105007481553952-1.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18105007481553952-1.mp4"
+    }
+   ]
   },
   {
    "id": "17873332707661332",
@@ -69,7 +83,21 @@
    "img": "noticias/img/18121695103820912.jpg",
    "w": 720,
    "h": 900,
-   "video": "noticias/vid/18121695103820912.mp4"
+   "video": "noticias/vid/18121695103820912.mp4",
+   "itens": [
+    {
+     "img": "noticias/img/18121695103820912.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18121695103820912.mp4"
+    },
+    {
+     "img": "noticias/img/18121695103820912-1.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18121695103820912-1.mp4"
+    }
+   ]
   },
   {
    "id": "17932250508440673",
@@ -82,7 +110,24 @@
    "texto": "Os fãs do universo Disney Channel da Baixada Santista têm um encontro marcado já no início de 2027 na Ilha Porchat, em São Vicente. É que a Amuse Beach Club receberá a festa A Night To Remember para uma edição especial de verão na sexta, 22 de janeiro, revivendo os tempos áureos do canal de TV.\n\nA festa se inicia às 23h, na Al. Paulo Gonçalves, 680, com uma set da festa Nostalgias 2000, que comanda o som até às 00h30. É então que se inicia a set da A Night To Remember, com um vídeo especial de abertura, seguido por sets que contam com sucessos de High School Musical, Camp Rock, Teen Beach Movie, Descendentes, Lemonade Mouth, Violetta, Hannah Montana, Soy Luna e muito mais.\n\nAberturas de desenhos e filmes icônicos também fazem parte da setlist musical. Backdrop para fotos e uma lojinha com produtos personalizados à venda também estarão presentes durante a festa.\n\nAniversariantes do mês de janeiro contam com desconto especial que pode ser adquirido pela DM da festa e os ingressos antecipados já estão disponíveis na Sympla. A expectativa é reunir os fãs da Baixada Santista para dançar e celebrar os clássicos do Disney Channel que moldaram uma geração nas últimas décadas.\n\n🗓️ Sexta-feira 22/01/27;\n🕰️ Das 23h às 05h;\n📍 Al. Paulo Gonçalves, 680, Ilha Porchat, São Vicente.\n\n🎟️ Ingressos: @d1sneypartybr",
    "img": "noticias/img/17932250508440673.jpg",
    "w": 960,
-   "h": 1200
+   "h": 1200,
+   "itens": [
+    {
+     "img": "noticias/img/17932250508440673.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/17932250508440673-1.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/17932250508440673-2.jpg",
+     "w": 960,
+     "h": 1200
+    }
+   ]
   },
   {
    "id": "18127371206513369",
@@ -108,7 +153,24 @@
    "texto": "São Paulo recebe festa anos 2000 com especial Pitbull antes de show histórico do cantor na capital paulista em início de 2027\n\nOs anos 2000 continuam mais vivos do que nunca na pista da Nostalgias 2000 A Festa. E para começar 2027, São Paulo ganhou uma noite especial do evento com os maiores hits do cantor Pitbull para aquecer ainda mais o verão paulistano. Após o sucesso das últimas edições pelo país, o projeto retorna para mais uma noite inesquecível agora no @augustahifi.sp\n\nGrandes sucessos como Give Me Everything, Timber e I Know You Want Me vão embalar a pista dia 24 de janeiro, na véspera de feriado do aniversário de São Paulo. O evento acontece das 23h às 05h na pista do Augusta Hi-Fi, na Rua Augusta, 591, e conta com opções de ingresso entre pista e camarote open bar.\n\nAlém disso, outros sucessos dos anos 2000 também estarão presentes na festa, com ritmos como pop nacional e internacional, summer eletrohits, emo, black music, R&B e muito mais. Além da programação musical, o evento contará com backdrops para fotos,  cobertura fotográfica e lojinha com produtos personalizados para a venda.\n\n🗓️ Domingo, 24 de janeiro, véspera de feriado;\n🕙 Das 23h às 05h;\n📍 AUGUSTA HI-FI: Rua Augusta, 591, Consolação - São Paulo.\n\n🎟️ Ingressos: @nostalgias2000.party",
    "img": "noticias/img/18149583976592488.jpg",
    "w": 960,
-   "h": 1200
+   "h": 1200,
+   "itens": [
+    {
+     "img": "noticias/img/18149583976592488.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/18149583976592488-1.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/18149583976592488-2.jpg",
+     "w": 960,
+     "h": 1200
+    }
+   ]
   },
   {
    "id": "18137311552741320",
@@ -155,13 +217,75 @@
    "link": "https://www.instagram.com/p/DgnGisTm7OU/",
    "data": "2026-12-06T14:46:51+0000",
    "tipo": "carrossel",
-   "titulo": "",
+   "titulo": "Meu artista mais ouvido de 2026",
    "titulo_da_arte": "",
    "texto": "Qual artista dominou a retrospectiva 2026 de vocês? ✨🎧👾",
    "img": "noticias/img/18109293026527586.jpg",
    "w": 720,
    "h": 900,
-   "video": "noticias/vid/18109293026527586.mp4"
+   "video": "noticias/vid/18109293026527586.mp4",
+   "itens": [
+    {
+     "img": "noticias/img/18109293026527586.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-1.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-1.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-2.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-2.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-3.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-3.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-4.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-4.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-5.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-5.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-6.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-6.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-7.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-7.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-8.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-8.mp4"
+    },
+    {
+     "img": "noticias/img/18109293026527586-9.jpg",
+     "w": 720,
+     "h": 900,
+     "video": "noticias/vid/18109293026527586-9.mp4"
+    }
+   ]
   }
  ]
 }
