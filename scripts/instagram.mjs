@@ -6,7 +6,7 @@
 // Se o Instagram falhar, o noticias.json que já estava continua valendo.
 // Vídeos (reels e carrossel que começa com vídeo): o vídeo é baixado, reduzido (até 720 px, com ffmpeg) e guardado em
 // noticias/vid/<id>.mp4, para tocar no próprio cartão quando a pessoa aperta o play. Vídeo que já está guardado não é baixado de novo.
-// Título: é o que está escrito na arte do post (a frase grande, sem o chapéu em maiúsculas), lido com o tesseract.
+// Título: é o que está escrito na arte do post: o chapéu (a caixinha em maiúsculas) + ": " + a frase grande, lido com o tesseract.
 // Se não der para ler com segurança, o cartão fica sem título (não inventa a partir da legenda). Título lido uma vez fica guardado.
 // Correções à mão: noticias/ajustes.json  ->  {"posts": {"<código do post, ex. DgnklyxxVbs>": {"ocultar": true, "titulo": "..."}}}
 import { readFile, writeFile, mkdir, stat, rm } from "node:fs/promises";
@@ -93,10 +93,13 @@ async function tituloDaArte(jpg) {
     // pula o chapéu (linha toda em maiúsculas) e pega as linhas seguidas de texto normal, bem lidas
     let i = L.findIndex(l => l.conf >= 80 && /\p{Ll}/u.test(l.txt));
     if (i < 0) return "";
+    // chapéu: a linha toda em maiúsculas logo acima do título (a caixinha colorida, ex. "AO VIVO NA GLOBO")
+    const ch = i > 0 && L[i - 1].conf >= 80 && !/\p{Ll}/u.test(L[i - 1].txt) && /\p{Lu}{2}/u.test(L[i - 1].txt)
+      ? L[i - 1].txt.replace(/^À /, "A ").replace(/[^\p{L}\p{N}]+$/u, "").trim() : "";
     const t = [];
     for (; i < L.length && L[i].conf >= 80 && /\p{Ll}/u.test(L[i].txt); i++) t.push(L[i].txt);
     const titulo = t.join(" ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
-    return titulo.length >= 20 && titulo.length <= 160 ? titulo : "";
+    return titulo.length >= 20 && titulo.length <= 160 ? (ch ? ch + ": " + titulo : titulo) : "";
   } catch (err) { aviso(`Notícias: não deu para ler o título da arte (${limpa(err.message)}).`); return ""; }
   finally { await rm(tmp, { force: true }); }
 }
@@ -154,13 +157,13 @@ for (const p of posts) {
   const foto = await imagem(p);
   const vid = foto ? await video(p) : null;
   const ant = anteriores[p.id];
-  let arte = ant && "titulo_arte" in ant ? ant.titulo_arte : "";
-  if (foto && !(ant && "titulo_arte" in ant)) arte = await tituloDaArte(foto.jpg);
+  let arte = ant && "titulo_da_arte" in ant ? ant.titulo_da_arte : "";
+  if (foto && !(ant && "titulo_da_arte" in ant)) arte = await tituloDaArte(foto.jpg);
   if (foto) delete foto.jpg;
   noticias.push({
     id: p.id, cod, link: p.permalink, data: p.timestamp,
     tipo: p.media_type === "VIDEO" ? "video" : p.media_type === "CAROUSEL_ALBUM" ? "carrossel" : "foto",
-    titulo: aj.titulo || arte || "", ...(foto && temOcr ? { titulo_arte: arte } : {}), texto: (p.caption || "").trim(),
+    titulo: aj.titulo || arte || "", ...(foto && temOcr ? { titulo_da_arte: arte } : {}), texto: (p.caption || "").trim(),
     ...(foto || {}), ...(vid || {}),
   });
 }
@@ -171,4 +174,4 @@ await writeFile(ARQ, JSON.stringify({ atualizado_em: new Date().toISOString(), c
 const usados = new Set(noticias.filter(n => n.video).map(n => n.video.split("/").pop()));
 for (const f of await (await import("node:fs/promises")).readdir(new URL("noticias/vid/", raiz)))
   if (!usados.has(f)) await rm(new URL(`noticias/vid/${f}`, raiz), { force: true });
-console.log(`Notícias: ${noticias.length} posts de @${CONTA}, ${noticias.filter(n => n.img).length} com imagem, ${noticias.filter(n => n.video).length} com vídeo, ${noticias.filter(n => n.titulo_arte).length} com título lido da arte.`);
+console.log(`Notícias: ${noticias.length} posts de @${CONTA}, ${noticias.filter(n => n.img).length} com imagem, ${noticias.filter(n => n.video).length} com vídeo, ${noticias.filter(n => n.titulo_da_arte).length} com título lido da arte.`);

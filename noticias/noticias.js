@@ -15,10 +15,10 @@
     '.nota-txt{flex:1;display:flex;flex-direction:column;gap:9px;padding:13px 13px 14px;background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),radial-gradient(circle,rgba(0,12,255,.2) 1.2px,transparent 1.8px) 0 0/8px 8px,#fff}'+
     '.nota-data{align-self:flex-start;padding:6px 9px 5px;border:2px solid #000;border-radius:8px;background:#000CFF;color:#fff;font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:900;font-style:italic;font-stretch:125%;font-size:.72rem;line-height:1;text-transform:uppercase}'+
     '.nota h3{margin:0;font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:900;font-style:italic;font-stretch:125%;font-size:1.06rem;line-height:1.18;color:#000CFF;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}'+
-    '.nota-corpo{display:flex;flex-direction:column;gap:9px;height:calc(10.4rem + 9px);overflow:hidden}'+
+    '.nota-corpo{display:flex;flex-direction:column;gap:9px;height:calc(9.1rem + 9px);overflow:hidden}'+
     '.nota-corpo.corta{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}'+
     '.nota.aberta .nota-corpo{height:auto;-webkit-mask-image:none;mask-image:none}'+
-    '.nota h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;flex:none}'+
+    '.nota h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}'+
     '.nota.aberta h3{display:block}'+
     '.nota p{margin:0;font-size:.92rem;font-weight:600;line-height:1.45;color:#26272e;white-space:pre-line;overflow-wrap:anywhere}'+
     '.nota-mais.some{visibility:hidden}'+
@@ -72,7 +72,12 @@
     tx.appendChild(cp);
     /* todos os cartões com o mesmo tamanho: o texto que não cabe some aos poucos e abre no "Ler mais" */
     var b=document.createElement("button");b.type="button";b.className="nota-mais some";b.textContent="Ler mais";
-    b.addEventListener("click",function(){var ab=li.classList.toggle("aberta");b.textContent=ab?"Ler menos":"Ler mais"});
+    b.addEventListener("click",function(){
+      /* abre (ou fecha) junto os cartões da mesma linha, para não sobrar espaço em branco ao lado */
+      var ab=!li.classList.contains("aberta"),top=li.offsetTop;
+      [].forEach.call(li.parentNode.children,function(o){if(o.hidden||Math.abs(o.offsetTop-top)>4)return;o.classList.toggle("aberta",ab);var bt=o.querySelector(".nota-mais");if(bt)bt.textContent=ab?"Ler menos":"Ler mais"});
+      if(!ab)[].forEach.call(li.parentNode.children,function(o){if(o._mede)o._mede()});
+    });
     tx.appendChild(b);
     li._mede=function(){if(li.classList.contains("aberta"))return;var c=cp.scrollHeight>cp.clientHeight+2||(h&&h.scrollHeight>h.clientHeight+2);cp.classList.toggle("corta",c);b.classList.toggle("some",!c)};
     var ir=document.createElement("a");ir.className="nota-ir";ir.href=n.link;ir.target="_blank";ir.rel="noopener";ir.setAttribute("data-nota",n.cod||n.link);ir.textContent="Ver no Instagram ›";tx.appendChild(ir);
