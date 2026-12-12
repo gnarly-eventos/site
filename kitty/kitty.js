@@ -54,7 +54,7 @@
 
     // ---- o salão (abertura) e o teto (páginas internas) ----
     function sala() {
-      const w = Math.min(Math.max((Ws / Hs) * 6.2, 3), 8.4), H = 3, Z = 8, so = tipo === "teto";
+      const H = 3, Z = 8, so = tipo === "teto", w = Math.min(Math.max((0.62 * Ws * Z) / (Hs * 0.15 * Z), 3), 9.5);
       olho = 1.5;
       if (so) { const a = 0.45; sn = Math.sin(a); cs = Math.cos(a); f = Math.max(Ws * 0.55, Hs * 1.3); cy = Hs * 0.4; }
       else { sn = 0; cs = 1; f = Hs * 0.15 * Z; cy = Hs * 0.5; }
@@ -69,9 +69,9 @@
         ["p", 0.12, "f", 0.58, "roxo"], ["p", 0.9, "f", 0.36, "rosa"], ["p", 0.34, "d", 0.9, "azul"], ["p", 0.7, "e", 0.86, "laranja"],
       ];
       tubos = mapa.map(([l1, t1, l2, t2, cor], i) => ({ a: borda([l1, t1]), b: borda([l2, t2]), cor, ini: 0.25 + i * 0.17, dur: 0.75 }));
-      if (!so) { // molduras de neon nas paredes, como os espelhos do projeto
+      if (!so && w > 4.4) { // molduras de neon nas paredes, como os espelhos do projeto
         [E + 0.02, D - 0.02].forEach((x, s) => {
-          const q = [[x, 0.8, 3.6], [x, 2.2, 3.6], [x, 2.2, 6.4], [x, 0.8, 6.4]];
+          const q = [[x, 0.8, 5.3], [x, 2.2, 5.3], [x, 2.2, 7.4], [x, 0.8, 7.4]];
           q.forEach((p, i) => tubos.push({ a: p, b: q[(i + 1) % 4], cor: "rosa", ini: 2.3 + s * 0.2 + i * 0.12, dur: 0.3, fino: true }));
         });
       }
@@ -91,55 +91,12 @@
       linhaChao = () => P(0, 0, Z)[1];
     }
 
-    // ---- o palco do karaokê (rodapé): os tubos descem do teto e se juntam no palco ----
     let regiaoChao = () => [], extra = () => {}, linhaChao = () => 0;
-    function palco() {
-      const H = 3, Z = 7; olho = 1.35; sn = 0; cs = 1;
-      f = Math.max(Hs * 1.42, Ws * 0.62); cx = Ws / 2; cy = Hs * 0.47;
-      const meia = ((Ws / 2) * Z) / f, abre = Math.min(1.9, meia * 0.52), topo = H - 0.03, pe = [0, 0.42, Z - 0.02];
-      const lista = ["rosa", "azul", "laranja", "roxo", "rosa", "azul", "laranja"];
-      tubos = [];
-      lista.forEach((cor, i) => {
-        const u = i / (lista.length - 1) - 0.5, x = u * 2 * abre, quina = [x, topo, Z - 0.02];
-        const origem = [x * 3.2 + (i % 2 ? 1.4 : -1.4), topo, 0.6 + (i % 3) * 0.5];
-        tubos.push({ a: origem, b: quina, cor, ini: i * 0.14, dur: 0.7, semReflexo: true });
-        tubos.push({ a: quina, b: [pe[0] + u * 0.16, pe[1], pe[2]], cor, ini: i * 0.14 + 0.7, dur: 0.6 });
-      });
-      // os que cruzam dentro do triângulo, de uma beirada à outra
-      [[0.86, 0.6, "azul"], [0.66, 0.82, "laranja"], [0.5, 0.36, "rosa"], [0.3, 0.52, "roxo"]].forEach(([ta, tb, cor], i) => {
-        const na = (t) => [-abre * t, pe[1] + (topo - pe[1]) * t, Z - 0.03], nb = (t) => [abre * t, pe[1] + (topo - pe[1]) * t, Z - 0.03];
-        tubos.push({ a: i % 2 ? nb(ta) : na(ta), b: i % 2 ? na(tb) : nb(tb), cor, ini: 1.9 + i * 0.18, dur: 0.5 });
-      });
-      const r = Math.min(1.05, meia * 0.42), hp = 0.34, arco = [];
-      for (let i = 0; i <= 18; i++) { const a = (Math.PI * i) / 18; arco.push([Math.cos(a) * r, Math.sin(a) * r]); }
-      for (let i = 0; i < 18; i++) tubos.push({ a: [arco[i][0], hp, Z - arco[i][1]], b: [arco[i + 1][0], hp, Z - arco[i + 1][1]], cor: "rosa", ini: 2.7, dur: 0.01, fino: true });
-      chao = 0;
-      fundo = () => {
-        const yt = P(0, H, Z)[1], yb = P(0, 0, Z)[1], W = Ws * d;
-        g.fillStyle = "#090110"; g.fillRect(0, 0, W, yt);
-        g.fillStyle = degrade(0, yt, 0, yb, "#3a1156", "#1a0727"); g.fillRect(0, yt, W, yb - yt);
-        g.fillStyle = "#07010b"; g.fillRect(0, yb, W, Hs * d - yb);
-      };
-      extra = () => { // corpo do palco, por cima do reflexo
-        g.save(); g.shadowBlur = 0; g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
-        poli([...arco.map(([x, z]) => P(x, hp, Z - z)), ...arco.slice().reverse().map(([x, z]) => P(x, 0, Z - z))], "#150520");
-        poli(arco.map(([x, z]) => P(x, hp, Z - z)), "#24093a");
-        g.restore();
-      };
-      linhaChao = () => P(0, 0, Z)[1];
-      regiaoChao = () => { const yb = P(0, 0, Z)[1]; return [[0, yb], [Ws * d, yb], [Ws * d, Hs * d], [0, Hs * d]]; };
-      // o letreiro do gato fica na parede, ao lado do triângulo
-      const placa = cv.parentElement.querySelector(".letreiro");
-      if (placa) {
-        const lado = Math.min(1.05, meia * 0.36), xc = Math.min(abre + 0.55 + lado / 2, meia - lado / 2 - 0.08), c = P(xc, 1.35, Z);
-        placa.style.width = lado * c[2] + "px"; placa.style.left = c[0] + "px"; placa.style.top = c[1] + "px";
-      }
-    }
 
     function mede() {
       const r = cv.getBoundingClientRect(); Ws = r.width; Hs = r.height; d = Math.min(devicePixelRatio || 1, 1.6);
       cv.width = Math.round(Ws * d); cv.height = Math.round(Hs * d);
-      f = 1; (tipo === "palco" ? palco : sala)(); f *= d; cx *= d; cy *= d;
+      sala(); f *= d; cx *= d; cy *= d;
       tubos.sort((a, b) => Math.max(b.a[2], b.b[2]) - Math.max(a.a[2], a.b[2]));
       fim = Math.max(...tubos.map((t) => t.ini + t.dur));
     }
@@ -164,7 +121,6 @@
         g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
         g.fillStyle = degrade(0, yb, 0, cv.height, "rgba(9,1,16,.05)", "rgba(9,1,16,.8)"); g.fillRect(0, yb, W, resto);
         g.restore();
-        extra(); g.globalCompositeOperation = "lighter"; if (tipo === "palco") risca(true);
       }
     }
 
@@ -177,9 +133,111 @@
     }
     mede(); pinta(tipo === "sala" ? 0 : -1);
     let larg = Ws;
-    new ResizeObserver(() => { const w = cv.getBoundingClientRect().width; if (Math.abs(w - larg) < 2) return; larg = w; mede(); pinta(rodou ? 99 : -1); }).observe(cv);
-    if (tipo === "palco") new IntersectionObserver((e, o) => e[0].isIntersecting && (acende(), o.disconnect()), { threshold: 0.3 }).observe(cv);
-    else acende();
+    let alt = Hs;
+    new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - larg) < 2 && Math.abs(r.height - alt) < (larg > 760 ? 2 : 90)) return; larg = r.width; alt = r.height; mede(); pinta(rodou ? 99 : -1); }).observe(cv);
+    acende();
+  }
+
+
+  // =====================================================================
+  // Rodapé: a gata atravessa a casa. A parede passa atrás dela, em volta sem emenda.
+  // =====================================================================
+  function Passeio(cv) {
+    const g = cv.getContext("2d"), CG = { perto: "#ff4fcf", longe: "#a81f8e", olho: "#2a0638", brilho: "#ff2fc7" };
+    let Ws, Hs, d, m, tetoY, chaoY, S, parede, mesas, vel, visivel = false, t0 = null, girando = false;
+    const folha = document.createElement("canvas"), gf = folha.getContext("2d");
+    const T = 1.05, COMP = 25, COMP_M = 15; // segundos por passada; metros de parede e de mesas até repetir
+
+    const neon = (k, pts, cor, w, fecha) => { // tubo de neon por uma lista de pontos
+      k.save(); k.lineCap = k.lineJoin = "round"; k.globalCompositeOperation = "lighter";
+      k.beginPath(); pts.forEach((p, i) => (i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1]))); if (fecha) k.closePath();
+      k.strokeStyle = cor; k.shadowColor = cor; k.lineWidth = w; k.shadowBlur = 22 * d; k.stroke();
+      k.shadowBlur = 8 * d; k.globalAlpha = 0.5; k.stroke();
+      k.strokeStyle = "#ffe9fb"; k.lineWidth = w * 0.32; k.shadowBlur = 2 * d; k.globalAlpha = 0.55; k.stroke(); k.restore();
+    };
+    const espelha = (c, k, y) => { // piso polido: copia de cabeça para baixo o que está acima da linha y
+      k.save(); k.globalAlpha = 0.5; k.globalCompositeOperation = "lighter"; k.translate(0, y); k.scale(1, -1); k.drawImage(c, 0, 0, c.width, y, 0, -y, c.width, y); k.restore();
+      const r = k.createLinearGradient(0, y, 0, c.height); r.addColorStop(0, "rgba(9,1,16,.1)"); r.addColorStop(1, "rgba(9,1,16,.92)"); k.fillStyle = r; k.fillRect(0, y, c.width, c.height - y);
+    };
+
+    function monta() {
+      const r = cv.getBoundingClientRect(); Ws = r.width; Hs = r.height; d = Math.min(devicePixelRatio || 1, 1.5);
+      cv.width = Math.round(Ws * d); cv.height = Math.round(Hs * d);
+      tetoY = Hs * 0.1 * d; chaoY = Hs * 0.6 * d; m = (chaoY - tetoY) / 3; S = Math.min(Hs * 0.3, Ws * 0.4) * d;
+      vel = (0.33 * S) / (0.64 * T);
+      const X = (x) => x * m, Y = (y) => chaoY - y * m, R = "#ff2fc7", A = "#2b62ff", L = "#ff6418", V = "#9b4dff", w = Math.max(3 * d, m * 0.045);
+
+      // ---- a parede ----
+      parede = document.createElement("canvas"); parede.width = Math.round(COMP * m); parede.height = cv.height;
+      const k = parede.getContext("2d"), W = parede.width;
+      k.fillStyle = "#090110"; k.fillRect(0, 0, W, tetoY);
+      let gr = k.createLinearGradient(0, tetoY, 0, chaoY); gr.addColorStop(0, "#3b1157"); gr.addColorStop(1, "#1b0828"); k.fillStyle = gr; k.fillRect(0, tetoY, W, chaoY - tetoY);
+      k.fillStyle = "#07010b"; k.fillRect(0, chaoY, W, cv.height - chaoY);
+      const T2 = (x1, y1, x2, y2, c) => neon(k, [[X(x1), Y(y1)], [X(x2), Y(y2)]], c, w);
+      // 1. tubos cruzados: cada um sai do teto e termina na parede
+      T2(0.7, 2.97, 2.5, 1.05, R); T2(1.5, 1.25, 3.7, 2.97, A); T2(2.7, 2.97, 4.5, 1.4, L); T2(3.4, 0.95, 5.7, 2.97, V); T2(0.9, 2.1, 5.3, 1.85, R);
+      // 2. espelho com moldura de neon
+      k.fillStyle = "rgba(255,255,255,.05)"; k.fillRect(X(6.5), Y(2.15), X(2.3), m * 1.4);
+      neon(k, [[X(6.5), Y(2.15)], [X(8.8), Y(2.15)], [X(8.8), Y(0.75)], [X(6.5), Y(0.75)]], R, w * 0.75, true);
+      // 3. palco do karaokê: os tubos descem e se juntam
+      const pe = [11.9, 0.46];
+      [[9.7, R], [10.6, A], [11.5, L], [12.3, V], [13.2, R], [14.1, A]].forEach(([x, c], i) => T2(x, 2.97, pe[0] + (i - 2.5) * 0.05, pe[1], c));
+      T2(10.15, 2.4, 13.3, 2.0, L); T2(13.45, 2.2, 11.0, 1.55, R); T2(11.2, 1.3, 12.75, 1.05, V);
+      k.fillStyle = "#150520"; k.beginPath(); k.roundRect(X(10.7), Y(0.36), X(2.4), m * 0.36, [m * 0.12, m * 0.12, 0, 0]); k.fill();
+      neon(k, [[X(10.76), Y(0.37)], [X(13.04), Y(0.37)]], R, w * 0.8);
+      // 4. o letreiro do gato
+      k.save(); k.translate(X(15.1), Y(2.35)); k.scale(m / 150, m / 150); k.lineCap = k.lineJoin = "round"; k.globalCompositeOperation = "lighter";
+      const gato = new Path2D(GATO_D.join(""));
+      k.strokeStyle = R; k.shadowColor = R; k.lineWidth = 7; k.shadowBlur = 22 * d; k.stroke(gato); k.shadowBlur = 8 * d; k.stroke(gato);
+      k.strokeStyle = "#ffe9fb"; k.lineWidth = 2.4; k.shadowBlur = 0; k.globalAlpha = 0.7; k.stroke(gato); k.restore();
+      // 5. porta com luz quente
+      k.fillStyle = "#0b0211"; k.fillRect(X(18.1), Y(2.2), X(1), m * 2.2);
+      k.save(); k.shadowColor = "#ff9d3c"; k.shadowBlur = 16 * d; k.fillStyle = "#ffc27a"; k.fillRect(X(18.42), Y(1.75), X(0.36), m * 0.5); k.restore();
+      // 6. o bar: luz laranja lavando a parede e balcão com luz rosa embaixo
+      [20.3, 21.5, 22.7].forEach((x) => { const c = k.createRadialGradient(X(x), Y(2.9), 0, X(x), Y(2.1), m * 1.15); c.addColorStop(0, "rgba(255,150,40,.85)"); c.addColorStop(0.35, "rgba(255,100,24,.32)"); c.addColorStop(1, "rgba(255,100,24,0)");
+        k.save(); k.globalCompositeOperation = "lighter"; k.beginPath(); k.rect(X(x - 1), Y(2.95), X(2), m * 2.4); k.clip(); k.fillStyle = c; k.fillRect(X(x - 1.2), Y(3), X(2.4), m * 2.6); k.restore(); });
+      k.fillStyle = "#12041b"; k.fillRect(X(19.8), Y(1.08), X(3.5), m * 1.08); k.fillStyle = "#2c0f40"; k.fillRect(X(19.72), Y(1.14), X(3.66), m * 0.08);
+      neon(k, [[X(19.9), Y(0.1)], [X(23.2), Y(0.1)]], R, w * 0.8);
+      espelha(parede, k, Math.round(chaoY));
+
+      // ---- as mesas, mais perto de quem olha ----
+      const m2 = m * 1.3, base = Math.round(chaoY + Hs * 0.09 * d);
+      mesas = document.createElement("canvas"); mesas.width = Math.round(COMP_M * m2); mesas.height = cv.height;
+      const q = mesas.getContext("2d");
+      [2.2, 7.4, 11.9].forEach((x, i) => {
+        const cx = x * m2, topo = base - 1.08 * m2;
+        q.fillStyle = "#0a0210"; q.fillRect(cx - m2 * 0.022, topo, m2 * 0.044, 1.08 * m2);
+        q.beginPath(); q.ellipse(cx, base, m2 * 0.2, m2 * 0.035, 0, 0, 7); q.fill();
+        q.beginPath(); q.ellipse(cx, topo, m2 * 0.34, m2 * 0.04, 0, 0, 7); q.fill();
+        q.save(); q.globalCompositeOperation = "lighter"; q.shadowColor = "#ff9d3c"; q.shadowBlur = 14 * d; q.fillStyle = "#ffc27a"; q.fillRect(cx + m2 * 0.07, topo - m2 * 0.1, m2 * 0.06, m2 * 0.07); q.restore();
+        q.strokeStyle = "#5c1f4f"; q.lineWidth = 1.5 * d; const cor = [R, "#ff6aa8", L][i];
+        for (let j = 0; j < 7; j++) { const a = -1.9 + j * 0.2, fx = cx - m2 * 0.08 + Math.cos(a) * m2 * (0.17 + (j % 2) * 0.05), fy = topo - m2 * 0.06 + Math.sin(a) * m2 * (0.2 + (j % 3) * 0.04);
+          q.beginPath(); q.moveTo(cx - m2 * 0.08, topo - m2 * 0.05); q.lineTo(fx, fy); q.stroke(); q.fillStyle = cor; q.beginPath(); q.arc(fx, fy, m2 * 0.028, 0, 7); q.fill(); }
+        q.fillStyle = "rgba(255,255,255,.22)"; q.fillRect(cx - m2 * 0.115, topo - m2 * 0.11, m2 * 0.07, m2 * 0.1);
+      });
+      q.save(); q.globalAlpha = 0.28; q.translate(0, base); q.scale(1, -1); q.drawImage(mesas, 0, 0, mesas.width, base, 0, -base, mesas.width, base); q.restore();
+    }
+
+    function quadro(seg) {
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.globalCompositeOperation = "source-over";
+      const anda = seg * vel, laco = (c, f) => { let x = -((anda * f) % c.width); for (; x < cv.width; x += c.width) g.drawImage(c, Math.round(x), 0); };
+      laco(parede, 0.8); laco(mesas, 0.93);
+      const gx = Math.round(cv.width * (Ws > 760 ? 0.3 : 0.5)), gy = Math.round(chaoY + Hs * 0.2 * d), fase = (seg / T) % 1;
+      // a gata é desenhada à parte e depois carimbada duas vezes: de pé, com brilho, e de cabeça para baixo no piso
+      const lw = Math.ceil(S * 2.3), lh = Math.ceil(S * 1.15), ox = Math.round(S * 1.25);
+      if (folha.width !== lw || folha.height !== lh) { folha.width = lw; folha.height = lh; }
+      gf.setTransform(1, 0, 0, 1, 0, 0); gf.clearRect(0, 0, lw, lh); gf.translate(ox, lh - 2); window.desenhaGata(gf, fase, S, CG, 0);
+      g.save(); g.globalAlpha = 0.22; g.translate(gx - ox, gy + lh - 4); g.scale(1, -1); g.drawImage(folha, 0, 0); g.restore();
+      g.save(); g.shadowColor = CG.brilho; g.shadowBlur = 22 * d; g.drawImage(folha, gx - ox, gy - lh + 2); g.restore();
+    }
+    function gira(t) {
+      if (!visivel) { girando = false; return; }
+      t0 ??= t; quadro((t - t0) / 1000); requestAnimationFrame(gira);
+    }
+    monta(); quadro(0.4);
+    let larg = Ws, alt = Hs;
+    new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (Math.abs(r.width - larg) < 2 && Math.abs(r.height - alt) < (larg > 760 ? 2 : 90)) return; larg = r.width; alt = r.height; monta(); quadro(0.4); }).observe(cv);
+    if (!PARADO) new IntersectionObserver((e) => { visivel = e[0].isIntersecting; if (visivel && !girando) { girando = true; requestAnimationFrame(gira); } }, { threshold: 0.05 }).observe(cv);
   }
 
   // =====================================================================
@@ -194,20 +252,13 @@
       <use href="#${id}t" stroke="${cor}" stroke-width="6.5" filter="url(#${id})"/><use href="#${id}t" stroke="#ffe9fb" stroke-width="2.2"/>${extra}</svg>`;
   };
   // O gato da Kitty: orelhas, focinho de coração e bigodes (desenho próprio).
-  const GATO_TRACOS = `<path d="M70 64C61 41 63 21 74 8c14 10 26 26 31 45"/><path d="M170 64c9-23 7-43-4-56-14 10-26 26-31 45"/>
-    <path d="M120 112c-12-10-18-18-13-25 5-6 13-2 13 5 0-7 8-11 13-5 5 7-1 15-13 25z"/>
-    <path d="M92 93C70 87 44 83 14 85M90 101c-24 0-50 2-80 8M92 109c-20 6-42 14-68 26M148 93c22-6 48-10 78-8M150 101c24 0 50 2 80 8M148 109c20 6 42 14 68 26"/>`;
+  const GATO_D = ["M70 64C61 41 63 21 74 8c14 10 26 26 31 45", "M170 64c9-23 7-43-4-56-14 10-26 26-31 45", "M120 112c-12-10-18-18-13-25 5-6 13-2 13 5 0-7 8-11 13-5 5 7-1 15-13 25z",
+    "M92 93C70 87 44 83 14 85M90 101c-24 0-50 2-80 8M92 109c-20 6-42 14-68 26M148 93c22-6 48-10 78-8M150 101c24 0 50 2 80 8M148 109c20 6 42 14 68 26"];
+  const GATO_TRACOS = GATO_D.map((x) => `<path d="${x}"/>`).join("");
   const GATO = () => letreiro("0 0 240 146", GATO_TRACOS, "Kitty");
   // O nome escrito só com tubos retos, como os do teto.
   const NOME = () => letreiro("0 0 500 124",
     `<path d="M22 8v108M86 8 22 66M44 47l44 69M138 8v108M176 10h84M218 10v106M286 10h84M328 10v106M392 8l44 56M480 8l-64 108"/>`, "Kitty");
-  // Gato sentado, para a parede do palco. O rabo troca de posição como em letreiro de verdade.
-  const SENTADO = () => letreiro("0 0 130 150",
-    `<path d="M32 138C22 108 30 84 46 72c-9-9-11-21-7-32l-3-24 16 13c7-3 15-3 22 0l16-13-3 24c4 11 2 23-7 32 16 12 24 36 14 66z"/>
-     <path d="M48 46q4 4 8 0M64 46q4 4 8 0M60 60c-4-3-5-5-3-7s3 0 3 1c0-1 1-3 3-1s1 4-3 7zM44 56l-17-3M44 61l-17 4M76 56l17-3M76 61l17 4"/>`, "",
-    COR.rosa,
-    `<g class="rabos" fill="none" stroke-linecap="round"><path d="M94 134c18 0 26-16 20-32"/><path d="M94 134c22-2 30-22 16-36"/><path d="M94 134c16 4 30-4 30-20"/></g>`);
-
   // ---------- peças ----------
   const cartaz = (e) => {
     const [dd, mm] = e.data.split(".");
@@ -230,7 +281,7 @@
 
   const rodape = document.getElementById("rodape");
   if (rodape) {
-    rodape.innerHTML = `<div class="palco" aria-hidden="true"><canvas data-cena="palco"></canvas><div class="letreiro">${SENTADO()}</div></div>
+    rodape.innerHTML = `<div class="passeio" aria-hidden="true"><canvas data-passeio></canvas></div>
       <div class="pe">
         <p class="grande">Para maiores de 18 anos</p>
         <p>Obrigatório apresentar documento original com foto. Se beber, não dirija.</p>
@@ -248,6 +299,8 @@
   if (trilho) {
     trilho.innerHTML = EVENTOS.map((e) => `<a class="festa" href="evento/?e=${e.id}" aria-label="${e.titulo}, ${e.dia} ${e.data}">${cartaz(e)}</a>`).join("");
     document.querySelectorAll("[data-anda]").forEach((b) => (b.onclick = () => trilho.scrollBy({ left: +b.dataset.anda * 330, behavior: "smooth" })));
+    const setas = document.querySelector(".setas"), confere = () => (setas.hidden = trilho.scrollWidth <= trilho.clientWidth + 4);
+    new ResizeObserver(confere).observe(trilho); confere();
   }
 
   // ---------- página do evento ----------
@@ -288,4 +341,5 @@
   document.querySelectorAll(".letra").forEach((t) => canta.observe(t));
 
   document.querySelectorAll("canvas[data-cena]").forEach(Cena);
+  document.querySelectorAll("canvas[data-passeio]").forEach(Passeio);
 })();
