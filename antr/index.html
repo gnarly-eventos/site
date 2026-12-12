@@ -360,7 +360,7 @@ section{position:relative;scroll-margin-top:0}
     <div class="bandeirolas" aria-hidden="true"></div>
     <div class="dentro">
       <div class="flamula"><div>
-        <img class="logo" src="../antr2k/logo-antr.webp" alt="A Night To Remember" width="900" height="345">
+        <img class="logo" data-casa src="../antr2k/logo-antr.webp" alt="A Night To Remember: início" width="900" height="345">
         <img class="brasao" src="logo-mascaras.webp" alt="" width="300" height="200">
       </div></div>
       <button class="placar" id="placar" type="button" data-ir="ingressos" aria-label="Ver ingressos">
@@ -864,5 +864,7 @@ medeRolagem();
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
+<script>/* tocar na logo volta ao início da página da festa */
+(function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
 </body>
 </html>

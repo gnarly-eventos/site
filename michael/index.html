@@ -323,7 +323,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="poca" aria-hidden="true"></div>
   <div class="piso" aria-hidden="true"></div>
   <div class="col">
-    <img class="logo" src="logo-michael.webp" alt="Festa do Michael Jackson" width="720" height="354">
+    <img class="logo" data-casa src="logo-michael.webp" alt="Festa do Michael Jackson: início" width="720" height="354">
     <section class="proxima" aria-label="Próxima festa">
       <h2 class="letreiro"><i aria-hidden="true"></i><span id="rot">Esta semana</span></h2>
       <ul class="semana" id="semana"><li class="vazio">Carregando datas…</li></ul>
@@ -643,5 +643,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
+<script>/* tocar na logo volta ao início da página da festa */
+(function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
 </body>
 </html>

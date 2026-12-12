@@ -124,6 +124,7 @@ html[data-festa] #fluxo{counter-reset:passo 0}
 #fluxo > .nv-regra,.vazio{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
 
 /* ---------- uma festa só (gnarly.cc/bday/michael, /bday/antr...): a página veste as cores da festa ---------- */
+#logo-link{display:block}#logo-link[hidden]{display:none}
 .logo-festa{display:block;margin:0 auto;width:min(74%,300px);height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
 html[data-festa] header{text-align:center;padding-top:10px}
 html[data-festa] .marca-link,html[data-festa] #p-festa{display:none}
@@ -223,7 +224,7 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
 <body>
 <main>
   <header>
-    <img class="logo-festa" id="logo-festa" alt="" hidden>
+    <a id="logo-link" hidden><img class="logo-festa" id="logo-festa" alt=""></a>
     <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
     <h1>Grupos</h1>
     <p class="linha">O grupo de WhatsApp da festa na sua cidade.</p>
@@ -289,7 +290,9 @@ function pinta(){
   if(SO){
     var f1=FESTAS.filter(function(f){return f.k===SO})[0];
     vestir(SO);FESTA=SO;
-    var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome;lg.hidden=false}
+    var lg=$("#logo-festa");if(lg.getAttribute("src")!==f1.logo){lg.src=f1.logo;lg.alt=f1.nome}
+    /* tocar na logo leva à página da festa */
+    var ll=$("#logo-link");ll.href=f1.pagina;ll.setAttribute("aria-label",f1.nome+": página da festa");ll.hidden=false;
     document.title="Grupos de WhatsApp · "+f1.nome;
     mais.hidden=false;
     mais.innerHTML='<a href="'+f1.pagina+'">Ingressos e datas da festa ›</a><a href="./">Outras festas ›</a>';

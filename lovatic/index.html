@@ -296,7 +296,7 @@ button{font:inherit;color:inherit}
 
 <main class="show" id="show" hidden>
   <header class="topo"><span class="ao-vivo">LOVATIC EXPERIENCE</span><span class="datas" id="topo-datas"></span></header>
-  <div class="letreiro" id="logo-topo"><span class="nome">LOVATIC</span><span class="sob">EXPERIENCE</span></div>
+  <div class="letreiro" id="logo-topo" data-casa aria-label="Lovatic Experience: início"><span class="nome">LOVATIC</span><span class="sob">EXPERIENCE</span></div>
 
   <nav class="pedaleira" aria-label="Menu"><ul class="pedais" id="pedais"></ul></nav>
 
@@ -575,5 +575,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
+<script>/* tocar na logo volta ao início da página da festa */
+(function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
 </body>
 </html>
