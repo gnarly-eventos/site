@@ -219,6 +219,7 @@ html:not([data-festa]) .acoes .nv-btn:not(.nv-pri),html[data-festa="michael"] .a
 .luz img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
 .luz .barra{order:-1;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;color:#fff;font:600 .95rem "Inter",system-ui,sans-serif}
 .luz .barra span{flex:1}
+.luz .dica{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0;padding:14px 16px;border-radius:12px;background:#fff;color:#111;font:700 1rem/1.35 "Inter",system-ui,sans-serif;text-align:center}
 .luz button,.luz a.b{min-width:46px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:10px;background:rgba(0,0,0,.5);color:#fff;font:900 1rem "Inter",system-ui,sans-serif;text-decoration:none;display:inline-grid;place-items:center}
 .nome-album{margin:0;text-align:center;font-size:.92rem;color:var(--branco);opacity:.85}
 html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;border-radius:8px;background:#7d0a1c;opacity:1}
@@ -450,13 +451,37 @@ function luz(i,empurra){
   el.querySelector("img").src=fotos[i].g;
   el.querySelector(".barra span").textContent=(i+1)+" de "+fotos.length;
   el.querySelector("[data-luz=baixar]").href=fotos[i].g;
+  var dc=el.querySelector(".dica");if(dc)dc.remove();
+  if(IOS||EMBUTIDO)pega(fotos[i].g);
   [1,-1].forEach(function(p){var f=fotos[i+p];if(f){var im=new Image();im.referrerPolicy="no-referrer";im.src=f.g}});
 }
 function fechaLuz(){if(N>=0){try{if(history.state&&history.state.luz){history.back();return}}catch(_){}luz(-1)}}
+/* Baixar: no iPhone e nos navegadores de dentro do Instagram/Facebook o "download" não existe (abria a foto de novo numa página solta).
+   Lá o botão abre a tela do aparelho com "Salvar imagem"; se nem isso houver, fica na foto e explica como salvar. */
+var UA=navigator.userAgent||"",EMBUTIDO=/Instagram|FBAN|FBAV|FB_IAB/.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),PRE={u:"",p:null,b:null};
+function pega(u){
+  if(PRE.u===u)return PRE.p;
+  var o={u:u,b:null};
+  o.p=fetch(u,{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){o.b=b;return b});
+  o.p.catch(function(){});PRE=o;return o.p;
+}
+function dica(){
+  var el=$("#luz");if(!el)return;
+  var d=el.querySelector(".dica");
+  if(!d){d=document.createElement("p");d.className="dica";d.setAttribute("role","status");el.appendChild(d)}
+  d.textContent=IOS?"Segure o dedo na foto e toque em Salvar em Fotos":"Segure o dedo na foto e toque em Baixar imagem";
+  clearTimeout(dica.t);dica.t=setTimeout(function(){d.remove()},6000);
+}
+function salva(b,nome){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
 function baixar(u,nome){
-  return fetch(u,{referrerPolicy:"no-referrer"}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
-    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-  });
+  if(!IOS&&!EMBUTIDO)return pega(u).then(function(b){salva(b,nome)}).catch(function(){window.open(u,"_blank","noopener")});
+  var manda=function(b){
+    var f;try{f=new File([b],nome,{type:b.type||"image/jpeg"})}catch(_){}
+    if(!f||!navigator.canShare||!navigator.canShare({files:[f]}))return dica();
+    return navigator.share({files:[f]}).catch(function(err){if(!err||err.name!=="AbortError")dica()});
+  };
+  if(PRE.u===u&&PRE.b)return manda(PRE.b);
+  return pega(u).then(manda).catch(dica);
 }
 function ir(e){try{history.pushState({},"",ende(e))}catch(_){location.href=ende(e);return}doEndereco();pinta();scrollTo(0,0)}
 document.addEventListener("click",function(e){
@@ -470,7 +495,7 @@ document.addEventListener("click",function(e){
   if(t){
     var v=t.dataset.luz;
     if(v==="x")return fechaLuz();
-    if(v==="baixar"){e.preventDefault();var u=t.href;track("baixar_foto",{festa:FESTA});baixar(u,"foto-"+(N+1)+".jpg").catch(function(){window.open(u,"_blank","noopener")});return}
+    if(v==="baixar"){e.preventDefault();var u=t.href;track("baixar_foto",{festa:FESTA});baixar(u,"foto-"+(N+1)+".jpg");return}
     return luz(N+ +v);
   }
   if(e.target.closest("#luz .foto")&&e.target.tagName!=="IMG")return fechaLuz();
