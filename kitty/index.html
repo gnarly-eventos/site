@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12041c">
+<title>Kitty</title>
+<meta name="description" content="Kitty, a filha mais nova da Kat Klub.">
+<link rel="icon" href="./kitty.svg" type="image/svg+xml">
+<link rel="preload" href="./fontes/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./kitty.css">
+</head>
+<body data-raiz="./" data-pagina="">
+<header id="topo"></header>
+<main>
+<section class="abertura">
+  <div class="teto acende"><svg data-linhas data-semente="12" data-n="15"></svg></div>
+  <div class="chao"></div>
+  <div class="centro">
+    <span data-gato></span>
+    <h1 class="neon">Kitty</h1>
+    <p>A filha mais nova da Kat Klub</p>
+  </div>
+  <a class="desce" href="#agenda" aria-label="Ir para a agenda">&#8595;</a>
+</section>
+
+<section class="faixa" id="agenda" style="--f:var(--rosa)">
+  <h2 class="titulo neon">Agenda</h2>
+  <div class="trilho" id="trilho"></div>
+  <div class="setas">
+    <button class="botao" data-anda="-1" aria-label="Festas anteriores">&#8592;</button>
+    <button class="botao" data-anda="1" aria-label="Próximas festas">&#8594;</button>
+  </div>
+</section>
+
+<section class="faixa" id="casa" style="--f:var(--azul);--g:1.4deg">
+  <div class="miolo casa">
+    <div class="moldura"><img src="fotos/palco.webp" width="900" height="1135" alt="Projeto do palco do karaokê, com linhas de neon descendo do teto e o gato em LED na parede" loading="lazy"></div>
+    <div>
+      <h2 class="neon" style="--c:var(--azul)">A casa</h2>
+      <p>A Kitty é a irmã caçula da Kat Klub. Tem palco de karaokê, bar e um andar inteiro riscado de luz.</p>
+      <p>Você sobe, pega o microfone e canta com o teto aceso atrás.</p>
+      <ul class="tem">
+        <li>Karaokê com palco</li><li>Bar</li><li>Andar de cima</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faixa novidades" style="--f:var(--laranja);--g:-.8deg">
+  <div class="miolo">
+    <div>
+      <h2 class="neon" style="--c:var(--laranja)">Saiba das novidades da Kitty antes de todo mundo</h2>
+      <svg class="bigodes" viewBox="0 0 360 120" aria-hidden="true"><g class="gato-led"><path d="M180 86c-12-10-20-18-15-27 5-7 15-3 15 5 0-8 10-12 15-5 5 9-3 17-15 27zM150 60 40 30M146 74 20 76M150 88 44 116M210 60l110-30M214 74l126 2M210 88l106 28"/></g></svg>
+    </div>
+    <form class="ficha" data-exemplo>
+      <label>Seu nome<input type="text" name="nome" autocomplete="name" required></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Telefone<input type="tel" name="telefone" autocomplete="tel" inputmode="tel"></label>
+      <button class="botao laranja largo">Enviar</button>
+      <p class="aviso" role="status" hidden>No site de demonstração o cadastro ainda não é enviado.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faixa" id="cardapio" style="--f:var(--roxo)">
+  <h2 class="titulo neon" style="--c:var(--laranja)">Cardápio</h2>
+  <div class="miolo">
+    <div class="chamada">
+      <div>
+        <h3>Drinques, cervejas e doses</h3>
+        <a class="botao laranja" href="cardapio/">Ver o cardápio</a>
+      </div>
+      <img src="fotos/bar.webp" width="900" height="1202" alt="Projeto do bar do karaokê" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="contato" style="--f:var(--rosa);--g:1deg">
+  <div class="miolo contato">
+    <div>
+      <h2 class="neon">Fale com a Kitty</h2>
+      <div class="fila">
+        <a class="botao" href="#contato">Instagram</a>
+        <a class="botao azul" href="#contato">TikTok</a>
+        <a class="botao roxo" href="#contato">Facebook</a>
+      </div>
+    </div>
+    <div>
+      <h2 class="neon" style="--c:var(--azul)">Endereço</h2>
+      <p>Em breve</p>
+      <div class="mapa"><svg data-linhas data-semente="90" data-n="6" data-cores="azul,roxo"></svg><p>O mapa entra aqui quando o endereço estiver fechado.</p></div>
+      <div class="fila">
+        <a class="botao azul" href="#contato">Abrir no Waze</a>
+        <a class="botao azul" href="#contato">Abrir no mapa</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script src="./kitty.js"></script>
+</body>
+</html>

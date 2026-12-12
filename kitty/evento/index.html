@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12041c">
+<title>Evento · Kitty</title>
+<meta name="description" content="Kitty, a filha mais nova da Kat Klub.">
+<link rel="icon" href="../kitty.svg" type="image/svg+xml">
+<link rel="preload" href="../fontes/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../kitty.css">
+</head>
+<body data-raiz="../" data-pagina="agenda">
+<header id="topo"></header>
+<main>
+<section class="interna" id="evento">
+  <svg data-linhas data-semente="4" data-n="8"></svg>
+  <div class="miolo">
+    <div class="cabeca-evento"><span class="quando" data-quando></span><h1 class="neon" data-titulo></h1></div>
+    <div class="evento">
+      <aside>
+        <div data-cartaz></div>
+        <p class="fecha" data-fecha></p>
+        <button class="botao largo" data-abre="lista">Lista de desconto</button>
+        <button class="botao roxo largo" data-abre="niver">Lista de aniversário</button>
+        <a class="botao laranja largo" href="#ingressos">Ingresso antecipado</a>
+      </aside>
+      <div>
+        <h2 id="ingressos">Ingressos</h2>
+        <dl class="precos">
+          <div><dt>Antecipado, com fila própria</dt><dd>R$ 20</dd></div>
+          <div><dt>Na porta, com nome na lista</dt><dd>R$ 30</dd></div>
+          <div><dt>Na porta, sem nome na lista</dt><dd>R$ 40</dd></div>
+        </dl>
+        <p>A lista recebe nomes até as 22h do dia da festa. Entrada garantida só com ingresso antecipado; lista e portaria dependem da lotação.</p>
+
+        <h2>O que toca</h2>
+        <p data-toca></p>
+
+        <h2>Quem toca</h2>
+        <ul data-gente></ul>
+
+        <h2>Aniversário</h2>
+        <ul>
+          <li>Aniversariante do mês entra VIP com um acompanhante, com nome na lista de aniversário.</li>
+          <li>Com 10 pagantes, o grupo ganha camarote.</li>
+          <li>Não vale em noite open bar. Camarote sujeito à lotação.</li>
+        </ul>
+
+        <h2>Antes de vir</h2>
+        <ul>
+          <li>Só para maiores de 18 anos, com documento original com foto.</li>
+          <li>Abre às 23h e fecha às 6h. Com lista ou ingresso, a entrada vai até as 3h.</li>
+          <li>Aceitamos dinheiro, Pix, débito e crédito.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="lista" aria-labelledby="t-lista">
+  <form data-exemplo>
+    <h3 class="neon" id="t-lista">Lista de desconto</h3>
+    <p class="dica">Escreva os nomes sem emoji nem símbolo.</p>
+    <div class="ficha">
+      <label>E-mail<input type="email" autocomplete="email" required></label>
+      <label data-nome>Nome 1<input type="text" autocomplete="name" required></label>
+      <button type="button" class="botao mais" data-mais="Nome">+ Outro nome</button>
+    </div>
+    <p class="aviso" role="status" hidden>No site de demonstração a lista ainda não é enviada.</p>
+    <div class="pe-janela"><button type="button" class="botao mais" data-fecha-janela>Fechar</button><button class="botao">Enviar</button></div>
+  </form>
+</dialog>
+
+<dialog id="niver" aria-labelledby="t-niver">
+  <form data-exemplo>
+    <h3 class="neon" id="t-niver" style="--c:var(--roxo)">Lista de aniversário</h3>
+    <p class="dica">Escreva os nomes sem emoji nem símbolo.</p>
+    <div class="ficha">
+      <label>Aniversariante<input type="text" autocomplete="name" required></label>
+      <label>Data de nascimento<input type="date" required></label>
+      <label>E-mail<input type="email" autocomplete="email" required></label>
+      <label>Acompanhante VIP<input type="text" autocomplete="off"></label>
+      <label data-nome>Convidado 1<input type="text" autocomplete="off"></label>
+      <button type="button" class="botao mais" data-mais="Convidado">+ Outro convidado</button>
+    </div>
+    <p class="aviso" role="status" hidden>No site de demonstração a lista ainda não é enviada.</p>
+    <div class="pe-janela"><button type="button" class="botao mais" data-fecha-janela>Fechar</button><button class="botao roxo">Enviar</button></div>
+  </form>
+</dialog>
+</main>
+<footer id="rodape"></footer>
+<script src="../kitty.js"></script>
+</body>
+</html>
