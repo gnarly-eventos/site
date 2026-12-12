@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#12041c">
+<meta name="theme-color" content="#090110">
 <title>Evento · Kitty</title>
 <meta name="description" content="Kitty, a filha mais nova da Kat Klub.">
 <link rel="icon" href="../kitty.svg" type="image/svg+xml">
-<link rel="preload" href="../fontes/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../kitty.css">
 </head>
 <body data-raiz="../" data-pagina="agenda">
 <header id="topo"></header>
 <main>
 <section class="interna" id="evento">
-  <svg data-linhas data-semente="4" data-n="8"></svg>
+  <canvas data-cena="teto" aria-hidden="true"></canvas>
   <div class="miolo">
-    <div class="cabeca-evento"><span class="quando" data-quando></span><h1 class="neon" data-titulo></h1></div>
+    <span class="quando" data-quando></span>
+    <h1><span class="letra" data-titulo></span></h1>
     <div class="evento">
       <aside>
         <div data-cartaz></div>
@@ -61,32 +62,32 @@
 
 <dialog id="lista" aria-labelledby="t-lista">
   <form data-exemplo>
-    <h3 class="neon" id="t-lista">Lista de desconto</h3>
+    <h3 id="t-lista">Lista de desconto</h3>
     <p class="dica">Escreva os nomes sem emoji nem símbolo.</p>
     <div class="ficha">
       <label>E-mail<input type="email" autocomplete="email" required></label>
-      <label data-nome>Nome 1<input type="text" autocomplete="name" required></label>
-      <button type="button" class="botao mais" data-mais="Nome">+ Outro nome</button>
+      <label data-linha>Nome 1<input type="text" autocomplete="name" required></label>
+      <button type="button" class="botao calmo mais" data-mais="Nome">+ Outro nome</button>
     </div>
     <p class="aviso" role="status" hidden>No site de demonstração a lista ainda não é enviada.</p>
-    <div class="pe-janela"><button type="button" class="botao mais" data-fecha-janela>Fechar</button><button class="botao">Enviar</button></div>
+    <div class="pe-janela"><button type="button" class="botao calmo" data-fecha-janela>Fechar</button><button class="botao">Enviar lista</button></div>
   </form>
 </dialog>
 
 <dialog id="niver" aria-labelledby="t-niver">
   <form data-exemplo>
-    <h3 class="neon" id="t-niver" style="--c:var(--roxo)">Lista de aniversário</h3>
+    <h3 id="t-niver">Lista de aniversário</h3>
     <p class="dica">Escreva os nomes sem emoji nem símbolo.</p>
     <div class="ficha">
       <label>Aniversariante<input type="text" autocomplete="name" required></label>
       <label>Data de nascimento<input type="date" required></label>
       <label>E-mail<input type="email" autocomplete="email" required></label>
       <label>Acompanhante VIP<input type="text" autocomplete="off"></label>
-      <label data-nome>Convidado 1<input type="text" autocomplete="off"></label>
-      <button type="button" class="botao mais" data-mais="Convidado">+ Outro convidado</button>
+      <label data-linha>Convidado 1<input type="text" autocomplete="off"></label>
+      <button type="button" class="botao calmo mais" data-mais="Convidado">+ Outro convidado</button>
     </div>
     <p class="aviso" role="status" hidden>No site de demonstração a lista ainda não é enviada.</p>
-    <div class="pe-janela"><button type="button" class="botao mais" data-fecha-janela>Fechar</button><button class="botao roxo">Enviar</button></div>
+    <div class="pe-janela"><button type="button" class="botao calmo" data-fecha-janela>Fechar</button><button class="botao roxo">Enviar lista</button></div>
   </form>
 </dialog>
 </main>
