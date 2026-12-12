@@ -223,7 +223,7 @@ button{font:inherit;color:inherit}
 
 <main class="pagina">
   <h1 class="logo sobe" id="logo" style="--i:0" aria-label="Festa do Harry Styles">
-    <img src="logo-harry.webp" alt="" width="900" height="326">
+    <img data-casa src="logo-harry.webp" alt="Festa do Harry Styles: início" width="900" height="326">
     <svg class="fruta cereja" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 6C30 14 22 26 20 38M40 6c2 12 6 20 8 30" fill="none" stroke="#3a1430" stroke-width="6" stroke-linecap="round"/><path d="M40 6C30 14 22 26 20 38M40 6c2 12 6 20 8 30" fill="none" stroke="#2f9e6b" stroke-width="3" stroke-linecap="round"/><path d="M40 6c8-5 16-3 21 3-8 5-16 3-21-3z" fill="#2f9e6b" stroke="#3a1430" stroke-width="2.5" stroke-linejoin="round"/><circle cx="19" cy="47" r="12" fill="#e63b2e" stroke="#3a1430" stroke-width="3"/><circle cx="47" cy="45" r="12" fill="#e63b2e" stroke="#3a1430" stroke-width="3"/><path d="M12.500 44c1-3 3-5 6-5.500M40.500 42c1-3 3-5 6-5.500" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none"/></svg>
     <svg class="fruta melancia" viewBox="0 0 68 42" aria-hidden="true"><path d="M3 4h62a31 31 0 0 1-62 0z" fill="#2f9e6b" stroke="#3a1430" stroke-width="3" stroke-linejoin="round"/><path d="M9.500 5.500h49a24.500 24.500 0 0 1-49 0z" fill="#fff3df"/><path d="M12.500 5.500h43a21.500 21.500 0 0 1-43 0z" fill="#ff5f7e"/><g fill="#3a1430"><ellipse cx="24" cy="12" rx="1.700" ry="2.800" transform="rotate(20 24 12)"/><ellipse cx="34" cy="17" rx="1.700" ry="2.800"/><ellipse cx="44" cy="12" rx="1.700" ry="2.800" transform="rotate(-20 44 12)"/></g></svg>
     <svg class="fruta estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.600 8.400L23 12l-8.400 2.600L12 23l-2.600-8.400L1 12l8.400-2.600z" fill="#ffc93c" stroke="#3a1430" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -497,5 +497,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
+<script>/* tocar na logo volta ao início da página da festa */
+(function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
 </body>
 </html>

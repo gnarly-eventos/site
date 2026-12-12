@@ -119,6 +119,20 @@
    "link": "https://www.sympla.com.br/evento/nostalgias-2000-de-verAo---edicao-rio-de-janeiro---sAbado-1601---rua-sacadura-cabral-147/3678566?token=2b4dc467d037eb5003c29a477b6d32b7",
    "preco": 25,
    "setor": "PISTA"
+  },
+  "s382168": {
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/a-night-to-remember-sAo-paulo---disney-channel-x-nickelodeon----rua-augusta-591/3678568?token=b2ce188a330bcdefb6f89c0b478ddcff",
+     "preco": 25,
+     "setor": "PISTA"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/a-night-to-remember-sAo-paulo---disney-channel-x-nickelodeon----rua-augusta-591/3678568?token=77eca00df7ea872f91fad952e0258dad",
+     "preco": 90,
+     "setor": "CAMAROTE Open Bar"
+    }
+   ]
   }
  }
 }
