@@ -226,7 +226,7 @@
       // a gata é desenhada à parte e depois carimbada duas vezes: de pé, com brilho, e de cabeça para baixo no piso
       const lw = Math.ceil(S * 2.2), lh = Math.ceil(S * 1.12), ox = Math.round(S * 1.25);
       if (folha.width !== lw || folha.height !== lh) { folha.width = lw; folha.height = lh; }
-      gf.setTransform(1, 0, 0, 1, 0, 0); gf.clearRect(0, 0, lw, lh); gf.translate(ox, lh - 2); window.desenhaGata(gf, fase, S, CG);
+      gf.setTransform(1, 0, 0, 1, 0, 0); gf.clearRect(0, 0, lw, lh); gf.translate(ox, lh - 2); window.desenhaGata(gf, fase, S, CG, seg);
       g.save(); g.globalAlpha = 0.2; g.translate(gx - ox, gy + lh - 4 - S * 0.03); g.scale(1, -1); g.drawImage(folha, 0, 0); g.restore();
       g.save(); g.shadowColor = CG.brilho; g.shadowBlur = 22 * d; g.drawImage(folha, gx - ox, gy - lh + 2); g.restore();
     }
