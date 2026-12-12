@@ -9,6 +9,7 @@
 <meta name="description" content="Kitty, a filha mais nova da Kat Klub.">
 <link rel="icon" href="./kitty.svg" type="image/svg+xml">
 <link rel="preload" href="./fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fontes/instrument-italico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./kitty.css">
 </head>
 <body data-raiz="./" data-pagina="">
@@ -19,7 +20,8 @@
   <div class="nome">
     <div class="gato" data-gato></div>
     <h1 data-nome></h1>
-    <p>A filha mais nova da Kat Klub</p>
+    <p class="bar" data-bar></p>
+    <p class="filha">A filha mais nova da Kat Klub</p>
   </div>
   <a class="desce" href="#agenda" aria-label="Ir para a agenda">&#8595;</a>
 </section>
@@ -37,7 +39,22 @@
 
 <section class="faixa" id="casa">
   <div class="miolo casa">
-    <img class="grande" src="fotos/palco.webp" width="900" height="1135" alt="Projeto do palco do karaokê: os tubos de neon descem do teto até o palco, com o gato em LED na parede" loading="lazy">
+    <div class="vitrine" data-vitrine>
+      <div class="vitrine-foto">
+        <img src="fotos/palco.webp" width="900" height="1135" alt="Palco do karaokê (imagem do projeto)" loading="lazy">
+        <button class="botao calmo" data-vai="-1" aria-label="Foto anterior">&#8592;</button>
+        <button class="botao calmo" data-vai="1" aria-label="Próxima foto">&#8594;</button>
+      </div>
+      <p class="vitrine-linha"><span class="vitrine-legenda"></span><span class="vitrine-conta"></span></p>
+      <div class="vitrine-minis" aria-label="Fotos da casa">
+        <button data-legenda="Palco do karaokê" aria-current="true"><img src="fotos/palco.webp" width="900" height="1135" alt="Palco do karaokê (imagem do projeto)" loading="lazy"></button>
+        <button data-legenda="Andar de cima, frente"><img src="fotos/frente.webp" width="900" height="1200" alt="Andar de cima, frente (imagem do projeto)" loading="lazy"></button>
+        <button data-legenda="Bar do karaokê"><img src="fotos/bar.webp" width="900" height="1202" alt="Bar do karaokê (imagem do projeto)" loading="lazy"></button>
+        <button data-legenda="Corredor de cima"><img src="fotos/corredor.webp" width="900" height="1200" alt="Corredor de cima (imagem do projeto)" loading="lazy"></button>
+        <button data-legenda="Banheiro de cima"><img src="fotos/banheiro.webp" width="900" height="1200" alt="Banheiro de cima (imagem do projeto)" loading="lazy"></button>
+        <button data-legenda="Cabine do banheiro"><img src="fotos/cabine.webp" width="900" height="1200" alt="Cabine do banheiro (imagem do projeto)" loading="lazy"></button>
+      </div>
+    </div>
     <div class="texto">
       <h2><span class="letra" style="--c:#7da0ff">A casa</span></h2>
       <p class="fala">A Kitty é a irmã caçula da Kat Klub. Você sobe, pega o microfone e canta com o teto aceso atrás.</p>
@@ -46,7 +63,6 @@
         <li style="--t:var(--azul)">Bar</li>
         <li style="--t:var(--laranja)">Andar de cima</li>
       </ul>
-      <img class="pequena" src="fotos/corredor.webp" width="900" height="1200" alt="Projeto do corredor de cima, com os tubos de neon cruzando o teto" loading="lazy">
     </div>
   </div>
 </section>

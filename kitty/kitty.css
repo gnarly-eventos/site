@@ -1,5 +1,6 @@
 /* Kitty: site de demonstração.
    O brilho fica só nos tubos de neon (cenas, letreiros). O resto é escuro e quieto, para os tubos aparecerem. */
+@font-face{font-family:"Instrument";src:url(fontes/instrument-italico.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"Bricolage";src:url(fontes/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 
 :root{
@@ -53,14 +54,17 @@ svg.tubos{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke
 /* abertura: o salão */
 .abertura{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--breu)}
 .abertura canvas{position:absolute;inset:0;width:100%;height:100%}
-.abertura .nome{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(68vw,42svh,470px);text-align:center}
+.abertura .nome{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(70vw,37svh,400px);text-align:center;container-type:inline-size}
 .abertura::before{content:"";position:absolute;inset:0 0 auto 0;height:110px;z-index:1;background:linear-gradient(rgba(9,1,16,.75),transparent);pointer-events:none}
-.abertura .gato{width:46%;margin:0 auto 5%}
+.abertura .gato{width:40%;margin:0 auto 5%}
 .abertura h1{margin:0}
-.abertura p{margin:8% 0 0;font-size:clamp(.98rem,3.2vw,1.25rem);font-weight:500}
+.abertura .bar{width:74%;margin:9% auto 0}
+.abertura .filha{margin:6% 0 0;font:italic 400 9.2cqw/1.1 "Instrument",Georgia,serif;letter-spacing:.005em;color:#ffd9f6;text-shadow:0 0 18px rgba(255,47,199,.55)}
 .abertura .nome>*{opacity:0;animation:liga .9s 2.1s forwards}
 .abertura .nome>h1{animation-delay:2.5s}
-.abertura .nome>p{animation-delay:3s}
+.abertura .nome>.bar{animation-delay:2.9s}
+.abertura .nome>.filha{animation:surge 1.2s 3.4s forwards}
+@keyframes surge{to{opacity:1}}
 @keyframes liga{0%{opacity:0}20%{opacity:1}30%{opacity:.2}45%{opacity:1}60%{opacity:.5}100%{opacity:1}}
 .desce{position:absolute;left:50%;bottom:20px;translate:-50% 0;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:rgba(9,1,16,.6);text-decoration:none;font-size:1.4rem}
 @media(max-width:760px){.desce{left:22px;translate:none}}
@@ -90,18 +94,27 @@ a:hover>.cartaz img{scale:1.06}
   .festa{flex:1 1 0;min-width:230px}
 }
 
-/* a casa */
-.casa{display:grid;gap:34px}
-.casa .grande{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
-.casa .pequena{border-radius:6px;width:62%;aspect-ratio:1;object-fit:cover;margin:26px 0 0 auto}
+/* a casa: vitrine de fotos de um lado, texto do outro */
+.casa{display:grid;gap:40px}
+.vitrine-foto{position:relative;aspect-ratio:4/5;max-height:680px;border-radius:6px;overflow:hidden;background:var(--parede);touch-action:pan-y}
+.vitrine-foto img{width:100%;height:100%;object-fit:cover;transition:opacity .25s;user-select:none;-webkit-user-drag:none}
+.vitrine-foto img.troca{opacity:0}
+.vitrine-foto button{position:absolute;top:50%;translate:0 -50%;width:50px;padding:0;font-size:1.2rem;background:rgba(9,1,16,.72)}
+.vitrine-foto button[data-vai="-1"]{left:12px}
+.vitrine-foto button[data-vai="1"]{right:12px}
+.vitrine-linha{display:flex;justify-content:space-between;gap:16px;margin:12px 0;font-weight:600}
+.vitrine-conta{color:var(--cinza);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vitrine-minis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.vitrine-minis button{padding:0;border:0;border-radius:6px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:1;opacity:.55;transition:opacity .2s}
+.vitrine-minis button:hover{opacity:.85}
+.vitrine-minis button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--breu),0 0 0 4px var(--rosa)}
+.vitrine-minis img{width:100%;height:100%;object-fit:cover}
 .casa .fala{font-size:clamp(1.3rem,4.4vw,1.75rem);line-height:1.3;font-weight:500;margin:22px 0 0;max-width:22em}
 .tem{list-style:none;padding:0;margin:30px 0 0}
 .tem li{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #ffffff22;font-weight:600;font-size:1.15rem}
 .tem li::before{content:"";flex:0 0 34px;height:4px;border-radius:4px;background:#fff;box-shadow:0 0 7px 2px var(--t),0 0 18px 3px var(--t)}
 @media(min-width:860px){
   .casa{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
-  .casa .grande{max-height:660px}
-  .casa .pequena{width:46%;margin-top:40px}
 }
 
 /* novidades */
@@ -139,7 +152,7 @@ a:hover>.cartaz img{scale:1.06}
 /* rodapé: a gata atravessando a casa */
 .passeio{position:relative;height:clamp(460px,80svh,780px);overflow:hidden}
 .passeio canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
-.pe{padding:34px 22px 120px;text-align:center;color:var(--cinza)}
+.pe{padding:30px 22px 110px;text-align:center;color:var(--cinza)}
 .pe p{margin:0 0 8px}
 .pe .grande{color:var(--osso);font-size:1.35rem;font-weight:700}
 .pe a{color:var(--osso);font-weight:600;text-underline-offset:4px}
@@ -212,5 +225,5 @@ dialog.foto button{display:flex;margin:12px auto 0}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .abertura .nome>*{opacity:1}
+  .abertura .nome>*{opacity:1!important}
 }

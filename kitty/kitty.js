@@ -143,10 +143,10 @@
   // Rodapé: a gata atravessa a casa. A parede passa atrás dela, em volta sem emenda.
   // =====================================================================
   function Passeio(cv) {
-    const g = cv.getContext("2d"), CG = { perto: "#ff4fcf", longe: "#a81f8e", olho: "#2a0638", brilho: "#ff2fc7" };
+    const g = cv.getContext("2d"), CG = { perto: "#f23fc4", claro: "#ff7fe0", longe: "#a81f8e", olho: "#2a0638", brilho: "#ff2fc7" };
     let Ws, Hs, d, m, tetoY, chaoY, S, parede, mesas, vel, visivel = false, t0 = null, girando = false;
     const folha = document.createElement("canvas"), gf = folha.getContext("2d");
-    const T = 1.05, COMP = 25, COMP_M = 15; // segundos por passada; metros de parede e de mesas até repetir
+    const T = 1.3, COMP = 25, COMP_M = 15; // segundos por passada; metros de parede e de mesas até repetir
 
     const neon = (k, pts, cor, w, fecha) => { // tubo de neon por uma lista de pontos
       k.save(); k.lineCap = k.lineJoin = "round"; k.globalCompositeOperation = "lighter";
@@ -163,8 +163,8 @@
     function monta() {
       const r = cv.getBoundingClientRect(); Ws = r.width; Hs = r.height; d = Math.min(devicePixelRatio || 1, 1.5);
       cv.width = Math.round(Ws * d); cv.height = Math.round(Hs * d);
-      tetoY = Hs * 0.1 * d; chaoY = Hs * 0.6 * d; m = (chaoY - tetoY) / 3; S = Math.min(Hs * 0.3, Ws * 0.4) * d;
-      vel = (0.33 * S) / (0.64 * T);
+      tetoY = Hs * 0.1 * d; chaoY = Hs * 0.6 * d; m = (chaoY - tetoY) / 3; S = Math.min(Hs * 0.36, Ws * 0.42) * d;
+      vel = (window.GATA.PASSO * S) / (window.GATA.APOIO * T);
       const X = (x) => x * m, Y = (y) => chaoY - y * m, R = "#ff2fc7", A = "#2b62ff", L = "#ff6418", V = "#9b4dff", w = Math.max(3 * d, m * 0.045);
 
       // ---- a parede ----
@@ -220,14 +220,14 @@
 
     function quadro(seg) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.globalCompositeOperation = "source-over";
-      const anda = seg * vel, laco = (c, f) => { let x = -((anda * f) % c.width); for (; x < cv.width; x += c.width) g.drawImage(c, Math.round(x), 0); };
+      const anda = seg * vel, laco = (c, f) => { let x = -((anda * f) % c.width); for (; x < cv.width; x += c.width) g.drawImage(c, x, 0); };
       laco(parede, 0.8); laco(mesas, 0.93);
-      const gx = Math.round(cv.width * (Ws > 760 ? 0.3 : 0.5)), gy = Math.round(chaoY + Hs * 0.2 * d), fase = (seg / T) % 1;
+      const gx = Math.round(cv.width * (Ws > 760 ? 0.32 : 0.56)), gy = Math.round(chaoY + Hs * 0.21 * d), fase = (seg / T) % 1;
       // a gata é desenhada à parte e depois carimbada duas vezes: de pé, com brilho, e de cabeça para baixo no piso
-      const lw = Math.ceil(S * 2.3), lh = Math.ceil(S * 1.15), ox = Math.round(S * 1.25);
+      const lw = Math.ceil(S * 2.1), lh = Math.ceil(S * 1.1), ox = Math.round(S * 1.25);
       if (folha.width !== lw || folha.height !== lh) { folha.width = lw; folha.height = lh; }
-      gf.setTransform(1, 0, 0, 1, 0, 0); gf.clearRect(0, 0, lw, lh); gf.translate(ox, lh - 2); window.desenhaGata(gf, fase, S, CG, 0);
-      g.save(); g.globalAlpha = 0.22; g.translate(gx - ox, gy + lh - 4); g.scale(1, -1); g.drawImage(folha, 0, 0); g.restore();
+      gf.setTransform(1, 0, 0, 1, 0, 0); gf.clearRect(0, 0, lw, lh); gf.translate(ox, lh - 2); window.desenhaGata(gf, fase, S, CG);
+      g.save(); g.globalAlpha = 0.2; g.translate(gx - ox, gy + lh - 4 - S * 0.03); g.scale(1, -1); g.drawImage(folha, 0, 0); g.restore();
       g.save(); g.shadowColor = CG.brilho; g.shadowBlur = 22 * d; g.drawImage(folha, gx - ox, gy - lh + 2); g.restore();
     }
     function gira(t) {
@@ -250,6 +250,15 @@
       <defs><filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <g id="${id}t">${tracos}</g></defs>
       <use href="#${id}t" stroke="${cor}" stroke-width="6.5" filter="url(#${id})"/><use href="#${id}t" stroke="#ffe9fb" stroke-width="2.2"/>${extra}</svg>`;
+  };
+  // "Bar e karaokê" no mesmo traço de tubo, com as curvas que as letras pedem.
+  const BAR = () => {
+    const L = { B: "M0 0v100M0 0h28q26 0 26 25t-26 25H0M28 50q30 0 30 25t-30 25H0", A: "M0 100 30 0l30 100M12 62h36", R: "M0 100V0h28q27 0 27 26T28 52H0M28 52l30 48", E: "M56 0H0v100h56M0 50h42",
+      K: "M0 0v100M56 0 0 58M21 37l37 63", O: "M30 0C9 0 0 22 0 50s9 50 30 50 30-22 30-50S51 0 30 0z", "^": "M10-20 28-36l18 16" };
+    let x = 0, d = "";
+    for (const ch of "BAR E KARAOKE") { if (ch === " ") { x += 46; continue; } d += `<path transform="translate(${x})" d="${L[ch]}"/>`; x += 84; }
+    d += `<path transform="translate(${x - 84})" d="${L["^"]}"/>`;
+    return letreiro(`0 -44 ${x - 24} 150`, d, "Bar e karaokê", COR.azul);
   };
   // O gato da Kitty: orelhas, focinho de coração e bigodes (desenho próprio).
   const GATO_D = ["M70 64C61 41 63 21 74 8c14 10 26 26 31 45", "M170 64c9-23 7-43-4-56-14 10-26 26-31 45", "M120 112c-12-10-18-18-13-25 5-6 13-2 13 5 0-7 8-11 13-5 5 7-1 15-13 25z",
@@ -283,8 +292,6 @@
   if (rodape) {
     rodape.innerHTML = `<div class="passeio" aria-hidden="true"><canvas data-passeio></canvas></div>
       <div class="pe">
-        <p class="grande">Para maiores de 18 anos</p>
-        <p>Obrigatório apresentar documento original com foto. Se beber, não dirija.</p>
         <p><a href="${RAIZ}termos-de-uso/">Termos de uso</a></p>
         <p class="demo">Site de demonstração: datas, preços e textos são exemplos.</p>
       </div>
@@ -293,6 +300,7 @@
 
   document.querySelectorAll("[data-gato]").forEach((e) => (e.innerHTML = GATO()));
   document.querySelectorAll("[data-nome]").forEach((e) => (e.innerHTML = NOME()));
+  document.querySelectorAll("[data-bar]").forEach((e) => (e.innerHTML = BAR()));
 
   // ---------- agenda ----------
   const trilho = document.getElementById("trilho");
@@ -329,6 +337,27 @@
   document.querySelectorAll("form[data-exemplo]").forEach((fo) => fo.addEventListener("submit", (e) => {
     e.preventDefault(); const a = fo.querySelector(".aviso"); a.hidden = false; a.scrollIntoView({ block: "nearest" });
   }));
+
+  // ---------- fotos da casa: foto grande, setas, miniaturas, teclado e arrastar ----------
+  document.querySelectorAll("[data-vitrine]").forEach((v) => {
+    const grande = v.querySelector(".vitrine-foto img"), legenda = v.querySelector(".vitrine-legenda"), conta = v.querySelector(".vitrine-conta"), minis = [...v.querySelectorAll(".vitrine-minis button")];
+    let atual = 0;
+    const mostra = (i, foco) => {
+      atual = (i + minis.length) % minis.length; const m = minis[atual], im = m.querySelector("img");
+      grande.classList.add("troca");
+      const pronta = new Image(); pronta.onload = pronta.onerror = () => { grande.src = im.src; grande.alt = im.alt; grande.classList.remove("troca"); }; pronta.src = im.src;
+      legenda.textContent = m.dataset.legenda; conta.textContent = `${atual + 1} / ${minis.length}`;
+      minis.forEach((b, j) => b.setAttribute("aria-current", j === atual));
+      m.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); if (foco) m.focus({ preventScroll: true });
+    };
+    minis.forEach((b, i) => (b.onclick = () => mostra(i)));
+    v.querySelectorAll("[data-vai]").forEach((b) => (b.onclick = () => mostra(atual + +b.dataset.vai)));
+    v.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") mostra(atual + 1, true); if (e.key === "ArrowLeft") mostra(atual - 1, true); });
+    let x0 = null; const foto = v.querySelector(".vitrine-foto");
+    foto.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+    foto.addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) mostra(atual + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+    legenda.textContent = minis[0].dataset.legenda; conta.textContent = `1 / ${minis.length}`;
+  });
 
   // ---------- galeria ----------
   const luz = document.getElementById("luz");
