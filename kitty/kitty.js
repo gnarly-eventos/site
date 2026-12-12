@@ -186,7 +186,7 @@
       k.fillStyle = "#150520"; k.beginPath(); k.roundRect(X(10.7), Y(0.36), X(2.4), m * 0.36, [m * 0.12, m * 0.12, 0, 0]); k.fill();
       neon(k, [[X(10.76), Y(0.37)], [X(13.04), Y(0.37)]], R, w * 0.8);
       // 4. o letreiro do gato
-      k.save(); k.translate(X(15.1), Y(2.35)); k.scale(m / 150, m / 150); k.lineCap = k.lineJoin = "round"; k.globalCompositeOperation = "lighter";
+      k.save(); k.translate(X(15.15), Y(2.55)); k.scale(m / 160, m / 160); k.lineCap = k.lineJoin = "round"; k.globalCompositeOperation = "lighter";
       const gato = new Path2D(GATO_D.join(""));
       k.strokeStyle = R; k.shadowColor = R; k.lineWidth = 7; k.shadowBlur = 22 * d; k.stroke(gato); k.shadowBlur = 8 * d; k.stroke(gato);
       k.strokeStyle = "#ffe9fb"; k.lineWidth = 2.4; k.shadowBlur = 0; k.globalAlpha = 0.7; k.stroke(gato); k.restore();
@@ -251,11 +251,20 @@
       <g id="${id}t">${tracos}</g></defs>
       <use href="#${id}t" stroke="${cor}" stroke-width="6.5" filter="url(#${id})"/><use href="#${id}t" stroke="#ffe9fb" stroke-width="2.2"/>${extra}</svg>`;
   };
-  // O gato da Kitty: orelhas, focinho de coração e bigodes (desenho próprio).
-  const GATO_D = ["M70 64C61 41 63 21 74 8c14 10 26 26 31 45", "M170 64c9-23 7-43-4-56-14 10-26 26-31 45", "M120 112c-12-10-18-18-13-25 5-6 13-2 13 5 0-7 8-11 13-5 5 7-1 15-13 25z",
-    "M92 93C70 87 44 83 14 85M90 101c-24 0-50 2-80 8M92 109c-20 6-42 14-68 26M148 93c22-6 48-10 78-8M150 101c24 0 50 2 80 8M148 109c20 6 42 14 68 26"];
+  // O gato da Kitty: o logo oficial da casa (o neon do banheiro), redesenhado em vetor: orelhas com o miolo em triângulo, focinho de coração e três bigodes de cada lado.
+  const GATO_D = ["M42 96C42 72 48 46 59 21c2-4 5-4 7 0 8 17 18 30 31 41",
+    "M198 96c0-24-6-50-17-75-2-4-5-4-7 0-8 17-18 30-31 41",
+    "M54 82l4-23 10 16z",
+    "M186 82l-4-23-10 16z",
+    "M120 174c-10-10-19-20-18-30 1-8 11-11 18-2 7-9 17-6 18 2 1 10-8 20-18 30z",
+    "M92 138C80 128 70 118 61 106",
+    "M88 152C66 142 46 134 22 128",
+    "M88 168C68 172 50 172 30 168",
+    "M148 138c12-10 22-20 31-32",
+    "M152 152c22-10 42-18 66-24",
+    "M152 168c20 4 38 4 58 0"];
   const GATO_TRACOS = GATO_D.map((x) => `<path d="${x}"/>`).join("");
-  const GATO = () => letreiro("0 0 240 146", GATO_TRACOS, "Kitty");
+  const GATO = () => letreiro("0 8 240 178", GATO_TRACOS, "Kitty");
   // O nome escrito só com tubos retos, como os do teto.
   const NOME = () => letreiro("0 0 500 124",
     `<path d="M22 8v108M86 8 22 66M44 47l44 69M138 8v108M176 10h84M218 10v106M286 10h84M328 10v106M392 8l44 56M480 8l-64 108"/>`, "Kitty");
