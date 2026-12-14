@@ -216,6 +216,7 @@ button{font:inherit;color:inherit}
 .acoes{display:flex;flex-wrap:wrap;gap:10px}
 /* aniversariante (o fluxo vem de aniversario/niver.js; aqui só o visual) */
 .niver{display:flex;flex-direction:column;gap:12px}
+.dv-tela{--dv-cor:#ff2d95;--dv-sobre:#fff;--dv-raio:4px;--dv-borda:var(--linha);--dv-fundo:rgba(255,255,255,.04)}
 .nv-perg{margin:0;font-family:var(--f-show);font-weight:400;font-size:1.35rem;letter-spacing:.04em;line-height:1.15;text-transform:uppercase}
 .nv-opcs{display:flex;flex-direction:column;gap:9px}
 .nv-opc{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border:1.5px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.05);color:var(--texto);font:inherit;cursor:pointer}
@@ -318,6 +319,7 @@ button{font:inherit;color:inherit}
 
 <script id="previa" type="application/json">[{"id":"s37af86","nome":"LOVATIC EXPERIENCE - Edição SÃO PAULO - Augusta Hi-Fi: Rua Augusta, 591","inicio":"2027-01-09T23:00:00-03:00","fim":"2027-01-10T05:00:00-03:00","cidade":"São Paulo","local":"Augusta Hi-Fi","link":""}]</script>
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script>
 (function(){
@@ -342,6 +344,7 @@ var ICO={ /* ícones simples desenhados aqui, sem marcas */
   fotos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/>',
   grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14 14.2c3.5-.6 7 1.3 7 4.8"/>',
   instagram:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+  duvidas:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8v.5"/><path d="M12 17.2v.1"/>',
   tiktok:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>'
 };
 function ico(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'}
@@ -351,6 +354,7 @@ var PEDAIS=[
   {id:"aniversario",rot:"Aniversariante",c:"#ff9f1c",tela:true,largo:true},
   {id:"fale",rot:"Fale conosco",c:"#8b5cf6",tela:true},
   {id:"fotos",rot:"Fotos",c:"#e0245e",tela:true},
+  {id:"duvidas",rot:"Dúvidas",c:"#0e9fb3",tela:true,largo:true},
   {id:"instagram",rot:"Instagram",c:"#c2186b",href:LINKS.instagram},
   {id:"tiktok",rot:"TikTok",c:"#5b6cff",href:LINKS.tiktok},
   {id:"grupo",rot:"Grupo no WhatsApp",c:"#1f9d6b",href:LINKS.grupo,largo:true}
@@ -453,6 +457,10 @@ var TELAS={
       (LINKS.spotify?'<a class="btn" style="--c:#1f9d6b" id="ouvir" target="_blank" rel="noopener" href="'+LINKS.spotify+'">Ouvir</a>':'<span class="btn" style="--c:#9a909d">Ouvir</span><span class="pendente">link pendente</span>')+
       '</div></div>';
   },
+  duvidas:function(){
+    $("#set-info").textContent="antes de ir";
+    return '<div class="dv-tela" id="dv"></div>';
+  },
   fotos:function(){
     $("#set-info").textContent="por cidade e data";
     var album=LINKS.album?'<a class="album" id="album" href="'+LINKS.album+'" target="_blank" rel="noopener"><span><b>Ver todos os álbuns</b><small>Fotos de todas as edições</small></span><span class="seta" aria-hidden="true">›</span></a>':'';
@@ -462,13 +470,14 @@ var TELAS={
     return album+'<div data-capas="lovatic" style="margin:12px 0 0;--gc-vao:14px 8px;--gc-raio:3px;--gc-sombra:inset 0 0 0 1px var(--linha)"></div>';
   }
 };
-var NOMES={aniversario:"Aniversariante",ingressos:"Ingressos",fale:"Fale conosco",playlist:"Playlist",fotos:"Fotos"};
+var NOMES={aniversario:"Aniversariante",ingressos:"Ingressos",fale:"Fale conosco",playlist:"Playlist",fotos:"Fotos",duvidas:"Dúvidas"};
 
 function abre(id,quieto){
   atual=id;
   $("#set-titulo").textContent=NOMES[id];
   $("#set").innerHTML=TELAS[id]();
   if(id==="aniversario")montaNiver();
+  if(id==="duvidas"&&window.GnarlyDuvidas){$("#dv").setAttribute("data-duvidas","lovatic");GnarlyDuvidas.monta($("#dv"))}
   if(!quieto){var p=document.querySelector(".setlist");p.classList.remove("sobe");void p.offsetWidth;p.classList.add("sobe")}
   setTimeout(medeRolagem,80);
   document.querySelectorAll(".pedal[data-tela]").forEach(function(b){b.setAttribute("aria-current",b.dataset.tela===id?"true":"false")});

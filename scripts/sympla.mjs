@@ -67,6 +67,10 @@ for (const p of PAGINAS) {
       cancelado: sim(e.cancelled),
       cidade: (e.address && e.address.city) || "",
       local: (e.address && e.address.name) || "",
+      // endereço completo: usado nos dados de evento para o Google (scripts/seo.mjs)
+      endereco: e.address ? [e.address.address, e.address.address_num].filter(Boolean).join(", ") : "",
+      bairro: (e.address && e.address.neighborhood) || "",
+      uf: (e.address && e.address.state) || "",
       link: e.url || "",
       imagem: typeof e.image === "string" && /^https:\/\//.test(e.image) ? e.image : ""
     }))
