@@ -1,5 +1,5 @@
 {
- "_como_usar": "Perguntas frequentes de todas as festas. A página mostra na ordem desta lista e o robô manda o mesmo texto para o Google. links: trecho da resposta que vira link (texto e endereço).",
+ "_como_usar": "Perguntas frequentes de todas as festas. A página mostra na ordem desta lista e o robô manda o mesmo texto para o Google. links: trecho da resposta que vira link (texto e endereço). id \"contato\": não aparece na janela de Atendimento (lá já tem o botão do WhatsApp).",
  "perguntas": [
   {
    "p": "Qual é a idade mínima?",
@@ -45,7 +45,8 @@
      "texto": "atendimento@gnarlyeventos.com.br",
      "href": "mailto:atendimento@gnarlyeventos.com.br"
     }
-   ]
+   ],
+   "id": "contato"
   }
  ]
 }
