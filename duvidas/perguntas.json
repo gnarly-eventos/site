@@ -16,23 +16,35 @@
   {
    "p": "Tem desconto para aniversariante?",
    "r": "Tem, para quem faz aniversário no mês da festa. É só antecipado, um por compra, e na entrada precisa mostrar um documento que comprove a data.",
-   "links": [{ "texto": "aniversário no mês da festa", "href": "https://gnarlyeventos.com.br/aniversario/" }]
-  },
-  {
-   "p": "Tem open bar?",
-   "r": "Só nas edições de São Paulo no Augusta Hi-Fi, e em geral só no camarote. Para o open bar, leve o seu copo ou compre o copo da festa na hora."
+   "links": [
+    {
+     "texto": "aniversário no mês da festa",
+     "href": "https://gnarlyeventos.com.br/aniversario/"
+    }
+   ]
   },
   {
    "p": "Tem grupo da festa na minha cidade?",
    "r": "Tem grupo de WhatsApp em cada cidade. Lá avisamos as datas novas antes de todo mundo.",
-   "links": [{ "texto": "grupo de WhatsApp em cada cidade", "href": "https://gnarlyeventos.com.br/grupos/" }]
+   "links": [
+    {
+     "texto": "grupo de WhatsApp em cada cidade",
+     "href": "https://gnarlyeventos.com.br/grupos/"
+    }
+   ]
   },
   {
    "p": "Como falo com vocês?",
    "r": "Pelo WhatsApp (11) 95729-3333 ou pelo e-mail atendimento@gnarlyeventos.com.br.",
    "links": [
-    { "texto": "WhatsApp (11) 95729-3333", "href": "https://wa.me/5511957293333" },
-    { "texto": "atendimento@gnarlyeventos.com.br", "href": "mailto:atendimento@gnarlyeventos.com.br" }
+    {
+     "texto": "WhatsApp (11) 95729-3333",
+     "href": "https://wa.me/5511957293333"
+    },
+    {
+     "texto": "atendimento@gnarlyeventos.com.br",
+     "href": "mailto:atendimento@gnarlyeventos.com.br"
+    }
    ]
   }
  ]
