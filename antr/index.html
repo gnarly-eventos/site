@@ -313,6 +313,7 @@ section{position:relative;scroll-margin-top:0}
 .bilhete::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f08a94}
 .bilhete p{margin:0;font-family:var(--f-mao);font-size:21px;line-height:30px}
 .bilhete .btn{align-self:flex-start;background:#1fae4f;color:var(--branco);font-size:15px}
+.bilhete .btn.dv-btn{background:var(--dourado);color:var(--tinta);cursor:pointer}
 .bilhete form{display:flex;gap:8px;margin-top:2px}
 .bilhete input{flex:1;min-width:0;font-family:var(--f-mao);font-size:19px;padding:7px 10px;border:3px solid var(--tinta);border-radius:8px;background:var(--branco);color:var(--tinta)}
 .bilhete form .btn{align-self:auto;background:var(--vermelho);padding-inline:12px}
@@ -462,6 +463,7 @@ section{position:relative;scroll-margin-top:0}
         <p>Oi! Nosso atendimento é no WhatsApp (11) 95729-3333. Podemos te transferir?</p>
         <p>Ao mandar mensagem lá, já diga para qual cidade e edição deseja informações. :)</p>
         <button class="link" type="button" data-ir="aniversario">É aniversariante do mês? Veja aqui.</button>
+        <button class="btn dv-btn" type="button" data-ver-duvidas>Ver dúvidas</button>
         <a class="btn" id="transfere" target="_blank" rel="noopener" href="https://wa.me/5511957293333">Sim, me transfere ↗</a>
         <form id="form-msg"><input id="msg" name="msg" type="text" placeholder="Ou escreva aqui…" autocomplete="off" aria-label="Mensagem"><button class="btn" type="submit">Enviar</button></form>
         <span id="depois"></span>

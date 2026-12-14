@@ -901,7 +901,7 @@ function corpoChat(){
   msgs.append(el("div", {class:"typing", style:"opacity:.5"}, `${F.nome} acabou de entrar na conversa.`), typing);
   setTimeout(() => {
     typing.replaceWith(bot(`Oi! Nosso atendimento será no WhatsApp ${WHATSAPP_TXT}. Podemos te transferir?`, "Ao mandar mensagem lá já diga para qual cidade e edição deseja informações. :)"));
-    msgs.append(botaoWa(padrao));
+    msgs.append(el("button", {class:"btn", type:"button", "data-ver-duvidas":"", style:"align-self:flex-start;background:var(--n-purple);color:#fff;box-shadow:0 2px 0 #4a1a75;cursor:pointer"}, "Ver dúvidas"), botaoWa(padrao));
   }, reduceMotion ? 0 : 900);
   const input = el("input", {id:"chat-msg", type:"text", placeholder:"Ou escreva sua mensagem aqui…", autocomplete:"off", "aria-label":"Mensagem"});
   const form = el("form", {class:"chat-form"}, input, el("button", {class:"btn", type:"submit"}, "Enviar"));

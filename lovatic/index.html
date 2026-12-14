@@ -447,7 +447,7 @@ var TELAS={
   fale:function(){
     $("#set-info").textContent="atendimento";
     return '<div class="balao"><p>Oi! Nosso atendimento é no WhatsApp <span class="num">'+WHATS_TXT+'</span>. Podemos te transferir?</p><p>Ao mandar mensagem lá, já diga para qual cidade deseja informações. :)</p></div>'+
-      '<div class="acoes"><a class="btn" style="--c:#1f9d6b" id="transfere" target="_blank" rel="noopener" href="https://wa.me/'+WHATS+'?text='+encodeURIComponent("Oi! Vim pela página da Lovatic Experience.")+'">Sim, me transfere</a></div>'+
+      '<div class="acoes"><button class="btn" type="button" style="--c:#8b5cf6" data-ver-duvidas>Ver dúvidas</button><a class="btn" style="--c:#1f9d6b" id="transfere" target="_blank" rel="noopener" href="https://wa.me/'+WHATS+'?text='+encodeURIComponent("Oi! Vim pela página da Lovatic Experience.")+'">Sim, me transfere</a></div>'+
       '<form class="form-msg" id="form-msg"><label for="msg" hidden>Mensagem</label><input id="msg" name="msg" placeholder="Ou escreva aqui…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>';
   },
   playlist:function(){

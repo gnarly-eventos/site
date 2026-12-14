@@ -447,7 +447,7 @@ var MENU=[
   {id:"tiktok",rot:"TikTok",sub:"@festadomichael",href:LINKS.tiktok}
 ];
 $("#menu").innerHTML=MENU.map(function(m){
-  return '<li><a class="item" href="'+m.href+'"'+(m.dentro?'':' target="_blank" rel="noopener"')+' data-menu="'+m.id+'">'+
+  return '<li><a class="item" href="'+m.href+'"'+(m.dentro?'':' target="_blank" rel="noopener"')+' data-menu="'+m.id+'"'+(m.id==="fale"?' data-duvidas-antes':'')+'>'+
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[m.id]+'</svg>'+
     '<span>'+m.rot+(m.sub?'<small>'+m.sub+'</small>':'')+'</span><i aria-hidden="true">'+(m.dentro?'↓':'↗')+'</i></a></li>';
 }).join("");
