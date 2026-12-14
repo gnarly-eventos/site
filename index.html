@@ -103,6 +103,27 @@ h1{margin:0; width:100%}
 @media (max-width:359px){.atalho.insta{flex-direction:row; align-items:center}}
 @media (max-width:359px){.atalho{flex-direction:column; align-items:flex-start; gap:7px}}
 
+/* janela de dúvidas: abre ao tocar em Atendimento, antes do WhatsApp */
+.jd{width:min(520px,calc(100% - 24px)); max-height:calc(100% - 32px); margin:auto; padding:0; border:3px solid #000; border-radius:18px; box-shadow:6px 6px 0 #000;
+  background:linear-gradient(180deg,#fff,#fff 60%,#eef0ff); color:var(--preto); overflow:hidden; display:none; flex-direction:column}
+.jd[open]{display:flex; animation:entra .35s cubic-bezier(.2,1.4,.4,1) both}
+.jd::backdrop{background:rgba(0,4,90,.72)}
+.jd-topo{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 14px 12px 18px; border-bottom:3px solid #000; background:var(--azul); color:#fff}
+.jd-topo h2{margin:0; font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; text-transform:uppercase; font-size:1.3rem; line-height:1; text-shadow:2px 2px 0 #000}
+.jd-x{flex:none; display:grid; place-items:center; width:40px; height:40px; border:2.5px solid #000; border-radius:50%; background:#fff; color:var(--azul); box-shadow:2px 2px 0 #000; font:900 1.3rem/1 var(--f-marca); cursor:pointer}
+.jd-x:active{transform:translate(2px,2px); box-shadow:none}
+.jd-corpo{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 14px 6px;
+  --dv-borda:#000; --dv-fundo:#fff; --dv-cor:var(--azul); --dv-sobre:#fff; --dv-raio:12px}
+.jd-corpo .dv details{border-width:2.5px; box-shadow:3px 3px 0 #000}
+.jd-corpo .dv summary{font-size:16px}
+.jd-corpo .dv p{font-weight:500; opacity:1; color:#2a2b33}
+.jd-pe{padding:14px 14px 16px; border-top:3px solid #000; background:#fff; text-align:center}
+.jd-pe p{margin:0 0 10px; font-weight:800; font-size:.95rem}
+.jd-zap{display:flex; align-items:center; justify-content:center; min-height:52px; border:2.5px solid #000; border-radius:999px; background:var(--azul); color:#fff; box-shadow:3px 3px 0 #000;
+  font-weight:900; font-size:.95rem; letter-spacing:.05em; text-transform:uppercase; text-decoration:none}
+.jd-zap:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #000}
+html.jd-aberta{overflow:hidden}
+
 /* próximas festas: o feed da página. Um cartão por evento, com a capa (a arte do Sympla) em cima
    e data, cidade, local e botão embaixo. Os meses filtram a lista. */
 .col{display:contents}
@@ -581,6 +602,30 @@ document.addEventListener("click",function(e){var t=e.target.closest(".atalho");
 var fe=e.target.closest(".festa");if(fe)try{if(window.gtag)gtag("event","clique_ingresso",{festa:fe.dataset.festa,cidade:fe.dataset.cidade,evento_id:fe.dataset.id,origem:"gnarly_agenda"})}catch(_){}
 var a=e.target.closest(".ingresso");if(!a)return;try{if(window.gtag)gtag("event","clique_festa",{festa:a.classList[1],festa_origem:"gnarly"})}catch(_){}
 if(e.target.closest('footer a[href*="wa.me"]'))try{gtag("event","clique_whatsapp",{origem:"gnarly"})}catch(_){}});
+</script>
+<!-- Atendimento: primeiro a janela de dúvidas, depois o WhatsApp -->
+<dialog class="jd" id="janela-duvidas" aria-labelledby="jd-tit">
+  <div class="jd-topo"><h2 id="jd-tit">Dúvidas</h2><button type="button" class="jd-x" aria-label="Fechar">✕</button></div>
+  <div class="jd-corpo"><div id="jd-lista">Carregando…</div></div>
+  <div class="jd-pe"><p>Não achou sua resposta?</p><a class="jd-zap" href="https://wa.me/5511957293333" target="_blank" rel="noopener">Falar no WhatsApp ›</a></div>
+</dialog>
+<script src="duvidas/duvidas.js"></script>
+<script>
+/* sem suporte a janela (navegador antigo), o atalho continua indo direto para o WhatsApp */
+(function(){
+  var j=document.getElementById("janela-duvidas"), at=document.querySelector('[data-atalho="atendimento"]'), montada=false;
+  if(!j||!at||typeof j.showModal!=="function")return;
+  at.removeAttribute("target");
+  at.addEventListener("click",function(e){
+    e.preventDefault();
+    if(!montada&&window.GnarlyDuvidas){montada=true;document.getElementById("jd-lista").setAttribute("data-duvidas","gnarly");GnarlyDuvidas.monta(document.getElementById("jd-lista"))}
+    j.showModal();document.documentElement.classList.add("jd-aberta");
+  });
+  j.querySelector(".jd-x").addEventListener("click",function(){j.close()});
+  j.addEventListener("click",function(e){if(e.target===j)j.close()});   /* tocar fora fecha */
+  j.addEventListener("close",function(){document.documentElement.classList.remove("jd-aberta")});
+  j.querySelector(".jd-zap").addEventListener("click",function(){try{if(window.gtag)gtag("event","clique_whatsapp",{origem:"gnarly_duvidas"})}catch(_){}});
+})();
 </script>
 <script src="noticias/noticias.js"></script>
 <script>
