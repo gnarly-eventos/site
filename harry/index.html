@@ -169,6 +169,8 @@ button{font:inherit;color:inherit}
 .num{font-weight:900;color:var(--cereja);user-select:all}
 /* aniversariante (o fluxo vem de aniversario/niver.js; aqui só o visual) */
 .niver{display:flex;flex-direction:column;gap:12px;padding:0 4px 4px 0}
+.dv-tela{--dv-cor:#ff5fa2;--dv-sobre:#fff;--dv-raio:14px;--dv-borda:var(--tinta);--dv-fundo:#fff;color:var(--tinta);padding:0 4px 4px 0}
+.dv-tela details{border-width:2.5px!important;box-shadow:3px 3px 0 var(--tinta)}
 .nv-perg{margin:0;font-family:var(--f-show);font-weight:400;font-size:1.3rem;line-height:1.15}
 .nv-opcs{display:flex;flex-direction:column;gap:9px}
 .nv-opc{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;padding:9px 12px;border:2.5px solid var(--tinta);border-radius:16px;background:#fff;color:var(--tinta);box-shadow:3px 3px 0 var(--tinta);font:inherit;cursor:pointer}
@@ -259,6 +261,7 @@ button{font:inherit;color:inherit}
 
 <script id="previa" type="application/json">[]</script>
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script>
 (function(){
@@ -281,6 +284,7 @@ var ICO={ /* ícones simples desenhados aqui, sem marcas */
   fotos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/>',
   grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14 14.2c3.5-.6 7 1.3 7 4.800"/>',
   instagram:'<rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M8 7l1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',
+  duvidas:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8v.5"/><path d="M12 17.2v.1"/>',
   tiktok:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>'
 };
 function ico(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'}
@@ -290,6 +294,7 @@ var ADESIVOS=[
   {id:"aniversario",rot:"Aniversariante",c:"#ff5fa2",tela:true,some:function(){return !TEM_DATA}},
   {id:"fale",rot:"Fale conosco",c:"#8fd0ee",tela:true},
   {id:"fotos",rot:"Fotos",c:"#ffc93c",tela:true,some:function(){return !FOTOS.length&&!LINKS.album}},
+  {id:"duvidas",rot:"Dúvidas",c:"#7fe0d0",tela:true},
   {id:"playlist",rot:"Playlist",c:"#ff8a3d",href:LINKS.spotify},
   {id:"instagram",rot:"Instagram",c:"#ffc7de",href:LINKS.instagram},
   {id:"tiktok",rot:"TikTok",c:"#c9b6f5",href:LINKS.tiktok},
@@ -405,13 +410,14 @@ var TELAS={
       '<div><a class="btn" style="--c:#2f9e6b" id="transfere" target="_blank" rel="noopener" href="https://wa.me/'+WHATS+'?text='+encodeURIComponent("Oi! Vim pela página da Festa do Harry Styles.")+'">Sim, me transfere</a></div>'+
       '<form class="form-msg" id="form-msg"><label for="msg" hidden>Mensagem</label><input id="msg" name="msg" placeholder="Ou escreva aqui…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>';
   },
+  duvidas:function(){return '<div class="dv-tela" id="dv"></div>'},
   fotos:function(){
     var album=LINKS.album?'<a class="album" id="album" href="'+LINKS.album+'" target="_blank" rel="noopener"><span><b>Ver todos os álbuns</b><small>Fotos de todas as edições</small></span><span class="seta" aria-hidden="true">›</span></a>':'';
     var grade=FOTOS.map(function(f,i){return '<button type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+'"><img src="fotos/'+f+'-t.webp" alt="" loading="lazy" width="360" height="480"></button>'}).join("");
     return album+'<div data-capas="harry" style="margin:12px 0 0;--gc-vao:14px 8px;--gc-raio:12px;--gc-borda:3px solid var(--tinta);--gc-fundo:#fff"></div>'+(grade?'<div class="grade">'+grade+'</div>':'');
   }
 };
-var NOMES={aniversario:"Aniversariante",fale:"Fale conosco",fotos:"Fotos"};
+var NOMES={aniversario:"Aniversariante",fale:"Fale conosco",fotos:"Fotos",duvidas:"Dúvidas"};
 var voltaFoco=null;
 function abre(id,quieto){
   if(!TELAS[id])return;
@@ -419,6 +425,7 @@ function abre(id,quieto){
   $("#folha-titulo").textContent=NOMES[id];
   $("#folha-corpo").innerHTML=TELAS[id]();
   if(id==="aniversario")montaNiver();
+  if(id==="duvidas"&&window.GnarlyDuvidas){$("#dv").setAttribute("data-duvidas","harry");GnarlyDuvidas.monta($("#dv"))}
   $("#veu").hidden=false;
   $("#folha-fechar").focus();
   if(!quieto)track("abrir_janela",{janela:id});

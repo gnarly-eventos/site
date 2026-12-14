@@ -248,6 +248,9 @@ a{color:inherit}
 .tb-btn{width:28px;height:26px;display:grid;place-items:center;padding:0;font-weight:900;font-size:14px;line-height:1}
 .winbody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .win.small .winbody{flex:none}
+.dv-win{padding:14px;--dv-raio:8px}
+.desk[data-festa="antr"] .dv-win{--dv-cor:var(--antr-gold);--dv-sobre:var(--antr-ink);--dv-borda:var(--antr-gold);--dv-fundo:#fff}
+.desk[data-festa="nost"] .dv-win{--dv-cor:#ff8fc7;--dv-sobre:#2a1a10;--dv-borda:var(--n-brown);--dv-fundo:#fff}
 
 /* ANTR janelas */
 .desk[data-festa="antr"] .win{background:var(--antr-cream);color:var(--antr-ink);border:1px solid var(--antr-gold);border-radius:10px 10px 6px 6px;box-shadow:0 0 0 4px rgba(226,176,74,.18),0 18px 40px rgba(0,0,0,.55)}
@@ -529,6 +532,7 @@ a{color:inherit}
 </svg>
 
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
 <script>
@@ -664,6 +668,7 @@ const ICON = {
   sair: `<svg viewBox="0 0 48 48"><rect x="6" y="6" width="22" height="36" rx="3" fill="#ffd60a" stroke="#3b2416" stroke-width="2"/><path d="M24 24h18M36 17l7 7-7 7" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 ICON.aniversario = `<svg viewBox="0 0 48 48"><path d="M24 3c3 3.500 3.800 5.400 3.800 7a3.800 3.800 0 0 1-7.600 0c0-1.600.8-3.500 3.800-7z" fill="#ffd60a" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><rect x="21.500" y="14.500" width="5" height="10" rx="1.500" fill="#4bb5ff" stroke="#3b2416" stroke-width="2"/><path d="M8 28a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v13H8z" fill="#ff8fc7" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><path d="M8.500 31c3 4 5.500 4 7.800 0s5.200-4 7.700 0 5.400 4 7.700 0 5.300-4 7.800 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M4 41h40" stroke="#3b2416" stroke-width="2.800" stroke-linecap="round"/></svg>`;
+ICON.duvidas = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#8fd3ff" stroke="#3b2416" stroke-width="2.4"/><path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.6.8-2.5 2-2.5 3.6V29" fill="none" stroke="#3b2416" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="35" r="2.3" fill="#3b2416"/></svg>`;
 ICON.grupos = `<svg viewBox="0 0 48 48"><path d="M19 6h21a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-2v6l-7-6H19a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#59d36b" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M8 17h21a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H19l-8 7v-7H8a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z" fill="#fff" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><circle cx="12.500" cy="26.500" r="2" fill="#145a26"/><circle cx="18.500" cy="26.500" r="2" fill="#145a26"/><circle cx="24.500" cy="26.500" r="2" fill="#145a26"/></svg>`;
 /* Grupos de WhatsApp por cidade (os mesmos da A Night To Remember). "b" = outros nomes da cidade no evento. */
 const W = "https://chat.whatsapp.com/";
@@ -677,6 +682,7 @@ const ATALHOS = [
   {k:"chat", rot:"Fale Conosco", janela:"chat"},
   {k:"playlist", rot:"Playlist", janela:"playlist"},
   {k:"fotos", rot:"Pasta de Fotos", janela:"fotos"},
+  {k:"duvidas", rot:"Dúvidas", janela:"duvidas"},
   {k:"canalWhats", rot:"Canal do WhatsApp", link:"canalWhats"},
   {k:"canalInsta", rot:"Canal do Instagram", link:"canalInsta"},
   {k:"tiktok", rot:"TikTok", link:"tiktok"},
@@ -804,6 +810,7 @@ function abrir(nome, extra){
   if (nome === "niver") w = janela({nome, titulo:"Aniversariante", icone:"aniversario", corpo: corpoNiver()});
   if (nome === "grupos") w = janela({nome, titulo:"Grupos por cidade", icone:"grupos", corpo: corpoGrupos()});
   if (nome === "fotos") w = janela({nome, titulo:"Pasta de Fotos", icone:"fotos", corpo: corpoFotos()});
+  if (nome === "duvidas") w = janela({nome, titulo:"Dúvidas", icone:"duvidas", corpo: corpoDuvidas()});
   if (nome === "pendente") w = janela({nome, pequena:true, titulo: extra, corpo: el("div", {class:"dialog-body"},
       el("p", {style:"margin:0"}, `O link de ${extra} da ${F.nome} ainda não foi cadastrado.`),
       el("div", {class:"row-end"}, el("button", {class:"btn", type:"button", onclick:fechar}, "OK")))});
@@ -874,6 +881,13 @@ function corpoIngressos(){
   if (lista.length) wrap.append(el("p", {class:"taxa"}, "O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra."));
   wrap.append(el("div", {class:"status"}, el("span", {}, `${lista.length} ${lista.length === 1 ? "evento" : "eventos"} · PARA MAIORES DE 18 ANOS`)));
   return wrap;
+}
+
+/* dúvidas: o texto vem de duvidas/perguntas.json (o mesmo de todas as festas) */
+function corpoDuvidas(){
+  const d = el("div", {class:"dv-win", "data-duvidas": festa === "nost" ? "2000" : "antr"});
+  setTimeout(() => { if (window.GnarlyDuvidas) GnarlyDuvidas.monta(d); });
+  return d;
 }
 
 function corpoChat(){

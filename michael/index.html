@@ -225,6 +225,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- fotos ---------- */
 .fotos .col{padding-block:34px 30px}
+.duvidas{border-top:1px solid var(--linha);background:var(--grao),#111114}
+.duvidas .col{padding-block:32px 34px}
+.duvidas [data-duvidas]{--dv-cor:var(--era);--dv-sobre:var(--sobre);--dv-raio:4px;font-family:var(--f-texto)}
 .cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px}
 .cab h2{margin:0;font-size:26px}
 .cab a{font-size:14px;font-weight:700;border-bottom:1px solid var(--era);padding-bottom:2px}
@@ -383,6 +386,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </section>
 
+<section class="duvidas" id="duvidas">
+  <div class="col">
+    <div class="cab"><h2 class="caps">Dúvidas</h2><span class="rotulo">Antes de ir</span></div>
+    <div data-duvidas="michael"></div>
+  </div>
+</section>
+
 <footer class="pe">
   <div class="col"><p class="idade"><b>EVENTOS PARA MAIORES DE 18 ANOS</b>Obrigatório apresentação de documento original com foto</p></div>
 </footer>
@@ -396,6 +406,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
 <script>
