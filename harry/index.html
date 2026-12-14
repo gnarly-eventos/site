@@ -407,7 +407,7 @@ var TELAS={
   aniversario:function(){return '<div class="niver" id="niver"></div>'},
   fale:function(){
     return '<div class="balao"><p>Oi! Nosso atendimento é no WhatsApp <span class="num">'+WHATS_TXT+'</span>. Podemos te transferir?</p><p>Ao mandar mensagem lá, já diga para qual cidade deseja informações. :)</p></div>'+
-      '<div><a class="btn" style="--c:#2f9e6b" id="transfere" target="_blank" rel="noopener" href="https://wa.me/'+WHATS+'?text='+encodeURIComponent("Oi! Vim pela página da Festa do Harry Styles.")+'">Sim, me transfere</a></div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button" style="--c:#ff5fa2" data-ver-duvidas>Ver dúvidas</button><a class="btn" style="--c:#2f9e6b" id="transfere" target="_blank" rel="noopener" href="https://wa.me/'+WHATS+'?text='+encodeURIComponent("Oi! Vim pela página da Festa do Harry Styles.")+'">Sim, me transfere</a></div>'+
       '<form class="form-msg" id="form-msg"><label for="msg" hidden>Mensagem</label><input id="msg" name="msg" placeholder="Ou escreva aqui…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>';
   },
   duvidas:function(){return '<div class="dv-tela" id="dv"></div>'},

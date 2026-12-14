@@ -60,10 +60,13 @@
   }
   window.GnarlyDuvidas = { monta: prepara, atendimento: atendimento };
 
-  /* ---------- Atendimento: antes de ir para o WhatsApp, abre a janela de dúvidas ----------
-     Vale para todo link de wa.me/5511957293333 que a pessoa toca (Atendimento, Fale conosco, "Sim, me transfere",
-     telefone do rodapé). Ficam de fora: o pedido de aniversariante (data-nv-zap), as Políticas, links com data-direto
-     e as mensagens escritas pela pessoa (o formulário abre o WhatsApp direto). Navegador sem janela: vai direto. */
+  /* ---------- Atendimento: janela de dúvidas antes do WhatsApp ----------
+     Só um passo antes do WhatsApp em cada caminho:
+     - link com data-duvidas-antes (atalho Atendimento da inicial, Fale conosco do Michael, 404): abre a janela;
+       o botão "Falar no WhatsApp" dela segue para o mesmo link. Navegador sem janela: vai direto.
+     - botão com data-ver-duvidas (nas folhas de Fale conosco, acima do "Sim, me transfere"): abre a janela,
+       e o WhatsApp dela usa o link do #transfere (ou .wa-go) da página.
+     O resto ("Sim, me transfere", telefone do rodapé, aniversariante, mensagem escrita) vai direto. */
   var TEMAS = {
     gnarly: "",
     antr: "--jd-fundo:#fffdf7;--jd-tinta:#1c1214;--jd-cor:#7d0a1c;--jd-sobre:#fff;--jd-borda:#1c1214;--jd-sombra:5px 5px 0 #1c1214;--jd-fonte:'Graduate',Georgia,serif;--jd-tit-estilo:normal;--jd-tit-peso:400;--jd-tit-largura:100%;--jd-veu:rgba(40,4,10,.75)",
@@ -129,9 +132,17 @@
   }
   var temJanela = typeof document.createElement("dialog").showModal === "function";
   document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var b = e.target.closest("[data-ver-duvidas]");
+    if (b) {
+      var w = document.querySelector("#transfere,a.wa-go"), url = w ? w.href : "https://wa.me/5511957293333";
+      e.preventDefault();
+      if (temJanela) atendimento(url); else location.href = url;
+      return;
+    }
     if (!temJanela || !e.isTrusted || e.defaultPrevented || e.button) return;
-    var a = e.target.closest && e.target.closest('a[href*="wa.me/5511957293333"]');
-    if (!a || a.closest(".jd,[data-nv-zap],[data-direto],#politicas,.priv")) return;
+    var a = e.target.closest("a[data-duvidas-antes]");
+    if (!a) return;
     e.preventDefault();
     atendimento(a.href);
   }, true);
