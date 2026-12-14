@@ -1,5 +1,5 @@
 {
- "_como_usar": "Perguntas frequentes de todas as festas. A página mostra na ordem desta lista e o robô manda o mesmo texto para o Google. links: trecho da resposta que vira link (texto e endereço). id \"contato\": não aparece na janela de Atendimento (lá já tem o botão do WhatsApp).",
+ "_como_usar": "Perguntas frequentes de todas as festas. A página mostra na ordem desta lista e o robô manda o mesmo texto para o Google. links: trecho da resposta que vira link (texto e endereço). id \"contato\": não aparece na janela de Atendimento (lá já tem o botão do WhatsApp). href \"ingressos\": leva para os ingressos da própria página (na inicial, para Próximas festas).",
  "perguntas": [
   {
    "p": "Qual é a idade mínima?",
@@ -7,11 +7,17 @@
   },
   {
    "p": "Onde compro o ingresso?",
-   "r": "Pelo Sympla, nos botões desta página. Se os ingressos antecipados não esgotarem, também vendemos na portaria, sempre mais caro."
+   "r": "Pelo Sympla, nos botões desta página. Se os ingressos antecipados não esgotarem, também vendemos na portaria, mas sai sempre mais caro que pelo Sympla. A venda na portaria está sujeita à lotação e à disponibilidade de ingressos.",
+   "links": [
+    {
+     "texto": "Pelo Sympla",
+     "href": "ingressos"
+    }
+   ]
   },
   {
-   "p": "O preço já inclui a taxa?",
-   "r": "Não. Os valores que mostramos são sem a taxa do Sympla, que aparece na hora da compra. Desconto só no antecipado."
+   "p": "O preço do ingresso antecipado já inclui a taxa?",
+   "r": "Não, o Sympla cobra taxas próprias quando você realiza a compra."
   },
   {
    "p": "Tem desconto para aniversariante?",

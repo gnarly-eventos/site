@@ -23,8 +23,9 @@
       if (!achou) { frag.appendChild(document.createTextNode(r)); break; }
       frag.appendChild(document.createTextNode(r.slice(0, pos)));
       var a = document.createElement("a");
-      a.href = achou.href; a.textContent = achou.texto;
-      if (/^https?:/.test(achou.href)) { a.target = "_blank"; a.rel = "noopener"; }
+      a.textContent = achou.texto;
+      if (achou.href === "ingressos") { a.href = "#ingressos"; a.setAttribute("data-dv-ingressos", ""); }   /* ingressos da própria página */
+      else { a.href = achou.href; if (/^https?:/.test(achou.href)) { a.target = "_blank"; a.rel = "noopener"; } }
       frag.appendChild(a);
       r = r.slice(pos + achou.texto.length);
     }
@@ -131,8 +132,20 @@
     try { if (window.gtag) gtag("event", "abrir_atendimento", { festa: t }); } catch (_) {}
   }
   var temJanela = typeof document.createElement("dialog").showModal === "function";
+  /* link "Pelo Sympla" das dúvidas: fecha a janela (se aberta) e mostra os ingressos da página, do jeito de cada uma */
+  function vaiIngressos() {
+    if (janela && janela.open) janela.close();
+    var t = tema(), q = function (sel) { return document.querySelector(sel); }, rola = function (el) { if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return !!el; };
+    if (t === "nost" && typeof window.abrir === "function") { window.abrir("ingressos"); return; }   /* área de trabalho: janela de ingressos */
+    if (t === "lovatic" && q('.pedal[data-tela="ingressos"]')) { q('.pedal[data-tela="ingressos"]').click(); rola(q("#set")); return; }
+    if (t === "harry") { var f = q("#veu:not([hidden]) #folha-fechar") || (q("#veu:not([hidden])") && q("#folha-fechar")); if (f) f.click(); if (rola(q("#destaque"))) return; }
+    if (t === "antr" && q('[data-ir="ingressos"]')) { q('[data-ir="ingressos"]').click(); return; }
+    if (rola(q("#ingressos") || q("#agenda"))) return;
+    location.href = "/#agenda";
+  }
   document.addEventListener("click", function (e) {
     if (!e.target.closest) return;
+    if (e.target.closest("a[data-dv-ingressos]")) { e.preventDefault(); vaiIngressos(); return; }
     var b = e.target.closest("[data-ver-duvidas]");
     if (b) {
       var w = document.querySelector("#transfere,a.wa-go"), url = w ? w.href : "https://wa.me/5511957293333";
