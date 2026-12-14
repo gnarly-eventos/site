@@ -281,6 +281,30 @@ button{font:inherit;color:inherit}
 @media (max-width:380px){.pedal .rot{font-size:.95rem}.cidade{font-size:1.45rem}.evento{grid-template-columns:60px 1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Marcação de origem (utm): guarda o utm da chegada (ex.: link curto gnarly.cc) nesta aba
+   e acrescenta nos links de evento do Sympla. Link que já tem utm_ fica como está. */
+(function(){
+  var K="gnarly_utm", N=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+  try{
+    var q=new URLSearchParams(location.search), u={}, tem=false;
+    N.forEach(function(n){var v=q.get(n); if(v){u[n]=v; tem=true;}});
+    if(tem) sessionStorage.setItem(K, JSON.stringify(u));
+  }catch(e){}
+  function marca(a){
+    try{
+      var s=sessionStorage.getItem(K); if(!s) return;
+      var x=new URL(a.href, location.href);
+      if(!/(^|\.)sympla\.com\.br$/.test(x.hostname) || !/^\/event/.test(x.pathname)) return;
+      for(var k of x.searchParams.keys()) if(/^utm_/i.test(k)) return;
+      var u=JSON.parse(s); N.forEach(function(n){ if(u[n]) x.searchParams.set(n,u[n]); });
+      a.href=x.toString();
+    }catch(e){}
+  }
+  function pega(ev){ var a=ev.target && ev.target.closest && ev.target.closest("a[href]"); if(a) marca(a); }
+  ["click","auxclick","contextmenu","touchstart"].forEach(function(t){ document.addEventListener(t, pega, {capture:true, passive:true}); });
+})();
+</script>
 </head>
 <body>
 <div class="fundo" aria-hidden="true"><div class="luz e"></div><div class="luz d"></div><div class="fumaca"></div></div>
