@@ -1,7 +1,58 @@
 {
- "atualizado_em": "2026-12-10T04:33:21.529Z",
+ "atualizado_em": "2026-12-15T08:02:22.988Z",
  "conta": "gnarly.eventos",
  "noticias": [
+  {
+   "id": "18642770629065212",
+   "cod": "DgqjXi6MlA-",
+   "link": "https://www.instagram.com/p/DgqjXi6MlA-/",
+   "data": "2026-12-13T12:15:03+0000",
+   "tipo": "foto",
+   "titulo": "FINE LINE: Há 7 anos, Harry Styles lançava o aclamado álbum Fine Line, com hits como Watermelon Sugar e Adore You",
+   "titulo_da_arte": "FINE LINE: Há 7 anos, Harry Styles lançava o aclamado álbum Fine Line, com hits como Watermelon Sugar e Adore You",
+   "texto": "Moldou uma geração! Há 7 anos, Harry Styles lançava seu segundo álbum em carreira solo, o Fine Line. Sucesso absoluto, veio com singles como “Watermelon Sugar”, “Adore You” e a faixa-título. \n\nVendendo mais de 2 milhões de cópias nos EUA, estreou direto no topo da Billboard 200 e n° 3 no UK Albums Chart, além de garantir um Grammy e um Brit Award ao cantor.\n\nQual seu hit favorito dessa era?",
+   "img": "noticias/img/18642770629065212.jpg",
+   "w": 960,
+   "h": 1186
+  },
+  {
+   "id": "18367098985221396",
+   "cod": "DgyNGSCmh7f",
+   "link": "https://www.instagram.com/p/DgyNGSCmh7f/",
+   "data": "2026-12-10T22:15:47+0000",
+   "tipo": "carrossel",
+   "titulo": "PARABÉNS: Estrela do Disney Channel, Raven-Symoné completa 41 anos nesta quinta-feira (10)",
+   "titulo_da_arte": "PARABÉNS: Estrela do Disney Channel, Raven-Symoné completa 41 anos nesta quinta-feira (10)",
+   "texto": "Feliz aniversário de 41 anos,  Raven-Symoné! 🎂🎉✨\n\nUma das maiores estrelas do Disney Channel, Raven-Symoné está completando 41 anos nesta quinta-feira (10). Nascida em 1985, em Atlanta, Geórgia, a atriz se consolidou com décadas de carreira na TV americana, além de seu trabalho na música.\n\nVencedora de quatro prêmios NAACP Image Award, que celebra conquistas de pessoas negras e de cor no cinema, na televisão, na música, na literatura, em podcasts e outros, Raven marcou gerações com produções como The Cheetah Girls, As Visões da Raven e A Casa da Raven.",
+   "img": "noticias/img/18367098985221396.jpg",
+   "w": 960,
+   "h": 1200,
+   "itens": [
+    {
+     "img": "noticias/img/18367098985221396.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/18367098985221396-1.jpg",
+     "w": 960,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "17925860835465240",
+   "cod": "DgxdpcgBt6-",
+   "link": "https://www.instagram.com/p/DgxdpcgBt6-/",
+   "data": "2026-12-10T15:23:10+0000",
+   "tipo": "foto",
+   "titulo": "O ÚLTIMO VOO DA NAVE: Xuxa denuncia etarismo após críticas por look cavado em show: \"As pessoas são cruéus\"",
+   "titulo_da_arte": "O ÚLTIMO VOO DA NAVE: Xuxa denuncia etarismo após críticas por look cavado em show: \"As pessoas são cruéus\"",
+   "texto": "Xuxa voltou a desabafar sobre as críticas que tem recebido durante a turnê “O Último Voo da Nave”. Ao aparecer com um body cavado em uma das apresentações, a eterna Rainha dos Baixinhos foi alvo de comentários negativos e apontou etarismo vindo do público.\n\nAos 63 anos, a apresentadora abriu o coração em entrevista ao Gshow: “Aquilo serviu para ver como as pessoas são cruéis. Porque, se não fosse a virilha cavada, iriam falar da bunda, das minhas rugas... Vi muitas mulheres falando que eu estava vulgar. É etarismo, sim! Porque esses sertanejos colocam aquele negócio tudo apertado e está tudo bem! Agora, vai uma mulher com idade fazer isso. É taxada de velha, vulgar e ridícula. Ouvi muito isso”, lamenta.\n\n#xuxa #xuxameneghel #oultimovoodanave #gnarlyeventos",
+   "img": "noticias/img/17925860835465240.jpg",
+   "w": 960,
+   "h": 1186
+  },
   {
    "id": "18157872781497340",
    "cod": "DgwOYwQhqq2",
