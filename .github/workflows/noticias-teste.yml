@@ -15,8 +15,11 @@ jobs:
   teste:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Sem guardar a credencial do GitHub na pasta: os pacotes instalados depois não conseguem escrever no repositório.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20
       - name: Instalar o leitor do título das artes
@@ -25,13 +28,15 @@ jobs:
         env:
           IG_CONTAS: ${{ secrets.IG_CONTAS }}
         run: |
-          npm install --no-save --no-audit --no-fund sharp@0.33 ffmpeg-static@5
+          npm ci --no-audit --no-fund   # versões exatas, conferidas pelo package-lock.json
           node scripts/instagram.mjs
       - name: Guardar o resultado no ramo de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "robo-gnarly"
           git config user.email "atendimento@gnarlyeventos.com.br"
           git add -fA noticias/noticias.json noticias/img noticias/vid
           git diff --cached --quiet && exit 0
           git commit -qm "Notícias lidas do Instagram (teste)"
-          git push -q origin HEAD:enderecos-novos
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:enderecos-novos
