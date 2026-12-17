@@ -2,6 +2,8 @@
 //  1. Em cada página de festa, os eventos à venda no formato schema.org/Event (data, local, link do Sympla).
 //     Na página inicial vão todos os eventos e os dados da Gnarly.
 //  2. O sitemap.xml com as páginas do site.
+//  3. Em cada página, a tag canonical (o endereço oficial dela), para o Google não tratar
+//     variações do mesmo endereço (com ?utm, sem a barra, http, www) como cópia.
 // Lê os eventos.json que o scripts/sympla.mjs acabou de gravar, então evento novo no Sympla entra sozinho.
 // Uso: node scripts/seo.mjs _site
 import { readFile, writeFile } from "node:fs/promises";
@@ -141,3 +143,16 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   PAGINAS.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n") + `\n</urlset>\n`;
 await writeFile(`${DESTINO}/sitemap.xml`, xml);
 console.log(`SEO: sitemap.xml com ${PAGINAS.length} páginas.`);
+
+// canonical: o endereço oficial de cada página. A /2000/ aponta para a /antr2k/, que é a página de verdade.
+const CANONICAS = [...PAGINAS.map(p => [p, p]), ["2000/", "antr2k/"]];
+let canonicas = 0;
+for (const [pagina, oficial] of CANONICAS) {
+  const arquivo = `${DESTINO}/${pagina}index.html`;
+  let html;
+  try { html = await readFile(arquivo, "utf8"); } catch { console.log(`::warning::SEO: ${pagina}index.html não encontrada.`); continue; }
+  html = html.replace(/<link rel="canonical"[^>]*>\n?/g, "");
+  await writeFile(arquivo, html.replace("</head>", `<link rel="canonical" href="${SITE}${oficial}">\n</head>`));
+  canonicas++;
+}
+console.log(`SEO: canonical em ${canonicas} páginas.`);
