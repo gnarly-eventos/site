@@ -43,6 +43,9 @@ function monta(o){
       var festa=ev.festaNome||o.festaNome||"festa";
       var zap=function(t){return "https://wa.me/"+(o.whats||"5511957293333")+"?text="+encodeURIComponent(t)};
       if(ev.selo==="esgotado")h+='<div class="nv-passo"><p class="nv-regra">Esta edição está esgotada.</p></div>';
+      else if(nv.esgotado)h+='<div class="nv-passo nv-fim"><p class="nv-regra"><b>O ingresso de aniversariante desta edição esgotou.</b></p>'+
+        '<p class="nv-regra">'+(ev.selo==="ultimos"?'O ingresso normal está nos últimos.':'Ainda tem ingresso normal.')+'</p>'+
+        '<a class="'+btn("pri")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Comprar ingresso normal ↗</a></div>';
       else{
         h+='<div class="nv-passo"><p class="nv-perg">Você faz aniversário em '+esc(mes)+'?</p><div class="nv-simnao">'+
           '<button class="nv-opc" type="button" data-nv-r="sim" aria-pressed="'+(st.resp==="sim")+'">Sim</button>'+
@@ -68,7 +71,7 @@ function monta(o){
     var passos=h?'<div class="nv-aqui" style="display:flex;flex-direction:column;gap:14px;margin:6px 0 '+(evs.length>1?'14px':'0')+'">'+h+'</div>':'';
     alvo.innerHTML='<p class="nv-perg">'+esc(o.pergunta||"Qual festa?")+'</p><div class="nv-opcs">'+evs.map(function(e){
       var d=new Date(e.ini),sub=e.sub||e.titulo||"";
-      return '<button class="nv-opc" type="button" data-nv-ev="'+esc(e.id)+'" aria-pressed="'+(e.id===st.ev)+'"><span class="nv-q">'+curto(d,{weekday:"short"})+' '+fmt(d,{day:"2-digit"})+' '+curto(d,{month:"short"})+'</span><span class="nv-c">'+esc(e.cidade)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>'+(e.id===st.ev?passos:'');
+      return '<button class="nv-opc" type="button" data-nv-ev="'+esc(e.id)+'" aria-pressed="'+(e.id===st.ev)+'"><span class="nv-q">'+curto(d,{weekday:"short"})+' '+fmt(d,{day:"2-digit"})+' '+curto(d,{month:"short"})+'</span><span class="nv-c">'+esc(e.cidade)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(e.selo==="esgotado"||(L[e.id]||e.niver||{}).esgotado?'<span class="nv-esg" style="flex:none;margin-left:auto;padding:4px 8px 3px;border-radius:999px;background:#5b5b66;color:#fff;font:900 11px/1 system-ui,sans-serif;letter-spacing:.07em">ESGOTADO</span>':'')+'</button>'+(e.id===st.ev?passos:'');
     }).join("")+'</div>';
     if(foco){
       var b=alvo.querySelector(foco);if(b)try{b.focus({preventScroll:true})}catch(_){}
