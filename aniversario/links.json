@@ -19,7 +19,8 @@
   "s37b5ae": {
    "link": "https://www.sympla.com.br/evento/nostalgias-2000---especial-summer-eletrohits---edicao-belo-horizonte---av-barbacena-33/3650990?token=4b69367e8076ba7300b421f2018aa42d",
    "preco": 25,
-   "setor": "PISTA", "esgotado": true
+   "setor": "PISTA", "esgotado": true,
+   "cupom": {"codigo": "BDAY", "desconto": 10, "ingresso": "lote extra"}
   },
   "s379aed": {
    "opcoes": [
