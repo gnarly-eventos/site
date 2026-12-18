@@ -44,8 +44,12 @@ function monta(o){
       var zap=function(t){return "https://wa.me/"+(o.whats||"5511957293333")+"?text="+encodeURIComponent(t)};
       if(ev.selo==="esgotado")h+='<div class="nv-passo"><p class="nv-regra">Esta edição está esgotada.</p></div>';
       else if(nv.esgotado)h+='<div class="nv-passo nv-fim"><p class="nv-regra"><b>O ingresso de aniversariante desta edição esgotou.</b></p>'+
-        '<p class="nv-regra">'+(ev.selo==="ultimos"?'O ingresso normal está nos últimos.':'Ainda tem ingresso normal.')+'</p>'+
-        '<a class="'+btn("pri")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Comprar ingresso normal ↗</a></div>';
+        (nv.cupom&&nv.cupom.codigo?
+          '<p class="nv-regra">Mas com o cupom <b>'+esc(nv.cupom.codigo)+'</b> você tem <b>'+esc(nv.cupom.desconto)+'% de desconto</b> no ingresso do '+esc(nv.cupom.ingresso||"lote atual")+'.</p>'+
+          '<a class="'+btn("pri")+'" data-nv-normal href="'+esc(ev.url+(ev.url.indexOf("?")<0?"?":"&")+"d="+encodeURIComponent(nv.cupom.codigo))+'" target="_blank" rel="noopener">Comprar com o cupom '+esc(nv.cupom.codigo)+' ↗</a></div>'
+        :
+          '<p class="nv-regra">'+(ev.selo==="ultimos"?'O ingresso normal está nos últimos.':'Ainda tem ingresso normal.')+'</p>'+
+          '<a class="'+btn("pri")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Comprar ingresso normal ↗</a></div>');
       else{
         h+='<div class="nv-passo"><p class="nv-perg">Você faz aniversário em '+esc(mes)+'?</p><div class="nv-simnao">'+
           '<button class="nv-opc" type="button" data-nv-r="sim" aria-pressed="'+(st.resp==="sim")+'">Sim</button>'+
