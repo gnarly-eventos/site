@@ -1,5 +1,5 @@
 {
- "_como_usar": "Link de aniversariante de cada evento. A chave é o id do evento (o mesmo do eventos.json). Um setor: link, preco, setor. Vários: opcoes. Opcionais: meses (ex.: dezembro e janeiro), obs, convidados: false.",
+ "_como_usar": "Link de aniversariante de cada evento. A chave é o id do evento (o mesmo do eventos.json). Um setor: link, preco, setor. Vários: opcoes. Opcionais: meses (ex.: dezembro e janeiro), obs, convidados: false, esgotado: true (ingresso de aniversariante esgotado; a festa continua à venda).",
  "eventos": {
   "s376df9": {
    "link": "https://www.sympla.com.br/evento/a-night-to-remember-edicao-rio-de-janeiro---r-sacadura-cabral-147/3632633?token=d48e5442b5b30445ca63038031eb4118",
@@ -19,7 +19,7 @@
   "s37b5ae": {
    "link": "https://www.sympla.com.br/evento/nostalgias-2000---especial-summer-eletrohits---edicao-belo-horizonte---av-barbacena-33/3650990?token=4b69367e8076ba7300b421f2018aa42d",
    "preco": 25,
-   "setor": "PISTA"
+   "setor": "PISTA", "esgotado": true
   },
   "s379aed": {
    "opcoes": [
