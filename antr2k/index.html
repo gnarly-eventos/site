@@ -214,7 +214,7 @@ a{color:inherit}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
 
 /* ============ ÁREA DE TRABALHO ============ */
-.desk{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto}
+.desk{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
 .wall{position:relative;overflow:hidden}
 .wall canvas{position:absolute;inset:0;width:100%;height:100%}
 .desk[data-festa="antr"] .wall{background:
@@ -307,7 +307,10 @@ a{color:inherit}
 .badge.y2010{background:#13a3a3;color:#fff}
 /* últimos ingressos: etiqueta do tamanho do botão Comprar + adesivo na capa */
 .badge.ultimos,.adesivo{display:inline-flex;align-items:center;gap:7px;background:#ff8a00;color:#1d1200;border:2px solid var(--n-brown);border-radius:8px;box-shadow:3px 3px 0 var(--n-brown);font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:1}
-.badge.ultimos{align-self:stretch;gap:6px;padding:0 8px;font-size:clamp(10.5px,3vw,12px);letter-spacing:.02em}
+.badge.ultimos{flex:1 1 auto;justify-content:center;gap:7px;min-height:36px;box-sizing:border-box;padding:0 10px;font-size:12.5px;letter-spacing:.03em}
+/* com a etiqueta, o Comprar divide a linha com ela; se não couber lado a lado, cada um ocupa a linha inteira */
+.ev-foot.ult{gap:9px 8px}
+.ev-foot.ult .buy{flex:1 1 auto;justify-content:center;box-sizing:border-box;min-height:36px}
 .badge.ultimos::before,.adesivo::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#e4002b;box-shadow:0 0 0 2px #fff;animation:pisca-ult 1s ease-in-out infinite alternate}
 .ev-capa{position:relative}
 .adesivo{position:absolute;left:8px;top:8px;z-index:1;padding:9px 12px 8px;font-family:var(--f-nost);font-weight:400;font-size:15px;letter-spacing:.04em}
@@ -879,7 +882,7 @@ function corpoIngressos(){
     const dia = fmt(ini, {day:"2-digit"}), mes = fmt(ini, {month:"short"}).replace(".", "").toUpperCase(), sem = fmt(ini, {weekday:"short"}).replace(".", "").toUpperCase();
     const hora = fmt(ini, {hour:"2-digit", minute:"2-digit"}).replace(":00", "h").replace(":", "h");
     const esgotado = e.selo === "esgotado";
-    const foot = el("div", {class:"ev-foot"},
+    const foot = el("div", {class:"ev-foot" + (e.selo === "ultimos" ? " ult" : "")},
       e.estreia ? el("span", {class:"badge estreia"}, "Estreia") : null,
       festa === "nost" && e.anos2010 ? el("span", {class:"badge y2010"}, "Anos 2010") : null,
       e.selo === "ultimos" ? el("span", {class:"badge ultimos"}, "Últimos ingressos") : null,
