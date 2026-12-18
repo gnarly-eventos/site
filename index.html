@@ -146,8 +146,12 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .selo-parc{position:absolute; left:10px; top:10px; z-index:1; padding:7px 12px 6px; border:2.5px solid #000; border-radius:999px; background:#fff; color:var(--azul); box-shadow:3px 3px 0 #000; transform:rotate(-3deg);
   font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.72rem; line-height:1; letter-spacing:.03em; text-transform:uppercase}
 /* adesivo do ajustes.json de cada festa (últimos ingressos, esgotado) */
-.selo-parc.ultimos{background:#ff8a00; color:#000; font-size:.8rem}
-.selo-parc.esgotado{background:#000; color:#fff; border-color:#fff; font-size:.8rem}
+.selo-parc.ultimos,.selo-parc.esgotado{left:11px; top:11px; display:inline-flex; align-items:center; gap:8px; padding:10px 13px 9px; border-radius:8px; box-shadow:4px 4px 0 #000; transform:none; font-size:.98rem}
+.selo-parc.ultimos{background:#ff8a00; color:#000}
+.selo-parc.ultimos::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:#e4002b; box-shadow:0 0 0 2px #fff; animation:pisca-ult 1s ease-in-out infinite alternate}
+.selo-parc.esgotado{background:#000; color:#fff; border-color:#fff}
+@keyframes pisca-ult{from{opacity:1; transform:scale(1)}to{opacity:.35; transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.selo-parc.ultimos::before{animation:none}}
 .arte.parc{--a:#000CFF; --b:#0009cf}
 .arte .nome-parc{padding:0 16px; text-align:center; color:#fff; font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:1.5rem; line-height:1.1; text-transform:uppercase; text-shadow:3px 3px 0 #000}
 .arte img.logo{width:74%; height:auto; max-height:76%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}

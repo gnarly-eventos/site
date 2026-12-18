@@ -305,7 +305,16 @@ a{color:inherit}
 .badge{font-size:10.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
 .badge.estreia{background:#2f7de1;color:#fff}
 .badge.y2010{background:#13a3a3;color:#fff}
-.badge.ultimos{background:#ff8a00;color:#1d1200}
+/* últimos ingressos: etiqueta do tamanho do botão Comprar + adesivo na capa */
+.badge.ultimos,.adesivo{display:inline-flex;align-items:center;gap:7px;background:#ff8a00;color:#1d1200;border:2px solid var(--n-brown);border-radius:8px;box-shadow:3px 3px 0 var(--n-brown);font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:1}
+.badge.ultimos{align-self:stretch;gap:6px;padding:0 8px;font-size:clamp(10.5px,3vw,12px);letter-spacing:.02em}
+.badge.ultimos::before,.adesivo::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#e4002b;box-shadow:0 0 0 2px #fff;animation:pisca-ult 1s ease-in-out infinite alternate}
+.ev-capa{position:relative}
+.adesivo{position:absolute;left:8px;top:8px;z-index:1;padding:9px 12px 8px;font-family:var(--f-nost);font-weight:400;font-size:15px;letter-spacing:.04em}
+.desk[data-festa="antr"] .badge.ultimos,.desk[data-festa="antr"] .adesivo{background:#221e5c;color:var(--antr-gold-hi);border:1px solid var(--antr-gold);box-shadow:0 2px 0 #0c0a2b}
+.desk[data-festa="antr"] .adesivo{font-family:var(--f-antr);font-weight:700}
+@keyframes pisca-ult{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.badge.ultimos::before,.adesivo::before{animation:none}}
 .badge.esgotado{background:#5b5b66;color:#fff}
 .buy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .desk[data-festa="antr"] .buy{background:linear-gradient(#f6d77f,#cf9f3d);color:var(--antr-ink);box-shadow:0 2px 0 #8a6416,inset 0 1px 0 #fff3c8}
@@ -888,6 +897,7 @@ function corpoIngressos(){
         : el("a", {class:"ev-capa", href: e.link || linkSympla(e.id), target:"_blank", rel:"noopener", "aria-label":"Comprar: " + e.cidade,
             onclick:() => track("clique_ingresso", {festa, cidade:e.cidade, evento_id:e.id, origem:"capa"})}, im);
       im.addEventListener("error", () => capa.remove());
+      if (e.selo === "ultimos") capa.append(el("span", {class:"adesivo", "aria-hidden":"true"}, "Últimos ingressos"));
     }
     ul.append(el("li", {class:"ev" + (dest ? " destaque" : "")},
       dest ? el("span", {class:"faixa"}, e.reveillon ? "★ Réveillon" : "★ Destaque") : null,
