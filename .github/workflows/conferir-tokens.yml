@@ -1,0 +1,41 @@
+# Temporário (18/12/2026): mostra o que os tokens do Facebook/Instagram do robô conseguem fazer.
+# Só lê (debug_token). Não imprime token nem id; só nome da página, validade e permissões. Apagar depois de conferir.
+name: conferir-tokens
+on:
+  push:
+    branches: [enderecos-novos]
+    paths: [".github/workflows/conferir-tokens.yml"]
+permissions: {}
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Conferir permissões dos tokens
+        env:
+          FB_PAGINAS: ${{ secrets.FB_PAGINAS }}
+          IG_CONTAS: ${{ secrets.IG_CONTAS }}
+        run: |
+          cat > /tmp/c.mjs <<'JS'
+          const LER = new Set(["public_profile","pages_show_list","pages_read_engagement","pages_read_user_content","instagram_basic","read_insights","instagram_manage_insights"]);
+          const limpa = t => String(t).replace(/access_token=[^&\s"']+/g,"access_token=***").replace(/EAA[A-Za-z0-9]{20,}/g,"***");
+          const dia = s => !s ? "nunca" : new Date(s*1000).toISOString().slice(0,10);
+          for (const nome of ["FB_PAGINAS","IG_CONTAS"]) {
+            let l = []; try { l = JSON.parse(process.env[nome] || "{}").data || []; } catch { console.log(nome, "não é JSON válido"); continue; }
+            for (const p of l) if (p.access_token) console.log("::add-mask::" + p.access_token);
+            console.log(`== ${nome}: ${l.length} página(s)`);
+            for (const p of l) {
+              if (!p.access_token) { console.log(`- ${p.name}: sem token`); continue; }
+              try {
+                const r = await fetch(`https://graph.facebook.com/v27.0/debug_token?input_token=${encodeURIComponent(p.access_token)}&access_token=${encodeURIComponent(p.access_token)}`, { signal: AbortSignal.timeout(20000) });
+                const j = await r.json(); const d = j.data;
+                if (!d) { console.log(`- ${p.name}: não deu para conferir (${limpa(j.error && j.error.message || r.status)})`); continue; }
+                const sc = d.scopes || [];
+                console.log(`- ${p.name}: tipo=${d.type} válido=${d.is_valid} vence=${dia(d.expires_at)} acesso_a_dados_vence=${dia(d.data_access_expires_at)} app=${limpa(d.application || "")}`);
+                console.log(`    só leitura: ${sc.filter(s => LER.has(s)).join(", ") || "-"}`);
+                console.log(`    ALÉM DE LER: ${sc.filter(s => !LER.has(s)).join(", ") || "nenhuma"}`);
+              } catch (e) { console.log(`- ${p.name}: erro (${limpa(e.message)})`); }
+            }
+          }
+          JS
+          node /tmp/c.mjs
