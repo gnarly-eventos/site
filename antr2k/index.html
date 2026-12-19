@@ -319,6 +319,14 @@ a{color:inherit}
 @keyframes pisca-ult{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.badge.ultimos::before,.adesivo::before{animation:none}}
 .badge.esgotado{background:#5b5b66;color:#fff}
+/* esgotado: fita no canto de cima da capa (sem cobrir o logo da festa) e, embaixo, a próxima data na mesma cidade */
+.ev-capa{container-type:inline-size}
+.fita{position:absolute;left:auto;right:-53%;top:15%;width:160%;z-index:1;transform:rotate(17deg);padding:.5em 0 .42em;background:#e4002b;color:#fff;border-top:5px solid #000;border-bottom:5px solid #000;border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:center;white-space:nowrap;overflow:hidden;font-family:var(--f-nost);font-size:13px;font-size:clamp(11px,3.7cqw,19px);letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.desk[data-festa="antr"] .fita{font-family:var(--f-antr);font-weight:700;letter-spacing:.08em}
+.ev-prox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.35;background:#fff;color:#3b2416;border:2px solid var(--n-brown)}
+.ev-prox span{flex:1 1 170px;min-width:0}
+.ev-prox .buy{flex:none;margin-left:auto}
+.desk[data-festa="antr"] .ev-prox{color:var(--antr-ink);border:1px solid var(--antr-gold)}
 .buy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .desk[data-festa="antr"] .buy{background:linear-gradient(#f6d77f,#cf9f3d);color:var(--antr-ink);box-shadow:0 2px 0 #8a6416,inset 0 1px 0 #fff3c8}
 .desk[data-festa="nost"] .buy{background:var(--n-red);color:#fff;border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
@@ -681,6 +689,17 @@ function limparTitulo(ev, festa){
   }
   return { titulo: s, estreia, anos2010, reveillon, ...(esgotadoNoNome ? {selo:"esgotado"} : {}) };
 }
+/* próxima data à venda na mesma cidade (de qualquer uma das duas festas): aparece embaixo do evento esgotado */
+const NOME_FESTA = {antr:"A Night To Remember", nost:"Nostalgias 2000"};
+function proximaNaCidade(e){
+  const agora = Date.now(), cid = semAcento(e.cidade.trim()), ini = new Date(e.inicio).getTime();
+  return EVENTOS
+    .filter(x => x.id !== e.id && x.publicado && !x.cancelado && marcasDe(x.nome).length && semAcento(x.cidade.trim()) === cid
+      && new Date(x.inicio).getTime() > ini && new Date(x.fim).getTime() > agora)
+    .map(x => ({...x, ...limparTitulo(x, marcasDe(x.nome)[0]), ...(AJUSTES[x.id] || {})}))
+    .filter(x => !x.ocultar && x.selo !== "esgotado")
+    .sort((a,b) => new Date(a.inicio) - new Date(b.inicio))[0] || null;
+}
 function eventosDa(festa){
   const agora = Date.now();
   return EVENTOS
@@ -901,7 +920,10 @@ function corpoIngressos(){
             onclick:() => track("clique_ingresso", {festa, cidade:e.cidade, evento_id:e.id, origem:"capa"})}, im);
       im.addEventListener("error", () => capa.remove());
       if (e.selo === "ultimos") capa.append(el("span", {class:"adesivo", "aria-hidden":"true"}, "Últimos ingressos"));
+      if (esgotado) capa.append(el("span", {class:"fita", "aria-hidden":"true"}, "• Ingressos esgotados •"));
     }
+    const prox = esgotado ? proximaNaCidade(e) : null;
+    const dProx = prox ? new Date(prox.inicio) : null;
     ul.append(el("li", {class:"ev" + (dest ? " destaque" : "")},
       dest ? el("span", {class:"faixa"}, e.reveillon ? "★ Réveillon" : "★ Destaque") : null,
       capa,
@@ -912,7 +934,11 @@ function corpoIngressos(){
         e.titulo ? el("span", {class:"ev-title"}, e.titulo) : null,
         el("span", {class:"ev-meta"}, `${e.local.trim()} · ${hora}`),
         foot,
-        e.aviso ? el("p", {class:"ev-aviso"}, e.aviso) : null)
+        e.aviso ? el("p", {class:"ev-aviso"}, e.aviso) : null,
+        prox ? el("p", {class:"ev-prox"},
+          el("span", {}, `Próxima data em ${prox.cidade.trim()}: ${fmt(dProx, {weekday:"short"}).replace(".", "")}, ${fmt(dProx, {day:"2-digit", month:"2-digit"})}, ${marcasDe(prox.nome).map(m => NOME_FESTA[m]).join(" & ")}`),
+          el("a", {class:"buy", href: prox.link || linkSympla(prox.id), target:"_blank", rel:"noopener",
+            onclick:() => track("clique_ingresso", {festa, cidade:prox.cidade, evento_id:prox.id, origem:"proxima_data"})}, `Comprar ${fmt(dProx, {day:"2-digit", month:"2-digit"})} ↗`)) : null)
     ));
   }
   wrap.append(el("div", {style:"flex:1"}, ul));

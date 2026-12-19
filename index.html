@@ -151,6 +151,9 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .selo-parc.ultimos{background:#ff8a00; color:#000}
 .selo-parc.ultimos::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:#e4002b; box-shadow:0 0 0 2px #fff; animation:pisca-ult 1s ease-in-out infinite alternate}
 .selo-parc.esgotado{background:#000; color:#fff; border-color:#fff}
+/* esgotado: fita no canto de cima da capa, sem cobrir o logo da festa */
+.fita{position:absolute; left:auto;right:-53%;top:15%;width:160%; z-index:1; transform:rotate(17deg); padding:.5em 0 .42em; background:#e4002b; color:#fff; border-top:5px solid #000; border-bottom:5px solid #000; border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5; box-shadow:0 5px 0 rgba(0,0,0,.3); text-align:center; white-space:nowrap; overflow:hidden;
+  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.8rem; font-size:clamp(.66rem,3.9cqw,1.2rem); line-height:1; letter-spacing:.03em; text-transform:uppercase}
 @keyframes pisca-ult{from{opacity:1; transform:scale(1)}to{opacity:.35; transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.selo-parc.ultimos::before{animation:none}}
 .arte.parc{--a:#000CFF; --b:#0009cf}
@@ -540,6 +543,8 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
      sem nenhuma (ou se não carregar), o logo da festa. */
   var FESTAS=[["antr",/night\s*to\s*remem/i,"logo-antr.webp"],["nost",/nostalgias/i,"logo-nostalgias.webp"],["mj",/michael/i,"logo-michael.webp"],["lov",/lovatic/i,"logo-lovatic.webp"],["hs",/harry/i,"logo-harry.webp"]];
   function sympla(id){id=String(id);return "https://www.sympla.com.br/evento__"+(/^s/.test(id)?parseInt(id.slice(1),16):id)}
+  function esgotou(e){return (AJ[e.id]||{}).selo==="esgotado"||/^\s*esgotado/i.test(e.nome||"")}
+  function cid(e){return (e.cidade||"").trim().toLowerCase()}
   function agenda(listas){
     var agora=Date.now(),vistos={},todos=[];
     listas.forEach(function(l){l.forEach(function(e){
@@ -567,8 +572,13 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
         if(e.parceira){img.remove();var nm=document.createElement("span");nm.className="nome-parc";nm.textContent=e.nome||"";arte.appendChild(nm);return}
         img.className="logo";img.src=x.f[2]}
       if(e.parceira){var selo=document.createElement("span");selo.className="selo-parc";selo.textContent="Festa parceira";arte.appendChild(selo)}
-      var sl=(AJ[e.id]||{}).selo;
-      if(sl==="ultimos"||sl==="esgotado"){var ad=document.createElement("span");ad.className="selo-parc "+sl;ad.textContent=sl==="ultimos"?"Últimos ingressos":"Esgotado";arte.appendChild(ad)}
+      var sl=esgotou(e)?"esgotado":(AJ[e.id]||{}).selo;
+      if(sl==="ultimos"){var ad=document.createElement("span");ad.className="selo-parc ultimos";ad.textContent="Últimos ingressos";arte.appendChild(ad)}
+      if(sl==="esgotado"){var ft=document.createElement("span");ft.className="fita";ft.setAttribute("aria-hidden","true");ft.textContent="• Ingressos esgotados •";arte.appendChild(ft)}
+      /* esgotado: o cartão leva para a próxima data à venda na mesma cidade, se houver */
+      var prox=sl==="esgotado"?todos.filter(function(y){return y.e.id!==e.id&&!y.e.parceira&&!esgotou(y.e)&&cid(y.e)===cid(e)&&new Date(y.e.inicio)>d})[0]:null;
+      if(prox){a.href=prox.e.link||sympla(prox.e.id);a.dataset.proxima=prox.e.id;a.setAttribute("aria-label",(e.nome||"")+", "+quando+": esgotado. Próxima data em "+(e.cidade||"")+": "+f(new Date(prox.e.inicio),{day:"2-digit"})+"/"+f(new Date(prox.e.inicio),{month:"2-digit"}))}
+      else if(sl==="esgotado")a.setAttribute("aria-label",(e.nome||"")+", "+quando+": esgotado");
       var capa=e.capa||e.imagem||"";
       if(capa){img.width=960;img.height=503;img.onerror=logo;img.src=capa}else logo();
       arte.appendChild(img);a.appendChild(arte);
@@ -578,7 +588,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       var st=document.createElement("strong");st.textContent=e.parceira?(e.nome||""):(e.cidade||"");c.appendChild(st);
       var sm=document.createElement("small");sm.textContent=[e.parceira?e.cidade:"",(e.local||"").trim(),hora].filter(Boolean).join(" · ");c.appendChild(sm);
       q.appendChild(c);
-      var i=document.createElement("i");i.textContent="Ingressos →";q.appendChild(i);
+      var i=document.createElement("i");i.textContent=prox?"Próxima em "+(e.cidade||"")+": "+f(new Date(prox.e.inicio),{day:"2-digit"})+"/"+f(new Date(prox.e.inicio),{month:"2-digit"})+" →":sl==="esgotado"?"Esgotado":"Ingressos →";q.appendChild(i);
       a.appendChild(q);li.appendChild(a);ul.appendChild(li);
     });
     /* aparecem 8 festas por vez; "Mostrar mais" libera as 8 seguintes. Trocar de mês volta para as 8 primeiras */
