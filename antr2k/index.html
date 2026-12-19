@@ -326,6 +326,7 @@ a{color:inherit}
 .ev-prox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.35;background:#fff;color:#3b2416;border:2px solid var(--n-brown)}
 .ev-prox span{flex:1 1 170px;min-width:0}
 .ev-prox .buy{flex:none;margin-left:auto}
+.ev-cupom{display:block;margin-top:3px;font-weight:900;color:#c4001f}
 .desk[data-festa="antr"] .ev-prox{color:var(--antr-ink);border:1px solid var(--antr-gold)}
 .buy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .desk[data-festa="antr"] .buy{background:linear-gradient(#f6d77f,#cf9f3d);color:var(--antr-ink);box-shadow:0 2px 0 #8a6416,inset 0 1px 0 #fff3c8}
@@ -924,6 +925,9 @@ function corpoIngressos(){
     }
     const prox = esgotado ? proximaNaCidade(e) : null;
     const dProx = prox ? new Date(prox.inicio) : null;
+    /* cupom para a próxima data (ajustes.json: "cupom_proxima": {"codigo","desconto","ate":"AAAA-MM-DD"}); some sozinho depois do dia "ate" */
+    const cp = prox && e.cupom_proxima && e.cupom_proxima.codigo && (!e.cupom_proxima.ate || Date.now() < new Date(e.cupom_proxima.ate + "T23:59:59-03:00").getTime()) ? e.cupom_proxima : null;
+    const linkProx = prox ? (l => cp ? l + (l.includes("?") ? "&" : "?") + "d=" + encodeURIComponent(cp.codigo) : l)(prox.link || linkSympla(prox.id)) : "";
     ul.append(el("li", {class:"ev" + (dest ? " destaque" : "")},
       dest ? el("span", {class:"faixa"}, e.reveillon ? "★ Réveillon" : "★ Destaque") : null,
       capa,
@@ -936,8 +940,9 @@ function corpoIngressos(){
         foot,
         e.aviso ? el("p", {class:"ev-aviso"}, e.aviso) : null,
         prox ? el("p", {class:"ev-prox"},
-          el("span", {}, `Próxima data em ${prox.cidade.trim()}: ${fmt(dProx, {weekday:"short"}).replace(".", "")}, ${fmt(dProx, {day:"2-digit", month:"2-digit"})}, ${marcasDe(prox.nome).map(m => NOME_FESTA[m]).join(" & ")}`),
-          el("a", {class:"buy", href: prox.link || linkSympla(prox.id), target:"_blank", rel:"noopener",
+          el("span", {}, `Próxima data em ${prox.cidade.trim()}: ${fmt(dProx, {weekday:"short"}).replace(".", "")}, ${fmt(dProx, {day:"2-digit", month:"2-digit"})}, ${marcasDe(prox.nome).map(m => NOME_FESTA[m]).join(" & ")}.`,
+            cp ? el("b", {class:"ev-cupom"}, ` Cupom ${cp.codigo}: ${cp.desconto || ""} de desconto${cp.ate ? " até " + cp.ate.slice(8,10) + "/" + cp.ate.slice(5,7) : ""}.`) : null),
+          el("a", {class:"buy", href: linkProx, target:"_blank", rel:"noopener",
             onclick:() => track("clique_ingresso", {festa, cidade:prox.cidade, evento_id:prox.id, origem:"proxima_data"})}, `Comprar ${fmt(dProx, {day:"2-digit", month:"2-digit"})} ↗`)) : null)
     ));
   }
