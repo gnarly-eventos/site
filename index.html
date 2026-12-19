@@ -152,8 +152,8 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .selo-parc.ultimos::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:#e4002b; box-shadow:0 0 0 2px #fff; animation:pisca-ult 1s ease-in-out infinite alternate}
 .selo-parc.esgotado{background:#000; color:#fff; border-color:#fff}
 /* esgotado: fita no canto de cima da capa, sem cobrir o logo da festa */
-.fita{position:absolute; left:auto;right:-53%;top:15%;width:160%; z-index:1; transform:rotate(17deg); padding:.5em 0 .42em; background:#e4002b; color:#fff; border-top:5px solid #000; border-bottom:5px solid #000; border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5; box-shadow:0 5px 0 rgba(0,0,0,.3); text-align:center; white-space:nowrap; overflow:hidden;
-  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.8rem; font-size:clamp(.66rem,3.9cqw,1.2rem); line-height:1; letter-spacing:.03em; text-transform:uppercase}
+.fita{position:absolute; left:auto;right:-46%; top:7.5%; width:160%; z-index:1; transform:rotate(14deg); padding:.5em 0 .42em; background:#e4002b; color:#fff; border-top:5px solid #000; border-bottom:5px solid #000; border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5; box-shadow:0 5px 0 rgba(0,0,0,.3); text-align:center; white-space:nowrap; overflow:hidden;
+  font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.8rem; font-size:clamp(.6rem,3.1cqw,1.5rem); line-height:1; letter-spacing:.03em; text-transform:uppercase}
 @keyframes pisca-ult{from{opacity:1; transform:scale(1)}to{opacity:.35; transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.selo-parc.ultimos::before{animation:none}}
 .arte.parc{--a:#000CFF; --b:#0009cf}
@@ -165,7 +165,9 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .quando span{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
 .quando strong{font-size:1rem; font-weight:900; line-height:1.15; overflow-wrap:anywhere}
 .quando small{font-size:.78rem; font-weight:600; line-height:1.2; color:#44454d; overflow-wrap:anywhere}
-.quando em.cupom{flex:1 0 100%; font-style:normal; font-weight:900; font-size:.86rem; line-height:1.25; color:#c4001f; text-align:center}
+.quando em.e-esg{flex:1 0 100%; display:flex; align-items:center; justify-content:center; min-height:38px; font-style:normal; border:2px solid #000; border-radius:10px; background:#d9d9df; color:#33343c; font-weight:900; font-size:.86rem; line-height:1; letter-spacing:.08em; text-transform:uppercase}
+.quando em.e-prox{flex:1 0 100%; font-style:normal; margin-top:4px; padding-top:12px; border-top:2px dashed #000; font-weight:900; font-size:.98rem; line-height:1.3; color:#000}
+.quando em.e-cupom{flex:1 0 100%; font-style:normal; font-weight:800; font-size:.88rem; line-height:1.3; color:#c4001f}
 .quando i{flex:1 0 100%; display:flex; align-items:center; justify-content:center; gap:8px; min-height:42px; border:2px solid #000; border-radius:10px; background:var(--azul); color:#fff;
   font-style:normal; font-weight:900; font-size:.86rem; letter-spacing:.1em; text-transform:uppercase}
 
@@ -544,6 +546,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
      sem nenhuma (ou se não carregar), o logo da festa. */
   var FESTAS=[["antr",/night\s*to\s*remem/i,"logo-antr.webp"],["nost",/nostalgias/i,"logo-nostalgias.webp"],["mj",/michael/i,"logo-michael.webp"],["lov",/lovatic/i,"logo-lovatic.webp"],["hs",/harry/i,"logo-harry.webp"]];
   function sympla(id){id=String(id);return "https://www.sympla.com.br/evento__"+(/^s/.test(id)?parseInt(id.slice(1),16):id)}
+  var NOMES=[["A Night To Remember",/night\s*to\s*remem/i],["Nostalgias 2000",/nostalgias/i],["Festa do Michael Jackson",/michael/i],["Lovatic Experience",/lovatic/i],["Festa do Harry Styles",/harry/i]];
   function esgotou(e){return (AJ[e.id]||{}).selo==="esgotado"||/^\s*esgotado/i.test(e.nome||"")}
   function cid(e){return (e.cidade||"").trim().toLowerCase()}
   function agenda(listas){
@@ -575,7 +578,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       if(e.parceira){var selo=document.createElement("span");selo.className="selo-parc";selo.textContent="Festa parceira";arte.appendChild(selo)}
       var sl=esgotou(e)?"esgotado":(AJ[e.id]||{}).selo;
       if(sl==="ultimos"){var ad=document.createElement("span");ad.className="selo-parc ultimos";ad.textContent="Últimos ingressos";arte.appendChild(ad)}
-      if(sl==="esgotado"){var ft=document.createElement("span");ft.className="fita";ft.setAttribute("aria-hidden","true");ft.textContent="• Ingressos esgotados •";arte.appendChild(ft)}
+      if(sl==="esgotado"){var ft=document.createElement("span");ft.className="fita";ft.setAttribute("aria-hidden","true");ft.textContent="Ingressos esgotados";arte.appendChild(ft)}
       /* esgotado: o cartão leva para a próxima data à venda na mesma cidade, se houver */
       var prox=sl==="esgotado"?todos.filter(function(y){return y.e.id!==e.id&&!y.e.parceira&&!esgotou(y.e)&&cid(y.e)===cid(e)&&new Date(y.e.inicio)>d})[0]:null;
       var cp=prox&&(AJ[e.id]||{}).cupom_proxima;if(cp&&(!cp.codigo||(cp.ate&&Date.now()>new Date(cp.ate+"T23:59:59-03:00").getTime())))cp=null;
@@ -590,8 +593,14 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       var st=document.createElement("strong");st.textContent=e.parceira?(e.nome||""):(e.cidade||"");c.appendChild(st);
       var sm=document.createElement("small");sm.textContent=[e.parceira?e.cidade:"",(e.local||"").trim(),hora].filter(Boolean).join(" · ");c.appendChild(sm);
       q.appendChild(c);
-      if(cp){var cu=document.createElement("em");cu.className="cupom";cu.textContent="Cupom "+cp.codigo+": "+(cp.desconto||"")+" de desconto"+(cp.ate?" até "+cp.ate.slice(8,10)+"/"+cp.ate.slice(5,7):"");q.appendChild(cu)}
-      var i=document.createElement("i");i.textContent=prox?"Próxima em "+(e.cidade||"")+": "+f(new Date(prox.e.inicio),{day:"2-digit"})+"/"+f(new Date(prox.e.inicio),{month:"2-digit"})+" →":sl==="esgotado"?"Esgotado":"Ingressos →";q.appendChild(i);
+      /* esgotado: fica claro que esta data esgotou e que o botão (e o cupom) são da próxima data na cidade */
+      var dp=prox?new Date(prox.e.inicio):null,dm=prox?f(dp,{day:"2-digit"})+"/"+f(dp,{month:"2-digit"}):"";
+      if(sl==="esgotado"){var eg=document.createElement("em");eg.className="e-esg";eg.textContent="Esgotado";q.appendChild(eg)}
+      if(prox){var px=document.createElement("em");px.className="e-prox";
+        var nomes=NOMES.filter(function(n){return n[1].test(prox.e.nome||"")}).map(function(n){return n[0]}).join(" & ");
+        px.textContent="Próxima data em "+(e.cidade||"")+": "+f(dp,{weekday:"short"}).toLowerCase()+", "+dm+(nomes?", "+nomes:"");q.appendChild(px)}
+      if(cp){var cu=document.createElement("em");cu.className="e-cupom";cu.textContent="Cupom "+cp.codigo+": "+(cp.desconto||"")+" de desconto no ingresso de "+dm+(cp.ate?", até "+cp.ate.slice(8,10)+"/"+cp.ate.slice(5,7):"");q.appendChild(cu)}
+      var i=document.createElement("i");i.textContent=prox?"Comprar para "+dm+" →":"Ingressos →";if(sl!=="esgotado"||prox)q.appendChild(i);
       a.appendChild(q);li.appendChild(a);ul.appendChild(li);
     });
     /* aparecem 8 festas por vez; "Mostrar mais" libera as 8 seguintes. Trocar de mês volta para as 8 primeiras */
