@@ -152,7 +152,7 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 .selo-parc.ultimos::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:#e4002b; box-shadow:0 0 0 2px #fff; animation:pisca-ult 1s ease-in-out infinite alternate}
 .selo-parc.esgotado{background:#000; color:#fff; border-color:#fff}
 /* esgotado: fita no canto de cima da capa, sem cobrir o logo da festa */
-.fita{position:absolute; left:auto;right:-13%;top:15%;width:80%; z-index:1; transform:rotate(17deg); padding:.5em 0 .42em; background:#e4002b; color:#fff; border-top:5px solid #000; border-bottom:5px solid #000; border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5; box-shadow:0 5px 0 rgba(0,0,0,.3); text-align:center; white-space:nowrap; overflow:hidden;
+.fita{position:absolute; left:auto;right:-53%;top:15%;width:160%; z-index:1; transform:rotate(17deg); padding:.5em 0 .42em; background:#e4002b; color:#fff; border-top:5px solid #000; border-bottom:5px solid #000; border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5; box-shadow:0 5px 0 rgba(0,0,0,.3); text-align:center; white-space:nowrap; overflow:hidden;
   font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:.8rem; font-size:clamp(.66rem,3.9cqw,1.2rem); line-height:1; letter-spacing:.03em; text-transform:uppercase}
 @keyframes pisca-ult{from{opacity:1; transform:scale(1)}to{opacity:.35; transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.selo-parc.ultimos::before{animation:none}}
