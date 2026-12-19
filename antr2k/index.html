@@ -319,9 +319,9 @@ a{color:inherit}
 @keyframes pisca-ult{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.badge.ultimos::before,.adesivo::before{animation:none}}
 .badge.esgotado{background:#5b5b66;color:#fff}
-/* esgotado: fita por cima da capa e, embaixo, a próxima data na mesma cidade */
+/* esgotado: fita no canto de cima da capa (sem cobrir o logo da festa) e, embaixo, a próxima data na mesma cidade */
 .ev-capa{container-type:inline-size}
-.fita{position:absolute;left:-12%;right:-12%;top:50%;z-index:1;transform:translateY(-50%) rotate(-7deg);padding:.5em 0 .42em;background:#e4002b;color:#fff;border-top:5px solid #000;border-bottom:5px solid #000;border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:center;white-space:nowrap;overflow:hidden;font-family:var(--f-nost);font-size:17px;font-size:clamp(14px,5.4cqw,27px);letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.fita{position:absolute;left:auto;right:-13%;top:15%;width:80%;z-index:1;transform:rotate(17deg);padding:.5em 0 .42em;background:#e4002b;color:#fff;border-top:5px solid #000;border-bottom:5px solid #000;border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:center;white-space:nowrap;overflow:hidden;font-family:var(--f-nost);font-size:13px;font-size:clamp(11px,3.7cqw,19px);letter-spacing:.05em;line-height:1;text-transform:uppercase}
 .desk[data-festa="antr"] .fita{font-family:var(--f-antr);font-weight:700;letter-spacing:.08em}
 .ev-prox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.35;background:#fff;color:#3b2416;border:2px solid var(--n-brown)}
 .ev-prox span{flex:1 1 170px;min-width:0}
