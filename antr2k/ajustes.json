@@ -13,7 +13,8 @@
  },
  "eventos": {
   "s37b5ae": {
-   "selo": "ultimos"
+   "selo": "esgotado",
+   "aviso": "Venda na portaria: R$ 60, de acordo com lotação e rotatividade, sem garantia de entrada."
   },
   "s36d033": {
    "selo": "esgotado",
