@@ -14,7 +14,8 @@
  "eventos": {
   "s37b5ae": {
    "selo": "esgotado",
-   "aviso": "Venda na portaria: R$ 60, de acordo com lotação e rotatividade, sem garantia de entrada."
+   "aviso": "Venda na portaria: R$ 60, de acordo com lotação e rotatividade, sem garantia de entrada.",
+   "cupom_proxima": {"codigo": "SOLDOUT", "desconto": "10%", "ate": "2026-12-20"}
   },
   "s36d033": {
    "selo": "esgotado",
