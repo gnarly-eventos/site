@@ -1,17 +1,17 @@
 /* Botão flutuante de compartilhar (pequeno, no canto de baixo), igual em todas as páginas.
    Abre a tela de compartilhar do aparelho; onde ela não existe, copia o link e avisa.
    Uso: <script src="https://gnarlyeventos.com.br/compartilhar.js" defer></script> antes do </body>.
-   Cor: variáveis --cp-fundo e --cp-cor no :root da página (padrão: escuro com ícone branco). */
+   Cor: variáveis --cp-fundo e --cp-cor no :root da página (padrão: verde #25d366 com ícone branco). */
 (function(){
   if (window.__gnarlyCompartilhar || document.querySelector(".cp-flut")) return;
   window.__gnarlyCompartilhar = true;
 
-  var css = ".cp-flut{position:fixed;z-index:25;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:40px;height:40px;padding:0;margin:0;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;background:var(--cp-fundo,#1b1b22);color:var(--cp-cor,#fff);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;opacity:.92;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s,opacity .2s}"
+  var css = ".cp-flut{position:fixed;z-index:25;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:40px;height:40px;padding:0;margin:0;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;background:var(--cp-fundo,#25d366);color:var(--cp-cor,#fff);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;opacity:.92;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s,opacity .2s}"
     + ".cp-flut::after{content:\"\";position:absolute;inset:-4px}"
     + ".cp-flut:hover,.cp-flut:focus-visible{opacity:1}"
     + ".cp-flut:focus-visible{outline:3px solid #fff;outline-offset:2px}"
     + ".cp-flut:active{transform:scale(.92)}"
-    + ".cp-flut svg{width:18px;height:18px;display:block}"
+    + ".cp-flut svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}"
     + ".cp-aviso{position:fixed;z-index:2147482500;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:#1b1b22;color:#fff;font:600 15px/1.2 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}"
     + "@media print{.cp-flut,.cp-aviso{display:none}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
