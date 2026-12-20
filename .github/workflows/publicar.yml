@@ -161,7 +161,7 @@ jobs:
         run: |
           mkdir _site
           mkdir -p capas
-          cp index.html 404.html robots.txt atalhos.json og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
+          cp index.html 404.html robots.txt atalhos.json compartilhar.js og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
           cp -r aniversario duvidas grupos fotos noticias parceiras capas antr2k antr 2000 michael lovatic harry bloco carnaval _site/
           # dados de evento para o Google e sitemap.xml (lê os eventos.json desta rodada)
           node scripts/seo.mjs _site
