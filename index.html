@@ -92,6 +92,12 @@ h1{margin:0; width:100%}
 .atalho span{min-width:0}
 /* Instagram da Gnarly: cartão largo, em destaque no estilo da logo (azul, contorno branco e preto, brilho) */
 .atalhos .largo{grid-column:1/-1}
+.atalho.bloco{border-color:#4a0d1f; box-shadow:4px 4px 0 #000; color:#fff; background:repeating-linear-gradient(100deg,#e8232e 0 64px,#f0433a 64px 118px,#ff3f8e 118px 190px,#ff6a1f 190px 244px,#ea3668 244px 310px)}
+.atalho.bloco svg{width:44px; height:44px; padding:0; border:0; border-radius:0; background:none; stroke:none}
+.atalho.bloco b{color:#ffd84a; font-size:clamp(.9rem,4.2vw,1.15rem); text-shadow:2px 2px 0 #4a0d1f}
+.atalho.bloco small{margin:0 0 3px; color:#fff; font-weight:800; text-shadow:1px 1px 0 #4a0d1f}
+.atalho.bloco span{flex:1}
+.atalho.bloco i{flex:none; font-style:normal; font-weight:900; font-size:.8rem; padding:8px 11px; border:2px solid #4a0d1f; border-radius:999px; background:#ffd84a; color:#4a0d1f; box-shadow:2px 2px 0 #4a0d1f}
 .atalho.insta{position:relative; justify-content:space-between; min-height:62px; padding-left:14px; border-color:#fff; color:#fff;
   background:linear-gradient(100deg,#000CFF 38%,rgba(0,12,255,0)),radial-gradient(circle,rgba(255,255,255,.3) 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(180deg,#3d49ff,#000CFF 55%,#0009cf);
   box-shadow:0 0 0 2.5px #000,4px 4px 0 2.5px #000}
@@ -363,7 +369,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     <li><a class="atalho" href="aniversario/" data-atalho="aniversario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7C10 3 6 4 7.500 7M12 7c2-4 6-3 4.500 0"/></svg><span><b>Aniversário</b><small>Desconto no mês da festa</small></span></a></li>
     <li><a class="atalho" href="grupos/" data-atalho="grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-5"/></svg><span><b>Grupos</b><small>WhatsApp de cada cidade</small></span></a></li>
     <li><a class="atalho" href="https://wa.me/5511957293333" data-atalho="atendimento" data-duvidas-antes target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v-2a7 7 0 0 1 14 0v2"/><path d="M3.500 13h3v5h-3zM17.500 13h3v5h-3zM19 18c0 2-2 3-5 3"/></svg><span><b>Atendimento</b><small>Fale com a gente</small></span></a></li>
-    <li class="largo"><a class="atalho" href="bloco/" data-atalho="bloco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c3-2 7-1.500 10 1 3-2.500 7-3 10-1 0 5-2.500 9-6 9-2 0-3.200-1.800-4-3.500-.8 1.700-2 3.500-4 3.500-3.500 0-6-4-6-9z"/><path d="M6 12.500c1-1 2.500-1 3.500 0M14.500 12.500c1-1 2.500-1 3.500 0"/></svg><span><b>Bloco A Night To Remember</b><small>Carnaval de São Paulo · 08/02</small></span></a></li>
+    <li class="largo"><a class="atalho bloco" href="bloco/" data-atalho="bloco"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#4a0d1f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 22C18 12 22 6 28 4c0 8 2 12 6 16M42 22c4-10 0-16-6-18 0 8-2 12-6 16M14 28C8 22 6 16 10 10c4 6 8 8 12 12M50 28c6-6 8-12 4-18-4 6-8 8-12 12" fill="#ff3f8e"/><path d="M6 30c8-6 19-4 26 2 7-6 18-8 26-2 0 14-6 24-15 24-6 0-9-5-11-10-2 5-5 10-11 10C12 54 6 44 6 30z" fill="#ffd84a"/><ellipse cx="20" cy="37" rx="7" ry="4.500" fill="#e8232e"/><ellipse cx="44" cy="37" rx="7" ry="4.500" fill="#e8232e"/></g></svg><span><small>Carnaval de São Paulo · 08/02</small><b>Bloco A Night To Remember</b></span><i>Ver ›</i></a></li>
     <li class="largo"><a class="atalho" href="#noticias" data-atalho="noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.500 9h6M7.500 12.500h6M7.500 16h3.500"/></svg><span><b>Notícias</b><small>Novidades da Gnarly</small></span></a></li>
     <li class="largo"><a class="atalho insta" href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" data-atalho="instagram"><span><b>@gnarly.eventos</b><small>Nosso Instagram</small></span><i>Seguir ›</i></a></li>
   </ul>
@@ -684,7 +690,5 @@ body{position:relative;min-height:100vh;min-height:100lvh}
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
-<!-- Balão do Bloco A Night To Remember (Carnaval 2027): some sozinho depois de 08/02/2027 -->
-<script src="bloco/balao.js" defer></script>
 </body>
 </html>
