@@ -342,6 +342,20 @@ section{position:relative;scroll-margin-top:0}
 @media (hover:hover) and (pointer:fine){ .rolagem{width:12px} .rolagem-h{height:12px} }
 .subir{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;font-family:var(--f-time);font-size:14px;letter-spacing:.06em;line-height:1;padding:11px 16px 10px;border-radius:999px;border:3px solid var(--tinta);background:var(--dourado);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
 
+/* Bloco de Carnaval 2027: botão de destaque abaixo do placar e folha no mural. Some sozinho depois de 08/02/2027 */
+.bloco-cta{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin-top:18px;padding:11px 14px;border:3px solid var(--tinta);border-radius:14px;text-decoration:none;text-align:left;color:#fff;background:repeating-linear-gradient(100deg,#e8232e 0 64px,#f0433a 64px 118px,#ff3f8e 118px 190px,#ff6a1f 190px 244px,#ea3668 244px 310px);box-shadow:0 5px 0 var(--tinta),0 0 22px rgba(255,216,74,.45)}
+.bloco-cta[hidden]{display:none}
+.bloco-cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tinta)}
+.bloco-cta svg{flex:none;width:52px;height:52px}
+.bloco-cta small{display:block;font-family:var(--f-time);font-size:12.5px;letter-spacing:.1em;line-height:1;color:#fff;text-shadow:1px 1px 0 #4a0d1f}
+.bloco-cta b{display:block;margin-top:4px;font-family:var(--f-time);font-weight:400;font-size:clamp(17px,5.2vw,22px);letter-spacing:.04em;line-height:1.05;color:#ffd84a;text-shadow:2px 2px 0 #4a0d1f}
+.bloco-cta em{display:block;margin-top:5px;font-style:normal;font-weight:800;font-size:13.5px;line-height:1.2;color:#fff;text-shadow:1px 1px 0 #4a0d1f}
+.folha.do-bloco{margin-top:10px;padding:22px 13px 13px;background:#ffd84a;color:#4a0d1f;border:3px solid #4a0d1f;border-radius:12px;box-shadow:5px 5px 0 #4a0d1f;animation:none;transform:none}
+.folha.do-bloco::before{display:none}
+.folha.do-bloco .faixa{position:absolute;left:12px;top:-14px;font-family:var(--f-time);font-size:14px;letter-spacing:.08em;line-height:1;padding:6px 12px 5px;border:3px solid #4a0d1f;border-radius:999px;background:#e8232e;color:#fff;transform:rotate(-2deg);animation:virada 1.6s ease-in-out infinite alternate}
+.folha.do-bloco .capa{border-color:#4a0d1f;border-radius:8px;box-shadow:none}
+.folha.do-bloco .onde{color:#4a0d1f}
+.folha.do-bloco .comprar{background:#e8232e;color:#fff;border-color:#4a0d1f;box-shadow:0 3px 0 #4a0d1f}
 /* ---------- abertura: cortina do teatro ---------- */
 .vinheta{position:fixed;inset:0;z-index:60;overflow:hidden;display:grid;place-items:center}
 .vinheta .pano{position:absolute;top:0;bottom:0;width:50.500%;transition:transform 1s cubic-bezier(.7,0,.25,1);
@@ -401,6 +415,7 @@ section{position:relative;scroll-margin-top:0}
         <span id="placar-l"><span class="l">CARREGANDO…</span></span>
         <span class="cta">CLIQUE AQUI PARA INGRESSOS</span>
       </button>
+      <a class="bloco-cta" id="bloco-cta" href="../bloco/" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#4a0d1f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 22C18 12 22 6 28 4c0 8 2 12 6 16M42 22c4-10 0-16-6-18 0 8-2 12-6 16M14 28C8 22 6 16 10 10c4 6 8 8 12 12M50 28c6-6 8-12 4-18-4 6-8 8-12 12" fill="#ff3f8e"/><path d="M6 30c8-6 19-4 26 2 7-6 18-8 26-2 0 14-6 24-15 24-6 0-9-5-11-10-2 5-5 10-11 10C12 54 6 44 6 30z" fill="#ffd84a"/><ellipse cx="20" cy="37" rx="7" ry="4.500" fill="#e8232e"/><ellipse cx="44" cy="37" rx="7" ry="4.500" fill="#e8232e"/></g></svg><span><small>CARNAVAL DE SÃO PAULO · 08 FEV</small><b>BLOCO A NIGHT TO REMEMBER</b><em>Bloco de rua gratuito. Veja o trajeto e as festas ›</em></span></a>
       <div class="agenda" id="agenda" hidden>
         <p class="ag-t"><span>PRÓXIMAS DATAS</span><small id="agenda-dica"></small></p>
         <div class="trilho" id="trilho"></div>
@@ -622,21 +637,36 @@ function fimDaSemana(){
   var fim=new Date(sp.getFullYear(),sp.getMonth(),sp.getDate()+dias,6,0,0);
   return Date.now()+(fim.getTime()-sp.getTime());
 }
+/* Bloco de Carnaval 2027 (08/02, 13h às 18h): entra no mural na ordem das datas e some depois do desfile */
+var BLOCO={ini:Date.parse("2027-02-08T13:00:00-03:00"),fim:Date.parse("2027-02-08T18:00:00-03:00")};
+function blocoVale(){return Date.now()<BLOCO.fim}
+function folhaBloco(){
+  return '<li class="folha do-bloco"><span class="faixa">★ CARNAVAL · GRATUITO</span><a class="capa" href="../bloco/" aria-label="Bloco A Night To Remember"><img src="../bloco/capa-bloco.webp" alt="" loading="lazy" decoding="async" width="960" height="540"></a>'+
+    '<div class="dia" aria-label="SEG 08 FEV, 13H"><span class="w">SEG</span><span class="d">08</span><span class="m">FEV</span><span class="h">13H</span></div>'+
+    '<div class="info"><h3 class="cidade">São Paulo</h3><span class="sub">Bloco A Night To Remember</span><span class="onde">Rua Rui Barbosa, 201 · bloco de rua</span>'+
+    '<div class="pe"><a class="comprar" href="../bloco/">Ver o bloco ›</a></div></div></li>';
+}
+function comBloco(evs,htmls){
+  if(!blocoVale())return htmls;
+  var i=0;while(i<evs.length&&evs[i].ini<=BLOCO.ini)i++;
+  htmls=htmls.slice();htmls.splice(i,0,folhaBloco());return htmls;
+}
 function pinta(){
+  $("#bloco-cta").hidden=!blocoVale();
   var n=EVENTOS.length,limite=fimDaSemana();
   var semana=EVENTOS.filter(function(e){return e.ini<limite}).slice(0,3);
   var mostra=semana.length?semana:EVENTOS.slice(0,1);
   var rot=semana.length?"ESTA SEMANA":n?"PRÓXIMA DATA":"EM BREVE",rotNaCapa=n&&!!mostra[0].capa;
   $("#placar-rot").textContent=rot;$("#placar-rot").hidden=rotNaCapa;
   $("#placar-l").innerHTML=n?mostra.map(function(e,i){return capaHtml(e.capa,"capa-p")+(i===0&&rotNaCapa?'<span class="rot">'+rot+'</span>':'')+'<span class="l">'+esc(e.cidade.toUpperCase())+'<small>'+e.sem+' '+e.dia+' '+e.mes+' · '+e.hora+'</small></span>'}).join(""):'<span class="l">NOVAS DATAS</span>';
-  $("#folhas").innerHTML=n?EVENTOS.map(function(e){
+  $("#folhas").innerHTML=(n||blocoVale())?comBloco(EVENTOS,EVENTOS.map(function(e){
     var off=e.selo==="esgotado";
     return '<li class="folha">'+capaHtml(e.capa,"capa",off?"":e.url,e.cidade,e.id)+'<div class="dia" aria-label="'+e.sem+' '+e.dia+' '+e.mes+', '+e.hora+'"><span class="w">'+e.sem+'</span><span class="d">'+e.dia+'</span><span class="m">'+e.mes+'</span><span class="h">'+e.hora+'</span></div>'+
       '<div class="info">'+(e.ini<limite?'<span class="estrela">★ ESTA SEMANA</span>':'')+
       '<h3 class="cidade">'+esc(e.cidade)+'</h3>'+(e.titulo?'<span class="sub">'+esc(e.titulo)+'</span>':'')+'<span class="onde">'+esc(e.local)+'</span>'+
       '<div class="pe">'+(e.estreia?'<span class="selo">Estreia</span>':'')+(e.selo==="ultimos"?'<span class="selo">Últimos ingressos</span>':'')+
       '<a class="comprar'+(off?' off':'')+'" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" data-id="'+esc(e.id)+'"'+(off?' aria-disabled="true"':'')+'>'+(off?'Esgotado':'Comprar ↗')+'</a></div></div></li>';
-  }).join(""):'<li class="vazio">Novas datas em breve. Fique de olho no nosso Instagram!</li>';
+  })).join(""):'<li class="vazio">Novas datas em breve. Fique de olho no nosso Instagram!</li>';
   var resto=semana.length?EVENTOS.filter(function(e){return semana.indexOf(e)<0}):EVENTOS.slice(1);
   if(!resto.length&&n>1)resto=EVENTOS;
   $("#agenda").hidden=!resto.length;

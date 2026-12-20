@@ -841,6 +841,9 @@ function montarDesk(){
     }
     icons.append(node);
   }
+  /* Bloco de Carnaval 2027: ícone na área de trabalho da Nostalgias; some sozinho depois de 08/02/2027 */
+  if (festa === "nost" && blocoVale())
+    icons.append(el("a", {class:"ico", href:"../bloco/", onclick:() => track("clique_bloco", {festa, origem:"icone"})}, svg(ICONE_BLOCO), el("span", {}, "Bloco de Carnaval")));
   $("#desk-tip-text").textContent = F.dica;
   montarMenu();
 }
@@ -889,6 +892,24 @@ let dicaFechada = false;
 function mostrarDica(){ if (!dicaFechada) $("#desk-tip").hidden = false; }
 $("#desk-tip-x").addEventListener("click", () => { dicaFechada = true; $("#desk-tip").hidden = true; });
 
+/* Bloco A Night To Remember (Carnaval 2027, 08/02, 13h às 18h): ícone e linha na lista de eventos */
+const BLOCO = {ini: Date.parse("2027-02-08T13:00:00-03:00"), fim: Date.parse("2027-02-08T18:00:00-03:00")};
+const blocoVale = () => Date.now() < BLOCO.fim;
+const ICONE_BLOCO = `<svg viewBox="0 0 64 64"><g stroke="#3b2416" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 22C18 12 22 6 28 4c0 8 2 12 6 16M42 22c4-10 0-16-6-18 0 8-2 12-6 16M14 28C8 22 6 16 10 10c4 6 8 8 12 12M50 28c6-6 8-12 4-18-4 6-8 8-12 12" fill="#ff3f8e"/><path d="M6 30c8-6 19-4 26 2 7-6 18-8 26-2 0 14-6 24-15 24-6 0-9-5-11-10-2 5-5 10-11 10C12 54 6 44 6 30z" fill="#ffd84a"/><ellipse cx="20" cy="37" rx="7" ry="4.500" fill="#e8232e"/><ellipse cx="44" cy="37" rx="7" ry="4.500" fill="#e8232e"/></g></svg>`;
+function linhaBloco(){
+  const ir = origem => () => track("clique_bloco", {festa, origem});
+  return el("li", {class:"ev destaque"},
+    el("span", {class:"faixa"}, "★ Carnaval"),
+    el("a", {class:"ev-capa", href:"../bloco/", "aria-label":"Bloco A Night To Remember", onclick:ir("capa")},
+      el("img", {src:"../bloco/capa-bloco.webp", alt:"", loading:"lazy", decoding:"async", width:"960", height:"540"})),
+    el("div", {class:"date", "aria-label":"segunda-feira, 8 de fevereiro"}, el("span", {class:"d"}, "08"), el("span", {class:"m"}, "FEV"), el("span", {class:"w"}, "SEG")),
+    el("div", {class:"ev-main"},
+      el("span", {class:"city"}, "São Paulo"),
+      el("span", {class:"ev-title"}, "Bloco A Night To Remember"),
+      el("span", {class:"ev-meta"}, "Rua Rui Barbosa, 201 · 13h · bloco de rua gratuito"),
+      el("div", {class:"ev-foot"}, el("a", {class:"buy", href:"../bloco/", onclick:ir("lista")}, "Ver o bloco ›"))));
+}
+
 /* ---------- conteúdo das janelas ---------- */
 function corpoIngressos(){
   const F = FESTAS[festa], lista = eventosDa(festa);
@@ -896,9 +917,11 @@ function corpoIngressos(){
   wrap.append(el("div", {class:"addr"}, el("span", {class:"field"}, "sympla.com.br/produtor/d1sneypartybr"),
     el("a", {href:F.links.sympla, target:"_blank", rel:"noopener", onclick:() => track("clique_sympla_geral", {festa})}, "Ver tudo no Sympla ↗")));
   const ul = el("ul", {class:"ev-list"});
-  if (!lista.length) ul.append(el("li", {class:"ev-empty"}, "Novas datas em breve. Fique de olho no nosso Instagram!"));
+  let faltaBloco = blocoVale();
+  if (!lista.length && !faltaBloco) ul.append(el("li", {class:"ev-empty"}, "Novas datas em breve. Fique de olho no nosso Instagram!"));
   for (const e of lista){
     const ini = new Date(e.inicio);
+    if (faltaBloco && ini.getTime() > BLOCO.ini){ ul.append(linhaBloco()); faltaBloco = false; }
     const dia = fmt(ini, {day:"2-digit"}), mes = fmt(ini, {month:"short"}).replace(".", "").toUpperCase(), sem = fmt(ini, {weekday:"short"}).replace(".", "").toUpperCase();
     const hora = fmt(ini, {hour:"2-digit", minute:"2-digit"}).replace(":00", "h").replace(":", "h");
     const esgotado = e.selo === "esgotado";
@@ -946,6 +969,7 @@ function corpoIngressos(){
             onclick:() => track("clique_ingresso", {festa, cidade:prox.cidade, evento_id:prox.id, origem:"proxima_data"})}, `Comprar para ${fmt(dProx, {day:"2-digit", month:"2-digit"})} ↗`)) : null)
     ));
   }
+  if (faltaBloco) ul.append(linhaBloco());
   wrap.append(el("div", {style:"flex:1"}, ul));
   if (lista.length) wrap.append(el("p", {class:"taxa"}, "O valor do ingresso não inclui a taxa do Sympla. Ela é cobrada pelo Sympla na compra."));
   wrap.append(el("div", {class:"status"}, el("span", {}, `${lista.length} ${lista.length === 1 ? "evento" : "eventos"} · PARA MAIORES DE 18 ANOS`)));
