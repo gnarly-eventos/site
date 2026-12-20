@@ -170,6 +170,8 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 .lk span.rot{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
 .lk span.op{font-weight:700}
 .lk span.obs{font-size:13px}
+.lk span.st{margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.06);color:var(--preto);font-size:13px;font-weight:700}
+.lk span.st2{font-size:12px}
 .lk .bt{padding:12px 8px;font-size:15px}
 .lk .bt.ok{background:var(--preto)}
 a.bt{text-decoration:none}
@@ -389,8 +391,8 @@ function abrir(e){
   ir('evento')}
 
 // ===== links =====
-const ICO={curto:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',festa:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',grupo:'<path d="M4 5h16v11H9l-5 4z"/>',niver:'<path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-4 0-5-5-2-5 2 0 2 5 2 5zM12 7c4 0 5-5 2-5-2 0-2 5-2 5z"/>',foto:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ajuda:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 3-6 3"/>'};
-const CATS=[['festa','Festas marcadas','Os links de cada festa que está à venda',1],['curto','Link curto de cada festa','Ingressos e aniversariante de cada evento'],['grupo','Grupos de WhatsApp','Um por cidade'],['niver','Aniversariante','Geral e por cidade'],['foto','Fotos','Álbuns por cidade'],['site','Ingressos e sites','Páginas das festas'],['ajuda','Atendimento e redes','WhatsApp, regras, Instagram']];
+const ICO={carn:'<path d="M3 8c3-2 6-2 9 0 3-2 6-2 9 0 0 6-3 9-6 9-1.5 0-2.3-1-3-2-.7 1-1.5 2-3 2-3 0-6-3-6-9z"/><circle cx="8" cy="11.5" r="1.4"/><circle cx="16" cy="11.5" r="1.4"/>',curto:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',festa:'<path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 0 0-6V6H3z"/><path d="M14 6v12" stroke-dasharray="2 3"/>',grupo:'<path d="M4 5h16v11H9l-5 4z"/>',niver:'<path d="M4 11h16v9H4zM2 7h20v4H2zM12 7v13M12 7c-4 0-5-5-2-5 2 0 2 5 2 5zM12 7c4 0 5-5 2-5-2 0-2 5-2 5z"/>',foto:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',ajuda:'<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 3-6 3"/>'};
+const CATS=[['carn','Carnaval SP 2027','Bloco, festas e aniversariante · cliques e vendas por link',1],['festa','Festas marcadas','Os links de cada festa que está à venda',1],['curto','Link curto de cada festa','Ingressos e aniversariante de cada evento'],['grupo','Grupos de WhatsApp','Um por cidade'],['niver','Aniversariante','Geral e por cidade'],['foto','Fotos','Álbuns por cidade'],['site','Ingressos e sites','Páginas das festas'],['ajuda','Atendimento e redes','WhatsApp, regras, Instagram']];
 const svg=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>';
 let snackT=0;function snack(t){$('snack').textContent=t;$('snack').hidden=false;clearTimeout(snackT);snackT=setTimeout(()=>{$('snack').hidden=true},6000)}
 async function copiar(txt,bt){let ok=false;
@@ -409,6 +411,7 @@ function cartao(x){const d=el('div','lk');
   if(x.av){if(x.u)d.append(el('span','rot','Aniversariante'));d.append(el('span',x.u?'u':null,curto(x.nu)));
     x.av.forEach(o=>d.append(el('span','op',o.s+' · '+preco(o.p))));if(x.ao)d.append(el('span','obs',x.ao));
     acoes(d,x.nu,curto(x.nu),'de aniversariante '+x.r)}
+  if(x.st)d.append(el('span','st',x.st));if(x.st2)d.append(el('span','st2',x.st2));
   return d}
 let LCAT='',LFESTA='';
 function listar(itens){const B=$('lk-itens');B.textContent='';let g=null;
@@ -440,11 +443,45 @@ function nivFestas(){
   for(let i=LINKS.length-1;i>=0;i--){const b=LINKS[i];if(b.g!=='festa'||!b.id)continue;const a=nivDe(b.id);if(!a)continue;
     let p=i+1;while(LINKS[p]&&LINKS[p].h===b.h&&LINKS[p].hs===b.hs&&/cupom/i.test(LINKS[p].r))p++;
     LINKS.splice(p,0,{g:'festa',f:b.f,r:'Aniversariante desta festa',nu:a.nu,av:a.av,ao:a.ao,h:b.h,hs:b.hs,dyn:1,k:norm([a.k,'desta festa',b.h,b.hs].join(' '))})}}
+// ===== Carnaval SP 2027 (20/12/2026): links escritos à mão do atalhos.json (bloco, bloco/..., carnaval e todo atalho que abre uma das festas do bloco),
+// os links por evento e o aniversariante. Cliques e vendas vêm nos dados (__P.carn); sem eles o bloco mostra só os links.
+const CARN=__P.carn||null;
+const CARN_PG={'bloco':'Página do Carnaval','carnaval':'Página do Carnaval','bloco/desfile':'Página só do bloco','bloco/trajeto':'Mapa do trajeto do bloco','bloco/festas':'Agenda das festas do Carnaval'};
+const CARN_PN={'bloco':'Bloco e festas','carnaval':'Bloco e festas · abre a mesma página do gnarly.cc/bloco'};
+const symId=u=>{const m=/sympla\.com\.br\/evento(?:__|\/[^?#]*\/)(\d+)/.exec(String(u||''));return m?Number(m[1]):0};
+const plural=(n,a,b)=>fmt(n)+' '+(n===1?a:b);
+function carnTxt(at,ids,dts,so){const c=CARN&&CARN.l&&CARN.l[at];if(!CARN)return null;
+  const cl=c&&typeof c[0]==='number'?'≈ '+plural(c[0],'clique','cliques'):'cliques não contados';
+  const v=(c&&c[1])||{};let q=0,r=0;const por=[];ids.forEach(i=>{const y=v['s'+i.toString(16)];if(y){q+=y[0];r+=y[1]}por.push(dts[i]+': '+(y?y[0]:0))});
+  return{st:(so?'':cl+' · ')+plural(q,'ingresso','ingressos')+(q?' · '+brl(r):''),st2:ids.length>1?'Por festa → '+por.join(' · '):''}}
+function carnaval(aj){
+  for(let i=LINKS.length-1;i>=0;i--)if(LINKS[i].g==='carn')LINKS.splice(i,1);
+  const A=aj.atalhos&&typeof aj.atalhos==='object'?aj.atalhos:{},pe=Array.isArray(aj.por_evento)?aj.por_evento:[],ok=k=>/^[a-z0-9][a-z0-9\/_-]*$/i.test(k);
+  const meus=Object.keys(A).filter(k=>ok(k)&&(k==='bloco'||k==='carnaval'||k.startsWith('bloco/')));if(!meus.length)return;
+  const ids=[...new Set(meus.map(k=>symId(A[k])).filter(Boolean))],inf={},dts={};
+  ids.forEach(i=>{const e=pe.find(x=>Number(x.id)===i)||{},d=String(e.inicio||''),ev=EVS.find(x=>x.id==='s'+i.toString(16))||{};
+    const dt=/^\d{4}-\d\d-\d\d/.test(d)?new Date(d.slice(0,10)+'T12:00:00'):null;
+    dts[i]=dt?d.slice(8,10)+'/'+d.slice(5,7):String(i);
+    inf[i]={t:dt?dt.getTime():9e15,f:CURTO_FESTAS.includes(e.festa)?e.festa:'',h:String(e.evento||ev.n||'Evento '+i),hs:[dt?SEM[dt.getDay()].toLowerCase()+' '+dts[i]:'',ev.l||''].filter(Boolean).join(' · '),
+      cid:(String(e.atalho||'').split('/')[1]||'')}});
+  ids.sort((a,b)=>inf[a].t-inf[b].t);
+  const it=[],H1='Páginas do site',S1='Não vendem direto: a venda conta quando a pessoa toca em Ingressos, e pode cair em qualquer festa do Carnaval. O bloco na rua é gratuito: para ele só existem cliques.';
+  meus.filter(k=>!symId(A[k])).forEach(k=>{const u='https://gnarly.cc/'+k,x=carnTxt(k,ids,dts)||{};
+    it.push({g:'carn',f:'',r:CARN_PG[k]||curto(String(A[k])),n:CARN_PN[k]||'',u,st:x.st,st2:x.st2,h:H1,hs:S1,k:norm([CARN_PG[k],u,'carnaval bloco pagina site'].join(' '))})});
+  ids.forEach(i=>{const o=inf[i],ks=Object.keys(A).filter(k=>ok(k)&&symId(A[k])===i).concat(pe.filter(x=>Number(x.id)===i&&ok(String(x.atalho||''))).map(x=>String(x.atalho)));
+    [...new Set(ks)].forEach(k=>{const u='https://gnarly.cc/'+k,x=carnTxt(k,[i],dts)||{};
+      it.push({g:'carn',f:o.f,r:'Ingressos',u,st:x.st,h:o.h,hs:o.hs,k:norm(['ingressos sympla comprar carnaval bloco',u,o.h,o.hs].join(' '))})});
+    const a=nivDe(i);if(a&&o.f&&o.cid){const b='bday/'+o.f+'/'+o.cid,x=carnTxt(b,[i],dts)||{};
+      it.push({g:'carn',f:o.f,r:'Aniversariante',nu:'https://gnarly.cc/'+b,av:a.av,ao:a.ao,st:x.st,h:o.h,hs:o.hs,k:norm(['aniversariante aniversario bday carnaval',b,o.h].join(' '))})}});
+  if(CARN&&CARN.comp){let q=0,r=0;const por=ids.map(i=>{const y=CARN.comp['s'+i.toString(16)];if(y){q+=y[0];r+=y[1]}return dts[i]+': '+(y?y[0]:0)});
+    it.push({g:'carn',f:'',r:'Botão “Compartilhar bloco”',n:'Fica nas páginas do site. Não é link curto: só dá para medir as vendas.',st:plural(q,'ingresso','ingressos')+(q?' · '+brl(r):''),st2:'Por festa → '+por.join(' · '),h:'Outras origens',hs:CARN.gerado?'Números atualizados em '+new Date(CARN.gerado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'. Cliques são estimativa.':'',k:'compartilhar bloco botao carnaval'})}
+  LINKS.unshift(...it)}
 async function carregaCurtos(){
   try{const r2=await fetch('https://gnarlyeventos.com.br/aniversario/links.json?t='+Date.now(),{cache:'no-store'});
     if(r2.ok){const j=(await r2.json()).eventos;if(j&&typeof j==='object'){NV=j;nivFestas()}}}catch(_){}
   try{const r=await fetch('https://gnarlyeventos.com.br/atalhos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    const pe=(await r.json()).por_evento;if(!Array.isArray(pe))throw 0;
+    const aj=await r.json(),pe=aj.por_evento;if(!Array.isArray(pe))throw 0;
+    try{carnaval(aj)}catch(_){}
     const it=pe.filter(e=>e&&CURTO_FESTAS.includes(e.festa)&&/^[a-z0-9][a-z0-9\/_-]*$/i.test(String(e.atalho||'')))
       .sort((a,b)=>CURTO_FESTAS.indexOf(a.festa)-CURTO_FESTAS.indexOf(b.festa)||(Date.parse(a.inicio)||0)-(Date.parse(b.inicio)||0))
       .map(e=>{const i=String(e.inicio||''),dt=/^\d{4}-\d\d-\d\d/.test(i)?i.slice(8,10)+'/'+i.slice(5,7):'',u='https://gnarly.cc/'+e.atalho,r=[e.cidade,dt].filter(Boolean).join(' · ')||String(e.atalho);
