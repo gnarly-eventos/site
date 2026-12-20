@@ -2,18 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- montada pelo robô scripts/noticias-paginas.mjs: não editar à mão -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://gnarlyeventos.com.br; connect-src 'self' https://gnarlyeventos.com.br https://*.fbcdn.net https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Notícias · Gnarly Eventos</title>
-<meta name="description" content="Novidades da Gnarly Eventos.">
+<meta name="description" content="Notícias da Gnarly Eventos: festas, datas novas e cultura pop.">
 <meta name="theme-color" content="#000CFF">
+<link rel="canonical" href="https://gnarlyeventos.com.br/noticias/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Notícias · Gnarly Eventos">
-<meta property="og:description" content="Novidades da Gnarly Eventos.">
+<meta property="og:site_name" content="Gnarly Eventos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Notícias">
+<meta property="og:description" content="Notícias da Gnarly Eventos: festas, datas novas e cultura pop.">
 <meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-3.jpg">
 <meta property="og:url" content="https://gnarlyeventos.com.br/noticias/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="https://gnarlyeventos.com.br/icone-gnarly.png">
+<link rel="apple-touch-icon" href="/icone-gnarly.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/icone-aba.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icone-aba-192.png">
@@ -38,189 +42,114 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
-<style>
-/* Marca Gnarly: azul, branco e preto (bloco "Marca Gnarly" mais abaixo). Cada festa aparece na própria cor; o resto é o carimbo da Gnarly.
-   Uma coluna: festa, data, pergunta do mês e resultado, um passo embaixo do outro. */
-:root{
-  --preto:#0A0A0A; --branco:#F4F4EF; --acido:#C8FF1F; --cinza:#a3a39d; --caixa:#161616; --linha:#2c2c2c;
-  --f-marca:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo,var(--preto));color:var(--branco);font-family:var(--f-marca);font-weight:600;font-size:16px;line-height:1.45;
-  padding:28px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--acido);outline-offset:2px}
-main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-.marca{display:block;width:118px;height:auto;color:var(--branco)}
-h1{margin:14px 0 0;font-family:var(--f-titulo,var(--f-marca));font-weight:900;font-size:clamp(2rem,10.5vw,3rem);line-height:.98;letter-spacing:-.03em;color:var(--cor-h1,var(--acido));overflow-wrap:anywhere}
-.linha{margin:8px 0 0;color:var(--branco)}
-.passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
-.passo h2{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
-.passo h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--preto);font-size:.9rem;letter-spacing:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* festas */
-.festas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.festa{--a:#000;--b:#000;position:relative;display:grid;place-items:center;min-height:86px;padding:12px 10px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));transition:opacity .15s,transform .15s}
-.festa img{display:block;width:100%;max-width:200px;height:auto;max-height:62px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
-.festa[aria-pressed="true"]{box-shadow:0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
-.festas.escolheu .festa[aria-pressed="false"]{opacity:.45}
-.festa:active{transform:scale(.98)}
-.antr{--a:#7d0a1c;--b:#c8102e}
-.nost{background:radial-gradient(60% 90% at 50% 50%,rgba(255,143,199,.85),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 50%,#ffd60a 0 10deg,#ffe873 10deg 20deg)}
-.mj{--a:#050506;--b:#050506;box-shadow:inset 0 0 0 1px #2c2c31,inset 0 -3px 0 #c9b26b}
-.mj[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #c9b26b,0 0 0 3px var(--preto),0 0 0 6px var(--acido)}
-.lov{--a:#0b0709;--b:#5a0d3a}
-.hs{background:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/16px 16px}
-.hs img{background:#fff3df;border-radius:8px;padding:6px}
-
-/* fluxo (vem de niver.js; aqui só o visual). Os passos são numerados pelo CSS.
-   As variáveis com reserva (--sobre, --chip, --sel, --na-caixa, --borda, --raio, --sombra...) são trocadas pelos temas das festas. */
-#fluxo{counter-reset:passo 1;gap:14px}
-html[data-festa] #fluxo{counter-reset:passo 0}
-.nv-perg{margin:0;font-weight:900;font-size:1.05rem;letter-spacing:.06em;line-height:1.3;text-transform:uppercase}
-.nv-perg::before{counter-increment:passo;content:counter(passo);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--acido);color:var(--sobre,var(--preto));font-size:.9rem;letter-spacing:0}
-.nv-opcs{display:flex;flex-direction:column;gap:9px;margin-top:-4px}
-.nv-opc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:var(--borda,2px) solid var(--linha);border-radius:var(--raio,12px);background:var(--caixa);color:var(--na-caixa,var(--branco));box-shadow:var(--sombra,none)}
-.nv-q{flex:none;min-width:86px;text-align:center;font-weight:900;font-size:.82rem;letter-spacing:.04em;line-height:1;white-space:nowrap;background:var(--chip,var(--branco));color:var(--no-chip,var(--preto));border-radius:7px;padding:8px 8px 7px}
-.nv-c{min-width:0;font-weight:900;font-size:1.05rem;line-height:1.1;overflow-wrap:anywhere}
-.nv-c small{display:block;margin-top:3px;font-weight:600;font-size:.82rem;line-height:1.2;color:var(--mudo-caixa,var(--cinza))}
-.nv-opc[aria-pressed="true"]{border-color:var(--borda-sel,var(--acido));background:var(--sel,#1d2408);color:var(--no-sel,var(--branco))}
-.nv-opc[aria-pressed="true"] .nv-q{background:var(--chip-sel,var(--acido));color:var(--no-chip-sel,var(--no-chip,var(--preto)))}
-.nv-opc[aria-pressed="true"] small{color:inherit;opacity:.85}
-.nv-simnao{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nv-simnao .nv-opc{justify-content:center;font-weight:900;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;padding-block:14px}
-.nv-passo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
-.nv-fim{gap:12px;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa-fim,var(--caixa));border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco));box-shadow:var(--sombra,none)}
-.nv-preco{margin:0;font-family:var(--f-titulo,var(--f-marca));font-weight:900;font-size:2.1rem;line-height:1;letter-spacing:-.02em;color:var(--cor-preco,var(--acido))}
-.nv-preco small{display:block;margin-top:6px;font-family:var(--f-marca);font-weight:600;font-size:.95rem;letter-spacing:0;line-height:1.3;color:var(--na-caixa,var(--branco))}
-.nv-regra{margin:0}
-.nv-regra b{font-weight:900}
-.nv-regra a{color:var(--link,var(--acido));font-weight:900}
-.nv-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;border-radius:var(--raio-btn,var(--raio,12px));border:2px solid var(--na-caixa,var(--branco));background:transparent;color:var(--na-caixa,var(--branco));font-weight:900;font-size:1rem;letter-spacing:.04em;line-height:1.15;text-align:center;text-transform:uppercase;text-decoration:none;box-shadow:var(--sombra,none)}
-.nv-btn.nv-pri{background:var(--btn,var(--acido));border-color:var(--borda-btn,var(--btn,var(--acido)));color:var(--no-btn,var(--sobre,var(--preto)))}
-.nv-btn.nv-zap{background:#1fae4f;border-color:var(--borda-btn,#1fae4f);color:#fff}
-.nv-btn:active{transform:translateY(2px)}
-.nv-nota{margin:4px 0 0;font-size:.9rem;color:var(--mudo-caixa,var(--cinza))}
-.nv-copias{display:flex;flex-wrap:wrap;gap:8px}
-.nv-copiar{font-weight:900;font-size:.88rem;padding:9px 12px;border:1px solid var(--mudo-caixa,var(--cinza));border-radius:9px;background:transparent;color:var(--na-caixa,var(--branco))}
-.nv-copias input{flex:1 1 100%;min-width:0;font:600 .85rem var(--f-marca);padding:9px;border:1px solid var(--mudo-caixa,var(--cinza));border-radius:9px;background:transparent;color:var(--na-caixa,var(--branco))}
-#fluxo > .nv-regra,.vazio{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
-
-/* ---------- uma festa só (gnarly.cc/bday/michael, /bday/antr...): a página veste as cores da festa ---------- */
-.logo-festa{display:block;margin:0 auto;width:min(74%,300px);height:auto;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
-html[data-festa] header{text-align:center;padding-top:10px}
-html[data-festa] .marca-link,html[data-festa] #p-festa{display:none}
-html[data-festa] h1{margin-top:16px;font-size:clamp(1.7rem,8.6vw,2.5rem);letter-spacing:0}
-.mais{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;font-size:.95rem}
-.mais a{font-weight:900;text-underline-offset:3px}
-html[data-festa="michael"]{--preto:#050506;--branco:#f4f1ea;--acido:#c9b26b;--sobre:#141003;--cinza:#a09d95;--caixa:#0e0e10;--linha:#2c2c31;--borda:1px;--raio:3px;--chip:transparent;--no-chip:#f4f1ea;--sel:#c9b26b;--no-sel:#141003;--chip-sel:transparent;--no-chip-sel:#141003;--cor-h1:#f4f1ea;
-  --f-titulo:"Archivo","Arial Black",Arial,sans-serif;--f-marca:"Archivo",system-ui,sans-serif;--fundo:radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.13),transparent 62%) no-repeat,#050506}
-html[data-festa="michael"] h1,html[data-festa="michael"] .nv-perg,html[data-festa="michael"] .nv-preco{font-stretch:118%;text-transform:uppercase}
-html[data-festa="michael"] .nv-q{border:1px solid currentColor}
-html[data-festa="michael"] h1{font-size:clamp(1.3rem,7.1vw,2.2rem);overflow-wrap:normal}
-/* Michael: o fundo da página tem cor (chumbo, como o bloco de grupos do site) e grão de filme; os cartões são mais escuros que o fundo, com relevo, para destacar (pedido do Caio em 04/12) */
-html[data-festa="michael"]{--preto:#2a2a31;--caixa:#0d0d0f;--linha:rgba(255,255,255,.2);
-  --fundo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.12),transparent 62%) no-repeat,#2a2a31}
-@supports (color:color-mix(in srgb,red,blue)){html[data-festa="michael"]{--preto:#2a2a31;--fundo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.12),transparent 62%) no-repeat,#2a2a31}}
-html[data-festa="michael"] .nv-opc,html[data-festa="michael"] .filtro,html[data-festa="michael"] .nv-fim,html[data-festa="michael"] .abrindo{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 62%),repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #000,0 8px 14px -10px #000}
-html[data-festa="michael"] .nv-opc[aria-pressed="true"],html[data-festa="michael"] .nv-btn.nv-pri,html[data-festa="michael"] .entrar{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 50%,rgba(0,0,0,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 3px 0 rgba(0,0,0,.65)}
-html[data-festa="lovatic"]{--preto:#0b0709;--branco:#fff3f8;--acido:#ff2d95;--sobre:#fff;--cinza:#d9b8c9;--caixa:rgba(255,255,255,.06);--linha:rgba(255,255,255,.24);--borda:1.5px;--raio:8px;--raio-btn:999px;--chip:#0b0709;--no-chip:#ff9fd0;--sel:#ff2d95;--no-sel:#fff;--chip-sel:#0b0709;--cor-preco:#ff9fd0;--link:#ff9fd0;--cor-h1:#fff;
-  --f-titulo:"Anton",Impact,"Arial Narrow",sans-serif;--f-marca:"Nunito",system-ui,sans-serif;
-  --fundo:radial-gradient(90% 420px at 10% 0,rgba(255,45,149,.38),transparent 62%) no-repeat,radial-gradient(90% 420px at 95% 40px,rgba(138,43,226,.32),transparent 62%) no-repeat,#0b0709}
-html[data-festa="lovatic"] h1{font-weight:400;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 20px rgba(255,45,149,.75)}
-html[data-festa="lovatic"] .nv-preco{font-weight:400;letter-spacing:.02em}
-html[data-festa="lovatic"] .nv-q{border:1.5px solid #ff2d95}
-html[data-festa="antr"]{color-scheme:light;--preto:#1b2a6b;--branco:#fffdf7;--acido:#f2b632;--sobre:#1c1214;--cinza:#d9d6ea;--caixa:#f6efe0;--caixa-fim:#fffdf7;--linha:#1c1214;--borda:3px;--raio:8px;--sombra:0 3px 0 #1c1214;--chip:#f2b632;--no-chip:#1c1214;--sel:#c8102e;--no-sel:#fffdf7;--borda-sel:#1c1214;--chip-sel:#f2b632;--na-caixa:#1c1214;--mudo-caixa:#6b6a6f;--cor-preco:#c8102e;--link:#c8102e;--btn:#c8102e;--no-btn:#fffdf7;--borda-btn:#1c1214;--cor-h1:#f2b632;
-  --f-titulo:"Graduate","Rockwell",Georgia,serif;--f-marca:"Nunito",system-ui,sans-serif;
-  --fundo:radial-gradient(#f2b632 1.6px,transparent 2.2px) 6px 10px/46px 46px,radial-gradient(#fffdf7 1.2px,transparent 1.8px) 18px 4px/31px 31px,radial-gradient(#ff8fa0 1.6px,transparent 2.2px) 30px 34px/58px 58px,#1b2a6b}
-html[data-festa="antr"] h1,html[data-festa="antr"] .nv-perg,html[data-festa="antr"] .nv-preco,html[data-festa="antr"] .nv-c,html[data-festa="antr"] .nv-q{font-family:var(--f-titulo);font-weight:400;text-transform:uppercase;letter-spacing:.03em}
-html[data-festa="antr"] .nv-c small{font-family:var(--f-marca);font-weight:800;text-transform:none;letter-spacing:0}
-html[data-festa="antr"] .nv-q{border:2px solid #1c1214}
-html[data-festa="antr"] header .linha,html[data-festa="antr"] #fluxo > .nv-perg,html[data-festa="antr"] .nv-passo:not(.nv-fim) > .nv-perg{align-self:flex-start;padding:4px 10px 3px;border-radius:8px;background:#1b2a6b}
-html[data-festa="antr"] header .linha{display:inline-block}
-html[data-festa="nostalgias"]{color-scheme:light;--preto:#ffd60a;--branco:#3b2416;--acido:#7b2cbf;--sobre:#fff;--cinza:#5c4630;--caixa:#fff;--linha:#3b2416;--borda:2.5px;--raio:10px;--sombra:3px 3px 0 #3b2416;--chip:#ffd60a;--no-chip:#3b2416;--sel:#7b2cbf;--no-sel:#fff;--borda-sel:#3b2416;--chip-sel:#ffd60a;--na-caixa:#3b2416;--mudo-caixa:#6b5540;--cor-preco:#ff2e4d;--borda-btn:#3b2416;--cor-h1:#7b2cbf;
-  --f-titulo:"Bungee",Impact,sans-serif;--f-marca:"Nunito",system-ui,sans-serif;
-  --fundo:radial-gradient(70% 300px at 50% 150px,rgba(255,143,199,.95),rgba(255,143,199,0) 72%) no-repeat,repeating-conic-gradient(from 0deg at 50% 150px,#ffd60a 0 9deg,#ffe873 9deg 18deg)}
-html[data-festa="nostalgias"] h1{font-weight:400;text-shadow:2px 2px 0 #fff}
-html[data-festa="nostalgias"] .nv-preco{font-weight:400}
-html[data-festa="nostalgias"] .nv-q{border:2px solid #3b2416}
-html[data-festa="harry"]{color-scheme:light;--preto:#fff3df;--branco:#3a1430;--acido:#e63b2e;--sobre:#fff;--cinza:#7a5a70;--caixa:#fff;--linha:#3a1430;--borda:2.5px;--raio:16px;--sombra:3px 3px 0 #3a1430;--chip:#ffc93c;--no-chip:#3a1430;--sel:#e63b2e;--no-sel:#fff;--borda-sel:#3a1430;--chip-sel:#ffc93c;--na-caixa:#3a1430;--mudo-caixa:#7a5a70;--borda-btn:#3a1430;--cor-h1:#ff5fa2;
-  --f-titulo:"Shrikhand",Georgia,serif;--f-marca:"Nunito",system-ui,sans-serif;
-  --fundo:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/22px 22px repeat-x,#fff3df}
-html[data-festa="harry"] body{padding-top:44px}
-html[data-festa="harry"] h1{font-weight:400;text-shadow:2px 2px 0 #3a1430}
-html[data-festa="harry"] .nv-preco{font-weight:400}
-html[data-festa="harry"] .nv-q{border:2px solid #3a1430}
-html[data-festa="nostalgias"] footer,html[data-festa="harry"] footer,html[data-festa="antr"] footer{color:var(--sobre)}
-html[data-festa="nostalgias"] footer a,html[data-festa="harry"] footer a,html[data-festa="michael"] footer a,html[data-festa="lovatic"] footer a,html[data-festa="michael"] footer,html[data-festa="lovatic"] footer{color:var(--sobre)}
-
-/* grupos: cartões que levam ao WhatsApp */
-#fluxo .nv-opcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
-a.nv-opc{text-decoration:none;min-height:54px;box-sizing:border-box}
-a.nv-opc.tudo{grid-column:1/-1;justify-content:space-between;border-color:var(--borda-sel,var(--acido))}
-a.nv-opc .nv-c{font-size:1rem}
-a.nv-opc .nv-c small{color:var(--cor-data,var(--mudo-caixa,var(--cinza)));font-weight:800;letter-spacing:.04em}
-.entrar{flex:none;padding:9px 13px 8px;border-radius:var(--raio-btn,7px);background:var(--btn,var(--acido));color:var(--no-btn,var(--sobre,var(--preto)));font-weight:900;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-html[data-festa="antr"] a.nv-opc .nv-c small,html[data-festa="antr"] .entrar{font-family:var(--f-marca);font-weight:900;letter-spacing:.04em}
-html[data-festa="antr"] a.nv-opc{padding-inline:9px}
-html[data-festa="antr"] a.nv-opc .nv-c{font-size:.84rem;letter-spacing:0}
-.nv-perg.sem-n::before{display:none}
-/* ---------- Marca Gnarly (página sem festa escolhida): azul, branco e preto, no estilo da logo ---------- */
-html:not([data-festa]){--preto:#000CFF;--branco:#fff;--acido:#fff;--sobre:#0A0A0A;--cinza:#d5d8ff;--caixa:#fff;--na-caixa:#0A0A0A;--mudo-caixa:#55565e;--linha:#000;--borda:2.5px;--raio:14px;--raio-btn:999px;--sombra:3px 3px 0 #000;
-  --chip:#000CFF;--no-chip:#fff;--sel:#0A0A0A;--no-sel:#fff;--borda-sel:#000;--chip-sel:#fff;--no-chip-sel:#0A0A0A;--btn:#000CFF;--no-btn:#fff;--borda-btn:#000;--cor-preco:#000CFF;--link:#000CFF;--cor-h1:#fff;
-  --f-titulo:"Archivo","Inter",system-ui,sans-serif;color-scheme:light}
-html:not([data-festa]) .marca{width:min(62%,230px);margin-left:-6px}
-html:not([data-festa]) h1{margin-top:6px;font-style:italic;font-stretch:125%;font-size:clamp(1.45rem,7.4vw,2.4rem);letter-spacing:0;text-shadow:3px 3px 0 #000}
-html:not([data-festa]) .nv-preco{font-style:italic;font-stretch:125%;font-size:1.8rem}
-html:not([data-festa]) .nv-preco small{font-style:normal;font-stretch:100%}
-html:not([data-festa]) .passo h2 i,html:not([data-festa]) .nv-perg::before{border:2px solid #000;color:#000CFF}
-html:not([data-festa]) .festa{filter:drop-shadow(3px 3px 0 #000)}
-html:not([data-festa]) footer{border-top:4px solid #000}
-html:not([data-festa]) footer strong{font-family:var(--f-titulo);font-style:italic;font-stretch:125%;font-size:clamp(.8rem,4vw,1.05rem);color:#000CFF}
-/* botões: branco com retícula azul no canto e setinha; os em destaque vão no estilo da logo (azul, contorno branco e preto, brilho) */
-html:not([data-festa]){--pontos:radial-gradient(circle,rgba(0,12,255,.24) 1.2px,transparent 1.8px);--pontos-b:radial-gradient(circle,rgba(255,255,255,.3) 1.2px,transparent 1.8px);--brilho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E")}
-html:not([data-festa]) .nv-opc,html:not([data-festa]) .nv-fim,html:not([data-festa]) footer{background:linear-gradient(100deg,#fff 42%,rgba(255,255,255,0)),var(--pontos) 0 0/8px 8px,#fff}
-html:not([data-festa]) .busca{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='none' stroke='%23000CFF' stroke-width='2.4'/%3E%3Cpath d='M13 13l5 5' stroke='%23000CFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") right 13px center/18px no-repeat,#fff}
-html:not([data-festa]) .nv-opc{position:relative;transition:transform .08s,box-shadow .08s}
-html:not([data-festa]) .nv-opc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-html:not([data-festa]) a.nv-opc:has(small){background:linear-gradient(100deg,#000CFF 38%,rgba(0,12,255,0)),var(--pontos-b) 0 0/8px 8px,linear-gradient(180deg,#3d49ff,#000CFF 55%,#0009cf);color:#fff;border-color:#fff;box-shadow:0 0 0 2.5px #000,4px 4px 0 2.5px #000}
-html:not([data-festa]) a.nv-opc:has(small):active{box-shadow:0 0 0 2.5px #000,1px 1px 0 2.5px #000}
-html:not([data-festa]) a.nv-opc:has(small) small{color:#e3e5ff}
-html:not([data-festa]) a.nv-opc:has(small) .nv-q,html:not([data-festa]) a.nv-opc:has(small) .entrar{background:#fff;color:#000CFF}
-html:not([data-festa]) a.nv-opc:has(small)::before{content:"";position:absolute;top:-13px;right:-9px;width:28px;height:28px;background:var(--brilho) center/contain no-repeat;animation:pisca 2.6s ease-in-out infinite;pointer-events:none}
-html:not([data-festa]) #fluxo .nv-opc[aria-pressed="true"]{background:#0A0A0A;color:#fff;border-color:#fff;box-shadow:0 0 0 2.5px #000,3px 3px 0 2.5px #000}
-html:not([data-festa]) #fluxo .nv-opc[aria-pressed="true"] .nv-q{background:#fff;color:#0A0A0A}
-html:not([data-festa]) .nv-btn.nv-pri,html:not([data-festa]) .entrar{background:linear-gradient(180deg,#4551ff,#000CFF 55%,#0009cf);border:2.5px solid #000;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),3px 3px 0 #000}
-html:not([data-festa]) .nv-fim{position:relative}
-html:not([data-festa]) .nv-fim::before{content:"";position:absolute;top:-15px;right:14px;width:32px;height:32px;background:var(--brilho) center/contain no-repeat;animation:pisca 2.6s .6s ease-in-out infinite;pointer-events:none}
-@keyframes pisca{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.62) rotate(18deg)}}
-
-footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--sobre,var(--preto));
-  padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
-.rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
-footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
-footer a{color:var(--sobre,var(--preto));font-weight:900}
-</style>
-<style>
-.vazio{color:#fff}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,90,900;1,125,900&family=Inter:opsz,wght@14..32,500;14..32,600;14..32,900&display=swap">
+<link rel="stylesheet" href="/noticias/jornal.css?v=1">
 </head>
 <body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="topo-logo" href="/" aria-label="Gnarly Eventos: página inicial"><img src="/gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
+    <a class="topo-nome" href="/noticias/">Notícias</a>
+    <span class="topo-esp"></span>
+    <button class="topo-menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <nav class="menu" id="menu" aria-label="Site da Gnarly" hidden>
+      <ul>
+        <li class="ini"><a href="/">Site da Gnarly</a></li>
+        <li><a href="/#agenda">Próximas festas</a></li>
+        <li><a href="/noticias/">Todas as notícias</a></li>
+        <li><a href="/fotos/">Fotos</a></li>
+        <li><a href="/aniversario/">Aniversário</a></li>
+        <li><a href="/grupos/">Grupos</a></li>
+        <li><a href="https://wa.me/5511957293333" target="_blank" rel="noopener">Atendimento</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 <main>
-  <header>
-    <a class="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
+  <div class="cabeca">
     <h1>Notícias</h1>
-    <p class="linha">Novidades da Gnarly, direto do <a href="https://www.instagram.com/gnarly.eventos/" target="_blank" rel="noopener" style="color:inherit">@gnarly.eventos</a>.</p>
-  </header>
+    <p class="cabeca-linha" style="margin:0"><span id="hoje"></span><i aria-hidden="true"></i><span>Festas de fãs para fãs</span></p>
+  </div>
 
-  <ul class="notas" id="notas"><li class="vazio">Carregando…</li></ul>
+  <div class="faixa" aria-label="Últimas notícias">
+    <b>Últimas</b>
+    <div class="faixa-trilho"><div class="faixa-fita">
+      <a href="/noticias/fine-line-ha-7-anos-harry-styles-lancava-o-aclamado-album-fine/" data-nota="DgqjXi6MlA-" data-lugar="faixa">Há 7 anos, Harry Styles lançava o aclamado álbum Fine Line, com hits como Watermelon…</a><a href="/noticias/parabens-estrela-do-disney-channel-raven-symone-completa-41/" data-nota="DgyNGSCmh7f" data-lugar="faixa">Estrela do Disney Channel, Raven-Symoné completa 41 anos nesta quinta-feira (10)</a><a href="/noticias/o-ultimo-voo-da-nave-xuxa-denuncia-etarismo-apos-criticas/" data-nota="DgxdpcgBt6-" data-lugar="faixa">Xuxa denuncia etarismo após críticas por look cavado em show: &quot;As pessoas são cruéus&quot;</a><a href="/noticias/29-vitorias-no-total-anitta-vence-5-categorias-e-e-a-artista/" data-nota="DgwOYwQhqq2" data-lugar="faixa">Anitta vence 5 categorias e é a artista mais premiada da noite no Prêmio Multishow 2026</a><a href="/noticias/emocionaram-jao-e-isabel-teixeira-dao-beijao-ao-vivo-na-globo/" data-nota="DgwLx1_G2fg" data-lugar="faixa">Jão e Isabel Teixeira dão beijão ao vivo na Globo em performance de Aurora no Prêmio…</a><a href="/noticias/ao-vivo-na-globo-daniela-mercury-se-revolta-contra-maioridade/" data-nota="DgwJYlIMQF6" data-lugar="faixa">Daniela Mercury se revolta contra maioridade penal no Prêmio Multishow 2026: &quot;Vergonha…</a><a href="/noticias/nao-ficou-calada-anitta-detona-inteligencia-artificial-ao-vivo/" data-nota="DgwGS-sSedz" data-lugar="faixa">Anitta detona inteligência artificial ao vivo na Globo em discurso no Prêmio Multishow…</a><a href="/noticias/a-patroa-chegou-anitta-abre-premio-multishow-2026/" data-nota="DgwDWzPG5c9" data-lugar="faixa">Anitta abre Prêmio Multishow 2026 com performance do EQUILIBRIVM, álbum vencedor do…</a>
+      <a href="/noticias/fine-line-ha-7-anos-harry-styles-lancava-o-aclamado-album-fine/" data-nota="DgqjXi6MlA-" data-lugar="faixa" aria-hidden="true" tabindex="-1">Há 7 anos, Harry Styles lançava o aclamado álbum Fine Line, com hits como Watermelon…</a><a href="/noticias/parabens-estrela-do-disney-channel-raven-symone-completa-41/" data-nota="DgyNGSCmh7f" data-lugar="faixa" aria-hidden="true" tabindex="-1">Estrela do Disney Channel, Raven-Symoné completa 41 anos nesta quinta-feira (10)</a><a href="/noticias/o-ultimo-voo-da-nave-xuxa-denuncia-etarismo-apos-criticas/" data-nota="DgxdpcgBt6-" data-lugar="faixa" aria-hidden="true" tabindex="-1">Xuxa denuncia etarismo após críticas por look cavado em show: &quot;As pessoas são cruéus&quot;</a><a href="/noticias/29-vitorias-no-total-anitta-vence-5-categorias-e-e-a-artista/" data-nota="DgwOYwQhqq2" data-lugar="faixa" aria-hidden="true" tabindex="-1">Anitta vence 5 categorias e é a artista mais premiada da noite no Prêmio Multishow 2026</a><a href="/noticias/emocionaram-jao-e-isabel-teixeira-dao-beijao-ao-vivo-na-globo/" data-nota="DgwLx1_G2fg" data-lugar="faixa" aria-hidden="true" tabindex="-1">Jão e Isabel Teixeira dão beijão ao vivo na Globo em performance de Aurora no Prêmio…</a><a href="/noticias/ao-vivo-na-globo-daniela-mercury-se-revolta-contra-maioridade/" data-nota="DgwJYlIMQF6" data-lugar="faixa" aria-hidden="true" tabindex="-1">Daniela Mercury se revolta contra maioridade penal no Prêmio Multishow 2026: &quot;Vergonha…</a><a href="/noticias/nao-ficou-calada-anitta-detona-inteligencia-artificial-ao-vivo/" data-nota="DgwGS-sSedz" data-lugar="faixa" aria-hidden="true" tabindex="-1">Anitta detona inteligência artificial ao vivo na Globo em discurso no Prêmio Multishow…</a><a href="/noticias/a-patroa-chegou-anitta-abre-premio-multishow-2026/" data-nota="DgwDWzPG5c9" data-lugar="faixa" aria-hidden="true" tabindex="-1">Anitta abre Prêmio Multishow 2026 com performance do EQUILIBRIVM, álbum vencedor do…</a>
+    </div></div>
+  </div>
+
+  <article class="folha manchete">
+    <a class="manchete-img" href="/noticias/fine-line-ha-7-anos-harry-styles-lancava-o-aclamado-album-fine/" data-nota="DgqjXi6MlA-" data-lugar="manchete" aria-hidden="true" tabindex="-1"><img src="/noticias/img/18642770629065212.jpg" alt="" width="960" height="1186" fetchpriority="high"><span class="selo-novo">Mais nova</span></a>
+    <div class="manchete-txt">
+      <span class="chapeu">FINE LINE</span>
+      <h2><a href="/noticias/fine-line-ha-7-anos-harry-styles-lancava-o-aclamado-album-fine/" data-nota="DgqjXi6MlA-" data-lugar="manchete">Há 7 anos, Harry Styles lançava o aclamado álbum Fine Line, com hits como Watermelon Sugar e Adore You</a></h2>
+      <span class="quando">13 dez 2026</span>
+      <p>Moldou uma geração! Há 7 anos, Harry Styles lançava seu segundo álbum em carreira solo, o Fine Line. Sucesso absoluto, veio com singles como “Watermelon Sugar”, “Adore You” e a faixa-título. Vendendo mais de 2 milhões de cópias nos EUA, estreou direto no topo…</p>
+      <a class="botao" href="/noticias/fine-line-ha-7-anos-harry-styles-lancava-o-aclamado-album-fine/" data-nota="DgqjXi6MlA-" data-lugar="manchete">Ler a notícia ›</a>
+    </div>
+  </article>
+
+  <h2 class="tit">Mais notícias</h2>
+  <ul class="lista" id="lista">
+      <li class="item"><a href="/noticias/parabens-estrela-do-disney-channel-raven-symone-completa-41/" data-nota="DgyNGSCmh7f" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18367098985221396.jpg" alt="" loading="lazy" decoding="async" width="960" height="1200"><i>Mais fotos</i></span>
+        <span class="item-txt"><span class="chapeu">PARABÉNS</span><h3>Estrela do Disney Channel, Raven-Symoné completa 41 anos nesta quinta-feira (10)</h3><span class="quando">10 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/o-ultimo-voo-da-nave-xuxa-denuncia-etarismo-apos-criticas/" data-nota="DgxdpcgBt6-" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/17925860835465240.jpg" alt="" loading="lazy" decoding="async" width="960" height="1186"></span>
+        <span class="item-txt"><span class="chapeu">O ÚLTIMO VOO DA NAVE</span><h3>Xuxa denuncia etarismo após críticas por look cavado em show: &quot;As pessoas são cruéus&quot;</h3><span class="quando">10 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/29-vitorias-no-total-anitta-vence-5-categorias-e-e-a-artista/" data-nota="DgwOYwQhqq2" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18157872781497340.jpg" alt="" loading="lazy" decoding="async" width="960" height="1186"></span>
+        <span class="item-txt"><span class="chapeu">29 VITÓRIAS NO TOTAL</span><h3>Anitta vence 5 categorias e é a artista mais premiada da noite no Prêmio Multishow 2026</h3><span class="quando">10 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/emocionaram-jao-e-isabel-teixeira-dao-beijao-ao-vivo-na-globo/" data-nota="DgwLx1_G2fg" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18105007481553952.jpg" alt="" loading="lazy" decoding="async" width="720" height="900"><i>Vídeos</i></span>
+        <span class="item-txt"><span class="chapeu">EMOCIONARAM</span><h3>Jão e Isabel Teixeira dão beijão ao vivo na Globo em performance de Aurora no Prêmio Multishow</h3><span class="quando">10 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/ao-vivo-na-globo-daniela-mercury-se-revolta-contra-maioridade/" data-nota="DgwJYlIMQF6" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/17873332707661332.jpg" alt="" loading="lazy" decoding="async" width="720" height="1280"><i>Vídeo</i></span>
+        <span class="item-txt"><span class="chapeu">AO VIVO NA GLOBO</span><h3>Daniela Mercury se revolta contra maioridade penal no Prêmio Multishow 2026: &quot;Vergonha pro Brasil&quot;</h3><span class="quando">10 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/nao-ficou-calada-anitta-detona-inteligencia-artificial-ao-vivo/" data-nota="DgwGS-sSedz" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18654032974048450.jpg" alt="" loading="lazy" decoding="async" width="960" height="1707"><i>Vídeo</i></span>
+        <span class="item-txt"><span class="chapeu">NÃO FICOU CALADA</span><h3>Anitta detona inteligência artificial ao vivo na Globo em discurso no Prêmio Multishow: &quot;Isso não é arte&quot;</h3><span class="quando">09 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/a-patroa-chegou-anitta-abre-premio-multishow-2026/" data-nota="DgwDWzPG5c9" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18121695103820912.jpg" alt="" loading="lazy" decoding="async" width="720" height="900"><i>Vídeos</i></span>
+        <span class="item-txt"><span class="chapeu">A PATROA CHEGOU</span><h3>Anitta abre Prêmio Multishow 2026 com performance do EQUILIBRIVM, álbum vencedor do Grammy Latino</h3><span class="quando">09 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/a-night-to-remember-baixada-santista-recebe-festa-tematica/" data-nota="DgvkZvAm6YY" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/17932250508440673.jpg" alt="" loading="lazy" decoding="async" width="960" height="1200"><i>Mais fotos</i></span>
+        <span class="item-txt"><span class="chapeu">A NIGHT TO REMEMBER</span><h3>Baixada Santista recebe festa temática Disney em especial de verão na Ilha Porchat</h3><span class="quando">09 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/baile-rebelde-festa-especial-rbd-chega-em-sao-paulo/" data-nota="DgtKQEMhbX_" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18127371206513369.jpg" alt="" loading="lazy" decoding="async" width="960" height="1186"></span>
+        <span class="item-txt"><span class="chapeu">BAILE REBELDE</span><h3>Festa especial RBD chega em São Paulo com primeira edição no Augusta Hi-Fi</h3><span class="quando">08 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/nostalgias-2000-festa-anos-2000-anuncia-edicao-especial-pitbull/" data-nota="DgqW6KxmwHx" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18149583976592488.jpg" alt="" loading="lazy" decoding="async" width="960" height="1200"><i>Mais fotos</i></span>
+        <span class="item-txt"><span class="chapeu">NOSTALGIAS 2000</span><h3>Festa anos 2000 anuncia edição especial Pitbull como esquenta para show em SP</h3><span class="quando">07 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/estreia-na-cidade-festa-do-michael-chega-a-juiz-de-fora-com-1/" data-nota="Dgnh24bAwas" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18137311552741320.jpg" alt="" loading="lazy" decoding="async" width="960" height="1186"></span>
+        <span class="item-txt"><span class="chapeu">ESTREIA NA CIDADE</span><h3>Festa do Michael chega a Juiz de Fora com 1ª edição dia 26 de dezembro no Cultural Bar</h3><span class="quando">07 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/lovatic-experience-festa-para-fas-de-demi-lovato-anuncia-noite/" data-nota="DgnbbP8Pf6g" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18158039242543492.jpg" alt="" loading="lazy" decoding="async" width="960" height="1186"></span>
+        <span class="item-txt"><span class="chapeu">LOVATIC EXPERIENCE</span><h3>Festa para fãs de Demi Lovato anuncia noite especial com Selena Gomez em São Paulo</h3><span class="quando">06 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/a-night-to-remember-sao-paulo-recebe-festa-disney-channel/" data-nota="DgnklyxxVbs" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/17925067956536807.jpg" alt="" loading="lazy" decoding="async" width="960" height="1186"></span>
+        <span class="item-txt"><span class="chapeu">A NIGHT TO REMEMBER</span><h3>São Paulo recebe festa Disney Channel com especial em ex-acts nesse sábado (12)</h3><span class="quando">06 dez 2026</span></span>
+      </a></li>
+      <li class="item"><a href="/noticias/meu-artista-mais-ouvido-de-2026/" data-nota="DgnGisTm7OU" data-lugar="lista">
+        <span class="item-img"><img src="/noticias/img/18109293026527586.jpg" alt="" loading="lazy" decoding="async" width="720" height="900"><i>Vídeos</i></span>
+        <span class="item-txt"><h3>Meu artista mais ouvido de 2026</h3><span class="quando">06 dez 2026</span></span>
+      </a></li>
+  </ul>
+  <p class="mais-linha" hidden><button class="botao" id="mais" type="button">Mostrar mais</button></p>
 </main>
 <footer>
   <div class="rodape-miolo">
@@ -229,44 +158,7 @@ footer a{color:var(--sobre,var(--preto));font-weight:900}
     <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
   </div>
 </footer>
-
-<script src="noticias.js"></script>
-<script>
-(function(){
-  var ul=document.getElementById("notas");
-  GnarlyNoticias.monta(ul,{base:"../"}).then(function(n){if(!n)ul.innerHTML='<li class="vazio">Ainda não tem notícia por aqui.</li>'})
-    .catch(function(){ul.innerHTML='<li class="vazio">Não deu para carregar as notícias agora.</li>'});
-})();
-</script>
-
-<!-- Dados da empresa: faixa depois do fim da página, sempre abaixo da primeira tela (só aparece rolando para baixo) -->
 <p class="legal legal-fim">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
-<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
-<style>
-.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
-.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
-.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
-.ck p{margin:0;flex:1;min-width:0}
-.ck a{color:inherit;text-decoration:underline}
-.ck div{display:flex;gap:6px;flex:none}
-.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
-body{position:relative;min-height:100vh;min-height:100lvh}
-.legal.legal-fim{position:absolute;top:100%;left:0;right:0;margin:0;max-width:none;box-sizing:border-box;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#0a0a0a;color:#e9e9ee;opacity:1}
-</style>
-<script>
-(function(){
-  var bar;
-  function fechar(){ if (bar){ bar.remove(); bar = null; } }
-  function abrir(){
-    if (bar) return;
-    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
-    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
-    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
-    document.body.appendChild(bar);
-  }
-  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
-  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
-})();
-</script>
+<script src="/noticias/jornal.js?v=1"></script>
 </body>
 </html>
