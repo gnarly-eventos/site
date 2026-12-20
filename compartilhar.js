@@ -6,14 +6,14 @@
   if (window.__gnarlyCompartilhar || document.querySelector(".cp-flut")) return;
   window.__gnarlyCompartilhar = true;
 
-  var css = ".cp-flut{position:fixed;z-index:25;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:40px;height:40px;padding:0;margin:0;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;background:var(--cp-fundo,#25d366);color:var(--cp-cor,#fff);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;opacity:.92;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s,opacity .2s}"
+  var css = ".cp-flut{position:fixed;z-index:25;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:56px;height:56px;padding:0;margin:0;display:grid;place-items:center;border:2px solid rgba(255,255,255,.8);border-radius:50%;background:var(--cp-fundo,#25d366);color:var(--cp-cor,#fff);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;opacity:.92;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s,opacity .2s}"
     + ".cp-flut::after{content:\"\";position:absolute;inset:-4px}"
     + ".cp-flut:hover,.cp-flut:focus-visible{opacity:1}"
     + ".cp-flut:focus-visible{outline:3px solid #fff;outline-offset:2px}"
     + ".cp-flut:active{transform:scale(.92)}"
-    + ".cp-flut svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}"
-    + ".cp-aviso{position:fixed;z-index:2147482500;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:#1b1b22;color:#fff;font:600 15px/1.2 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}"
-    + ".cp-menu{position:fixed;z-index:26;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));display:grid;gap:8px;width:max-content;max-width:calc(100vw - 28px);padding:10px;border-radius:16px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:bottom .25s}"
+    + ".cp-flut svg{width:26px;height:26px;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}"
+    + ".cp-aviso{position:fixed;z-index:2147482500;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:#1b1b22;color:#fff;font:600 15px/1.2 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}"
+    + ".cp-menu{position:fixed;z-index:26;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));display:grid;gap:8px;width:max-content;max-width:calc(100vw - 28px);padding:10px;border-radius:16px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.4);transition:bottom .25s}"
     + ".cp-menu[hidden]{display:none}"
     + ".cp-menu a,.cp-menu button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;margin:0;padding:0 20px;border:0;border-radius:999px;background:#1b1b22;color:#fff;font:700 16px/1 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}"
     + ".cp-menu a{background:#25d366;text-shadow:0 1px 0 rgba(0,0,0,.3)}"
@@ -72,7 +72,7 @@
     var alvos = [document.querySelector(".ck"), document.querySelector(".taskbar"), cks.length ? cks[cks.length - 1].parentNode : null];
     alvos.forEach(function(el){
       if (!el) return; var r = el.getBoundingClientRect();
-      if (!r.height || r.top >= H - 8 || r.bottom <= H - 58 || r.right <= W - 62) return;
+      if (!r.height || r.top >= H - 8 || r.bottom <= H - 74 || r.right <= W - 78) return;
       sobe = Math.max(sobe, H - r.top + 10);
     });
     document.documentElement.style.setProperty("--cp-sobe", Math.min(sobe, H * .4) + "px");
