@@ -1,6 +1,8 @@
 /* Notícias da Gnarly: monta os cartões a partir de noticias/noticias.json (posts do Instagram @gnarly.eventos,
-   lidos pelo robô scripts/instagram.mjs). Usado pela página inicial e por /noticias/.
-   Nada é carregado do Instagram: a imagem e o vídeo são cópias guardadas no site e o botão leva ao post. */
+   lidos pelo robô scripts/instagram.mjs). Usado pela página inicial.
+   Nada é carregado do Instagram: a imagem e o vídeo são cópias guardadas no site.
+   O cartão mostra o começo do texto e o botão "Ler mais" abre a página da notícia (noticias/<endereço>/, montada pelo
+   robô scripts/noticias-paginas.mjs, que grava o campo "slug"). Notícia sem página ainda leva ao post no Instagram. */
 (function(){
   var CSS='.notas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin:0;padding:0;list-style:none;align-items:stretch}'+
     '.nota{min-width:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border:2.5px solid #000;border-radius:14px;box-shadow:5px 5px 0 #000;background:#fff;color:#0A0A0A;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}'+
@@ -28,13 +30,9 @@
     '.nota h3{margin:0;font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:900;font-style:italic;font-stretch:125%;font-size:1.06rem;line-height:1.18;color:#000CFF;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}'+
     '.nota-corpo{display:flex;flex-direction:column;gap:9px;height:calc(9.1rem + 9px);overflow:hidden}'+
     '.nota-corpo.corta{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}'+
-    '.nota.aberta .nota-corpo{height:auto;-webkit-mask-image:none;mask-image:none}'+
     '.nota h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}'+
-    '.nota.aberta h3{display:block}'+
     '.nota p{margin:0;font-size:.92rem;font-weight:600;line-height:1.45;color:#26272e;white-space:pre-line;overflow-wrap:anywhere}'+
-    '.nota-mais.some{visibility:hidden}'+
-    '.nota-mais{align-self:flex-start;margin-top:auto;padding:2px 0;border:0;background:none;color:#000CFF;font:900 .86rem/1.2 "Inter",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'+
-    '.nota-ir{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:2px;border:2.5px solid #000;border-radius:999px;background:#000CFF;color:#fff;box-shadow:3px 3px 0 #000;font-weight:900;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}'+
+    '.nota-ir{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;border:2.5px solid #000;border-radius:999px;background:#000CFF;color:#fff;box-shadow:3px 3px 0 #000;font-weight:900;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}'+
     '.nota-ir:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}'+
     '.notas-pag{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 0;font-family:"Inter",system-ui,sans-serif}'+
     '.notas-pag[hidden]{display:none}'+
@@ -53,6 +51,7 @@
   function parte(n){return [n.titulo||"",(n.texto||"").replace(/\r/g,"").trim()]}
   function cartao(n,base){
     var li=document.createElement("li");li.className="nota";
+    var pg=n.slug?(base||"")+"noticias/"+n.slug+"/":"";
     if(n.img&&(n.video||n.itens)){
       /* vídeo e carrossel: os itens deslizam para o lado; vídeo mostra a capa com play e roda no próprio cartão */
       var itens=n.itens||[n],v=document.createElement("div");v.className="nota-img";
@@ -87,7 +86,7 @@
       }
       li.appendChild(v);
     }else if(n.img){
-      var a=document.createElement("a");a.className="nota-img";a.href=n.link;a.target="_blank";a.rel="noopener";a.setAttribute("data-nota",n.cod||n.link);a.setAttribute("aria-label","Ver o post no Instagram");
+      var a=document.createElement("a");a.className="nota-img";a.href=pg||n.link;if(!pg){a.target="_blank";a.rel="noopener"}a.setAttribute("data-nota",n.cod||n.link);a.setAttribute("aria-label",pg?"Ler a notícia":"Ver o post no Instagram");
       var im=document.createElement("img");im.alt="";im.loading="lazy";im.decoding="async";if(n.w&&n.h){im.width=n.w;im.height=n.h}
       im.onerror=function(){a.remove()};im.src=(base||"")+n.img;a.appendChild(im);
       if(n.tipo==="video"||n.tipo==="carrossel"){var s=document.createElement("i");s.textContent=n.tipo==="video"?"Vídeo":"Mais fotos";a.appendChild(s)}
@@ -99,17 +98,9 @@
     if(pt[0]){var h=document.createElement("h3");h.textContent=pt[0];cp.appendChild(h)}
     if(pt[1]){var p=document.createElement("p");p.textContent=pt[1];cp.appendChild(p)}
     tx.appendChild(cp);
-    /* todos os cartões com o mesmo tamanho: o texto que não cabe some aos poucos e abre no "Ler mais" */
-    var b=document.createElement("button");b.type="button";b.className="nota-mais some";b.textContent="Ler mais";
-    b.addEventListener("click",function(){
-      /* abre (ou fecha) junto os cartões da mesma linha, para não sobrar espaço em branco ao lado */
-      var ab=!li.classList.contains("aberta"),top=li.offsetTop;
-      [].forEach.call(li.parentNode.children,function(o){if(o.hidden||Math.abs(o.offsetTop-top)>4)return;o.classList.toggle("aberta",ab);var bt=o.querySelector(".nota-mais");if(bt)bt.textContent=ab?"Ler menos":"Ler mais"});
-      if(!ab)[].forEach.call(li.parentNode.children,function(o){if(o._mede)o._mede()});
-    });
-    tx.appendChild(b);
-    li._mede=function(){if(li.classList.contains("aberta"))return;var c=cp.scrollHeight>cp.clientHeight+2||(h&&h.scrollHeight>h.clientHeight+2);cp.classList.toggle("corta",c);b.classList.toggle("some",!c)};
-    var ir=document.createElement("a");ir.className="nota-ir";ir.href=n.link;ir.target="_blank";ir.rel="noopener";ir.setAttribute("data-nota",n.cod||n.link);ir.textContent="Ver no Instagram ›";tx.appendChild(ir);
+    /* todos os cartões com o mesmo tamanho: o texto que não cabe some aos poucos; o resto está na página da notícia */
+    li._mede=function(){cp.classList.toggle("corta",cp.scrollHeight>cp.clientHeight+2)};
+    var ir=document.createElement("a");ir.className="nota-ir";ir.href=pg||n.link;if(!pg){ir.target="_blank";ir.rel="noopener"}ir.setAttribute("data-nota",n.cod||n.link);ir.textContent=pg?"Ler mais ›":"Ver no Instagram ›";tx.appendChild(ir);
     li.appendChild(tx);return li;
   }
   function link(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(p|reel|tv)\/([\w-]+)/.exec(String(u||""));return m?"https://www.instagram.com/"+m[1]+"/"+m[2]+"/":""}

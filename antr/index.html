@@ -80,6 +80,15 @@ section{position:relative;scroll-margin-top:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--f-time);font-size:17px;letter-spacing:.05em;line-height:1;text-transform:uppercase;padding:12px 18px 11px;border-radius:8px;border:3px solid var(--tinta);background:var(--branco);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
 .btn.verm{background:var(--vermelho);color:var(--branco)}
+/* jornal do colégio: folha de jornal pregada no mural, leva às notícias da Gnarly */
+.jornal{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:22px 6px 4px;padding:0 14px 13px;text-decoration:none;color:var(--tinta);border:3px solid var(--tinta);border-radius:4px;transform:rotate(-1.2deg);box-shadow:5px 6px 0 rgba(0,0,0,.3);
+  background:repeating-linear-gradient(180deg,rgba(28,18,20,.05) 0 1px,transparent 1px 5px),#f4ecd8}
+.jornal::before{content:"";position:absolute;left:50%;top:-11px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--vermelho) 60%);border:2px solid var(--tinta);box-shadow:1px 2px 0 rgba(0,0,0,.35)}
+.jornal .j-topo{grid-column:1/-1;margin:0 -14px 6px;padding:13px 10px 6px;border-bottom:3px double var(--tinta);text-align:center;font-family:var(--f-time);font-size:13px;letter-spacing:.24em;line-height:1;text-transform:uppercase}
+.jornal b{display:block;font-family:var(--f-time);font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1;text-transform:uppercase}
+.jornal small{display:block;margin-top:5px;font-weight:800;font-size:14px;line-height:1.25}
+.jornal .j-ir{font-family:var(--f-time);font-size:16px;letter-spacing:.05em;line-height:1;text-transform:uppercase;padding:11px 14px 10px;border-radius:8px;border:3px solid var(--tinta);background:var(--vermelho);color:var(--branco);box-shadow:0 4px 0 var(--tinta);white-space:nowrap}
+.jornal:active{transform:rotate(-1.2deg) translateY(2px)}
 
 /* ---------- ginásio (primeira tela) ---------- */
 .ginasio{min-height:100%;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#4a0510 0,var(--vinho) 30%,var(--vermelho) 70%)}
@@ -447,6 +456,7 @@ section{position:relative;scroll-margin-top:0}
       <ul class="folhas" id="folhas"><li class="vazio">Carregando datas…</li></ul>
       <div id="virada" hidden></div>
       <a class="btn todos" id="sympla-geral" href="https://www.sympla.com.br/produtor/d1sneypartybr" target="_blank" rel="noopener">Ver tudo no Sympla ↗</a>
+      <a class="jornal" href="https://gnarlyeventos.com.br/noticias/" target="_blank" rel="noopener" data-rede="noticias"><span class="j-topo">Jornal do colégio</span><span class="j-meio"><b>Notícias</b><small>Novidades das festas e do pop</small></span><span class="j-ir">Ler ›</span></a>
       <a class="recado" id="ir-nost" href="../antr2k/#nostalgias"><img src="../antr2k/logo-nostalgias.webp" alt=""><span>Procurando a Nostalgias 2000?</span><span class="s" aria-hidden="true">›</span></a>
       <p class="aviso"><b>PARA MAIORES DE 18 ANOS</b>Obrigatório apresentação de documento original com foto</p>
     </div>

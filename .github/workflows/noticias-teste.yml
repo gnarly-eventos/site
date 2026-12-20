@@ -5,7 +5,7 @@ name: Teste das notícias
 on:
   push:
     branches: [enderecos-novos]
-    paths: ["scripts/instagram.mjs", "noticias/ajustes.json", ".github/workflows/noticias-teste.yml"]
+    paths: ["scripts/instagram.mjs", "scripts/noticias-paginas.mjs", "noticias/ajustes.json", ".github/workflows/noticias-teste.yml"]
   workflow_dispatch:
 
 permissions:
@@ -30,13 +30,19 @@ jobs:
         run: |
           npm ci --no-audit --no-fund   # versões exatas, conferidas pelo package-lock.json
           node scripts/instagram.mjs
+      # No teste não tem robô montando o site: as páginas das notícias ficam guardadas no próprio ramo.
+      # O teste lê o arquivo permanente (se já existir) para mostrar as antigas, mas não grava nele: quem guarda é o robô do site.
+      - name: Montar as páginas das notícias
+        run: |
+          git clone -q --depth 1 -b noticias-arquivo "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/arquivo || mkdir -p /tmp/arquivo
+          node scripts/noticias-paginas.mjs . /tmp/arquivo
       - name: Guardar o resultado no ramo de teste
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "robo-gnarly"
           git config user.email "atendimento@gnarlyeventos.com.br"
-          git add -fA noticias/noticias.json noticias/img noticias/vid
+          git add -fA noticias
           git diff --cached --quiet && exit 0
           git commit -qm "Notícias lidas do Instagram (teste)"
           git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:enderecos-novos
