@@ -1,7 +1,71 @@
 {
- "atualizado_em": "2026-12-15T08:02:22.988Z",
+ "atualizado_em": "2026-12-20T22:17:27.222Z",
  "conta": "gnarly.eventos",
  "noticias": [
+  {
+   "id": "18069555908520984",
+   "cod": "DhJJ2YPG0LJ",
+   "link": "https://www.instagram.com/p/DhJJ2YPG0LJ/",
+   "data": "2026-12-19T20:09:56+0000",
+   "tipo": "carrossel",
+   "titulo": "NOSTALGIAS 2000: Festa anos 2000 esgota edição Summer Eletrohits em Belo Horizonte e já tem data confirmada na cidade em janeiro de 2027",
+   "titulo_da_arte": "NOSTALGIAS 2000: Festa anos 2000 esgota edição Summer Eletrohits em Belo Horizonte e já tem data confirmada na cidade em janeiro de 2027",
+   "texto": "Os anos 2000 estão mais em alta do que nunca, principalmente em Belo Horizonte. É que a cidade acaba de esgotar a edição Summer Eletrohits da festa Nostalgias 2000, que acontece neste sábado (19) na capital mineira, na pista do Dom, na Av. Barbacena, 33, Santo Agostinho, e já tem uma nova data para janeiro de 2027.\n\nNo especial de fim de ano, o som será dominado pelos maiores clássicos do Summer Eletrohits, como ‘Cry For You’, ‘Satisfaction’, ‘Secy Bitch’, ‘Love Generation’, ‘Stereo Love’, entre outros. Além disso, outros hits que embalaram os anos 2000 também ganharão destaque na noite nas duas pistas comandadas pelos DJs. Já em um terceiro ambiente, um karaokê estará disponível para que todos possam soltar a voz.\n\nSucesso na pista desde a estreia na capital em julho, a Nostalgias 2000 já tem uma nova data em Belo Horizonte. Em janeiro, no sábado 23, a festa se une ao selo A Night To Remember para uma edição dupla, onde uma pista tocará hits do Disney Channel, enquanto outra relembrará os melhores momentos dos anos 2000.\n\nOs ingressos para a primeira edição de 2027 já estão disponíveis na plataforma Sympla. Além da programação musical, o evento contará com backdrops para fotos, cobertura fotográfica e lojinha com produtos personalizados para a venda.",
+   "img": "noticias/img/18069555908520984.jpg",
+   "w": 960,
+   "h": 1200,
+   "itens": [
+    {
+     "img": "noticias/img/18069555908520984.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/18069555908520984-1.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/18069555908520984-2.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/18069555908520984-3.jpg",
+     "w": 960,
+     "h": 1200
+    }
+   ],
+   "slug": "nostalgias-2000-festa-anos-2000-esgota-edicao-summer-eletrohits"
+  },
+  {
+   "id": "18039109994907674",
+   "cod": "DgqksbTh2S0",
+   "link": "https://www.instagram.com/p/DgqksbTh2S0/",
+   "data": "2026-12-18T12:45:04+0000",
+   "tipo": "foto",
+   "titulo": "MAIOR DE IDADE: Há 18 anos, Demi Lovato lançava a icônica \"La La Land\", segundo single de seu álbum de estreia, o \"Don't Forget\"",
+   "titulo_da_arte": "MAIOR DE IDADE: Há 18 anos, Demi Lovato lançava a icônica \"La La Land\", segundo single de seu álbum de estreia, o \"Don't Forget\"",
+   "texto": "Lançada em 18 de dezembro de 2008 como segundo single do álbum de estreia Demi Lovato, “La La Land” acaba de completar 18 anos e é oficialmente maior de idade!\n\nA faixa do “Don’t Forget” é uma das seis canções do álbum compostas em parceria com os Jonas Brothers, que também contribuíram com backing vocals e guitarras. Na época, chegou à posição 52 na mais importante parada americana, a Billboard Hot 100, e à 36ª posição na UK Singles Chart.\n\nMarcou uma geração, né?! ✨🎸💋",
+   "img": "noticias/img/18039109994907674.jpg",
+   "w": 960,
+   "h": 1186,
+   "slug": "maior-de-idade-ha-18-anos-demi-lovato-lancava-a-iconica-la-la"
+  },
+  {
+   "id": "18661332574063618",
+   "cod": "DhFtr20voT2",
+   "link": "https://www.instagram.com/p/DhFtr20voT2/",
+   "data": "2026-12-18T12:07:07+0000",
+   "tipo": "foto",
+   "titulo": "RUMO ÃO ESTRELATO: Há 15 anos, One Direction iniciava primeira turnê solo após saída do X Factor",
+   "titulo_da_arte": "RUMO ÃO ESTRELATO: Há 15 anos, One Direction iniciava primeira turnê solo após saída do X Factor",
+   "texto": "Há exatos 15 anos, em 18 de dezembro de 2011, o One Direction subia ao palco do Watford Colosseum, na Inglaterra, para iniciar sua primeira turnê solo desde a saída do X Factor. \n\nEstrelas em ascensão, Harry Styles, Liam Payne, Louis Tomlinson, Niall Horan e Zayn Malik davam início à Up All Night Tour, que os consolidariam como um dos maiores grupos de todos os tempos.\n\nSucessos como What Makes You Beautiful e Gotta Be You, do primeiro álbum, estavam presentes na setlist e marcaram uma geração. Parece que foi ontem!\n\n#onedirection #1d #harrystyles #news #boyband",
+   "img": "noticias/img/18661332574063618.jpg",
+   "w": 960,
+   "h": 1186,
+   "slug": "rumo-ao-estrelato-ha-15-anos-one-direction-iniciava-primeira"
+  },
   {
    "id": "18642770629065212",
    "cod": "DgqjXi6MlA-",
