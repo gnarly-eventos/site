@@ -310,7 +310,8 @@ var ICO={ /* ícones simples desenhados aqui, sem marcas */
   grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14 14.2c3.5-.6 7 1.3 7 4.800"/>',
   instagram:'<rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M8 7l1.500-3h5L16 7"/><circle cx="12" cy="13.500" r="3.500"/>',
   duvidas:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8v.5"/><path d="M12 17.2v.1"/>',
-  tiktok:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>'
+  tiktok:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9v6l5-3z" fill="currentColor"/>',
+  noticias:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/>'
 };
 function ico(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'}
 
@@ -321,6 +322,7 @@ var ADESIVOS=[
   {id:"fotos",rot:"Fotos",c:"#ffc93c",tela:true,some:function(){return !FOTOS.length&&!LINKS.album}},
   {id:"duvidas",rot:"Dúvidas",c:"#7fe0d0",tela:true},
   {id:"playlist",rot:"Playlist",c:"#ff8a3d",href:LINKS.spotify},
+  {id:"noticias",rot:"Notícias",c:"#ff9a8a",href:"https://gnarlyeventos.com.br/noticias/"},
   {id:"instagram",rot:"Instagram",c:"#ffc7de",href:LINKS.instagram},
   {id:"tiktok",rot:"TikTok",c:"#c9b6f5",href:LINKS.tiktok},
   {id:"grupo",rot:"Grupo geral",c:"#9be0b4",href:LINKS.grupo}

@@ -606,6 +606,7 @@ const FESTAS = {
         {nome: "Disney Channel (2000's)", url: "https://open.spotify.com/playlist/4oZ6oYQy5gxJBJWxAl0yPw"},
         {nome: "Disney Channel Hits", url: "https://open.spotify.com/playlist/1Oe0k5VFz2LVNAmntp7Ne2"}
       ],
+      noticias: "https://gnarlyeventos.com.br/noticias/",
       album: "https://gnarlyeventos.com.br/fotos/?e=antr",
       canalWhats: "https://whatsapp.com/channel/0029Vb6FRAdGJP8QMR1uz12I",
       canalInsta: "https://www.instagram.com/channel/AbaIaItfar2us_1I/",
@@ -625,6 +626,7 @@ const FESTAS = {
         {nome: "Nostalgias 2000 Party", url: "https://link.deezer.com/s/34VNMe6kYcmYcP5uqzrWS", app: "Deezer"},
         {nome: "Playlist 2010", url: "https://link.deezer.com/s/34VTow20OJyaKK0XFrTFh", app: "Deezer"}
       ],
+      noticias: "https://gnarlyeventos.com.br/noticias/",
       album: "https://gnarlyeventos.com.br/fotos/?e=2000",
       tiktok: "https://www.tiktok.com/@nostalgias2000.party",
       instagram: "https://www.instagram.com/nostalgias2000.party"
@@ -727,6 +729,7 @@ const ICON = {
 ICON.aniversario = `<svg viewBox="0 0 48 48"><path d="M24 3c3 3.500 3.800 5.400 3.800 7a3.800 3.800 0 0 1-7.600 0c0-1.600.8-3.500 3.800-7z" fill="#ffd60a" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><rect x="21.500" y="14.500" width="5" height="10" rx="1.500" fill="#4bb5ff" stroke="#3b2416" stroke-width="2"/><path d="M8 28a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v13H8z" fill="#ff8fc7" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><path d="M8.500 31c3 4 5.500 4 7.800 0s5.200-4 7.700 0 5.400 4 7.700 0 5.300-4 7.800 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><path d="M4 41h40" stroke="#3b2416" stroke-width="2.800" stroke-linecap="round"/></svg>`;
 ICON.duvidas = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#8fd3ff" stroke="#3b2416" stroke-width="2.4"/><path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.6.8-2.5 2-2.5 3.6V29" fill="none" stroke="#3b2416" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="35" r="2.3" fill="#3b2416"/></svg>`;
 ICON.grupos = `<svg viewBox="0 0 48 48"><path d="M19 6h21a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-2v6l-7-6H19a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#59d36b" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><path d="M8 17h21a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H19l-8 7v-7H8a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z" fill="#fff" stroke="#145a26" stroke-width="2" stroke-linejoin="round"/><circle cx="12.500" cy="26.500" r="2" fill="#145a26"/><circle cx="18.500" cy="26.500" r="2" fill="#145a26"/><circle cx="24.500" cy="26.500" r="2" fill="#145a26"/></svg>`;
+ICON.noticias = `<svg viewBox="0 0 48 48"><path d="M34 16h8v19a4 4 0 0 1-4 4h-4z" fill="#ffd60a" stroke="#3b2416" stroke-width="2.400" stroke-linejoin="round"/><path d="M6 8h28v27a4 4 0 0 0 4 4H10a4 4 0 0 1-4-4z" fill="#fff" stroke="#3b2416" stroke-width="2.400" stroke-linejoin="round"/><rect x="11" y="13" width="18" height="7" rx="1" fill="#ff8fc7" stroke="#3b2416" stroke-width="2"/><path d="M11 25.500h18M11 30.500h18M11 35.500h10" stroke="#3b2416" stroke-width="2.600" stroke-linecap="round"/></svg>`;
 /* Grupos de WhatsApp por cidade (os mesmos da A Night To Remember). "b" = outros nomes da cidade no evento. */
 const W = "https://chat.whatsapp.com/";
 const GRUPOS = (window.GNARLY_GRUPOS||{}).nostalgias||[];   /* lista em /grupos/grupos.js */
@@ -740,6 +743,7 @@ const ATALHOS = [
   {k:"playlist", rot:"Playlist", janela:"playlist"},
   {k:"fotos", rot:"Pasta de Fotos", janela:"fotos"},
   {k:"duvidas", rot:"Dúvidas", janela:"duvidas"},
+  {k:"noticias", rot:"Notícias", link:"noticias"},
   {k:"canalWhats", rot:"Canal do WhatsApp", link:"canalWhats"},
   {k:"canalInsta", rot:"Canal do Instagram", link:"canalInsta"},
   {k:"tiktok", rot:"TikTok", link:"tiktok"},
