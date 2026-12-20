@@ -56,9 +56,14 @@
     var url=location.origin+location.pathname,tit=(document.querySelector('meta[property="og:title"]')||{}).content||document.title;
     var zap=$("[data-zap]",ops),cop=$("[data-copiar]",ops);
     if(zap)zap.href="https://wa.me/?text="+encodeURIComponent(tit+"\n"+url);
+    /* navegador de dentro de outro aplicativo (Instagram, Facebook, TikTok...): a tela de compartilhar do aparelho
+       não abre ali, então vai direto para a nossa caixinha. Ela também abre se a tela do aparelho falhar. */
+    var dentroDeApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter/i.test(navigator.userAgent||"");
+    var caixinha=function(v){ops.hidden=v===undefined?!ops.hidden:!v;cb.setAttribute("aria-expanded",ops.hidden?"false":"true")};
     cb.addEventListener("click",function(){
-      if(navigator.share){ev("noticia_compartilhar",{meio:"aparelho",post:document.body.getAttribute("data-post")||""});navigator.share({title:tit,text:tit,url:url}).catch(function(){});return}
-      ops.hidden=!ops.hidden;cb.setAttribute("aria-expanded",ops.hidden?"false":"true");
+      if(!navigator.share||dentroDeApp||!ops.hidden)return caixinha();
+      ev("noticia_compartilhar",{meio:"aparelho",post:document.body.getAttribute("data-post")||""});
+      navigator.share({title:tit,text:tit,url:url}).catch(function(e){if(!e||e.name!=="AbortError")caixinha(true)});
     });
     if(zap)zap.addEventListener("click",function(){ev("noticia_compartilhar",{meio:"whatsapp",post:document.body.getAttribute("data-post")||""})});
     if(cop)cop.addEventListener("click",function(){
