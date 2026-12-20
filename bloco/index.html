@@ -144,6 +144,9 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 .festa .onde a{font-weight:800}
 .festa .idade{display:inline-block;margin-top:12px;padding:6px 10px 5px;border-radius:8px;background:var(--tinta);color:var(--creme);font:900 13px/1.2 var(--f);letter-spacing:.04em;text-transform:uppercase}
 .festa .bt{margin-top:16px;width:100%;background:var(--c);color:#fff}
+.festa .idade.livre{background:#1f7a3d;color:#fff}
+.festa.o-bloco{background:var(--ouro)}
+.festa>a{display:block}
 .aviso{padding:16px 18px;border:3px dashed var(--tinta);border-radius:16px;font-weight:800;line-height:1.4;background:rgba(255,255,255,.4)}
 .aviso+.aviso{margin-top:12px}
 .aviso b{font-weight:900}
@@ -192,7 +195,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 @media (min-width:760px){
   section{padding-block:60px}
   .agenda .tit,.guia .tit{text-align:center}
-  .agenda .cartoes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1080px}
+  .agenda .cartoes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:860px}
   .agenda .cartoes .festa{margin:0;display:flex;flex-direction:column}
   .agenda .cartoes .txt{flex:1;display:flex;flex-direction:column}
   .agenda .cartoes .bt{margin-top:auto}
@@ -246,7 +249,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
     </ol>
   </div>
   <p class="gratis">Bloco de rua gratuito e aberto, para todas as idades.</p>
-  <p class="ir"><a class="bt verm" href="#trajeto">Ver o trajeto</a><a class="bt" href="#agenda">Festas do Carnaval</a></p>
+  <p class="ir"><!--IR--><a class="bt verm" href="#trajeto">Ver o trajeto</a><a class="bt" href="#agenda">Festas do Carnaval</a><!--/IR--></p>
 </header>
 
 <main>
@@ -326,6 +329,16 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
         <p class="onde">Kat Klub<br>Rua Augusta, 609, Consolação, São Paulo<br><a href="https://www.instagram.com/nostalgias2000.party/" target="_blank" rel="noopener">@nostalgias2000.party</a><br>Pista de dança e pista 2 Karaokê<br>Entrada até 22h</p>
         <span class="idade">Só para maiores de 18 anos</span>
         <a class="bt" href="https://www.sympla.com.br/evento__3686843" target="_blank" rel="noopener">Ingressos no Sympla</a>
+      </div>
+    </article>
+    <article class="festa o-bloco" style="--c:#e8232e">
+      <a href="desfile/" aria-label="Tudo sobre o bloco"><img src="capa-bloco.webp" alt="" width="960" height="540" loading="lazy"></a>
+      <p class="dia"><b>Segunda · 08 de fevereiro</b><i>13h às 18h</i></p>
+      <div class="txt">
+        <h3>Bloco A Night To Remember</h3>
+        <p class="onde">Na rua: concentração na Rua Rui Barbosa, 201, Bela Vista, São Paulo<br>Desfile às 14h, com trio</p>
+        <span class="idade livre">Gratuito · sem ingresso · todas as idades</span>
+        <a class="bt" href="desfile/">Tudo sobre o bloco ›</a>
       </div>
     </article>
     <article class="festa" style="--c:#2a6df0">
@@ -427,7 +440,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 </section>
 
 <section class="perg" id="perguntas" aria-labelledby="perg-t">
-  <h2 class="tit" id="perg-t">Perguntas rápidas</h2>
+  <h2 class="tit" id="perg-t">Perguntas rápidas sobre o bloco</h2>
   <details><summary>É gratuito?</summary><p>Sim. O bloco é de rua, gratuito e aberto.</p></details>
   <details><summary>Precisa de ingresso para o bloco?</summary><p>Não. Ingresso só para as festas nas casas (esquenta, Carnaval da Nostalgias 2000 e after), vendido pelo Sympla ou na porta.</p></details>
   <details><summary>Pode levar criança?</summary><p>Pode. O bloco na rua é para todas as idades. As festas nas casas são só para maiores de 18 anos.</p></details>
