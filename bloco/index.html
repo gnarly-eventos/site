@@ -62,6 +62,12 @@ section::before{content:"";position:absolute;inset:0;background:var(--grao);mix-
 .bt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
 .bt.verm{background:var(--verm);color:#fff}
 .bt svg{width:20px;height:20px;flex:none}
+.bt.rosa{background:var(--rosa);color:#fff;cursor:pointer}
+.flut{position:fixed;z-index:2147482000;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:3px solid var(--tinta);border-radius:999px;background:#25d366;color:#fff;font:900 14px/1 var(--f);text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 4px 0 var(--tinta);cursor:pointer;transition:bottom .25s,transform .12s}
+.flut:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.flut svg{width:18px;height:18px}
+.flut[hidden]{display:none}
+.avisinho{position:fixed;z-index:2147482001;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:var(--tinta);color:#fff;font:800 14px/1.2 var(--f);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 
 /* ---------- topo ---------- */
 .topo{padding:0 0 40px;background:var(--creme);overflow:hidden;text-align:center}
@@ -144,6 +150,9 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 .festa .onde a{font-weight:800}
 .festa .idade{display:inline-block;margin-top:12px;padding:6px 10px 5px;border-radius:8px;background:var(--tinta);color:var(--creme);font:900 13px/1.2 var(--f);letter-spacing:.04em;text-transform:uppercase}
 .festa .bt{margin-top:16px;width:100%;background:var(--c);color:#fff}
+.festa .idade.livre{background:#1f7a3d;color:#fff}
+.festa.o-bloco{background:var(--ouro)}
+.festa>a{display:block}
 .aviso{padding:16px 18px;border:3px dashed var(--tinta);border-radius:16px;font-weight:800;line-height:1.4;background:rgba(255,255,255,.4)}
 .aviso+.aviso{margin-top:12px}
 .aviso b{font-weight:900}
@@ -192,7 +201,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 @media (min-width:760px){
   section{padding-block:60px}
   .agenda .tit,.guia .tit{text-align:center}
-  .agenda .cartoes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1080px}
+  .agenda .cartoes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:860px}
   .agenda .cartoes .festa{margin:0;display:flex;flex-direction:column}
   .agenda .cartoes .txt{flex:1;display:flex;flex-direction:column}
   .agenda .cartoes .bt{margin-top:auto}
@@ -246,7 +255,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
     </ol>
   </div>
   <p class="gratis">Bloco de rua gratuito e aberto, para todas as idades.</p>
-  <p class="ir"><a class="bt verm" href="#trajeto">Ver o trajeto</a><a class="bt" href="#agenda">Festas do Carnaval</a></p>
+  <p class="ir"><!--IR--><a class="bt verm" href="#trajeto">Ver o trajeto</a><a class="bt" href="#agenda">Festas do Carnaval</a><!--/IR--><button class="bt rosa" type="button" data-compartilhar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar bloco</button></p>
 </header>
 
 <main>
@@ -326,6 +335,16 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
         <p class="onde">Kat Klub<br>Rua Augusta, 609, Consolação, São Paulo<br><a href="https://www.instagram.com/nostalgias2000.party/" target="_blank" rel="noopener">@nostalgias2000.party</a><br>Pista de dança e pista 2 Karaokê<br>Entrada até 22h</p>
         <span class="idade">Só para maiores de 18 anos</span>
         <a class="bt" href="https://www.sympla.com.br/evento__3686843" target="_blank" rel="noopener">Ingressos no Sympla</a>
+      </div>
+    </article>
+    <article class="festa o-bloco" style="--c:#e8232e">
+      <a href="desfile/" aria-label="Tudo sobre o bloco"><img src="capa-bloco.webp" alt="" width="960" height="540" loading="lazy"></a>
+      <p class="dia"><b>Segunda · 08 de fevereiro</b><i>13h às 18h</i></p>
+      <div class="txt">
+        <h3>Bloco A Night To Remember</h3>
+        <p class="onde">Na rua: concentração na Rua Rui Barbosa, 201, Bela Vista, São Paulo<br>Desfile às 14h, com trio</p>
+        <span class="idade livre">Gratuito · sem ingresso · todas as idades</span>
+        <a class="bt" href="desfile/">Tudo sobre o bloco ›</a>
       </div>
     </article>
     <article class="festa" style="--c:#2a6df0">
@@ -427,7 +446,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 </section>
 
 <section class="perg" id="perguntas" aria-labelledby="perg-t">
-  <h2 class="tit" id="perg-t">Perguntas rápidas</h2>
+  <h2 class="tit" id="perg-t">Perguntas rápidas sobre o bloco</h2>
   <details><summary>É gratuito?</summary><p>Sim. O bloco é de rua, gratuito e aberto.</p></details>
   <details><summary>Precisa de ingresso para o bloco?</summary><p>Não. Ingresso só para as festas nas casas (esquenta, Carnaval da Nostalgias 2000 e after), vendido pelo Sympla ou na porta.</p></details>
   <details><summary>Pode levar criança?</summary><p>Pode. O bloco na rua é para todas as idades. As festas nas casas são só para maiores de 18 anos.</p></details>
@@ -449,6 +468,8 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
   <ul id="patro-lista"></ul>
 </section>
 </main>
+
+<button class="flut" type="button" data-compartilhar aria-label="Compartilhar bloco" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button>
 
 <footer class="fim">
   <p class="idade"><b>FESTAS NAS CASAS: PARA MAIORES DE 18 ANOS</b><span>Obrigatório apresentação de documento original com foto</span></p>
@@ -485,6 +506,32 @@ var PATROCINADORES = [];
     d.nextElementSibling.textContent = Math.floor(seg / 86400) === 1 ? "dia" : "dias";
   }
   pinta(); t = setInterval(pinta, 1000);
+})();
+
+/* Compartilhar: abre o menu de compartilhamento do celular; onde não existe, copia o link */
+(function(){
+  var DADOS = {title: "Bloco A Night To Remember | Carnaval de São Paulo 2027",
+    text: "Bloco A Night To Remember: segunda de Carnaval, 08/02, concentração às 13h na Rua Rui Barbosa, 201. Bloco de rua gratuito!",
+    url: "https://" + "gnarlyeventos.com.br/bloco/" + (/\/desfile\//.test(location.pathname) ? "desfile/" : "") + "?utm_source=compartilhar&utm_medium=botao&utm_campaign=bloco"};
+  function aviso(t){ var a = document.createElement("div"); a.className = "avisinho"; a.setAttribute("role", "status"); a.textContent = t; document.body.appendChild(a); setTimeout(function(){ a.remove(); }, 2600); }
+  function copiar(){
+    var t = DADOS.text + " " + DADOS.url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ aviso("Link copiado. É só colar e mandar!"); }, function(){ prompt("Copie o link:", DADOS.url); });
+    else prompt("Copie o link:", DADOS.url);
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-compartilhar]") : null; if (!b) return;
+    try { window.gtag && gtag("event", "compartilhar_bloco", {origem: b.classList.contains("flut") ? "flutuante" : "topo"}); } catch (x) {}
+    if (navigator.share) navigator.share(DADOS).catch(function(err){ if (err && err.name !== "AbortError") copiar(); }); else copiar();
+  });
+  /* o flutuante fica acima do aviso de cookies enquanto ele estiver aberto */
+  var f = document.querySelector(".flut");
+  function ajusta(){ var ck = document.querySelector(".ck"); f.style.setProperty("--sobe", (ck ? ck.offsetHeight + 12 : 0) + "px"); }
+  ajusta(); if (window.MutationObserver) new MutationObserver(ajusta).observe(document.body, {childList: true});
+  /* só aparece depois que o botão "Compartilhar bloco" do topo sai da tela */
+  var fixo = document.querySelector(".ir [data-compartilhar]");
+  if (fixo && window.IntersectionObserver) new IntersectionObserver(function(es){ f.hidden = es[es.length - 1].isIntersecting; }).observe(fixo);
+  else f.hidden = false;
 })();
 
 /* Confete do topo */
