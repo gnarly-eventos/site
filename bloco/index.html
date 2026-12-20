@@ -63,7 +63,7 @@ section::before{content:"";position:absolute;inset:0;background:var(--grao);mix-
 .bt.verm{background:var(--verm);color:#fff}
 .bt svg{width:20px;height:20px;flex:none}
 .bt.rosa{background:var(--rosa);color:#fff;cursor:pointer}
-.flut{position:fixed;z-index:2147482000;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:3px solid var(--tinta);border-radius:999px;background:var(--rosa);color:#fff;font:900 14px/1 var(--f);box-shadow:0 4px 0 var(--tinta);cursor:pointer;transition:bottom .25s,transform .12s}
+.flut{position:fixed;z-index:2147482000;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:3px solid var(--tinta);border-radius:999px;background:#25d366;color:#fff;font:900 14px/1 var(--f);text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 4px 0 var(--tinta);cursor:pointer;transition:bottom .25s,transform .12s}
 .flut:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
 .flut svg{width:18px;height:18px}
 .flut[hidden]{display:none}
@@ -469,7 +469,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 </section>
 </main>
 
-<button class="flut" type="button" data-compartilhar aria-label="Compartilhar bloco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button>
+<button class="flut" type="button" data-compartilhar aria-label="Compartilhar bloco" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button>
 
 <footer class="fim">
   <p class="idade"><b>FESTAS NAS CASAS: PARA MAIORES DE 18 ANOS</b><span>Obrigatório apresentação de documento original com foto</span></p>
@@ -528,6 +528,10 @@ var PATROCINADORES = [];
   var f = document.querySelector(".flut");
   function ajusta(){ var ck = document.querySelector(".ck"); f.style.setProperty("--sobe", (ck ? ck.offsetHeight + 12 : 0) + "px"); }
   ajusta(); if (window.MutationObserver) new MutationObserver(ajusta).observe(document.body, {childList: true});
+  /* só aparece depois que o botão "Compartilhar bloco" do topo sai da tela */
+  var fixo = document.querySelector(".ir [data-compartilhar]");
+  if (fixo && window.IntersectionObserver) new IntersectionObserver(function(es){ f.hidden = es[es.length - 1].isIntersecting; }).observe(fixo);
+  else f.hidden = false;
 })();
 
 /* Confete do topo */
