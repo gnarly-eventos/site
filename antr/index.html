@@ -350,7 +350,12 @@ section{position:relative;scroll-margin-top:0}
 .bloco-cta small{display:block;font-family:var(--f-time);font-size:12.5px;letter-spacing:.1em;line-height:1;color:#fff;text-shadow:1px 1px 0 #4a0d1f}
 .bloco-cta b{display:block;margin-top:4px;font-family:var(--f-time);font-weight:400;font-size:clamp(17px,5.2vw,22px);letter-spacing:.04em;line-height:1.05;color:#ffd84a;text-shadow:2px 2px 0 #4a0d1f}
 .bloco-cta em{display:block;margin-top:5px;font-style:normal;font-weight:800;font-size:13.5px;line-height:1.2;color:#fff;text-shadow:1px 1px 0 #4a0d1f}
-.folha.do-bloco .comprar{background:#ffd84a;color:var(--tinta)}
+.folha.do-bloco{margin-top:10px;padding:22px 13px 13px;background:#ffd84a;color:#4a0d1f;border:3px solid #4a0d1f;border-radius:12px;box-shadow:5px 5px 0 #4a0d1f;animation:none;transform:none}
+.folha.do-bloco::before{display:none}
+.folha.do-bloco .faixa{position:absolute;left:12px;top:-14px;font-family:var(--f-time);font-size:14px;letter-spacing:.08em;line-height:1;padding:6px 12px 5px;border:3px solid #4a0d1f;border-radius:999px;background:#e8232e;color:#fff;transform:rotate(-2deg);animation:virada 1.6s ease-in-out infinite alternate}
+.folha.do-bloco .capa{border-color:#4a0d1f;border-radius:8px;box-shadow:none}
+.folha.do-bloco .onde{color:#4a0d1f}
+.folha.do-bloco .comprar{background:#e8232e;color:#fff;border-color:#4a0d1f;box-shadow:0 3px 0 #4a0d1f}
 /* ---------- abertura: cortina do teatro ---------- */
 .vinheta{position:fixed;inset:0;z-index:60;overflow:hidden;display:grid;place-items:center}
 .vinheta .pano{position:absolute;top:0;bottom:0;width:50.500%;transition:transform 1s cubic-bezier(.7,0,.25,1);
@@ -636,9 +641,9 @@ function fimDaSemana(){
 var BLOCO={ini:Date.parse("2027-02-08T13:00:00-03:00"),fim:Date.parse("2027-02-08T18:00:00-03:00")};
 function blocoVale(){return Date.now()<BLOCO.fim}
 function folhaBloco(){
-  return '<li class="folha do-bloco"><a class="capa" href="../bloco/" aria-label="Bloco A Night To Remember"><img src="../bloco/capa-bloco.webp" alt="" loading="lazy" decoding="async" width="960" height="540"></a>'+
+  return '<li class="folha do-bloco"><span class="faixa">★ CARNAVAL · GRATUITO</span><a class="capa" href="../bloco/" aria-label="Bloco A Night To Remember"><img src="../bloco/capa-bloco.webp" alt="" loading="lazy" decoding="async" width="960" height="540"></a>'+
     '<div class="dia" aria-label="SEG 08 FEV, 13H"><span class="w">SEG</span><span class="d">08</span><span class="m">FEV</span><span class="h">13H</span></div>'+
-    '<div class="info"><span class="estrela">★ CARNAVAL · GRATUITO</span><h3 class="cidade">São Paulo</h3><span class="sub">Bloco A Night To Remember</span><span class="onde">Rua Rui Barbosa, 201 · bloco de rua</span>'+
+    '<div class="info"><h3 class="cidade">São Paulo</h3><span class="sub">Bloco A Night To Remember</span><span class="onde">Rua Rui Barbosa, 201 · bloco de rua</span>'+
     '<div class="pe"><a class="comprar" href="../bloco/">Ver o bloco ›</a></div></div></li>';
 }
 function comBloco(evs,htmls){
