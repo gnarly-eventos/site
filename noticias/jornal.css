@@ -157,13 +157,15 @@ main{max-width:1120px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-ri
 /* botão de compartilhar, sempre no canto */
 .comp{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:bottom .2s}
 body.com-ck .comp{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-.comp-btn{display:flex;align-items:center;justify-content:center;width:62px;height:62px;padding:0;border:3px solid #000;border-radius:50%;background:linear-gradient(180deg,#4551ff,#000CFF 55%,#0009cf);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 2.5px #fff,4px 4px 0 2.5px #000;animation:chega .6s .5s cubic-bezier(.2,1.4,.4,1) both}
+.comp-btn{display:flex;align-items:center;justify-content:center;width:62px;height:62px;padding:0;border:3px solid #000;border-radius:50%;background:linear-gradient(180deg,#4fe58a,#25d366 55%,#1cb555);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 0 0 2.5px #fff,4px 4px 0 2.5px #000;animation:chega .6s .5s cubic-bezier(.2,1.4,.4,1) both}
 .comp-btn:active{transform:translate(2px,2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 0 0 2.5px #fff,1px 1px 0 2.5px #000}
-.comp-btn svg{width:28px;height:28px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.comp-btn svg{width:28px;height:28px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:2.8;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35));stroke-linecap:round;stroke-linejoin:round}
 .comp-btn svg circle{fill:currentColor;stroke:none}
-.comp-ops{display:grid;gap:8px;padding:10px;border:3px solid #000;border-radius:14px;background:#fff;box-shadow:4px 4px 0 #000}
+.comp-ops{display:grid;gap:8px;min-width:210px;padding:12px;animation:chega .25s cubic-bezier(.2,1.4,.4,1) both;transform-origin:100% 100%;border:3px solid #000;border-radius:14px;background:#fff;box-shadow:4px 4px 0 #000}
 .comp-ops a,.comp-ops button{display:flex;align-items:center;min-height:46px;padding:0 16px;border:2.5px solid #000;border-radius:999px;background:#fff;color:#0A0A0A;font-weight:900;font-size:.92rem;white-space:nowrap;text-decoration:none}
-.comp-ops a:first-child{background:var(--azul);color:#fff}
+.comp-ops b{padding:0 4px 2px;font-family:var(--f-logo);font-style:italic;font-stretch:125%;font-weight:900;font-size:.8rem;text-transform:uppercase;color:var(--azul)}
+.comp-ops a,.comp-ops button{justify-content:center;box-shadow:2px 2px 0 #000}
+.comp-ops a{background:#25d366;color:#0A0A0A}
 @keyframes chega{from{opacity:0;transform:scale(.4) rotate(-40deg)}}
 
 /* ---------- rodapé e avisos (iguais às outras páginas da Gnarly) ---------- */
