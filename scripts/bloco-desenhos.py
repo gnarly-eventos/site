@@ -475,6 +475,56 @@ def ic_encontro():
                                      + pessoa(77, 70, .5, pele=PELES[3], cabelo="#1d1114", estilo="afro", roupa=AZUL, bracos="esq", corpo=36) + "</svg>")
 
 
+# ------------------------------------------------------------------ avisos do bloco de rua
+def selo(fundo, miolo):
+    return (f'<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="{T}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">'
+            f'<circle cx="24" cy="24" r="22" fill="{fundo}"/>{miolo}</g></svg>')
+
+
+def avisos():
+    crianca = pessoa(24, 19, .8, pele=PELES[1], cabelo="#3a1d14", estilo="chiquinhas", roupa=ROSA, estampa="estrela", cor2=OURO, bracos="nenhum", corpo=29)
+    itens = [
+        ("#bfe6ff", f'<path d="M13 28a6.500 6.500 0 0 1 1.500 -12.800a8.500 8.500 0 0 1 16 -1.700a6.500 6.500 0 0 1 4 14.500z" fill="#fff"/><path d="M25 25l-5 8h4.500l-2.500 7l8 -10h-4.500l2.500 -5z" fill="{OURO}" stroke-width="1.800"/>',
+         "Evento de rua",
+         "O bloco acontece na rua e depende do tempo, do trânsito e das autoridades. Podem acontecer coisas fora do nosso controle: horário, trajeto e programação podem mudar e o bloco pode ser cancelado. Confira sempre este site antes de sair de casa."),
+        ("#ffe08a", f'<path d="M17 17v-3q0 -2 2 -2h10q2 0 2 2v3" fill="none"/><rect x="12" y="21" width="24" height="15" rx="2.500" fill="{AZUL}"/><rect x="10" y="16" width="28" height="7" rx="2.500" fill="#fff"/><path d="M12 29h24" stroke="#fff" stroke-width="2.400"/>',
+         "Ambulantes",
+         "Compre só de ambulantes cadastrados e oficiais, com identificação. Confira o lacre da bebida e o valor na maquininha antes de pagar."),
+        ("#fff", f'<path d="M21 11h6v5l3 5v13q0 2.500 -2.500 2.500h-7q-2.500 0 -2.500 -2.500V21l3 -5z" fill="#9fdcae"/><circle cx="24" cy="24" r="15.500" fill="none" stroke="{VERM}" stroke-width="4.200"/><path d="M13 13L35 35" stroke="{VERM}" stroke-width="4.200"/>',
+         "O que não levar",
+         "Nada perigoso nem ilícito: vidro, objetos cortantes ou pontiagudos, fogos de artifício, sprays, armas ou drogas. A polícia pode intervir."),
+        ("#d9c6ff", f'<path d="M5 21Q24 9 43 21" fill="none"/><path d="M13 20h22q3.500 0 3.500 3.500q0 13.500 -14.500 13.500q-14.500 0 -14.500 -13.500q0 -3.500 3.500 -3.500z" fill="{ROXO}"/><path d="M15 26h18M33 26v4" stroke="{OURO}" stroke-width="2.400"/>',
+         "Seus pertences",
+         "Leve só o necessário e guarde celular e carteira na frente do corpo, de preferência em pochete ou doleira."),
+        ("#c9f0c0", f'<path d="M24 38C9 27 11 14 18.500 14c3.300 0 5.500 2.300 5.500 4.500c0 -2.200 2.200 -4.500 5.500 -4.500C37 14 39 27 24 38z" fill="{VERM}"/><path d="M15.500 21a4 4 0 0 1 3 -3.500" fill="none" stroke="#ff9aa0" stroke-width="2"/>',
+         "Respeito",
+         "Não é não. Assédio, racismo e LGBTfobia são crime. Se acontecer com você ou com alguém por perto, procure a polícia ou ligue 190 ou 180."),
+        ("#ffe08a", "</g>" + crianca + "<g>",
+         "Crianças e bebida",
+         "O bloco é para todas as idades. Criança só com responsável e com nome e telefone anotados na roupa ou em uma pulseira. Bebida alcoólica só para maiores de 18 anos."),
+        ("#bfe6ff", f'<path d="M17 17l2.500 -4.500h9l2.500 4.500" fill="#5b5266"/><rect x="9" y="17" width="30" height="20" rx="4" fill="#5b5266"/><circle cx="24" cy="27" r="7" fill="#fff"/><circle cx="24" cy="27" r="3.500" fill="{AZUL}" stroke-width="1.600"/><rect x="32" y="20" width="4.500" height="3" rx="1" fill="{OURO}" stroke-width="1.400"/>',
+         "Fotos e vídeos",
+         'O bloco terá cobertura de foto e vídeo. Ao participar, você autoriza o uso gratuito da sua imagem na divulgação das nossas festas. Para pedir a retirada de uma foto, escreva para <a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@<wbr>gnarlyeventos.com.br</a>. Mais detalhes nas <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a>.'),
+    ]
+    li = "".join(f'      <li>{selo(f, m)}<div><b>{t}</b><span>{x}</span></div></li>\n' for f, m, t, x in itens)
+    return ('  <article class="quadro regras" id="avisos">\n    <div class="txt"><h3>Avisos do bloco de rua</h3></div>\n    <ul class="avisos">\n'
+            + li + '    </ul>\n  </article>\n\n')
+
+
+CSS_AVISOS = """.quadro.regras div.txt{padding-bottom:4px}
+.avisos{list-style:none;margin:0;padding:0 16px 8px}
+.avisos li{display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:3px dashed rgba(74,13,31,.22)}
+.avisos li:last-child{border-bottom:0}
+.avisos svg{width:50px;height:50px}
+.avisos b{display:block;font:900 18px/1.2 var(--f)}
+.avisos span{display:block;margin-top:3px;font-weight:700;line-height:1.42}
+.avisos a{color:inherit;font-weight:900;overflow-wrap:anywhere}
+"""
+CSS_AVISOS_LARGO = """  .guia .quadro.regras{grid-column:1/-1}
+  .guia .avisos{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+"""
+
+
 TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 2.500c-1.700 0-3.300 1.500-3 3.700C4.900 14 10 19.100 17.800 20.400c2.200.3 3.700-1.300 3.700-3v-1.700c0-.7-.5-1.300-1.200-1.500l-3.300-.8c-.6-.1-1.200.1-1.500.6l-.9 1.300c-2.500-1.200-4.500-3.200-5.700-5.700l1.300-.9c.5-.300.7-.900.6-1.500l-.8-3.300c-.2-.7-.8-1.200-1.500-1.200z" fill="currentColor"/></svg>'
 
 FONES = [("190", "Polícia Militar", "#2a6df0"), ("192", "SAMU (ambulância)", "#e8232e"), ("193", "Bombeiros", "#c8430d"),
@@ -517,7 +567,7 @@ def secao():
     <div class="txt"><h3>Dicas de folião</h3><p>Leve água, passe protetor solar, ande com documento e combine um ponto de encontro com a sua turma antes de sair.</p></div>
   </article>
 
-  <article class="quadro sos" id="emergencia">
+{avisos()}  <article class="quadro sos" id="emergencia">
     {cena_sos()}
     <div class="txt"><h3>Em caso de emergência</h3><p>Procure a viatura de polícia mais próxima ao longo do trajeto ou ligue. A ligação é gratuita.</p>
     <ul class="fones">
@@ -544,17 +594,20 @@ CSS_LARGO = '''  .guia .quadro.sos{grid-column:1/-1}
 
 
 def aplica(caminho):
+    import re
     h = open(caminho, encoding="utf-8").read()
     a = h.index('<section class="guia"'); b = h.index('</section>', a) + len('</section>\n')
     h = h[:a] + secao() + h[b:]
-    velho = ".grade svg{width:72px;height:72px;margin:0 auto 8px}\n"
-    assert velho in h or ".fones{" in h
-    if velho in h:
-        h = h.replace(velho, CSS_NOVO)
-    marca = "  .guia .quadro{margin:0}\n"
-    if ".quadro.sos{" not in h:
-        assert marca in h
-        h = h.replace(marca, marca + CSS_LARGO)
+    css = "/* quadros:ini */\n" + CSS_NOVO + CSS_AVISOS + "/* quadros:fim */\n"
+    largo = "  /* quadros-largo:ini */\n" + CSS_LARGO + CSS_AVISOS_LARGO + "  /* quadros-largo:fim */\n"
+    if "/* quadros:ini */" in h:
+        h = re.sub(r"/\* quadros:ini \*/.*?/\* quadros:fim \*/\n", lambda m: css, h, flags=re.S)
+        h = re.sub(r"  /\* quadros-largo:ini \*/.*?/\* quadros-largo:fim \*/\n", lambda m: largo, h, flags=re.S)
+    else:
+        velho = ".grade svg{width:72px;height:72px;margin:0 auto 8px}\n"
+        marca = "  .guia .quadro{margin:0}\n"
+        assert velho in h and marca in h
+        h = h.replace(velho, css).replace(marca, marca + largo)
     open(caminho, "w", encoding="utf-8").write(h)
 
 
