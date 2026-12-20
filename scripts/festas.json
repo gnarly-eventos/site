@@ -1,0 +1,107 @@
+{
+ "_como_usar": "Texto de cada festa para o Google e para as IAs. O robô (scripts/seo.mjs) usa daqui: a descrição da página (descricao), o llms.txt, o resumo em texto dentro de cada página e os dados de evento. Mudou o texto aqui, muda em tudo na rodada seguinte. descricao: até uns 155 caracteres. procuram: jeitos como as pessoas procuram a festa (só vai no llms.txt). filtro: trecho do nome do evento no Sympla que identifica a festa. paginas: descrição das páginas que não são de uma festa só.",
+ "gnarly": {
+  "nome": "Gnarly Eventos",
+  "frase": "Festas de fãs para fãs.",
+  "resumo": "Produtora de festas temáticas de cultura pop e nostalgia, com edições em várias cidades do Brasil.",
+  "descricao": "Festas de fãs para fãs em todo o Brasil: A Night To Remember (Disney Channel), Nostalgias 2000, Michael Jackson, Lovatic (Demi Lovato) e Harry Styles.",
+  "instagram": "https://www.instagram.com/gnarly.eventos/"
+ },
+ "paginas": {
+  "antr2k/": "A Night To Remember (hits do Disney Channel) e Nostalgias 2000 (hits dos anos 2000 e 2010): datas e ingressos das duas festas em todo o Brasil.",
+  "2000/": "Nostalgias 2000: a festa dos hits dos anos 2000 e 2010, do pop ao emo, com RBD, Britney Spears, Summer Eletrohits e Disney Channel. Datas e ingressos."
+ },
+ "festas": [
+  {
+   "chave": "antr",
+   "nome": "A Night To Remember",
+   "pagina": "antr/",
+   "grupos": "antr",
+   "filtro": "night\\s*to\\s*remem",
+   "instagram": "https://www.instagram.com/d1sneypartybr",
+   "descricao": "A Night To Remember: a festa dos hits do Disney Channel dos anos 2000 e 2010. High School Musical, Hannah Montana, Camp Rock, Jonas Brothers. Datas e ingressos.",
+   "resumo": "Festa com os hits do Disney Channel dos anos 2000 e 2010, mais as aberturas das séries e as trilhas dos filmes que marcaram a geração.",
+   "toca": "High School Musical, Hannah Montana, Camp Rock, The Cheetah Girls, Jonas Brothers, Miley Cyrus, Demi Lovato, Selena Gomez, Teen Beach Movie, Lemonade Mouth, Vanessa Hudgens e Ashley Tisdale, entre outros.",
+   "tem": "Pista de dança, telão com projeções, vídeo de abertura e decoração temática. Algumas edições têm pista de karaokê.",
+   "procuram": [
+    "festa Disney Channel",
+    "festa Disney",
+    "festa High School Musical",
+    "festa Hannah Montana",
+    "festa Camp Rock",
+    "balada Disney"
+   ]
+  },
+  {
+   "chave": "2000",
+   "nome": "Nostalgias 2000",
+   "pagina": "antr2k/",
+   "ancora": "#nostalgias",
+   "grupos": "antr",
+   "filtro": "nostalgias",
+   "instagram": "https://www.instagram.com/nostalgias2000.party",
+   "resumo": "Festa de hits dos anos 2000 e 2010, do pop ao emo: black music, R&B, funk 2000, rock, Summer Eletrohits, bandas nacionais, trilhas de novelas e séries e um set de Disney Channel.",
+   "toca": "RBD, Justin Bieber, One Direction, Britney Spears, Justin Timberlake, Black Eyed Peas, Backstreet Boys, Spice Girls, The Pussycat Dolls, Beyoncé, Rihanna, Lady Gaga, Katy Perry, Avril Lavigne, Shakira, Kelly Key, Wanessa Camargo, NX Zero, Fresno, Charlie Brown Jr, Green Day, Simple Plan e Paramore, entre outros.",
+   "tem": "Decoração temática, telão com projeções dos anos 2000 e ativações durante a festa.",
+   "procuram": [
+    "festa anos 2000",
+    "balada anos 2000",
+    "festa emo",
+    "festa RBD",
+    "festa Summer Eletrohits",
+    "festa nostalgia"
+   ],
+   "descricao": "Nostalgias 2000: a festa dos hits dos anos 2000 e 2010, do pop ao emo, com RBD, Britney Spears, Summer Eletrohits e Disney Channel. Datas e ingressos."
+  },
+  {
+   "chave": "michael",
+   "nome": "Festa do Michael Jackson",
+   "pagina": "michael/",
+   "grupos": "michael",
+   "filtro": "michael",
+   "instagram": "https://www.instagram.com/festadomichael/",
+   "descricao": "Festa do Michael Jackson: uma noite com a discografia do Rei do Pop, de Got to Be There a Xscape, e hits dos anos 80, 90 e 2000. Datas e ingressos.",
+   "resumo": "Festa dedicada a Michael Jackson, o Rei do Pop: 70% da noite é a discografia dele e 30% são hits pop dos anos 80, 90 e 2000.",
+   "toca": "Got to Be There, Ben, Music & Me, Forever, Michael, Off the Wall, Thriller, Bad, Dangerous, HIStory, Invincible, Michael e Xscape.",
+   "tem": "Pista de dança, projeções e decoração temática.",
+   "procuram": [
+    "festa Michael Jackson",
+    "balada Michael Jackson",
+    "festa Rei do Pop",
+    "festa anos 80"
+   ]
+  },
+  {
+   "chave": "lovatic",
+   "nome": "Lovatic Experience",
+   "pagina": "lovatic/",
+   "grupos": "lovatic",
+   "filtro": "lovatic",
+   "instagram": "https://www.instagram.com/lovaticparty/",
+   "descricao": "Lovatic Experience: a festa dedicada a Demi Lovato, com a discografia dela de Don't Forget a It's Not That Deep, Camp Rock e artistas pop. Datas e ingressos.",
+   "resumo": "Festa dedicada a Demi Lovato: 70% da noite é a discografia dela, incluindo Camp Rock, e 30% são artistas pop.",
+   "toca": "Don't Forget, Here We Go Again, Unbroken, Demi, Confident, Tell Me You Love Me, Dancing with the Devil, Holy Fvck, Revamped, It's Not That Deep, Camp Rock e Camp Rock 2. No pop: Miley Cyrus, Selena Gomez, Olivia Rodrigo, Taylor Swift, Beyoncé, Rihanna e Britney Spears, entre outros.",
+   "tem": "Pista de dança, telão com projeções e decoração temática.",
+   "procuram": [
+    "festa Demi Lovato",
+    "festa Lovatic",
+    "festa Demi e Selena",
+    "festa Camp Rock"
+   ]
+  },
+  {
+   "chave": "harry",
+   "nome": "Festa do Harry Styles",
+   "pagina": "harry/",
+   "grupos": "harry",
+   "filtro": "harry",
+   "instagram": "https://www.instagram.com/festadoharry/",
+   "descricao": "Festa do Harry Styles: a festa dedicada a Harry Styles. Datas e ingressos.",
+   "resumo": "Festa dedicada a Harry Styles.",
+   "procuram": [
+    "festa Harry Styles",
+    "balada Harry Styles"
+   ]
+  }
+ ]
+}
