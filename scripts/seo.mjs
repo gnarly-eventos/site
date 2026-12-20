@@ -143,7 +143,7 @@ for (const pasta of ["michael", "lovatic", "harry"]) await colocar(`${pasta}/ind
 console.log(`SEO: ${todos.length} eventos nos dados do Google.`);
 
 // sitemap.xml: só as páginas que existem por conta própria (a /2000/ apenas redireciona).
-const PAGINAS = ["", "antr/", "antr2k/", "michael/", "lovatic/", "harry/", "aniversario/", "grupos/", "fotos/", "noticias/"];
+const PAGINAS = ["", "antr/", "antr2k/", "michael/", "lovatic/", "harry/", "aniversario/", "grupos/", "fotos/", "noticias/", "bloco/"];
 const hoje = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   PAGINAS.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n") + `\n</urlset>\n`;
@@ -151,7 +151,7 @@ await writeFile(`${DESTINO}/sitemap.xml`, xml);
 console.log(`SEO: sitemap.xml com ${PAGINAS.length} páginas.`);
 
 // canonical: o endereço oficial de cada página. A /2000/ aponta para a /antr2k/, que é a página de verdade.
-const CANONICAS = [...PAGINAS.map(p => [p, p]), ["2000/", "antr2k/"]];
+const CANONICAS = [...PAGINAS.map(p => [p, p]), ["2000/", "antr2k/"], ["carnaval/", "bloco/"]];
 let canonicas = 0;
 for (const [pagina, oficial] of CANONICAS) {
   const arquivo = `${DESTINO}/${pagina}index.html`;
