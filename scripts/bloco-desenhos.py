@@ -486,7 +486,10 @@ def avisos():
     itens = [
         ("#bfe6ff", f'<path d="M13 28a6.500 6.500 0 0 1 1.500 -12.800a8.500 8.500 0 0 1 16 -1.700a6.500 6.500 0 0 1 4 14.500z" fill="#fff"/><path d="M25 25l-5 8h4.500l-2.500 7l8 -10h-4.500l2.500 -5z" fill="{OURO}" stroke-width="1.800"/>',
          "Evento de rua",
-         "O bloco acontece na rua e depende do tempo, do trânsito e das autoridades. Podem acontecer coisas fora do nosso controle: horário, trajeto e programação podem mudar e o bloco pode ser cancelado. Confira sempre este site antes de sair de casa."),
+         "O bloco acontece na rua e depende do tempo, do trânsito e das autoridades. Podem acontecer coisas fora do nosso controle: horário, trajeto e programação podem mudar e o bloco pode ser cancelado. Confira sempre este site e o Instagram <a href=\'https://www.instagram.com/d1sneypartybr/\' target=\'_blank\' rel=\'noopener\'>@d1sneypartybr</a> antes de sair de casa."),
+        ("#c9f0c0", f'<path d="M9 18h30v5a3.500 3.500 0 0 0 0 7v5H9v-5a3.500 3.500 0 0 0 0 -7z" fill="{OURO}"/><path d="M29 19v3M29 26v3M29 32v2" stroke-width="1.800"/><path d="M11 37L37 11" stroke="{VERM}" stroke-width="4.200"/>',
+         "Bloco gratuito",
+         "O bloco é gratuito e acontece na rua. Não vendemos ingresso nem acesso a nenhuma área do bloco: se alguém oferecer, não compre. Ingresso só existe para as festas, pelo Sympla."),
         ("#ffe08a", f'<path d="M17 17v-3q0 -2 2 -2h10q2 0 2 2v3" fill="none"/><rect x="12" y="21" width="24" height="15" rx="2.500" fill="{AZUL}"/><rect x="10" y="16" width="28" height="7" rx="2.500" fill="#fff"/><path d="M12 29h24" stroke="#fff" stroke-width="2.400"/>',
          "Ambulantes",
          "Compre só de ambulantes cadastrados e oficiais, com identificação. Confira o lacre da bebida e o valor na maquininha antes de pagar."),
@@ -504,7 +507,7 @@ def avisos():
          "O bloco é para todas as idades. Criança só com responsável e com nome e telefone anotados na roupa ou em uma pulseira. Bebida alcoólica só para maiores de 18 anos."),
         ("#bfe6ff", f'<path d="M17 17l2.500 -4.500h9l2.500 4.500" fill="#5b5266"/><rect x="9" y="17" width="30" height="20" rx="4" fill="#5b5266"/><circle cx="24" cy="27" r="7" fill="#fff"/><circle cx="24" cy="27" r="3.500" fill="{AZUL}" stroke-width="1.600"/><rect x="32" y="20" width="4.500" height="3" rx="1" fill="{OURO}" stroke-width="1.400"/>',
          "Fotos e vídeos",
-         'O bloco terá cobertura de foto e vídeo. Ao participar, você autoriza o uso gratuito da sua imagem na divulgação das nossas festas. Para pedir a retirada de uma foto, escreva para <a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@<wbr>gnarlyeventos.com.br</a>. Mais detalhes nas <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a>.'),
+         'O bloco terá cobertura de foto e vídeo. Ao participar, você autoriza o uso gratuito da sua imagem na divulgação do bloco e das nossas festas. Veja as <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a>.'),
     ]
     li = "".join(f'      <li>{selo(f, m)}<div><b>{t}</b><span>{x}</span></div></li>\n' for f, m, t, x in itens)
     return ('  <article class="quadro regras" id="avisos">\n    <div class="txt"><h3>Avisos do bloco de rua</h3></div>\n    <ul class="avisos">\n'
