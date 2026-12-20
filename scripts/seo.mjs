@@ -4,9 +4,15 @@
 //  2. O sitemap.xml com as páginas do site.
 //  3. Em cada página, a tag canonical (o endereço oficial dela), para o Google não tratar
 //     variações do mesmo endereço (com ?utm, sem a barra, http, www) como cópia.
+//  4. O llms.txt (resumo do site em texto, para os assistentes de IA): o que é cada festa, o que toca,
+//     as próximas datas com link, cidades com grupo, dúvidas e contato.
+//  5. Em cada página, a descrição (meta description) e um resumo em texto dentro de <noscript>, porque as
+//     páginas montam as datas por script e muito robô (os de IA, principalmente) não roda script.
+// Os textos das festas ficam em scripts/festas.json: mudou lá, muda em tudo na rodada seguinte.
 // Lê os eventos.json que o scripts/sympla.mjs acabou de gravar, então evento novo no Sympla entra sozinho.
 // Uso: node scripts/seo.mjs _site
 import { readFile, writeFile } from "node:fs/promises";
+import vm from "node:vm";
 
 const SITE = "https://gnarlyeventos.com.br/";
 const DESTINO = process.argv[2] || "_site";
@@ -16,22 +22,22 @@ const lerJson = async caminho => JSON.parse(await readFile(caminho, "utf8").catc
 const numeroSympla = id => (/^s/.test(id) ? parseInt(id.slice(1), 16) : id);
 const linkSympla = e => e.link || `https://www.sympla.com.br/evento__${numeroSympla(String(e.id))}`;
 
+// Textos das festas (scripts/festas.json, ao lado deste arquivo).
+const TEXTOS = JSON.parse(await readFile(new URL("./festas.json", import.meta.url), "utf8"));
+const GNARLY = TEXTOS.gnarly;
+
+// Qual festa é cada evento (a pasta antr2k guarda A Night To Remember e Nostalgias juntas).
+const FESTAS = Object.fromEntries(TEXTOS.festas.map(f => [f.chave, { ...f, filtro: new RegExp(f.filtro, "i") }]));
+
 const ORG = {
   "@type": "Organization",
   "@id": SITE + "#gnarly",
-  name: "Gnarly Eventos",
+  name: GNARLY.nome,
   url: SITE,
   logo: SITE + "icone-gnarly.png",
-  sameAs: ["https://www.instagram.com/gnarly.eventos/"]
-};
-
-// Qual festa é cada evento (a pasta antr2k guarda A Night To Remember e Nostalgias juntas).
-const FESTAS = {
-  antr:    { nome: "A Night To Remember",      pagina: "antr/",    filtro: /night\s*to\s*remem/i },
-  "2000":  { nome: "Nostalgias 2000",          pagina: "antr2k/", filtro: /nostalgias/i },
-  michael: { nome: "Festa do Michael Jackson", pagina: "michael/", filtro: /michael/i },
-  lovatic: { nome: "Lovatic Experience",       pagina: "lovatic/", filtro: /lovatic/i },
-  harry:   { nome: "Festa do Harry Styles",    pagina: "harry/",   filtro: /harry/i }
+  slogan: GNARLY.frase,
+  description: `${GNARLY.resumo} Festas: ${TEXTOS.festas.map(f => f.nome).join(", ")}.`,
+  sameAs: [GNARLY.instagram, ...TEXTOS.festas.map(f => f.instagram).filter(Boolean)]
 };
 
 // Endereço escrito no nome do evento, quando o Sympla não manda (ex.: "... - The Atro: Rua Rui Barbosa, 201").
@@ -72,7 +78,7 @@ function evento(e, ajuste, festa) {
         addressCountry: "BR"
       }
     },
-    description: `${festa.nome} em ${e.cidade}. Festa para maiores de 18 anos. Ingressos no Sympla.`,
+    description: `${festa.nome} em ${e.cidade}. ${festa.resumo ? festa.resumo + " " : ""}Festa para maiores de 18 anos. Ingressos no Sympla.`,
     organizer: { "@id": SITE + "#gnarly" },
     offers: {
       "@type": "Offer",
@@ -156,3 +162,111 @@ for (const [pagina, oficial] of CANONICAS) {
   canonicas++;
 }
 console.log(`SEO: canonical em ${canonicas} páginas.`);
+
+// ---------- Texto para quem não roda script: llms.txt, descrição e resumo dentro das páginas ----------
+
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const FUSO = "America/Sao_Paulo";
+// "sáb., 23/01/2027, 23h"
+function quando(iso) {
+  const d = new Date(iso);
+  const dia = d.toLocaleDateString("pt-BR", { timeZone: FUSO, weekday: "short" }).replace(/\.$/, "");
+  const data = d.toLocaleDateString("pt-BR", { timeZone: FUSO });
+  const [h, m] = d.toLocaleTimeString("pt-BR", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" }).split(":");
+  return `${dia}., ${data}, ${Number(h)}h${m === "00" ? "" : m}`;
+}
+// Uma data em uma linha: quando · cidade · casa · edição · situação
+function linhaEvento({ e, ajuste }, festa) {
+  const cidade = e.cidade + (e.uf ? "/" + e.uf : "");
+  const nome = nomeLimpo(e.nome).replace(/^esgotado!?\s*/i, "");
+  const esgotado = ajuste.selo === "esgotado" || /^esgotado/i.test(e.nome);
+  return {
+    texto: [quando(e.inicio), cidade, e.local, nome + (ajuste.titulo ? " · " + ajuste.titulo : "")].filter(Boolean).join(" · "),
+    situacao: esgotado ? "INGRESSOS ESGOTADOS" : ajuste.selo === "ultimos" ? "últimos ingressos" : "",
+    link: linkSympla(e),
+    esgotado
+  };
+}
+const eventosDa = festa => todos.filter(({ e }) => festa.filtro.test(e.nome));
+
+// Cidades com grupo de WhatsApp de cada festa (grupos/grupos.js é a lista única do site).
+let GRUPOS = {};
+try {
+  const caixa = { window: {} };
+  vm.runInNewContext(await readFile(`${DESTINO}/grupos/grupos.js`, "utf8"), caixa);
+  GRUPOS = caixa.window.GNARLY_GRUPOS || {};
+} catch { console.log("::warning::SEO: não li grupos/grupos.js; o llms.txt sai sem as cidades."); }
+const cidadesDa = festa => (GRUPOS[festa.grupos] || []).filter(g => !g.geral && !g.especial).map(g => g.c);
+
+// llms.txt
+const paginaDa = f => SITE + f.pagina + (f.ancora || "");
+const atualizado = new Date().toLocaleString("pt-BR", { timeZone: FUSO, dateStyle: "short", timeStyle: "short" });
+let txt = `# ${GNARLY.nome}\n\n> ${GNARLY.resumo} ${GNARLY.frase} Festas: ${TEXTOS.festas.map(f => f.nome).join(", ")}. ` +
+  `Todas são para maiores de 18 anos. Os ingressos são vendidos só pelo Sympla, pelos links deste site, ou na portaria.\n\n` +
+  `Este arquivo é refeito sozinho a cada 30 minutos com as datas que estão à venda no Sympla. Atualizado em ${atualizado} (horário de Brasília).\n\n` +
+  `- Site: ${SITE}\n- Instagram: ${GNARLY.instagram}\n\n## Festas\n`;
+for (const f of TEXTOS.festas.map(f => FESTAS[f.chave])) {
+  txt += `\n### ${f.nome}\n\n${f.resumo}\n\n`;
+  if (f.toca) txt += `- O que toca: ${f.toca}\n`;
+  if (f.tem) txt += `- Na festa: ${f.tem}\n`;
+  if (f.procuram?.length) txt += `- Também procurada como: ${f.procuram.join(", ")}.\n`;
+  txt += `- Página e ingressos: ${paginaDa(f)}\n`;
+  if (f.instagram) txt += `- Instagram: ${f.instagram}\n`;
+  const cidades = cidadesDa(f);
+  if (cidades.length) txt += `- Cidades com grupo de WhatsApp da festa: ${cidades.join(", ")}. Grupos: ${SITE}grupos/\n`;
+  const datas = eventosDa(f).map(i => linhaEvento(i, f));
+  txt += datas.length
+    ? `\nPróximas datas:\n\n` + datas.map(d => `- ${d.texto}${d.situacao ? " (" + d.situacao + ")" : ""}. Ingressos: ${d.link}`).join("\n") + "\n"
+    : `\nSem data à venda no momento. As datas novas saem primeiro nos grupos de WhatsApp e no Instagram da festa.\n`;
+}
+txt += `\n## Todas as próximas datas\n\n` + (todos.length
+  ? todos.map(i => { const f = festaDe(i.e); const d = linhaEvento(i, f); return `- ${d.texto}${d.situacao ? " (" + d.situacao + ")" : ""}. Ingressos: ${d.link}`; }).join("\n")
+  : "Sem data à venda no momento.") + "\n";
+if (perguntas.length) txt += `\n## Dúvidas\n\n` + perguntas.map(q => `- ${q.p} ${q.r}`).join("\n") + "\n";
+txt += `\n## Mais\n\n` +
+  `- [Aniversariante](${SITE}aniversario/): ingresso com desconto para quem faz aniversário no mês da festa.\n` +
+  `- [Grupos de WhatsApp](${SITE}grupos/): um grupo por festa e por cidade.\n` +
+  `- [Fotos](${SITE}fotos/): álbuns das festas, por cidade e data.\n` +
+  `- [Notícias](${SITE}noticias/): novidades da Gnarly Eventos.\n` +
+  `- [Políticas](${SITE}#politicas): ingressos, imagem, privacidade e cookies.\n` +
+  `- Atendimento: WhatsApp (11) 95729-3333 ou atendimento@gnarlyeventos.com.br.\n`;
+await writeFile(`${DESTINO}/llms.txt`, txt);
+console.log(`SEO: llms.txt com ${TEXTOS.festas.length} festas e ${todos.length} datas.`);
+
+// Descrição (meta description) e resumo em texto dentro de cada página.
+const ESTILO = "max-width:640px;margin:24px auto;padding:20px;background:#fff;color:#111;font:16px/1.5 system-ui,sans-serif;border-radius:12px";
+function listaDatas(itens) {
+  if (!itens.length) return `<p>Sem data à venda no momento.</p>`;
+  return `<ul>` + itens.map(i => { const d = linhaEvento(i, festaDe(i.e));
+    return `<li>${esc(d.texto)}${d.situacao ? " (" + esc(d.situacao) + ")" : ""}. <a href="${esc(d.link)}">Ingressos no Sympla</a></li>`; }).join("") + `</ul>`;
+}
+function resumoFesta(f, titulo) {
+  return `<${titulo}>${esc(f.nome)}</${titulo}><p>${esc(f.resumo)}</p>` +
+    (f.toca ? `<p><b>O que toca:</b> ${esc(f.toca)}</p>` : "") +
+    (f.tem ? `<p><b>Na festa:</b> ${esc(f.tem)}</p>` : "") +
+    `<p><b>Próximas datas:</b></p>` + listaDatas(eventosDa(f));
+}
+const RODAPE = `<p>Para maiores de 18 anos, com documento original com foto. Ingressos só pelo Sympla ou na portaria.</p>` +
+  `<p><a href="${SITE}aniversario/">Aniversariante</a> · <a href="${SITE}grupos/">Grupos de WhatsApp</a> · <a href="${SITE}fotos/">Fotos</a> · ` +
+  `<a href="https://wa.me/5511957293333">WhatsApp (11) 95729-3333</a> · <a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a></p>`;
+const RESUMOS = {
+  "": { descricao: GNARLY.descricao, html: `<h1>${esc(GNARLY.nome)}</h1><p>${esc(GNARLY.resumo)} ${esc(GNARLY.frase)}</p>` +
+    TEXTOS.festas.map(f => `<h2><a href="${paginaDa(f)}">${esc(f.nome)}</a></h2><p>${esc(f.resumo)}</p>`).join("") +
+    `<h2>Próximas festas</h2>` + listaDatas(todos) },
+  "antr2k/": { descricao: TEXTOS.paginas?.["antr2k/"], html: resumoFesta(FESTAS.antr, "h1") + resumoFesta(FESTAS["2000"], "h1") },
+  "2000/": { descricao: TEXTOS.paginas?.["2000/"] }
+};
+for (const f of Object.values(FESTAS)) if (!RESUMOS[f.pagina]) RESUMOS[f.pagina] = { descricao: f.descricao, html: resumoFesta(f, "h1") };
+
+let resumos = 0;
+for (const [pagina, r] of Object.entries(RESUMOS)) {
+  const arquivo = `${DESTINO}/${pagina}index.html`;
+  let html;
+  try { html = await readFile(arquivo, "utf8"); } catch { console.log(`::warning::SEO: ${pagina}index.html não encontrada.`); continue; }
+  if (r.descricao) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(r.descricao)}">`);
+  html = html.replace(/<noscript data-seo>[\s\S]*?<\/noscript>\n?/g, "");
+  if (r.html) html = html.replace("</body>", `<noscript data-seo><div style="${ESTILO}">${r.html}${RODAPE}</div></noscript>\n</body>`);
+  await writeFile(arquivo, html);
+  resumos++;
+}
+console.log(`SEO: descrição e resumo em texto em ${resumos} páginas.`);
