@@ -62,6 +62,12 @@ section::before{content:"";position:absolute;inset:0;background:var(--grao);mix-
 .bt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
 .bt.verm{background:var(--verm);color:#fff}
 .bt svg{width:20px;height:20px;flex:none}
+.bt.rosa{background:var(--rosa);color:#fff;cursor:pointer}
+.flut{position:fixed;z-index:2147482000;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:3px solid var(--tinta);border-radius:999px;background:var(--rosa);color:#fff;font:900 14px/1 var(--f);box-shadow:0 4px 0 var(--tinta);cursor:pointer;transition:bottom .25s,transform .12s}
+.flut:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.flut svg{width:18px;height:18px}
+.flut[hidden]{display:none}
+.avisinho{position:fixed;z-index:2147482001;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:var(--tinta);color:#fff;font:800 14px/1.2 var(--f);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 
 /* ---------- topo ---------- */
 .topo{padding:0 0 40px;background:var(--creme);overflow:hidden;text-align:center}
@@ -249,7 +255,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
     </ol>
   </div>
   <p class="gratis">Bloco de rua gratuito e aberto, para todas as idades.</p>
-  <p class="ir"><a class="bt verm" href="#trajeto">Ver o trajeto</a><a class="bt" href="../#agenda">Festas do Carnaval</a></p>
+  <p class="ir"><a class="bt verm" href="#trajeto">Ver o trajeto</a><a class="bt" href="../#agenda">Festas do Carnaval</a><button class="bt rosa" type="button" data-compartilhar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar bloco</button></p>
 </header>
 
 <main>
@@ -416,6 +422,8 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 </section>
 </main>
 
+<button class="flut" type="button" data-compartilhar aria-label="Compartilhar bloco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button>
+
 <footer class="fim">
   <p class="idade"><b>BLOCO DE RUA GRATUITO E LIVRE PARA TODAS AS IDADES</b><span>As festas nas casas são só para maiores de 18 anos, com documento original com foto</span></p>
   <p class="livre"><a href="../#agenda">Agenda de Carnaval e ingressos das festas ›</a></p>
@@ -451,6 +459,28 @@ var PATROCINADORES = [];
     d.nextElementSibling.textContent = Math.floor(seg / 86400) === 1 ? "dia" : "dias";
   }
   pinta(); t = setInterval(pinta, 1000);
+})();
+
+/* Compartilhar: abre o menu de compartilhamento do celular; onde não existe, copia o link */
+(function(){
+  var DADOS = {title: "Bloco A Night To Remember | Carnaval de São Paulo 2027",
+    text: "Bloco A Night To Remember: segunda de Carnaval, 08/02, concentração às 13h na Rua Rui Barbosa, 201. Bloco de rua gratuito!",
+    url: "https://" + "gnarlyeventos.com.br/bloco/" + (/\/desfile\//.test(location.pathname) ? "desfile/" : "") + "?utm_source=compartilhar&utm_medium=botao&utm_campaign=bloco"};
+  function aviso(t){ var a = document.createElement("div"); a.className = "avisinho"; a.setAttribute("role", "status"); a.textContent = t; document.body.appendChild(a); setTimeout(function(){ a.remove(); }, 2600); }
+  function copiar(){
+    var t = DADOS.text + " " + DADOS.url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ aviso("Link copiado. É só colar e mandar!"); }, function(){ prompt("Copie o link:", DADOS.url); });
+    else prompt("Copie o link:", DADOS.url);
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-compartilhar]") : null; if (!b) return;
+    try { window.gtag && gtag("event", "compartilhar_bloco", {origem: b.classList.contains("flut") ? "flutuante" : "topo"}); } catch (x) {}
+    if (navigator.share) navigator.share(DADOS).catch(function(err){ if (err && err.name !== "AbortError") copiar(); }); else copiar();
+  });
+  /* o flutuante fica acima do aviso de cookies enquanto ele estiver aberto */
+  var f = document.querySelector(".flut");
+  function ajusta(){ var ck = document.querySelector(".ck"); f.style.setProperty("--sobe", (ck ? ck.offsetHeight + 12 : 0) + "px"); }
+  ajusta(); if (window.MutationObserver) new MutationObserver(ajusta).observe(document.body, {childList: true});
 })();
 
 /* Confete do topo */
