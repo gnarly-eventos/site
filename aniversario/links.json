@@ -19,8 +19,13 @@
   "s37b5ae": {
    "link": "https://www.sympla.com.br/evento/nostalgias-2000---especial-summer-eletrohits---edicao-belo-horizonte---av-barbacena-33/3650990?token=4b69367e8076ba7300b421f2018aa42d",
    "preco": 25,
-   "setor": "PISTA", "esgotado": true,
-   "cupom": {"codigo": "BDAY", "desconto": 10, "ingresso": "lote extra"}
+   "setor": "PISTA",
+   "esgotado": true,
+   "cupom": {
+    "codigo": "BDAY",
+    "desconto": 10,
+    "ingresso": "lote extra"
+   }
   },
   "s379aed": {
    "opcoes": [
@@ -134,6 +139,30 @@
      "setor": "CAMAROTE Open Bar"
     }
    ]
+  },
+  "s3841b8": {
+   "opcoes": [
+    {
+     "link": "https://www.sympla.com.br/evento/a-night-to-remember-sAo-paulo---esquenta-do-bloco-de-carnaval---rua-augusta-591/3686840?token=74850d0445e06c55f5ea4d7d22500b61",
+     "preco": 25,
+     "setor": "PISTA"
+    },
+    {
+     "link": "https://www.sympla.com.br/evento/a-night-to-remember-sAo-paulo---esquenta-do-bloco-de-carnaval---rua-augusta-591/3686840?token=d2a88a625653a311a9c6c2f1fbc68099",
+     "preco": 90,
+     "setor": "CAMAROTE Open Bar"
+    }
+   ]
+  },
+  "s3841bb": {
+   "link": "https://www.sympla.com.br/evento/carnaval-nostalgias-2000-sAo-paulo---matine-de-domingo---kat-klub-rua-augusta-609/3686843?token=74368f5392e898dc9815c669d6bd8ca0",
+   "preco": 15,
+   "setor": "PISTA"
+  },
+  "s3841bf": {
+   "link": "https://www.sympla.com.br/evento/a-night-to-remember-sAo-paulo---pOs-bloco-de-carnaval---the-atro-rua-rui-barbosa-201/3686847?token=66e400a9ba3032fa0504cc5fae1effe0",
+   "preco": 15,
+   "setor": "PISTA"
   }
  }
 }
