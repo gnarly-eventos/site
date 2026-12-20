@@ -163,6 +163,7 @@ header{order:1} .atalhos{order:2} .agenda{order:3} .festas{order:4} .noticias{or
 @keyframes pisca-ult{from{opacity:1; transform:scale(1)}to{opacity:.35; transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){.selo-parc.ultimos::before{animation:none}}
 .arte.parc{--a:#000CFF; --b:#0009cf}
+.selo-parc.do-bloco{background:#ffd84a; color:#4a0d1f; border-color:#4a0d1f; box-shadow:3px 3px 0 #4a0d1f}
 .arte .nome-parc{padding:0 16px; text-align:center; color:#fff; font-family:var(--f-logo); font-weight:900; font-style:italic; font-stretch:125%; font-size:1.5rem; line-height:1.1; text-transform:uppercase; text-shadow:3px 3px 0 #000}
 .arte img.logo{width:74%; height:auto; max-height:76%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .quando{flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:11px 11px 12px; min-width:0}
@@ -560,7 +561,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
     var agora=Date.now(),vistos={},todos=[];
     listas.forEach(function(l){l.forEach(function(e){
       if(vistos[e.id]||e.publicado===false||e.cancelado||!e.inicio||new Date(e.fim||e.inicio).getTime()<=agora)return;
-      var f=e.parceira?["parc",null,""]:FESTAS.filter(function(x){return x[1].test(e.nome||"")})[0];if(!f)return;
+      var f=e.parceira?["parc",null,""]:e.bloco?["bloco",null,"bloco/capa-bloco.webp"]:FESTAS.filter(function(x){return x[1].test(e.nome||"")})[0];if(!f)return;
       vistos[e.id]=1;todos.push({e:e,f:f});
     })});
     todos.sort(function(a,b){return new Date(a.e.inicio)-new Date(b.e.inicio)});
@@ -574,15 +575,16 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       var hora=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"}).format(d).replace(":00","h").replace(":","h");
       var li=document.createElement("li"),a=document.createElement("a");
       li.dataset.mes=chave;
-      a.className="festa";a.href=e.link||sympla(e.id);a.target="_blank";a.rel="noopener";
+      a.className="festa";a.href=e.link||sympla(e.id);if(!e.bloco){a.target="_blank";a.rel="noopener"}
       a.dataset.id=e.id;a.dataset.cidade=e.cidade||"";a.dataset.festa=x.f[0];
-      a.setAttribute("aria-label",(e.nome||"")+", "+quando+": ingressos");
+      a.setAttribute("aria-label",(e.nome||"")+", "+quando+(e.bloco?": gratuito, ver o bloco":": ingressos"));
       var arte=document.createElement("span");arte.className="arte "+x.f[0];
       var img=document.createElement("img");img.alt="";img.decoding="async";img.loading="lazy";
       function logo(){img.onerror=null;
         if(e.parceira){img.remove();var nm=document.createElement("span");nm.className="nome-parc";nm.textContent=e.nome||"";arte.appendChild(nm);return}
         img.className="logo";img.src=x.f[2]}
       if(e.parceira){var selo=document.createElement("span");selo.className="selo-parc";selo.textContent="Festa parceira";arte.appendChild(selo)}
+      if(e.bloco){var sb=document.createElement("span");sb.className="selo-parc do-bloco";sb.textContent="Bloco gratuito";arte.appendChild(sb)}
       var sl=esgotou(e)?"esgotado":(AJ[e.id]||{}).selo;
       if(sl==="ultimos"){var ad=document.createElement("span");ad.className="selo-parc ultimos";ad.textContent="Últimos ingressos";arte.appendChild(ad)}
       if(sl==="esgotado"){var ft=document.createElement("span");ft.className="fita";ft.setAttribute("aria-hidden","true");ft.textContent="Ingressos esgotados";arte.appendChild(ft)}
@@ -597,7 +599,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       var q=document.createElement("span");q.className="quando";
       var b=document.createElement("b");b.textContent=quando;q.appendChild(b);
       var c=document.createElement("span");
-      var st=document.createElement("strong");st.textContent=e.parceira?(e.nome||""):(e.cidade||"");c.appendChild(st);
+      var st=document.createElement("strong");st.textContent=e.parceira?(e.nome||""):e.bloco?"Bloco em "+(e.cidade||""):(e.cidade||"");c.appendChild(st);
       var sm=document.createElement("small");sm.textContent=[e.parceira?e.cidade:"",(e.local||"").trim(),hora].filter(Boolean).join(" · ");c.appendChild(sm);
       q.appendChild(c);
       /* esgotado: fica claro que esta data esgotou e que o botão (e o cupom) são da próxima data na cidade */
@@ -607,7 +609,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
         var nomes=NOMES.filter(function(n){return n[1].test(prox.e.nome||"")}).map(function(n){return n[0]}).join(" & ");
         px.textContent="Próxima data em "+(e.cidade||"")+": "+f(dp,{weekday:"short"}).toLowerCase()+", "+dm+(nomes?", "+nomes:"");q.appendChild(px)}
       if(cp){var cu=document.createElement("em");cu.className="e-cupom";cu.textContent="Cupom "+cp.codigo+": "+(cp.desconto||"")+" de desconto no ingresso de "+dm+(cp.ate?", até "+cp.ate.slice(8,10)+"/"+cp.ate.slice(5,7):"");q.appendChild(cu)}
-      var i=document.createElement("i");i.textContent=prox?"Comprar para "+dm+" →":"Ingressos →";if(sl!=="esgotado"||prox)q.appendChild(i);
+      var i=document.createElement("i");i.textContent=prox?"Comprar para "+dm+" →":e.bloco?"Ver o bloco →":"Ingressos →";if(sl!=="esgotado"||prox)q.appendChild(i);
       a.appendChild(q);li.appendChild(a);ul.appendChild(li);
     });
     /* aparecem 8 festas por vez; "Mostrar mais" libera as 8 seguintes. Trocar de mês volta para as 8 primeiras */
@@ -643,7 +645,10 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
   var AJ={};
   var ajustes=Promise.all(enderecos.map(function(u){return fetch(u.replace("eventos.json","ajustes.json")+"?v="+Date.now()).then(function(r){return r.ok?r.json():{}}).then(function(d){var ev=(d&&d.eventos)||{};for(var k in ev)AJ[k]=ev[k]}).catch(function(){})}));
   enderecos.push("parceiras/eventos.json");   /* festas parceiras (lista feita à mão) */
-  Promise.all([Promise.all(enderecos.map(function(u){return busca(u).catch(function(){return []})})),ajustes]).then(function(r){agenda(r[0])});
+  Promise.all([Promise.all(enderecos.map(function(u){return busca(u).catch(function(){return []})})),ajustes]).then(function(r){
+    /* bloco de Carnaval: não tem Sympla, entra na ordem das datas e abre a página do bloco; some sozinho depois de 08/02/2027, 18h */
+    r[0].push([{id:"bloco-2027",bloco:true,nome:"Bloco A Night To Remember",cidade:"São Paulo",local:"Rua Rui Barbosa, 201",inicio:"2027-02-08T13:00:00-03:00",fim:"2027-02-08T18:00:00-03:00",link:"bloco/",capa:"bloco/capa-bloco.webp"}]);
+    agenda(r[0])});
 })();
 document.addEventListener("click",function(e){var t=e.target.closest(".atalho");if(t)try{if(window.gtag)gtag("event","clique_atalho",{atalho:t.dataset.atalho,origem:"gnarly"})}catch(_){}
 var fe=e.target.closest(".festa");if(fe)try{if(window.gtag)gtag("event","clique_ingresso",{festa:fe.dataset.festa,cidade:fe.dataset.cidade,evento_id:fe.dataset.id,origem:"gnarly_agenda"})}catch(_){}
