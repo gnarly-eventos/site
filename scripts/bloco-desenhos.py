@@ -501,7 +501,7 @@ def avisos():
          "Leve só o necessário e guarde celular e carteira na frente do corpo, de preferência em pochete ou doleira."),
         ("#c9f0c0", f'<path d="M24 38C9 27 11 14 18.500 14c3.300 0 5.500 2.300 5.500 4.500c0 -2.200 2.200 -4.500 5.500 -4.500C37 14 39 27 24 38z" fill="{VERM}"/><path d="M15.500 21a4 4 0 0 1 3 -3.500" fill="none" stroke="#ff9aa0" stroke-width="2"/>',
          "Respeito",
-         "Não é não. Assédio, racismo e LGBTfobia são crime. Se acontecer com você ou com alguém por perto, procure a polícia ou ligue 190 ou 180."),
+         "Violência contra a mulher e assédio são crime, assim como racismo e LGBTfobia. Respeite: não é não. Se você vir algo assim, denuncie à polícia: ligue 190 ou 180."),
         ("#ffe08a", "</g>" + crianca + "<g>",
          "Crianças somente com adultos",
          "O bloco é para todas as idades. Criança só acompanhada de um adulto responsável, com nome e telefone anotados na roupa ou em uma pulseira."),
