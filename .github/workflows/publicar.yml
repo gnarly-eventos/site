@@ -155,6 +155,17 @@ jobs:
             noticias/vid
           key: redes-${{ github.run_id }}
 
+      # Arquivo permanente das notícias (ramo noticias-arquivo): texto, imagens e endereço de todas as notícias que já saíram.
+      # O Instagram só entrega os posts mais recentes; é daqui que as antigas continuam com página. Não apagar esse ramo.
+      - name: Buscar o arquivo das notícias
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            git clone -q --depth 1 -b noticias-arquivo "https://github.com/${GITHUB_REPOSITORY}.git" _arquivo && break
+            rm -rf _arquivo; sleep 5
+          done
+          mkdir -p _arquivo
+
       # Página inicial + uma pasta por página (cada pasta vira gnarlyeventos.com.br/<pasta>).
       # Pasta nova precisa entrar nesta linha.
       - name: Montar o site
@@ -163,9 +174,10 @@ jobs:
           mkdir -p capas
           cp index.html 404.html robots.txt atalhos.json compartilhar.js og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
           cp -r aniversario duvidas grupos fotos noticias parceiras capas antr2k antr 2000 michael lovatic harry bloco carnaval _site/
-          # capa das notícias e uma página por notícia (link próprio, com título e imagem para quem compartilha).
+          # capa das notícias e uma página por notícia (link próprio, com título e imagem para quem compartilha),
+          # juntando as notícias desta rodada com as antigas do arquivo.
           # Se falhar, fica a capa que está no repositório e os cartões da inicial levam ao Instagram.
-          node scripts/noticias-paginas.mjs _site || echo "::warning::As páginas das notícias não foram montadas nesta rodada."
+          node scripts/noticias-paginas.mjs _site _arquivo || echo "::warning::As páginas das notícias não foram montadas nesta rodada."
           # dados de evento para o Google e sitemap.xml (lê os eventos.json desta rodada)
           node scripts/seo.mjs _site
 
@@ -188,6 +200,24 @@ jobs:
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+      # Guarda no ramo noticias-arquivo as notícias novas desta rodada (só grava quando alguma coisa mudou).
+      # Sem forçar: se o arquivo não pôde ser baixado no começo, o envio é recusado e o que já estava guardado fica como está.
+      - name: Guardar o arquivo das notícias
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f _arquivo/arquivo.json || exit 0
+          cd _arquivo
+          [ -d .git ] || git init -q -b noticias-arquivo
+          git config user.name "robo-gnarly"
+          git config user.email "atendimento@gnarlyeventos.com.br"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Arquivo das notícias"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:noticias-arquivo
 
       # Guarda a descrição atual de cada evento (lida do Sympla) numa branch à parte, fora do site.
       - name: Guardar as descrições atuais do Sympla

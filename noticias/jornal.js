@@ -1,4 +1,4 @@
-/* Notícias da Gnarly: o que as páginas de notícia fazem no navegador (menu, faixa de últimas, "mostrar mais",
+/* Notícias da Gnarly: o que as páginas de notícia fazem no navegador (menu, faixa de últimas,
    carrossel de fotos, botão de compartilhar e aviso de cookies). As páginas são montadas pelo robô
    scripts/noticias-paginas.mjs; nada é carregado do Instagram. */
 (function(){
@@ -29,14 +29,6 @@
     fx.addEventListener("touchend",function(){setTimeout(function(){fx.classList.remove("parada")},1500)},{passive:true});
   }
 
-  /* lista: 12 por vez */
-  var lista=$("#lista"),mais=$("#mais");
-  if(lista&&mais){
-    var PASSO=12,ate=PASSO,itens=$$(".item",lista);
-    var mostra=function(){itens.forEach(function(li,i){li.hidden=i>=ate});mais.parentNode.hidden=itens.length<=ate};
-    mais.addEventListener("click",function(){ate+=PASSO;mostra();ev("noticias_mostrar_mais")});
-    mostra();
-  }
   document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-nota]"):null;if(a)ev("clique_noticia",{post:a.getAttribute("data-nota"),lugar:a.getAttribute("data-lugar")||""})});
 
   /* carrossel de fotos e vídeos da notícia */

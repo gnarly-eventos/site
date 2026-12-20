@@ -145,7 +145,8 @@ console.log(`SEO: ${todos.length} eventos nos dados do Google.`);
 // sitemap.xml: só as páginas que existem por conta própria (a /2000/ apenas redireciona).
 const PAGINAS = ["", "antr/", "antr2k/", "michael/", "lovatic/", "harry/", "aniversario/", "grupos/", "fotos/", "noticias/", "bloco/", "bloco/desfile/"];
 // cada notícia tem página própria (scripts/noticias-paginas.mjs grava o endereço no campo "slug")
-for (const n of ((await lerJson(`${DESTINO}/noticias/noticias.json`)).noticias || [])) if (n.slug) PAGINAS.push(`noticias/${n.slug}/`);
+const comPagina = JSON.parse(await readFile(`${DESTINO}/noticias/enderecos.json`, "utf8").catch(() => "[]"));
+for (const n of comPagina) if (n.slug) PAGINAS.push(`noticias/${n.slug}/`);
 const hoje = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   PAGINAS.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n") + `\n</urlset>\n`;

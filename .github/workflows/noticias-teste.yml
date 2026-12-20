@@ -31,8 +31,11 @@ jobs:
           npm ci --no-audit --no-fund   # versões exatas, conferidas pelo package-lock.json
           node scripts/instagram.mjs
       # No teste não tem robô montando o site: as páginas das notícias ficam guardadas no próprio ramo.
+      # O teste lê o arquivo permanente (se já existir) para mostrar as antigas, mas não grava nele: quem guarda é o robô do site.
       - name: Montar as páginas das notícias
-        run: node scripts/noticias-paginas.mjs
+        run: |
+          git clone -q --depth 1 -b noticias-arquivo "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/arquivo || mkdir -p /tmp/arquivo
+          node scripts/noticias-paginas.mjs . /tmp/arquivo
       - name: Guardar o resultado no ramo de teste
         env:
           GH_TOKEN: ${{ github.token }}
