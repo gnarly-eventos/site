@@ -18,6 +18,7 @@ p{margin:6px 0}
 .cx{background:#fff8dc;border:3px solid #4a0d1f;border-radius:16px;padding:14px;box-shadow:0 5px 0 #4a0d1f}
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 button{font:800 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:54px;padding:8px 10px;border:3px solid #4a0d1f;border-radius:14px;background:#ffd84a;color:#4a0d1f;box-shadow:0 4px 0 #4a0d1f;cursor:pointer}
+a.bt{display:flex;align-items:center;justify-content:center;text-align:center;font:800 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:54px;padding:8px 10px;border:3px solid #4a0d1f;border-radius:14px;background:#fff;color:#4a0d1f;box-shadow:0 4px 0 #4a0d1f;text-decoration:none}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #4a0d1f}
 button.v{background:#1f9d4d;color:#fff}
 button.r{background:#e8232e;color:#fff}
@@ -83,6 +84,11 @@ li{margin:5px 0}
 
   <h2>No ar agora</h2>
   <div class="cx previa" id="agora"></div>
+  <div class="grade" id="zap" hidden style="margin-top:12px">
+    <button type="button" class="v" id="copiar">Copiar para o WhatsApp</button>
+    <a class="bt" id="grupo" href="https://chat.whatsapp.com/Fpyxnx6Y9FuDDh69iOWR6I" target="_blank" rel="noopener noreferrer">Abrir o grupo de avisos</a>
+  </div>
+  <p id="zap-dica" hidden><small>O controle não escreve no grupo: copie, abra o grupo e cole.</small></p>
 
   <h2>Outras ações</h2>
   <div class="grade">
@@ -94,6 +100,6 @@ li{margin:5px 0}
   <div class="cx"><ol id="hist"></ol></div>
 </section>
 </main>
-<script src="controle.js?v=1"></script>
+<script src="controle.js?v=2"></script>
 </body>
 </html>

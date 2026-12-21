@@ -33,6 +33,7 @@
     ".aovivo .acoes a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}" +
     ".aovivo .acoes a.sino{background:#fff;cursor:pointer}" +
     ".aovivo .acoes a.sino.ok{background:#e9f7ec}" +
+    ".aovivo .dica{margin-top:10px;font:800 13px/1.35 var(--f);opacity:.85}" +
     ".planta .onda{transform-box:fill-box;transform-origin:center;animation:aovivo-onda 1.6s ease-out infinite}" +
     "@keyframes aovivo-onda{to{transform:scale(2.5);opacity:0}}" +
     "@media (min-width:420px){.aovivo .acoes{grid-template-columns:1fr 1fr}.aovivo .acoes a:only-child{grid-column:1/-1}.aovivo .acoes a:last-child:nth-child(odd){grid-column:1/-1}}";
@@ -47,6 +48,14 @@
     var dia = f({day:"2-digit", month:"2-digit"});
     var hoje = new Intl.DateTimeFormat("pt-BR", {timeZone:"America/Sao_Paulo", day:"2-digit", month:"2-digit"}).format(new Date());
     return dia === hoje ? "Atualizado às " + h : "Atualizado em " + dia + ", " + h;
+  }
+  // navegador de dentro do Instagram, Facebook, TikTok etc.: não tem notificação e costuma falhar na agenda
+  var DENTRO = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\/|Twitter|Threads|Pinterest/i.test(navigator.userAgent || "");
+  function foraDoApp(){
+    var u = location.host + location.pathname;
+    if(/Android/i.test(navigator.userAgent)) return "intent://" + u + "#Intent;scheme=https;S.browser_fallback_url=" + encodeURIComponent("https://" + u) + ";end";
+    if(/iPhone|iPad|iPod/i.test(navigator.userAgent)) return "x-safari-https://" + u;
+    return "";
   }
   function podeNotificar(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
   function jaAtivou(){ try{ return Notification.permission === "granted" && localStorage.getItem("bloco_notifica") === "1"; }catch(e){ return false; } }
@@ -118,7 +127,13 @@
       s.addEventListener("keydown", function(ev){ if((ev.key === "Enter" || ev.key === " ") && !jaAtivou()){ ev.preventDefault(); ativa(s); } });
       ac.appendChild(s);
     }
+    var fora = DENTRO && a.notificacao === true && Date.now() < FIM ? foraDoApp() : "";
+    if(fora && !podeNotificar()){
+      var ab = el("a", "sino", "Abrir no navegador"); ab.href = fora;
+      ab.addEventListener("click", function(){ evento("abrir_navegador"); }); ac.appendChild(ab);
+    }
     if(ac.children.length) corpo.appendChild(ac);
+    if(fora && !podeNotificar()) corpo.appendChild(el("p", "dica", "No navegador do celular dá para ativar as notificações e salvar na agenda. Se o botão não abrir, toque nos três pontinhos lá em cima e escolha abrir no navegador."));
     caixa.appendChild(cab); caixa.appendChild(corpo);
     if(ativando && !cx.hidden) return;
     cx.textContent = ""; cx.appendChild(caixa); cx.hidden = false;
