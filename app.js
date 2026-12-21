@@ -101,7 +101,9 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + "@media (prefers-reduced-motion:reduce){.ga-gnarly::before,.ga-gnarly::after{animation:none}}"
   + ".ga-casa{position:fixed;z-index:25;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:56px;height:56px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:#000CFF;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.94;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s}"
   + ".ga-casa:active{transform:scale(.92)}.ga-casa svg{width:27px;height:27px;display:block}"
-  + "@media print{.ga-casa{display:none}}"
+  + ".ga-topo-bt{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;min-height:46px;margin:0 auto 14px;padding:8px 18px;border:3px solid #0A0A0A;border-radius:999px;background:#FFD400;color:#0A0A0A;font:inherit;font-weight:900;font-size:1rem;line-height:1.2;box-shadow:3px 3px 0 #0A0A0A;cursor:pointer;-webkit-tap-highlight-color:transparent}"
+  + ".ga-topo-bt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A0A0A}.ga-topo-bt svg{flex:none;width:21px;height:21px}"
+  + "@media print{.ga-casa,.ga-topo-bt{display:none}}"
   + ".ga-ex{margin-top:14px;padding:12px;border-radius:12px;background:#f1f1f4}"
   + ".ga-ex b{display:block;font-size:.84rem;color:#111}"
   + ".ga-ex .ga-bt{min-height:44px;margin-top:8px;font-size:.92rem}"
@@ -494,6 +496,16 @@ try { matchMedia("(display-mode: standalone)").addEventListener("change", pinta)
 if (instalado()) ev("aberto_pelo_app");
 /* quem já ativou: confirma a inscrição no serviço de tempos em tempos (ela vence depois de 6 meses sem uso) */
 try { if (!DO_BLOCO && avisosLigados() && podeAvisar() && !(Date.now() - Number(le("gnarly_avisos_sinc") || 0) < 20 * 86400000)) reinscreve(); } catch (e) {}
+/* dentro do app, na página inicial: as opções do app logo no alto (o cartão fica no fim da página) */
+var lista = pasta === "inicio" && instalado() && document.querySelector("ul.atalhos");
+if (lista) {
+  var op = document.createElement("button"); op.type = "button"; op.className = "ga-topo-bt";
+  op.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 21.500h4"/></svg>Cidade, festas e avisos';
+  op.addEventListener("click", function(){ ev("opcoes_topo"); boasVindas(); });
+  lista.parentNode.insertBefore(op, lista);
+}
+/* tela "Sem internet": quem cuida é o app-sw.js, que passa a valer já ao abrir o app, com ou sem avisos */
+if (instalado() && !DO_BLOCO && "serviceWorker" in navigator) registra().catch(function(){ registro = null; });
 /* dentro do app não existe a barra do navegador: botãozinho fixo para voltar à página da Gnarly */
 if (instalado() && pasta !== "inicio" && !document.querySelector(".ga-casa")) {
   var casa = document.createElement("a"); casa.className = "ga-casa"; casa.href = "/"; casa.title = "Gnarly: todas as festas"; casa.setAttribute("aria-label", "Ir para a página da Gnarly, com todas as festas");

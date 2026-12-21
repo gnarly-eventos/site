@@ -93,7 +93,7 @@ var API = "https://avisos.gnarlyeventos.com.br", $ = function(q){ return documen
 var CIDADES = ["São Paulo","Rio de Janeiro","Belo Horizonte","Americana","Baixada Santista","Balneário Camboriú","Belém","Brasília","Campinas","Curitiba","Florianópolis","Fortaleza","Goiânia","Juiz de Fora","Manaus","Maringá","Porto Alegre","Recife","Salvador","São José do Rio Preto","São Luís","Vila Velha"];
 var FESTAS = {antr:"A Night To Remember", nostalgias:"Nostalgias 2000", michael:"Festa do Michael Jackson", lovatic:"Lovatic Experience", harry:"Festa do Harry Styles"};
 var PAGINA = {antr:"/antr/", nostalgias:"/antr2k/#nostalgias", michael:"/michael/", lovatic:"/lovatic/", harry:"/harry/"};
-var ERROS = {senha:"Senha errada.", codigo_errado:"Código errado. Confira os 6 números.", codigo_vencido:"Esse código venceu. Toque em Entrar de novo para receber outro.", codigo_nao_chegou:"O código não chegou a nenhum celular de teste. Fale com o Claude para liberar este aparelho.", aparelho:"Atualize a página e tente de novo.", sem_senha:"A senha ainda não foi criada na Cloudflare.", limite:"Muitas tentativas. Espere um minuto.", login:"A sessão venceu. Entre de novo.", teste:"Mande o teste para o seu celular antes (o texto mudou ou ainda não foi testado).", sem_aparelho:"Marque antes o celular de teste, ali em cima.", nao_chegou:"O teste não chegou a nenhum aparelho. Marque o celular de teste de novo.", dados:"Confira os campos.", ja_enviado:"Esse aviso já foi enviado."};
+var ERROS = {senha:"Senha errada.", codigo_errado:"Código errado. Confira os 6 números.", codigo_vencido:"Esse código venceu. Toque em Entrar de novo para receber outro.", codigo_nao_chegou:"O código não chegou a nenhum celular de teste. Fale com o Claude para liberar este aparelho.", aparelho:"Atualize a página e tente de novo.", sem_senha:"A senha ainda não foi criada na Cloudflare.", limite:"Muitas tentativas. Espere um minuto.", login:"A sessão venceu. Entre de novo.", teste:"Mande o teste para o seu celular antes (o texto mudou ou ainda não foi testado).", sem_aparelho:"Marque antes o celular de teste, ali em cima.", nao_chegou:"O teste não chegou a nenhum aparelho. Marque o celular de teste de novo.", dados:"Confira os campos.", ja_enviado:"Esse aviso já foi enviado.", vencido:"Essa festa já começou. Descarte o aviso ou edite para outra."};
 var token = "", dados = {avisos: [], subs: [], teste: 0}, editando = "", agenda = [];
 try { token = sessionStorage.getItem("gnarly_avisos_token") || ""; } catch (e) {}
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -103,9 +103,14 @@ function api(p, corpo){
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 401 && p !== "/controle/entrar") sai(); if (!r.ok) { var e = new Error(ERROS[j.erro] || "Não deu certo agora. Tente de novo."); e.cod = j.erro; throw e; } return j; }); });
 }
 function sai(){ token = ""; try { sessionStorage.removeItem("gnarly_avisos_token"); } catch (e) {} $("#dentro").hidden = true; $("#login").hidden = false; }
-function serve(s, a){ if (a.tipo === "nacional") return true; if (a.tipo === "noticia") return !!s[2]; return !!a.cidade && s[0] === a.cidade && (!s[1] || !a.festa || s[1].split(",").indexOf(a.festa) >= 0); }
+/* duas pistas: um evento que vale para mais de uma festa */
+function dasFestas(a){ return a.festas || (a.festa ? [a.festa] : []); }
+/* o Sympla traz o município; no app a pessoa escolhe a região */
+function regiao(c){ return /^(santos|são vicente|guarujá|praia grande)$/i.test(String(c || "").trim()) ? "Baixada Santista" : c; }
+function emCidade(c){ return ({"Baixada Santista": "na ", "Rio de Janeiro": "no "}[c] || "em ") + c; }
+function serve(s, a){ if (a.tipo === "nacional") return true; if (a.tipo === "noticia") return !!s[2]; var fs = dasFestas(a); return !!a.cidade && s[0] === a.cidade && (!s[1] || !fs.length || s[1].split(",").some(function(f){ return fs.indexOf(f) >= 0; })); }
 function quantos(a){ return dados.subs.filter(function(s){ return serve(s, a); }).length; }
-function paraQuem(a){ return a.tipo === "nacional" ? "Todo mundo" : a.tipo === "noticia" ? "Quem ligou notícias" : a.cidade + (a.festa ? " · " + FESTAS[a.festa] : ""); }
+function paraQuem(a){ return a.tipo === "nacional" ? "Todo mundo" : a.tipo === "noticia" ? "Quem ligou notícias" : a.cidade + (dasFestas(a).length ? " · " + dasFestas(a).map(function(f){ return FESTAS[f]; }).join(" e ") : ""); }
 function hora(iso){ var d = new Date(iso); return isNaN(d) ? "" : new Intl.DateTimeFormat("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}).format(d); }
 
 function pinta(){
@@ -199,15 +204,15 @@ $("#f-aviso").addEventListener("submit", function(e){
 /* festas da agenda do site, para preencher o texto */
 function quando(iso){ var d = new Date(iso), f = function(o){ return new Intl.DateTimeFormat("pt-BR", Object.assign({timeZone: "America/Sao_Paulo"}, o)).format(d); }; return f({weekday: "short"}).replace(".", "") + ", " + f({day: "2-digit", month: "2-digit"}); }
 Promise.all([["antr2k", ""], ["michael", "michael"], ["lovatic", "lovatic"], ["harry", "harry"]].map(function(f){
-  return fetch("/" + f[0] + "/eventos.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(j){ return ((j && j.eventos) || []).map(function(e){ e._f = f[1] || (/nostalgias/i.test(e.nome || "") ? "nostalgias" : "antr"); return e; }); });
+  return fetch("/" + f[0] + "/eventos.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(j){ return ((j && j.eventos) || []).map(function(e){ e._f = f[1] || (/nostalgias/i.test(e.nome || "") ? "nostalgias" : "antr"); e.cidade = regiao(e.cidade); e._duas = !f[1] && /nostalgias/i.test(e.nome || "") && /night to remember/i.test(e.nome || ""); e._nome = e._duas ? FESTAS.antr + " e " + FESTAS.nostalgias : FESTAS[e._f]; return e; }); });
 })).then(function(l){
   agenda = [].concat.apply([], l).filter(function(e){ return !e.cancelado && e.cidade && Date.parse(e.inicio) > Date.now(); }).sort(function(a, b){ return Date.parse(a.inicio) - Date.parse(b.inicio); });
-  $("#a-agenda").innerHTML += agenda.map(function(e, i){ return '<option value="' + i + '">' + esc(quando(e.inicio) + " · " + e.cidade + " · " + FESTAS[e._f]) + "</option>"; }).join("");
+  $("#a-agenda").innerHTML += agenda.map(function(e, i){ return '<option value="' + i + '">' + esc(quando(e.inicio) + " · " + e.cidade + " · " + e._nome) + "</option>"; }).join("");
 });
 $("#a-agenda").addEventListener("change", function(){
   var e = agenda[this.value]; if (!e) return;
   $("#a-tipo").value = "festa"; if (CIDADES.indexOf(e.cidade) < 0) $("#a-cidade").innerHTML += "<option>" + esc(e.cidade) + "</option>";
-  $("#a-cidade").value = e.cidade; $("#a-festa").value = e._f; $("#a-tit").value = "Festa nova em " + e.cidade; $("#a-txt").value = FESTAS[e._f] + ", " + quando(e.inicio) + (e.local ? ", " + String(e.local).trim() : "") + ". Ingressos no Sympla."; $("#a-url").value = PAGINA[e._f]; tipo();
+  $("#a-cidade").value = e.cidade; $("#a-festa").value = e._duas ? "" : e._f; $("#a-tit").value = "Festa nova " + emCidade(e.cidade); $("#a-txt").value = e._nome + ", " + quando(e.inicio) + (e.local ? ", " + String(e.local).trim() : "") + ". Ingressos no Sympla."; $("#a-url").value = e._duas ? "/antr2k/" : PAGINA[e._f]; tipo();
 });
 tipo();
 if (token) carrega().catch(function(){});
