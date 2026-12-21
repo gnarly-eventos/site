@@ -111,6 +111,7 @@ function pinta(){
   $("#total").textContent = dados.subs.length;
   var porCidade = {}, not = 0; dados.subs.forEach(function(s){ if (s[0]) porCidade[s[0]] = (porCidade[s[0]] || 0) + 1; if (s[2]) not++; });
   $("#resumo").textContent = dados.subs.length === 1 ? "aparelho com avisos ativados. " + not + " com notícias." : "aparelhos com avisos ativados. " + not + " com notícias.";
+  if (typeof dados.hoje === "number") $("#resumo").textContent += " Hoje, " + dados.hoje + (dados.hoje === 1 ? " ativou ou renovou" : " ativaram ou renovaram") + " (o plano grátis aguenta 1.000 por dia)." + (dados.hoje >= 600 || dados.subs.length >= 1000 ? " Está na hora de ver o plano pago da Cloudflare." : "");
   $("#cidades").innerHTML = Object.keys(porCidade).sort(function(a, b){ return porCidade[b] - porCidade[a]; }).map(function(c){ return "<li>" + esc(c) + ": " + porCidade[c] + "</li>"; }).join("");
   $("#t-estado").textContent = dados.teste ? "Tem " + dados.teste + (dados.teste === 1 ? " celular de teste marcado." : " celulares de teste marcados.") + " Todo aviso passa primeiro por ele." : "Nenhum celular de teste ainda. Sem ele, nada sai para todos.";
   var ras = dados.avisos.filter(function(a){ return a.estado !== "enviado"; }), env = dados.avisos.filter(function(a){ return a.estado === "enviado"; });
