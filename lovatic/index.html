@@ -194,6 +194,16 @@ button{font:inherit;color:inherit}
 /* capa do evento (a arte do Sympla), em cima de cada data */
 .capa-ev{grid-column:1/-1;display:block;aspect-ratio:1600/838;overflow:hidden;border-radius:6px;background:#000;box-shadow:0 0 0 2px var(--rosa),0 0 18px -2px var(--rosa)}
 .capa-ev img{display:block;width:100%;height:100%;object-fit:cover}
+/* selos na capa: últimos ingressos (adesivo) e esgotado (fita no canto, sem cobrir o logo) */
+.capa-ev{position:relative;container-type:inline-size}
+.evento .capa-ev.off img{filter:grayscale(1) brightness(.72)}
+.ult-capa{position:absolute;left:8px;top:8px;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:9px 12px 8px;border-radius:8px;font-weight:900;font-size:13px;letter-spacing:.05em;line-height:1;text-transform:uppercase;white-space:nowrap;background:var(--vermelho);color:#fff;border:2px solid #fff;box-shadow:0 0 14px -1px var(--vermelho);font-family:var(--f-texto)}
+.ult-capa::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#e4002b;box-shadow:0 0 0 2px #fff;animation:pisca-ult 1s ease-in-out infinite alternate}
+.ult-capa::before{background:#fff;box-shadow:none}
+.fita{position:absolute;left:auto;right:-46%;top:7.5%;width:160%;z-index:1;transform:rotate(14deg);padding:.5em 0 .42em;background:#e4002b;color:#fff;border-top:5px solid #000;border-bottom:5px solid #000;border-image:repeating-linear-gradient(100deg,#000 0 18px,#e4002b 18px 26px) 5;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:center;white-space:nowrap;overflow:hidden;font-size:13px;font-size:clamp(10px,3cqw,22px);line-height:1;text-transform:uppercase;font-family:var(--f-texto);font-weight:900;letter-spacing:.08em}
+@keyframes pisca-ult{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.ult-capa::before{animation:none}}
+
 .data{display:grid;justify-items:center;align-content:center;gap:2px;background:#000;color:#fff;border-radius:4px;padding:9px 4px;align-self:start;box-shadow:inset 0 0 0 1px var(--rosa),0 0 14px -2px var(--rosa)}
 .data .dia{font-family:var(--f-show);font-size:2rem;line-height:1;color:var(--rosa)}
 .data .mes{font-weight:900;font-size:.85rem;letter-spacing:.06em}
@@ -405,7 +415,8 @@ function titulo(s){
 }
 function prepara(ev,ajuste){
   ajuste=ajuste||{};
-  var partes=ev.nome.split(/\s+-\s+/).slice(1).filter(function(p){return !ENDERECO.test(p)&&!SO_CIDADE.test(p)});
+  var esgNome=/^\s*esgotado\s*!*\s*[-–:]?\s*/i.test(ev.nome);   /* "ESGOTADO! ..." escrito no nome do Sympla */
+  var partes=ev.nome.replace(/^\s*esgotado\s*!*\s*[-–:]?\s*/i,"").split(/\s+-\s+/).slice(1).filter(function(p){return !ENDERECO.test(p)&&!SO_CIDADE.test(p)});
   var d=ev.inicio.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   var dt=new Date(+d[1],+d[2]-1,+d[3]);
   var num=parseInt(ev.id.replace(/^s/,""),16);
@@ -416,7 +427,7 @@ function prepara(ev,ajuste){
     dia:d[3],mes:MES[+d[2]-1],sem:SEM[dt.getDay()],
     hora:(+d[4])+"h"+(d[5]!=="00"?d[5]:""),
     estreia:/^\s*estreia/i.test(ev.nome),
-    selo:ajuste.selo||"",
+    selo:esgNome?"esgotado":(ajuste.selo||""),
     fim:new Date(ev.fim).getTime(),
     url:ev.link||("https://www.sympla.com.br/event__"+num),
     capa:ev.capa?"../"+ev.capa:(ev.imagem||"")
@@ -458,7 +469,7 @@ var TELAS={
       var selo=e.selo==="esgotado"?'<span class="selo esgotado">ESGOTADO</span>':e.selo==="ultimos"?'<span class="selo ultimos">ÚLTIMOS</span>':"";
       if(e.estreia)selo='<span class="selo">ESTREIA</span>'+selo;
       var img=e.capa?'<img src="'+esc(e.capa)+'" alt="" loading="lazy" decoding="async" width="960" height="503" onerror="this.parentNode.remove()">':"";
-      var capa=!img?"":e.selo==="esgotado"?'<span class="capa-ev">'+img+'</span>':'<a class="capa-ev" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" aria-label="Comprar: '+esc(e.cidade)+'">'+img+'</a>';
+      var capa=!img?"":e.selo==="esgotado"?'<span class="capa-ev off">'+img+'<span class="fita" aria-hidden="true">Ingressos esgotados</span></span>':'<a class="capa-ev" href="'+esc(e.url)+'" target="_blank" rel="noopener" data-ev="'+esc(e.cidade)+'" aria-label="Comprar: '+esc(e.cidade)+'">'+img+(e.selo==="ultimos"?'<span class="ult-capa" aria-hidden="true">Últimos ingressos</span>':'')+'</a>';
       return '<article class="evento">'+capa+
         '<div class="data" aria-label="'+e.dia+' '+e.mes+'"><span class="dia">'+e.dia+'</span><span class="mes">'+e.mes+'</span><span class="sem">'+e.sem+'</span></div>'+
         '<div class="ev-info"><div class="ev-topo"><h3 class="cidade">'+esc(e.cidade)+'</h3>'+selo+'</div>'+

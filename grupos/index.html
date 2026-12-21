@@ -219,6 +219,15 @@ html:not([data-festa]) .nv-fim::before{content:"";position:absolute;top:-15px;ri
 footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--acido);color:var(--sobre,var(--preto));
   padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.92rem;line-height:1.5}
 .rodape-miolo{max-width:520px;margin:0 auto;display:grid;gap:6px}
+/* computador: título à esquerda, escolhas à direita */
+@media (min-width:960px){
+html:not(.galeria) main{position:relative;max-width:980px;min-height:300px;padding-left:400px;box-sizing:border-box}
+html:not(.galeria) main>header{position:absolute;left:0;top:0;width:344px}
+html:not(.galeria) main>header .marca{width:170px}
+html:not(.galeria) main>header h1{font-size:2rem;overflow-wrap:normal}
+html:not(.galeria) .rodape-miolo{max-width:980px}
+}
+
 footer strong{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
 footer a{color:var(--sobre,var(--preto));font-weight:900}
 </style>
