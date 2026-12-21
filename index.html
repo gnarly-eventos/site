@@ -8,6 +8,8 @@
 <meta name="description" content="Festas de fãs para fãs. Ingressos da A Night To Remember, Nostalgias 2000, Festa do Michael Jackson, Lovatic Experience e Festa do Harry Styles.">
 <meta name="theme-color" content="#000CFF">
 <link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<!-- App Gnarly: quem escolheu abrir o app numa festa vai direto para ela ao tocar no ícone (ver app.js) -->
+<script>try{if(/[?&]utm_medium=icone(&|$)/.test(location.search)){var gI={antr:"/antr/",nostalgias:"/antr2k/#nostalgias",michael:"/michael/",lovatic:"/lovatic/",harry:"/harry/"}[localStorage.getItem("gnarly_app_inicio")];if(gI)location.replace(gI.replace(/(#|$)/,"?utm_source=app&utm_medium=icone$1"))}}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gnarly Eventos">
 <meta property="og:description" content="Festas de fãs para fãs. Ingressos das nossas festas.">
@@ -504,6 +506,7 @@ footer .brilho{--w:34px; top:-21px; right:max(18px,calc(50% - 250px)); left:auto
       <li><b>Ingresso de aniversariante e código de desconto dos convidados.</b> Quando você faz o cadastro na página de aniversariante, guardamos o seu primeiro nome, o seu e-mail, a sua data de nascimento, a festa escolhida e o código entregue. A data de nascimento serve para conferir que o seu aniversário é no mês da festa; na entrada continua valendo o documento. Servem para o código ser seu, para você conseguir achá-lo de novo em qualquer aparelho e para sabermos quantos foram entregues. Para evitar abuso, contamos os pedidos por conexão durante 24 horas, sem guardar o endereço IP. O código também fica salvo no seu aparelho.</li>
       <li><b>Programação por e-mail (só se você se inscrever).</b> No campo "Receba a programação", ou ao marcar a opção de novidades quando gera o código, guardamos o seu primeiro nome, o seu e-mail, a sua cidade e as festas da inscrição. O campo já vem com uma cidade sugerida, calculada de forma aproximada pela sua conexão; você pode trocar, e nada é guardado antes de você enviar. Usamos só para avisar das datas e da abertura de ingressos dessas festas na sua cidade. Todo e-mail traz um link para você sair sozinho, na hora, quando quiser; também dá para pedir pelo nosso e-mail.</li>
       <li><b>Notificações do bloco (só se você ativar).</b> Quando você toca em "Ativar notificações" na página do Bloco A Night To Remember, guardamos o endereço que o seu navegador cria para receber notificações. Ele não traz seu nome, e-mail nem telefone e serve só para mandar os avisos do bloco para o seu aparelho. O aviso é entregue pelo serviço de notificações do próprio navegador (por exemplo, o do Google, no Chrome). Para parar, é só bloquear as notificações do site no navegador.</li>
+      <li><b>App Gnarly e avisos no celular (só se você ativar).</b> O app é o próprio site, aberto pelo ícone na tela do celular; instalar não pede cadastro. A cidade, as festas, a página de abertura e as opções de aviso que você escolhe ficam guardadas no seu aparelho. A cidade já vem sugerida de forma aproximada pela sua conexão, e você pode trocar. Para parar, toque em "Parar de receber avisos", no fim de qualquer página: os avisos param e essas escolhas são apagadas. Se você deixar nome e e-mail na tela de boas-vindas, vale o item "Programação por e-mail".</li>
       <li><b>Atendimento.</b> Quando você nos chama no WhatsApp ou por e-mail, recebemos seu nome, seu contato e as mensagens, e usamos só para responder.</li>
       <li><b>Fotos e vídeos dos eventos.</b> Conforme o item "Fotos e vídeos" acima.</li>
     </ul>
@@ -702,6 +705,6 @@ body{position:relative;min-height:100vh;min-height:100lvh}
 </script>
 <script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
-<script src="https://gnarlyeventos.com.br/app.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=4" defer></script>
 </body>
 </html>
