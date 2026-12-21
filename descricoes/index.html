@@ -82,6 +82,7 @@ function paragrafos(e){
   par('<b>'+(virada?'ANIVERSARIANTES DE DEZEMBRO E JANEIRO':'ANIVERSARIANTES DO MÊS DA FESTA')+':</b> desconto no link '+a("bday/"+f.bday+"/"+sig)+'. <b>Somente antecipado, na hora não tem.</b> O ingresso é intransferível: leve um documento que comprove o aniversário, sem ele o ingresso é invalidado e não há devolução.');
   par('<b>VAI LEVAR CONVIDADOS NO SEU ANIVERSÁRIO?</b> Na mesma página você gera na hora um código de desconto no ingresso pista para os seus amigos.');
   par('<b>GRUPO DE WHATSAPP DA FESTA:</b> '+a("grupos/"+f.bday));
+  par('<b>APP GNARLY:</b> receba no celular os avisos das festas da sua cidade. Instale em '+a("app"));
   barra();
   /* a casa numa frase só: primeiro a linha "O LOCAL", depois o resto (sem repetir chapelaria) */
   var casa=(I.casa||[]).filter(function(x){return x!==""}),temChap=casa.some(function(x){return /local possui chapelaria/i.test(x)});
