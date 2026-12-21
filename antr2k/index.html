@@ -231,6 +231,9 @@ a{color:inherit}
 .icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;width:100%;max-width:420px}
 .ico{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:8px;text-decoration:none;position:relative}
 .ico svg{width:48px;height:48px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.ico-img{display:block;width:48px;height:48px;border-radius:11px;border:2px solid #0A0A0A;box-sizing:border-box;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.ico-app,.ico-so{position:relative;display:block;font-style:normal}
+.ico-app::after{content:"↓";position:absolute;right:-7px;bottom:-5px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#000CFF;border:2px solid #0A0A0A;font:900 14px/1 system-ui,sans-serif}
 .ico span{font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;padding:2px 7px;border-radius:6px}
 .desk[data-festa="antr"] .ico span{color:var(--antr-cream);background:rgba(9,12,40,.55);text-shadow:0 1px 2px #000}
 .desk[data-festa="nost"] .ico span{color:var(--n-brown);background:var(--n-cream);border:2px solid var(--n-brown)}
@@ -715,6 +718,7 @@ function eventosDa(festa){
 
 /* ---------- ícones (desenhos próprios) ---------- */
 const ICON = {
+  app: `<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5" fill="#fff7e0" stroke="#3b2416" stroke-width="2"/><rect x="16.5" y="9" width="15" height="26" rx="2" fill="#7b2fd0" stroke="#3b2416" stroke-width="1.5"/><path d="M24 14v12M19.5 21.5l4.5 4.5 4.5-4.5" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="39.5" r="1.8" fill="#3b2416"/></svg>`,
   programacao: `<svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="27" rx="3" fill="#fff7e0" stroke="#3b2416" stroke-width="2"/><path d="M6 14l18 14 18-14" fill="none" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><path d="M36 4l1.9 4.2 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
   ingressos: `<svg viewBox="0 0 48 48"><path d="M6 14a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v5a5 5 0 0 0 0 10v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5a5 5 0 0 0 0-10z" fill="#ff4a64" stroke="#3b2416" stroke-width="2"/><path d="M31 12v24" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M18 18l1.8 4 4.4.4-3.3 2.9 1 4.3-3.9-2.3-3.8 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
   chat: `<svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><path d="M5 36c0-7 5-11 12-11s12 4 12 11z" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><circle cx="31" cy="19" r="7" fill="#59d36b" stroke="#145a26" stroke-width="2"/><path d="M19 41c0-7 5-11 12-11s12 4 12 11z" fill="#59d36b" stroke="#145a26" stroke-width="2"/></svg>`,
@@ -848,6 +852,11 @@ function montarDesk(){
     }
     icons.append(node);
   }
+  /* App Gnarly e página da Gnarly: também na área de trabalho (os mesmos itens do menu) */
+  const noApp = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  icons.append(
+    el("button", {class:"ico", type:"button", onclick:() => { const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("icone_app", {festa}); }}, svg(ICON.app), el("span", {}, noApp ? "App Gnarly" : "Baixar o app")),
+    el("a", {class:"ico", href:"/", onclick:() => track("icone_gnarly", {festa})}, el("img", {class:"ico-img", src:"/app-icone-192.png", alt:""}), el("span", {}, "Festas da Gnarly")));
   /* Bloco de Carnaval 2027: ícone na área de trabalho da Nostalgias; some sozinho depois de 08/02/2027 */
   if (festa === "nost" && blocoVale())
     icons.append(el("a", {class:"ico", href:"../bloco/", onclick:() => track("clique_bloco", {festa, origem:"icone"})}, svg(ICONE_BLOCO), el("span", {}, "Bloco de Carnaval")));
@@ -1122,6 +1131,10 @@ function montarMenu(){
       el("li", {}, el("button", {type:"button", onclick:() => abrir("chat")}, svg(ICON.chat), "Fale Conosco")),
       el("li", {}, el("a", {href:F.links.sympla, target:"_blank", rel:"noopener"}, svg(ICON.ingressos), "Todos os eventos no Sympla ↗")),
       el("hr"),
+      el("li", {}, el("button", {type:"button", onclick:() => abrir("programacao")}, svg(ICON.programacao), "Receber a programação")),
+      el("li", {}, el("button", {type:"button", onclick:() => { fecharMenu(); const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("menu_app", {festa}); }}, svg(ICON.app), (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) ? "App Gnarly e avisos" : "Baixar o app Gnarly")),
+      el("li", {}, el("a", {href:"/"}, el("img", {src:"/app-icone-192.png", alt:"", width:"24", height:"24", style:"flex:none;width:24px;height:24px;border-radius:6px"}), "Todas as festas da Gnarly")),
+      el("hr"),
       el("li", {}, el("button", {type:"button", onclick:() => { if (outra === "antr") location.href = "../antr/"; else location.hash = "nostalgias"; }}, svg(ICON.playlist), "Ir para " + FESTAS[outra].nome)),
       el("li", {}, el("button", {type:"button", onclick:() => { history.replaceState(null, "", location.pathname + location.search); rota(); }}, svg(ICON.sair), "Sair (escolher festa)"))
     ));
@@ -1190,7 +1203,7 @@ rota();
 })();
 </script>
 <script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
-<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
-<script src="https://gnarlyeventos.com.br/app.js?v=8" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=9" defer></script>
 </body>
 </html>
