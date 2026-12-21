@@ -450,7 +450,7 @@ function luz(i,empurra){
     el.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)luz(N+(dx<0?1:-1))},{passive:true});
   }
   N=i;
-  el.querySelector("img").src=fotos[i].g;
+  var gi=el.querySelector("img");gi.src=fotos[i].g;gi.alt="Foto "+(i+1)+" de "+fotos.length+" do álbum";
   el.querySelector(".barra span").textContent=(i+1)+" de "+fotos.length;
   el.querySelector("[data-luz=baixar]").href=fotos[i].g;
   var dc=el.querySelector(".dica");if(dc)dc.remove();
@@ -578,7 +578,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
-<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/app.js?v=15" defer></script>
 </body>

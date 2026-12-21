@@ -69,7 +69,7 @@
   --n-yellow-2: #ffe873;
   --n-orange: #ff9f1c;
   --n-purple: #7b2cbf;
-  --n-red: #ff2e4d;
+  --n-red: #ff2e4d;--n-red-texto: #d4002f;
   --n-pink: #ff8fc7;
   --n-cream: #fff6e0;
   --n-brown: #3b2416;
@@ -182,7 +182,7 @@ a{color:inherit}
 @keyframes pulsa{to{transform:scale(1.04) rotate(-1.500deg)}}
 .m-adesivo{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--n-cream);border:3px solid var(--n-brown);border-radius:12px;padding:6px 14px 7px;box-shadow:4px 4px 0 var(--n-brown);transform:rotate(1.500deg)}
 .m-adesivo small{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--n-purple)}
-.m-adesivo b{font-family:var(--f-nost);font-weight:400;font-size:clamp(14px,4.300vw,19px);line-height:1.1;color:var(--n-red);overflow-wrap:anywhere}
+.m-adesivo b{font-family:var(--f-nost);font-weight:400;font-size:clamp(14px,4.300vw,19px);line-height:1.1;color:var(--n-red-texto);overflow-wrap:anywhere}
 .m-nost .m-go{background:var(--n-purple);color:var(--n-yellow);font-family:var(--f-nost);font-weight:400;border-color:var(--n-brown);box-shadow:0 4px 0 var(--n-brown)}
 .escolha .idade{flex:none;margin:0;padding:7px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#0d0d14;color:#cfcbe0;font-size:11.500px;line-height:1.35}
 .escolha .idade b{color:#fff}
@@ -287,7 +287,7 @@ a{color:inherit}
 .ev.destaque .ev-capa{margin-top:4px}
 /* evento em destaque (Réveillon ou "destaque": true no ajustes.json) */
 .ev.destaque{position:relative;margin:14px 0 8px;padding:20px 10px 12px;border:3px solid var(--n-brown);border-radius:12px;background:var(--n-yellow);box-shadow:5px 5px 0 var(--n-brown)}
-.ev.destaque .faixa{position:absolute;left:10px;top:-13px;padding:4px 10px 3px;border:2px solid var(--n-brown);border-radius:999px;background:var(--n-red);color:#fff;font-family:var(--f-nost);font-size:12px;letter-spacing:.04em;transform:rotate(-2deg);animation:pisca-dest 1.6s ease-in-out infinite alternate}
+.ev.destaque .faixa{position:absolute;left:10px;top:-13px;padding:4px 10px 3px;border:2px solid var(--n-brown);border-radius:999px;background:var(--n-red-texto);color:#fff;font-family:var(--f-nost);font-size:12px;letter-spacing:.04em;transform:rotate(-2deg);animation:pisca-dest 1.6s ease-in-out infinite alternate}
 @keyframes pisca-dest{to{transform:rotate(1deg) scale(1.06)}}
 .desk[data-festa="antr"] .ev.destaque{border:1px solid var(--antr-gold);background:#fdf1cf;box-shadow:0 0 0 3px rgba(226,176,74,.25)}
 .desk[data-festa="antr"] .ev.destaque .faixa{font-family:var(--f-antr);font-weight:700;background:#221e5c;color:var(--antr-gold-hi);border:1px solid var(--antr-gold)}
@@ -298,7 +298,8 @@ a{color:inherit}
 .date .w{font-size:10px;font-weight:800;letter-spacing:.06em;margin-top:4px;opacity:.8}
 .desk[data-festa="antr"] .date{background:linear-gradient(180deg,#221e5c,#141238);color:var(--antr-gold-hi);box-shadow:inset 0 0 0 1px rgba(226,176,74,.6)}
 .desk[data-festa="antr"] .date .d{font-family:var(--f-antr);font-weight:700}
-.desk[data-festa="nost"] .date{background:var(--n-red);color:var(--n-yellow);border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
+.desk[data-festa="nost"] .date .m,.desk[data-festa="nost"] .date .w{color:#fff0a8;opacity:1}
+.desk[data-festa="nost"] .date{background:var(--n-red-texto);color:var(--n-yellow);border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
 .desk[data-festa="nost"] .date .d{font-family:var(--f-nost);text-shadow:2px 2px 0 var(--n-brown)}
 .ev-main{display:flex;flex-direction:column;gap:4px;min-width:0}
 .city{font-weight:900;font-size:17px;letter-spacing:.01em;text-transform:uppercase;line-height:1.15}
@@ -334,7 +335,7 @@ a{color:inherit}
 .desk[data-festa="antr"] .ev-prox{color:var(--antr-ink);border:1px solid var(--antr-gold)}
 .buy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .desk[data-festa="antr"] .buy{background:linear-gradient(#f6d77f,#cf9f3d);color:var(--antr-ink);box-shadow:0 2px 0 #8a6416,inset 0 1px 0 #fff3c8}
-.desk[data-festa="nost"] .buy{background:var(--n-red);color:#fff;border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
+.desk[data-festa="nost"] .buy{background:var(--n-red-texto);color:#fff;border:2px solid var(--n-brown);box-shadow:3px 3px 0 var(--n-brown)}
 .buy:active{transform:translateY(2px);box-shadow:none}
 .ev-aviso{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:700;line-height:1.35;background:#fff3c4;color:#3b2416;border:2px solid var(--n-brown)}
 .desk[data-festa="antr"] .ev-aviso{background:#fdf1cf;color:var(--antr-ink);border:1px solid var(--antr-gold)}
@@ -581,7 +582,7 @@ a{color:inherit}
   </defs>
 </svg>
 
-<script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/aniversario/niver.js?v=2"></script>
 <script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
@@ -1202,7 +1203,7 @@ rota();
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
-<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/app.js?v=15" defer></script>
 </body>

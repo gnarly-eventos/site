@@ -57,7 +57,7 @@ function monta(o){
       var campo='font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid currentColor;background:#fff;color:#111;width:100%;box-sizing:border-box';
       var falaZap='<a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">';
       st.meses=(nv.meses&&nv.meses.length?nv.meses:[fmt(d,{month:"long"})]).map(function(m){return String(m).toLowerCase()});
-      var erro={fora:"Não deu para liberar agora. Tente de novo em instantes ou fale com a gente no WhatsApp.",nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",nao_achei:"Não achamos cadastro com esse e-mail e essa data de nascimento nesta festa. Confira os dados ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
+      var erro={fora:"Não deu para liberar agora. Tente de novo em instantes ou fale com a gente no WhatsApp.",nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",idade:"As festas são para maiores de 18 anos. O cadastro é só para quem já tiver 18 no dia da festa.",nao_achei:"Não achamos cadastro com esse e-mail e essa data de nascimento nesta festa. Confira os dados ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
       var liberado=!!(lib[ev.id]||(meu&&meu.codigo))&&ops.length>0;
       /* antes de liberar o ingresso e o código: nome, e-mail e data de nascimento (o mês tem de ser o da festa) */
       var portao='<div class="nv-passo nv-fim"><div class="nv-cupom" style="'+caixa+'">'+
@@ -146,6 +146,8 @@ function monta(o){
       var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dn),nasc="";
       if(m){var dd=+m[1],mm=+m[2],aa=+m[3],dt=new Date(aa,mm-1,dd);if(dt.getFullYear()===aa&&dt.getMonth()===mm-1&&dt.getDate()===dd&&aa>1900&&dt<new Date())nasc=aa+"-"+("0"+mm).slice(-2)+"-"+("0"+dd).slice(-2)}
       var ruim=rec?(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":!nasc?"nasc":""):nome.length<2?"nome":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":!nasc?"nasc":(st.meses||[]).indexOf(MES[+nasc.slice(5,7)-1])<0?"mes":"";
+      /* festas para maiores: só cadastra quem já tiver 18 anos no dia da festa */
+      if(!ruim&&!rec){var fe=new Date(ev.ini);if(new Date(+nasc.slice(0,4)+18,+nasc.slice(5,7)-1,+nasc.slice(8,10))>new Date(fe.getFullYear(),fe.getMonth(),fe.getDate()))ruim="idade"}
       var repoe=function(){var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail"),c=alvo.querySelector(".nv-nasc"),n=alvo.querySelector(".nv-nov");if(a)a.value=nome;if(b)b.value=mail;if(c)c.value=dn;if(n)n.checked=nov};
       if(ruim){st.cupErr=ruim;pinta();repoe();var f=alvo.querySelector(ruim==="nome"?".nv-nome":ruim==="email"?".nv-mail":".nv-nasc");if(f)try{f.focus({preventScroll:true})}catch(_){}if(ruim==="mes")track("aniversariante_conferencia",{resultado:"mes_diferente",cidade:ev.cidade,evento_id:id});return}
       t.disabled=true;t.textContent=rec?"Procurando…":"Liberando…";
@@ -157,7 +159,7 @@ function monta(o){
           if(x.j.ingressos&&x.j.ingressos.length){ing[id]=x.j.ingressos;guarda("gnarly_niver_ing",ing)}
           if(x.s===200&&x.j.codigo){cup[id]={codigo:String(x.j.codigo),nome:String(x.j.nome||nome),email:mail};guarda("gnarly_niver_cupons",cup);libera();return fim("")}
           if(rec)return fim(x.s===404?"nao_achei":"email");
-          if(/^(nome|email|nasc|mes)$/.test(x.j.erro||""))return fim(x.j.erro);
+          if(/^(nome|email|nasc|mes|idade)$/.test(x.j.erro||""))return fim(x.j.erro);
           libera();fim("fora"); /* sem estoque ou limite: libera o ingresso e o código fica pelo WhatsApp */
         }).catch(function(){if(rec)return fim("nao_achei");libera();fim("fora")});
       return;

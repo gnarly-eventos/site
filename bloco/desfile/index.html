@@ -47,7 +47,7 @@
 <style>
 :root{
   --creme:#f7e9a6; --creme2:#efd577; --papel:#fff8dc; --tinta:#4a0d1f;
-  --verm:#e8232e; --rosa:#ff3f8e; --laranja:#ff6a1f; --magenta:#d436c9; --roxo:#6a2bb3; --ouro:#ffd84a; --azul:#2a6df0;
+  --verm:#d91f2a; --rosa:#ff3f8e; --laranja:#ff6a1f; --magenta:#d436c9; --roxo:#6a2bb3; --ouro:#ffd84a; --azul:#2a6df0;
   --f-tit:"Titan One","Arial Black",system-ui,sans-serif; --f:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --lado:max(16px,env(safe-area-inset-left,0px));
   --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
@@ -68,8 +68,9 @@ section::before{content:"";position:absolute;inset:0;background:var(--grao);mix-
 .bt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tinta)}
 .bt.verm{background:var(--verm);color:#fff}
 .bt svg{width:20px;height:20px;flex:none}
-.bt.rosa{background:var(--rosa);color:#fff;cursor:pointer}
-.flut{position:fixed;z-index:2147482000;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:3px solid var(--tinta);border-radius:999px;background:#25d366;color:#fff;font:900 14px/1 var(--f);text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:0 4px 0 var(--tinta);cursor:pointer;transition:bottom .25s,transform .12s}
+.bt.rosa{background:#e0196f;color:#fff;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+.flut{position:fixed;z-index:2147482000;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:3px solid var(--tinta);border-radius:999px;background:#25d366;color:var(--tinta);font:900 14px/1 var(--f);box-shadow:0 4px 0 var(--tinta);cursor:pointer;transition:bottom .25s,transform .12s}
 .flut:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
 .flut svg{width:18px;height:18px}
 .flut[hidden]{display:none}
@@ -123,7 +124,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 .linha .h{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:3px solid var(--tinta);background:var(--ouro);box-shadow:0 5px 0 var(--tinta);font:400 28px/1 var(--f-tit)}
 .linha li:nth-child(2) .h{background:var(--papel)}
 .linha li:nth-child(3) .h{background:#8fd0ff}
-.linha li:nth-child(4) .h{background:var(--laranja);color:#fff}
+.linha li:nth-child(4) .h{background:var(--laranja)}
 .linha .q{padding:13px 15px;border:3px solid var(--tinta);border-radius:16px;background:var(--papel);box-shadow:0 5px 0 var(--tinta)}
 .linha .q b{display:block;font:400 21px/1.1 var(--f-tit);text-transform:uppercase;letter-spacing:.01em;color:var(--verm)}
 .linha .q span{display:block;margin-top:4px;font-size:16px;line-height:1.35;font-weight:800}
@@ -208,7 +209,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 /* ---------- redes, patrocinadores, fim ---------- */
 .redes{background:var(--roxo);text-align:center}
 .redes .bt{width:100%;max-width:420px;margin-top:12px;display:flex}
-.redes .bt small{font:800 13px/1 var(--f);opacity:.8}
+.redes .bt small{font:800 13px/1 var(--f)}
 .redes p{color:#fff;font-weight:800;margin-top:22px;line-height:1.45}
 .redes p a{font-weight:900}
 .patro{background:var(--papel);text-align:center}
@@ -445,7 +446,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
     <div class="txt"><h3>Em caso de emergência</h3><p>Procure a viatura de polícia mais próxima ao longo do trajeto ou ligue. A ligação é gratuita.</p>
     <ul class="fones">
       <li><a class="fone" href="tel:190" style="--c:#2a6df0" aria-label="Ligar para 190, Polícia Militar"><b>190</b><span>Polícia Militar</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c-1.7 0-3.3 1.5-3 3.7C4.9 14 10 19.1 17.8 20.4c2.2.3 3.7-1.3 3.7-3v-1.7c0-.7-.5-1.3-1.2-1.5l-3.3-.8c-.6-.1-1.2.1-1.5.6l-.9 1.3c-2.5-1.2-4.5-3.2-5.7-5.7l1.3-.9c.5-.3.7-.9.6-1.5l-.8-3.3c-.2-.7-.8-1.2-1.5-1.2z" fill="currentColor"/></svg>Ligar</i></a></li>
-      <li><a class="fone" href="tel:192" style="--c:#e8232e" aria-label="Ligar para 192, SAMU (ambulância)"><b>192</b><span>SAMU (ambulância)</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c-1.7 0-3.3 1.5-3 3.7C4.9 14 10 19.1 17.8 20.4c2.2.3 3.7-1.3 3.7-3v-1.7c0-.7-.5-1.3-1.2-1.5l-3.3-.8c-.6-.1-1.2.1-1.5.6l-.9 1.3c-2.5-1.2-4.5-3.2-5.7-5.7l1.3-.9c.5-.3.7-.9.6-1.5l-.8-3.3c-.2-.7-.8-1.2-1.5-1.2z" fill="currentColor"/></svg>Ligar</i></a></li>
+      <li><a class="fone" href="tel:192" style="--c:#d91f2a" aria-label="Ligar para 192, SAMU (ambulância)"><b>192</b><span>SAMU (ambulância)</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c-1.7 0-3.3 1.5-3 3.7C4.9 14 10 19.1 17.8 20.4c2.2.3 3.7-1.3 3.7-3v-1.7c0-.7-.5-1.3-1.2-1.5l-3.3-.8c-.6-.1-1.2.1-1.5.6l-.9 1.3c-2.5-1.2-4.5-3.2-5.7-5.7l1.3-.9c.5-.3.7-.9.6-1.5l-.8-3.3c-.2-.7-.8-1.2-1.5-1.2z" fill="currentColor"/></svg>Ligar</i></a></li>
       <li><a class="fone" href="tel:193" style="--c:#c8430d" aria-label="Ligar para 193, Bombeiros"><b>193</b><span>Bombeiros</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c-1.7 0-3.3 1.5-3 3.7C4.9 14 10 19.1 17.8 20.4c2.2.3 3.7-1.3 3.7-3v-1.7c0-.7-.5-1.3-1.2-1.5l-3.3-.8c-.6-.1-1.2.1-1.5.6l-.9 1.3c-2.5-1.2-4.5-3.2-5.7-5.7l1.3-.9c.5-.3.7-.9.6-1.5l-.8-3.3c-.2-.7-.8-1.2-1.5-1.2z" fill="currentColor"/></svg>Ligar</i></a></li>
       <li><a class="fone" href="tel:153" style="--c:#6a2bb3" aria-label="Ligar para 153, Guarda Civil Metropolitana"><b>153</b><span>Guarda Civil Metropolitana</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c-1.7 0-3.3 1.5-3 3.7C4.9 14 10 19.1 17.8 20.4c2.2.3 3.7-1.3 3.7-3v-1.7c0-.7-.5-1.3-1.2-1.5l-3.3-.8c-.6-.1-1.2.1-1.5.6l-.9 1.3c-2.5-1.2-4.5-3.2-5.7-5.7l1.3-.9c.5-.3.7-.9.6-1.5l-.8-3.3c-.2-.7-.8-1.2-1.5-1.2z" fill="currentColor"/></svg>Ligar</i></a></li>
       <li><a class="fone" href="tel:180" style="--c:#c2185b" aria-label="Ligar para 180, Central de Atendimento à Mulher"><b>180</b><span>Central de Atendimento à Mulher</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c-1.7 0-3.3 1.5-3 3.7C4.9 14 10 19.1 17.8 20.4c2.2.3 3.7-1.3 3.7-3v-1.7c0-.7-.5-1.3-1.2-1.5l-3.3-.8c-.6-.1-1.2.1-1.5.6l-.9 1.3c-2.5-1.2-4.5-3.2-5.7-5.7l1.3-.9c.5-.3.7-.9.6-1.5l-.8-3.3c-.2-.7-.8-1.2-1.5-1.2z" fill="currentColor"/></svg>Ligar</i></a></li>
@@ -468,7 +469,7 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
 <section class="redes" id="redes" aria-labelledby="redes-t">
   <h2 class="tit" id="redes-t">Siga a gente</h2>
   <a class="bt" href="https://www.instagram.com/d1sneypartybr/" target="_blank" rel="noopener"><span>@d1sneypartybr<br><small>A Night To Remember no Instagram</small></span></a>
-  <a class="bt" href="https://www.instagram.com/nostalgias2000.party/" target="_blank" rel="noopener" style="background:var(--rosa);color:#fff"><span>@nostalgias2000.party<br><small>Nostalgias 2000 no Instagram</small></span></a>
+  <a class="bt" href="https://www.instagram.com/nostalgias2000.party/" target="_blank" rel="noopener" style="background:#e0196f;color:#fff"><span>@nostalgias2000.party<br><small>Nostalgias 2000 no Instagram</small></span></a>
   <p>Dúvidas? <a href="https://wa.me/5511957293333" target="_blank" rel="noopener">WhatsApp (11) 95729-3333</a></p>
 </section>
 
@@ -581,7 +582,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
   document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
-<script src="../aovivo.js?v=5" defer></script>
+<script src="../aovivo.js?v=6" defer></script>
 <script src="https://gnarlyeventos.com.br/app.js?v=15" defer></script>
 </body>
 </html>
