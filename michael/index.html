@@ -431,7 +431,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="v-btn v-prox" id="visor-prox" type="button" aria-label="Próxima foto">›</button>
 </div>
 
-<script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/aniversario/niver.js?v=2"></script>
 <script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
@@ -592,7 +592,7 @@ function montaNiver(EV){
 /* ---------- fotos ---------- */
 $("#grade").innerHTML=FOTOS.map(function(f,i){return '<button class="foto" type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+' de '+FOTOS.length+'"><img src="fotos/'+f+'-t.webp" alt="" loading="lazy" width="360" height="480"></button>'}).join("");
 var vi=0;
-function mostraFoto(i){vi=(i+FOTOS.length)%FOTOS.length;$("#visor-img").src="fotos/"+FOTOS[vi]+".webp";$("#visor-n").textContent=(vi+1)+" / "+FOTOS.length}
+function mostraFoto(i){vi=(i+FOTOS.length)%FOTOS.length;var vf=$("#visor-img");vf.src="fotos/"+FOTOS[vi]+".webp";vf.alt="Foto "+(vi+1)+" de "+FOTOS.length+" da Festa do Michael Jackson";$("#visor-n").textContent=(vi+1)+" / "+FOTOS.length}
 function abreVisor(i){mostraFoto(i);$("#visor").hidden=false;$("#visor-x").focus();track("ver_foto",{foto:i+1})}
 function fechaVisor(){$("#visor").hidden=true}
 $("#visor-x").onclick=fechaVisor;
@@ -684,7 +684,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
 </script>
 <script>/* tocar na logo volta ao início da página da festa */
 (function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
-<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/app.js?v=15" defer></script>
 </body>

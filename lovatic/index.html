@@ -344,7 +344,7 @@ button{font:inherit;color:inherit}
 </div>
 
 <script id="previa" type="application/json">[{"id":"s37af86","nome":"LOVATIC EXPERIENCE - Edição SÃO PAULO - Augusta Hi-Fi: Rua Augusta, 591","inicio":"2027-01-09T23:00:00-03:00","fim":"2027-01-10T05:00:00-03:00","cidade":"São Paulo","local":"Augusta Hi-Fi","link":""}]</script>
-<script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/aniversario/niver.js?v=2"></script>
 <script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script>
@@ -522,7 +522,7 @@ function montaPedais(){
 
 /* ---------- Visor de fotos ---------- */
 var vi=0;
-function mostraFoto(i){vi=(i+FOTOS.length)%FOTOS.length;$("#visor-img").src="fotos/"+FOTOS[vi]+".webp";$("#visor-n").textContent=(vi+1)+"/"+FOTOS.length}
+function mostraFoto(i){vi=(i+FOTOS.length)%FOTOS.length;var vf=$("#visor-img");vf.src="fotos/"+FOTOS[vi]+".webp";vf.alt="Foto "+(vi+1)+" de "+FOTOS.length+" da Lovatic Experience";$("#visor-n").textContent=(vi+1)+"/"+FOTOS.length}
 function abreVisor(i){mostraFoto(i);$("#visor").hidden=false;$("#visor-fechar").focus();track("ver_foto",{foto:i+1})}
 function fechaVisor(){$("#visor").hidden=true}
 $("#visor-fechar").onclick=fechaVisor;
@@ -614,7 +614,7 @@ body{position:relative;min-height:100vh;min-height:100lvh}
 </script>
 <script>/* tocar na logo volta ao início da página da festa */
 (function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
-<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/app.js?v=15" defer></script>
 </body>

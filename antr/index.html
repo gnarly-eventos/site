@@ -122,7 +122,7 @@ section{position:relative;scroll-margin-top:0}
 @keyframes chama{from{box-shadow:0 4px 0 var(--dourado),0 0 0 0 rgba(255,253,247,0)}to{box-shadow:0 4px 0 var(--dourado),0 0 22px 5px rgba(255,253,247,.65)}}
 .agenda{width:100%}
 .ag-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 6px;font-family:var(--f-time);font-size:19px;letter-spacing:.08em;line-height:1;color:var(--branco);text-shadow:0 2px 0 rgba(40,0,6,.5)}
-.taxa{margin:10px 0 0;font-family:var(--f-texto);font-weight:800;font-size:12.5px;line-height:1.35;color:var(--dourado)}
+.taxa{margin:10px 0 0;font-family:var(--f-texto);font-weight:800;font-size:12.5px;line-height:1.35;color:#ffe28f}
 .ag-t small{font-family:var(--f-texto);font-weight:900;font-size:12.500px;letter-spacing:.08em;color:var(--dourado)}
 .trilho{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
 .trilho::-webkit-scrollbar{display:none}
@@ -191,7 +191,7 @@ section{position:relative;scroll-margin-top:0}
 @keyframes papel{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
 .folha::before{content:"";position:absolute;left:50%;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a96,var(--vermelho) 55%,var(--vinho));box-shadow:1px 3px 3px rgba(0,0,0,.4)}
 .dia{align-self:start;background:var(--vermelho);color:var(--branco);border:3px solid var(--tinta);border-radius:8px;padding:6px 3px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1}
-.dia .w{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--dourado)}
+.dia .w{font-size:11px;font-weight:900;letter-spacing:.12em;color:#ffe28f}
 .dia .d{font-family:var(--f-time);font-size:30px;margin:3px 0 2px;font-variant-numeric:tabular-nums}
 .dia .m{font-size:11px;font-weight:900;letter-spacing:.14em}
 .dia .h{margin-top:5px;padding-top:4px;width:76%;border-top:1px solid rgba(255,255,255,.5);font-family:var(--f-led);font-weight:700;font-size:13px}
@@ -254,13 +254,13 @@ section{position:relative;scroll-margin-top:0}
 .nv-copias{display:flex;flex-wrap:wrap;gap:8px}
 .nv-copiar{font-weight:800;font-size:14px;padding:9px 12px;border:2px solid var(--tinta);border-radius:8px;background:var(--creme);color:var(--tinta)}
 .nv-copias input{flex:1 1 100%;min-width:0;font:600 13px var(--f-texto);padding:8px;border:2px solid var(--tinta);border-radius:8px}
-.convite .btn.zap{background:#1fae4f;color:var(--branco)}
+.convite .btn.zap{background:#15803d;color:var(--branco)}
 .bilhete .link{align-self:flex-start;text-align:left;border:0;background:none;padding:0;font-family:var(--f-mao);font-size:21px;line-height:30px;color:var(--vermelho);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- grupos de WhatsApp por cidade ---------- */
 .grupos{background:linear-gradient(180deg,#e9e2d2,#d6cdb8);padding-block:24px 28px}
 .grupos .dentro{display:flex;flex-direction:column;gap:14px}
-.grupos .titulo span{background:#1c8f43}
+.grupos .titulo span{background:#1a8540}
 .grupos .linha{margin:-4px 0 0;text-align:center;font-family:var(--f-mao);font-size:20px;line-height:1.15;color:var(--vinho)}
 .lista-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 8px}
 .lista-g li{display:flex;min-width:0}
@@ -272,7 +272,7 @@ section{position:relative;scroll-margin-top:0}
 .grupo.tem{background:#fff3a6}
 /* aparecem 6 cidades (as com festa à venda primeiro); o botão mostra as outras */
 .lista-g li[hidden]{display:none}
-.mais-g{align-self:center;min-height:46px;padding:0 22px;border:3px solid var(--tinta);border-radius:999px;background:#1c8f43;color:#fff;box-shadow:0 4px 0 var(--tinta);font-family:var(--f-time);font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.mais-g{align-self:center;min-height:46px;padding:0 22px;border:3px solid var(--tinta);border-radius:999px;background:#1a8540;color:#fff;box-shadow:0 4px 0 var(--tinta);font-family:var(--f-time);font-size:15px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .mais-g:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
 
 /* ---------- anuário (fotos) ---------- */
@@ -325,7 +325,7 @@ section{position:relative;scroll-margin-top:0}
 .bilhete{position:relative;background:repeating-linear-gradient(180deg,var(--branco) 0 29px,#b9d3f0 29px 30px);padding:16px 14px 14px 44px;transform:rotate(-.7deg);box-shadow:3px 5px 10px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
 .bilhete::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f08a94}
 .bilhete p{margin:0;font-family:var(--f-mao);font-size:21px;line-height:30px}
-.bilhete .btn{align-self:flex-start;background:#1fae4f;color:var(--branco);font-size:15px}
+.bilhete .btn{align-self:flex-start;background:#15803d;color:var(--branco);font-size:15px}
 .bilhete .btn.dv-btn{background:var(--dourado);color:var(--tinta);cursor:pointer}
 .bilhete form{display:flex;gap:8px;margin-top:2px}
 .bilhete input{flex:1;min-width:0;font-family:var(--f-mao);font-size:19px;padding:7px 10px;border:3px solid var(--tinta);border-radius:8px;background:var(--branco);color:var(--tinta)}
@@ -365,10 +365,10 @@ section{position:relative;scroll-margin-top:0}
 .bloco-cta i{display:inline-block;margin-top:11px;font-style:normal;font-family:var(--f-time);font-size:15px;letter-spacing:.05em;line-height:1;padding:9px 14px 8px;border:3px solid #4a0d1f;border-radius:8px;background:#ffd84a;color:#4a0d1f;box-shadow:0 3px 0 #4a0d1f}
 .folha.do-bloco{margin-top:10px;padding:22px 13px 13px;background:#ffd84a;color:#4a0d1f;border:3px solid #4a0d1f;border-radius:12px;box-shadow:5px 5px 0 #4a0d1f;animation:none;transform:none}
 .folha.do-bloco::before{display:none}
-.folha.do-bloco .faixa{position:absolute;left:12px;top:-14px;font-family:var(--f-time);font-size:14px;letter-spacing:.08em;line-height:1;padding:6px 12px 5px;border:3px solid #4a0d1f;border-radius:999px;background:#e8232e;color:#fff;transform:rotate(-2deg);animation:virada 1.6s ease-in-out infinite alternate}
+.folha.do-bloco .faixa{position:absolute;left:12px;top:-14px;font-family:var(--f-time);font-size:14px;letter-spacing:.08em;line-height:1;padding:6px 12px 5px;border:3px solid #4a0d1f;border-radius:999px;background:#d91f2a;color:#fff;transform:rotate(-2deg);animation:virada 1.6s ease-in-out infinite alternate}
 .folha.do-bloco .capa{border-color:#4a0d1f;border-radius:8px;box-shadow:none}
 .folha.do-bloco .onde{color:#4a0d1f}
-.folha.do-bloco .comprar{background:#e8232e;color:#fff;border-color:#4a0d1f;box-shadow:0 3px 0 #4a0d1f}
+.folha.do-bloco .comprar{background:#d91f2a;color:#fff;border-color:#4a0d1f;box-shadow:0 3px 0 #4a0d1f}
 /* ---------- abertura: cortina do teatro ---------- */
 .vinheta{position:fixed;inset:0;z-index:60;overflow:hidden;display:grid;place-items:center}
 .vinheta .pano{position:absolute;top:0;bottom:0;width:50.500%;transition:transform 1s cubic-bezier(.7,0,.25,1);
@@ -552,7 +552,7 @@ section{position:relative;scroll-margin-top:0}
   <button type="button" id="pular">Pular</button>
 </div>
 
-<script src="https://gnarlyeventos.com.br/aniversario/niver.js"></script>
+<script src="https://gnarlyeventos.com.br/aniversario/niver.js?v=2"></script>
 <script src="https://gnarlyeventos.com.br/duvidas/duvidas.js"></script>
 <script src="https://gnarlyeventos.com.br/fotos/capas.js"></script>
 <script src="https://gnarlyeventos.com.br/grupos/grupos.js"></script>
@@ -792,7 +792,7 @@ $("#subir").onclick=function(){ir("corredor")};
 
 /* ---------- visor de fotos ---------- */
 var vi=0;
-function mostra(i){vi=(i+FOTOS.length)%FOTOS.length;$("#visor-img").src=FOTOS[vi];$("#visor-n").textContent=(vi+1)+" / "+FOTOS.length}
+function mostra(i){vi=(i+FOTOS.length)%FOTOS.length;var vf=$("#visor-img");vf.src=FOTOS[vi];vf.alt="Foto "+(vi+1)+" de "+FOTOS.length+" da A Night To Remember";$("#visor-n").textContent=(vi+1)+" / "+FOTOS.length}
 function abreVisor(i){mostra(i);$("#visor").hidden=false;$("#visor-x").focus();track("ver_foto",{foto:i+1})}
 function fechaVisor(){$("#visor").hidden=true}
 $("#visor-x").onclick=fechaVisor;
@@ -962,7 +962,7 @@ medeRolagem();
 </script>
 <script>/* tocar na logo volta ao início da página da festa */
 (function(){var l=document.querySelector("[data-casa]");if(!l)return;function ir(){location.href="./"}l.style.cursor="pointer";l.setAttribute("role","link");l.tabIndex=0;l.addEventListener("click",ir);l.addEventListener("keydown",function(e){if(e.key==="Enter")ir()})})();</script>
-<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/app.js?v=15" defer></script>
 </body>
