@@ -44,9 +44,24 @@
       if(ESTADO.onde) a.appendChild(el("p", "Trio: " + (ESTADO.onde_texto || RUAS[ESTADO.onde])));
       if(ESTADO.atualizado) a.appendChild(el("small", "Publicado em " + hora(ESTADO.atualizado)));
     }
+    var tem = !!(ESTADO && ESTADO.ativo);
+    $("zap").hidden = !tem; $("zap-dica").hidden = !tem; $("copiar").textContent = "Copiar para o WhatsApp";
     var h = $("hist"); h.textContent = "";
     HIST.slice(0, 12).forEach(function(x){ h.appendChild(el("li", hora(x.q) + " · " + (x.selo || "") + (x.onde ? " · " + (x.onde_texto || RUAS[x.onde]) : "") + (x.texto ? " · " + x.texto : ""))); });
     if(!HIST.length) h.appendChild(el("li", "Nenhum ainda."));
+  }
+  function textoZap(){
+    var t = [];
+    if(ESTADO.selo) t.push("*" + ESTADO.selo.toUpperCase() + "*");
+    if(ESTADO.texto) t.push(ESTADO.texto);
+    if(ESTADO.onde) t.push("Trio agora: " + (ESTADO.onde_texto || RUAS[ESTADO.onde]).replace(/^Chegou no /, "") + (ESTADO.onde === 5 ? " (chegada)" : ""));
+    t.push("", "Acompanhe ao vivo: gnarly.cc/bloco");
+    return t.join("\n");
+  }
+  function copia(){
+    var txt = textoZap(), ok = function(){ $("copiar").textContent = "Copiado! Agora abra o grupo e cole"; };
+    var velho = function(){ var a = document.createElement("textarea"); a.value = txt; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); ok(); }catch(e){ $("copiar").textContent = "Não deu para copiar"; } document.body.removeChild(a); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, velho); else velho();
   }
   function carrega(){
     return chama("/controle/dados").then(function(d){
@@ -109,6 +124,7 @@
     publica({ativo: true, cor: cor, selo: selo, texto: texto, onde: onde, onde_texto: ot, avisar: $("avisar").checked});
   };
   $("desligar").onclick = function(){ if(confirm("Esconder a caixinha de avisos do site?")) publica({ativo: false, avisar: false}); };
+  $("copiar").onclick = copia;
   $("sair").onclick = function(){ guarda(""); tela("entrar"); };
 
   if(token) carrega(); else tela("entrar");
