@@ -259,7 +259,7 @@ function ativar(bt){
     if (p !== "granted") { falha("Para receber, toque em Permitir quando o celular perguntar."); return; }
     return inscreve(cidade, festasSalvas(), noticias).then(function(){
       parou = false; guarda("gnarly_avisos_cidade", cidade); guarda("gnarly_avisos_noticias", noticias ? "1" : null); ev("avisos", {cidade: cidade, noticias: noticias ? "sim" : "nao"}); pinta();
-      return exemplo({titulo: "Avisos ativados", texto: cidade === OUTRA ? "Você vai saber das novidades das festas por aqui." : "Você vai saber das festas em " + cidade + " por aqui.", tag: "gnarly-ok", url: "/"});
+      /* a notificação "Avisos ativados" é mandada pelo próprio serviço quando o aparelho é novo */
     });
   }).catch(function(){ falha("Não deu para ativar agora. Tente de novo."); });
 }
@@ -374,7 +374,7 @@ function boasVindas(){
           parou = false;
           guarda("gnarly_avisos_cidade", qFestas ? cidade : OUTRA); guarda("gnarly_avisos_noticias", qNot ? "1" : null);
           ev("avisos", {cidade: cidade, noticias: qNot ? "sim" : "nao", onde: "boas-vindas"});
-          exemplo({titulo: "Avisos ativados", texto: qFestas && cidade !== OUTRA ? "Você vai saber das festas em " + cidade + " por aqui." : "Você vai saber das novidades das festas por aqui.", tag: "gnarly-ok", url: "/"}).catch(function(){});
+          /* a notificação "Avisos ativados" é mandada pelo próprio serviço quando o aparelho é novo */
           return Promise.all(passos);
         }, function(){
           ok.disabled = false; ok.textContent = rotulo; erro.textContent = "Não deu para ativar os avisos agora. Toque de novo, ou em Agora não."; erro.hidden = false; return "fica";
