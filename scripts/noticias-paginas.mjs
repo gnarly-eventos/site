@@ -151,7 +151,7 @@ ${ANALYTICS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,90,900;1,125,900&family=Inter:opsz,wght@14..32,500;14..32,600;14..32,900&display=swap">
-<link rel="stylesheet" href="/noticias/jornal.css?v=4">
+<link rel="stylesheet" href="/noticias/jornal.css?v=5">
 ${extra}</head>`;
 const topo = (naNoticia) => `<header class="topo">
   <div class="topo-in">
