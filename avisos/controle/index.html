@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://gnarlyeventos.com.br; connect-src 'self' https://gnarlyeventos.com.br https://avisos.gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://*.fbcdn.net https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Avisos do app · Gnarly</title>
+<meta name="theme-color" content="#000CFF">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#000CFF;color:#111;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 12px 60px}
+main{max-width:560px;margin:0 auto}
+h1{margin:4px 0 14px;color:#fff;font-size:1.5rem;font-style:italic;font-weight:900;text-transform:uppercase}
+h2{margin:0 0 8px;font-size:1.12rem}
+.cx{background:#fff;border:3px solid #0A0A0A;border-radius:16px;padding:14px;margin:0 0 14px;box-shadow:4px 4px 0 #0A0A0A}
+label{display:block;font-weight:800;font-size:.86rem;margin:11px 0 5px}
+input,select,textarea{display:block;width:100%;font:inherit;font-size:16px;padding:11px 12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111}
+textarea{min-height:84px;resize:vertical}
+button,.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;padding:10px 14px;border:0;border-radius:12px;background:#111;color:#fff;font:inherit;font-weight:900;font-size:1rem;text-align:center;text-decoration:none;cursor:pointer}
+button[disabled]{opacity:.5}
+.azul{background:#000CFF}.verde{background:#0b7a35}.cinza{background:#e6e6ea;color:#111}.verm{background:#fff;color:#b00020;border:2px solid #b00020}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.av{border:2px solid #111;border-radius:12px;padding:11px;margin-top:10px}
+.av b{display:block}.av p{margin:3px 0 0}.av small{display:block;margin-top:6px;color:#444}
+.selo{display:inline-block;margin:0 0 6px;padding:2px 8px;border-radius:999px;background:#ffe14d;font-size:.76rem;font-weight:900}
+.selo.ok{background:#c8f3d4}
+.msg{margin:8px 0 0;font-weight:800}.msg.erro{color:#b00020}.msg.bom{color:#0b6b2e}
+.nota{margin:8px 0 0;font-size:.86rem;color:#444}
+.num{font-size:2rem;font-weight:900;line-height:1}
+ul.cid{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+ul.cid li{padding:3px 9px;border:2px solid #111;border-radius:999px;font-size:.84rem;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-sem-app data-sem-inscricao>
+<main>
+<h1>Avisos do app</h1>
+
+<section class="cx" id="login">
+  <h2>Entrar</h2>
+  <form id="f-login"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required>
+  <button class="azul" type="submit">Entrar</button><p class="msg erro" id="m-login" hidden></p></form>
+</section>
+
+<div id="dentro" hidden>
+  <section class="cx">
+    <h2>Quem recebe</h2>
+    <div class="num" id="total">0</div><p class="nota" id="resumo"></p><ul class="cid" id="cidades"></ul>
+  </section>
+
+  <section class="cx">
+    <h2>Celular de teste</h2>
+    <p id="t-estado">Todo aviso passa primeiro pelo celular de teste. Sem ele, nada sai para todos.</p>
+    <button class="azul" id="t-botao" type="button">Usar este celular para os testes</button>
+    <p class="msg" id="m-teste" hidden></p>
+  </section>
+
+  <section class="cx">
+    <h2>Prontos para enviar</h2>
+    <p class="nota">Festa nova, lembretes e notícia do dia chegam aqui sozinhos. Nada sai sem o seu toque.</p>
+    <div id="rascunhos"></div>
+    <button class="cinza" id="buscar" type="button">Buscar novidades agora</button>
+  </section>
+
+  <section class="cx">
+    <h2 id="f-titulo">Novo aviso</h2>
+    <form id="f-aviso">
+      <label for="a-agenda">Preencher com uma festa da agenda</label><select id="a-agenda"><option value="">Escrever do zero</option></select>
+      <label for="a-tipo">Para quem</label><select id="a-tipo"><option value="festa">Uma cidade</option><option value="nacional">Todo mundo (nacional)</option><option value="noticia">Quem ligou notícias</option></select>
+      <div id="so-festa"><div class="dois"><div><label for="a-cidade">Cidade</label><select id="a-cidade"></select></div>
+      <div><label for="a-festa">Festa</label><select id="a-festa"><option value="">Qualquer festa</option><option value="antr">A Night To Remember</option><option value="nostalgias">Nostalgias 2000</option><option value="michael">Michael</option><option value="lovatic">Lovatic</option><option value="harry">Harry</option></select></div></div></div>
+      <label for="a-tit">Título (até 60 letras)</label><input id="a-tit" maxlength="60" required>
+      <label for="a-txt">Texto (até 180 letras)</label><textarea id="a-txt" maxlength="180" required></textarea>
+      <label for="a-url">Página que abre ao tocar</label><input id="a-url" value="/" maxlength="200">
+      <p class="nota" id="a-alvo"></p>
+      <button class="azul" type="submit">Salvar rascunho</button><button class="cinza" type="button" id="a-cancela" hidden>Cancelar edição</button>
+      <p class="msg" id="m-aviso" hidden></p>
+    </form>
+  </section>
+
+  <section class="cx"><h2>Enviados</h2><div id="enviados"><p class="nota">Nenhum ainda.</p></div></section>
+  <button class="cinza" id="sair" type="button">Sair</button>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var API = "https://avisos.gnarlyeventos.com.br", $ = function(q){ return document.querySelector(q); };
+var CIDADES = ["São Paulo","Rio de Janeiro","Belo Horizonte","Americana","Baixada Santista","Balneário Camboriú","Belém","Brasília","Campinas","Curitiba","Florianópolis","Fortaleza","Goiânia","Juiz de Fora","Manaus","Maringá","Porto Alegre","Recife","Salvador","São José do Rio Preto","São Luís","Vila Velha"];
+var FESTAS = {antr:"A Night To Remember", nostalgias:"Nostalgias 2000", michael:"Festa do Michael Jackson", lovatic:"Lovatic Experience", harry:"Festa do Harry Styles"};
+var PAGINA = {antr:"/antr/", nostalgias:"/antr2k/#nostalgias", michael:"/michael/", lovatic:"/lovatic/", harry:"/harry/"};
+var ERROS = {senha:"Senha errada.", sem_senha:"A senha ainda não foi criada na Cloudflare.", limite:"Muitas tentativas. Espere um minuto.", login:"A sessão venceu. Entre de novo.", teste:"Mande o teste para o seu celular antes (o texto mudou ou ainda não foi testado).", sem_aparelho:"Marque antes o celular de teste, ali em cima.", nao_chegou:"O teste não chegou a nenhum aparelho. Marque o celular de teste de novo.", dados:"Confira os campos.", ja_enviado:"Esse aviso já foi enviado."};
+var token = "", dados = {avisos: [], subs: [], teste: 0}, editando = "", agenda = [];
+try { token = sessionStorage.getItem("gnarly_avisos_token") || ""; } catch (e) {}
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function msg(el, t, tipo){ el.textContent = t || ""; el.className = "msg " + (tipo || ""); el.hidden = !t; }
+function api(p, corpo){
+  return fetch(API + p, {method: corpo ? "POST" : "GET", headers: Object.assign({"Content-Type": "application/json"}, token ? {Authorization: "Bearer " + token} : {}), body: corpo ? JSON.stringify(corpo) : undefined})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (r.status === 401 && p !== "/controle/entrar") sai(); if (!r.ok) { var e = new Error(ERROS[j.erro] || "Não deu certo agora. Tente de novo."); e.cod = j.erro; throw e; } return j; }); });
+}
+function sai(){ token = ""; try { sessionStorage.removeItem("gnarly_avisos_token"); } catch (e) {} $("#dentro").hidden = true; $("#login").hidden = false; }
+function serve(s, a){ if (a.tipo === "nacional") return true; if (a.tipo === "noticia") return !!s[2]; return !!a.cidade && s[0] === a.cidade && (!s[1] || !a.festa || s[1].split(",").indexOf(a.festa) >= 0); }
+function quantos(a){ return dados.subs.filter(function(s){ return serve(s, a); }).length; }
+function paraQuem(a){ return a.tipo === "nacional" ? "Todo mundo" : a.tipo === "noticia" ? "Quem ligou notícias" : a.cidade + (a.festa ? " · " + FESTAS[a.festa] : ""); }
+function hora(iso){ var d = new Date(iso); return isNaN(d) ? "" : new Intl.DateTimeFormat("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}).format(d); }
+
+function pinta(){
+  $("#total").textContent = dados.subs.length;
+  var porCidade = {}, not = 0; dados.subs.forEach(function(s){ if (s[0]) porCidade[s[0]] = (porCidade[s[0]] || 0) + 1; if (s[2]) not++; });
+  $("#resumo").textContent = dados.subs.length === 1 ? "aparelho com avisos ativados. " + not + " com notícias." : "aparelhos com avisos ativados. " + not + " com notícias.";
+  $("#cidades").innerHTML = Object.keys(porCidade).sort(function(a, b){ return porCidade[b] - porCidade[a]; }).map(function(c){ return "<li>" + esc(c) + ": " + porCidade[c] + "</li>"; }).join("");
+  $("#t-estado").textContent = dados.teste ? "Tem " + dados.teste + (dados.teste === 1 ? " celular de teste marcado." : " celulares de teste marcados.") + " Todo aviso passa primeiro por ele." : "Nenhum celular de teste ainda. Sem ele, nada sai para todos.";
+  var ras = dados.avisos.filter(function(a){ return a.estado !== "enviado"; }), env = dados.avisos.filter(function(a){ return a.estado === "enviado"; });
+  $("#rascunhos").innerHTML = ras.length ? ras.map(function(a){
+    var n = quantos(a);
+    return '<div class="av" data-id="' + esc(a.id) + '">' + (a.origem === "auto" ? '<span class="selo">Chegou sozinho</span> ' : "") + (a.testado ? '<span class="selo ok">Teste enviado ' + esc(hora(a.testado_em)) + '</span>' : "")
+      + "<b>" + esc(a.titulo) + "</b><p>" + esc(a.texto) + "</p><small>Para: " + esc(paraQuem(a)) + " · " + n + (n === 1 ? " aparelho" : " aparelhos") + " · abre " + esc(a.url) + "</small>"
+      + '<button class="azul" data-a="testar">1. Testar no meu celular</button>'
+      + '<button class="verde" data-a="enviar"' + (a.testado ? "" : " disabled") + '>' + (a.estado === "enviando" ? "Continuar o envio" : "2. Enviar para " + n + (n === 1 ? " aparelho" : " aparelhos")) + '</button>'
+      + '<div class="dois"><button class="cinza" data-a="editar">Editar</button><button class="cinza" data-a="copiar">Copiar texto</button></div><button class="verm" data-a="apagar">Descartar</button><p class="msg" hidden></p></div>';
+  }).join("") : '<p class="nota">Nada esperando.</p>';
+  $("#enviados").innerHTML = env.length ? env.slice(0, 12).map(function(a){ return '<div class="av"><b>' + esc(a.titulo) + "</b><p>" + esc(a.texto) + "</p><small>" + esc(paraQuem(a)) + " · " + (a.n || 0) + " aparelhos · " + esc(hora(a.enviado_em)) + "</small></div>"; }).join("") : '<p class="nota">Nenhum ainda.</p>';
+  alvo();
+}
+function carrega(){ return api("/controle/dados").then(function(d){ dados = d; $("#login").hidden = true; $("#dentro").hidden = false; pinta(); }); }
+
+/* ---------- login ---------- */
+$("#f-login").addEventListener("submit", function(e){
+  e.preventDefault(); msg($("#m-login"));
+  api("/controle/entrar", {senha: $("#senha").value}).then(function(j){ token = j.token; try { sessionStorage.setItem("gnarly_avisos_token", token); } catch (x) {} $("#senha").value = ""; return carrega(); })
+    .catch(function(er){ msg($("#m-login"), er.message, "erro"); });
+});
+$("#sair").addEventListener("click", sai);
+
+/* ---------- celular de teste ---------- */
+function bytes(b){ var s = atob(b.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+$("#t-botao").addEventListener("click", function(){
+  var m = $("#m-teste");
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return msg(m, "Este navegador não recebe notificações. No iPhone, abra pelo app Gnarly instalado; no Android, pelo Chrome.", "erro");
+  msg(m, "Um instante…");
+  Promise.resolve(Notification.requestPermission()).then(function(p){
+    if (p !== "granted") throw new Error("Permita as notificações deste site para usar este celular nos testes.");
+    return navigator.serviceWorker.register("/app-sw.js", {scope: "/"}).then(function(){ return navigator.serviceWorker.ready; });
+  }).then(function(reg){
+    return reg.pushManager.getSubscription().then(function(s){ return s || fetch(API + "/chave").then(function(r){ return r.json(); }).then(function(k){ return reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: bytes(k.chave)}); }); });
+  }).then(function(s){ var j = s.toJSON(); return api("/controle/aparelho", {endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth}); })
+    .then(function(){ msg(m, "Pronto: este celular recebe os testes.", "bom"); return carrega(); })
+    .catch(function(er){ msg(m, er.message || "Não deu para marcar este celular.", "erro"); });
+});
+
+/* ---------- rascunhos ---------- */
+$("#rascunhos").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-a]"); if (!b) return;
+  var cx = b.closest(".av"), id = cx.getAttribute("data-id"), a = dados.avisos.filter(function(x){ return x.id === id; })[0], m = cx.querySelector(".msg"), ac = b.getAttribute("data-a");
+  if (!a) return;
+  if (ac === "editar") { editando = id; $("#f-titulo").textContent = "Editar aviso"; $("#a-cancela").hidden = false; $("#a-tipo").value = a.tipo; $("#a-cidade").value = a.cidade || CIDADES[0]; $("#a-festa").value = a.festa || ""; $("#a-tit").value = a.titulo; $("#a-txt").value = a.texto; $("#a-url").value = a.url; tipo(); $("#f-aviso").scrollIntoView({behavior: "smooth"}); return; }
+  if (ac === "copiar") { var t = "*" + a.titulo + "*\n" + a.texto + "\n" + "https://" + "gnarlyeventos.com.br" + a.url; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ msg(m, "Texto copiado. É só colar no WhatsApp.", "bom"); }, function(){ msg(m, t); }); return; }
+  if (ac === "apagar") { if (b.dataset.certo !== "1") { b.dataset.certo = "1"; b.textContent = "Toque de novo para descartar"; return; } b.disabled = true; api("/controle/apagar", {id: id}).then(carrega).catch(function(er){ msg(m, er.message, "erro"); b.disabled = false; }); return; }
+  if (ac === "testar") { b.disabled = true; msg(m, "Mandando o teste…"); api("/controle/testar", {id: id}).then(function(){ return carrega(); }).then(function(){ var c2 = document.querySelector('.av[data-id="' + id + '"] .msg'); if (c2) msg(c2, "Teste enviado. Confira no seu celular e, se estiver certo, toque em Enviar.", "bom"); }).catch(function(er){ msg(m, er.message, "erro"); b.disabled = false; }); return; }
+  if (ac === "enviar") {
+    if (b.dataset.certo !== "1") { b.dataset.certo = "1"; var q = quantos(a); b.textContent = "Confirmar: enviar para " + q + (q === 1 ? " aparelho" : " aparelhos"); return; }
+    b.disabled = true;
+    var volta = function(){ return api("/controle/enviar", {id: id}).then(function(j){ msg(m, "Enviando… " + j.mandados + " até agora."); return j.fim ? j : volta(); }); };
+    volta().then(function(j){ return carrega().then(function(){ msg($("#m-aviso"), "Enviado para " + j.mandados + (j.mandados === 1 ? " aparelho." : " aparelhos."), "bom"); }); }).catch(function(er){ msg(m, er.message + " Toque em continuar para seguir de onde parou.", "erro"); b.disabled = false; carrega(); });
+  }
+});
+$("#buscar").addEventListener("click", function(){ var b = this; b.disabled = true; api("/controle/rotina", {}).then(carrega).catch(function(){}).then(function(){ b.disabled = false; }); });
+
+/* ---------- formulário ---------- */
+$("#a-cidade").innerHTML = CIDADES.map(function(c){ return "<option>" + esc(c) + "</option>"; }).join("");
+function lido(){ var t = $("#a-tipo").value; return {tipo: t, cidade: t === "festa" ? $("#a-cidade").value : "", festa: t === "festa" ? $("#a-festa").value : "", titulo: $("#a-tit").value.trim(), texto: $("#a-txt").value.trim(), url: $("#a-url").value.trim() || "/"}; }
+function alvo(){ var a = lido(), n = quantos(a); $("#a-alvo").textContent = "Vai para: " + paraQuem(a) + " (" + n + (n === 1 ? " aparelho hoje)." : " aparelhos hoje)."); }
+function tipo(){ $("#so-festa").hidden = $("#a-tipo").value !== "festa"; alvo(); }
+function limpaForm(){ editando = ""; $("#f-titulo").textContent = "Novo aviso"; $("#a-cancela").hidden = true; $("#f-aviso").reset(); $("#a-url").value = "/"; tipo(); }
+["#a-tipo", "#a-cidade", "#a-festa"].forEach(function(q){ $(q).addEventListener("change", tipo); });
+$("#a-cancela").addEventListener("click", limpaForm);
+$("#f-aviso").addEventListener("submit", function(e){
+  e.preventDefault(); var m = $("#m-aviso"), a = lido(); if (editando) a.id = editando;
+  api("/controle/salvar", a).then(function(){ limpaForm(); return carrega(); }).then(function(){ msg(m, "Rascunho salvo. Agora teste no seu celular, ali em Prontos para enviar.", "bom"); }).catch(function(er){ msg(m, er.message, "erro"); });
+});
+/* festas da agenda do site, para preencher o texto */
+function quando(iso){ var d = new Date(iso), f = function(o){ return new Intl.DateTimeFormat("pt-BR", Object.assign({timeZone: "America/Sao_Paulo"}, o)).format(d); }; return f({weekday: "short"}).replace(".", "") + ", " + f({day: "2-digit", month: "2-digit"}); }
+Promise.all([["antr2k", ""], ["michael", "michael"], ["lovatic", "lovatic"], ["harry", "harry"]].map(function(f){
+  return fetch("/" + f[0] + "/eventos.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(j){ return ((j && j.eventos) || []).map(function(e){ e._f = f[1] || (/nostalgias/i.test(e.nome || "") ? "nostalgias" : "antr"); return e; }); });
+})).then(function(l){
+  agenda = [].concat.apply([], l).filter(function(e){ return !e.cancelado && e.cidade && Date.parse(e.inicio) > Date.now(); }).sort(function(a, b){ return Date.parse(a.inicio) - Date.parse(b.inicio); });
+  $("#a-agenda").innerHTML += agenda.map(function(e, i){ return '<option value="' + i + '">' + esc(quando(e.inicio) + " · " + e.cidade + " · " + FESTAS[e._f]) + "</option>"; }).join("");
+});
+$("#a-agenda").addEventListener("change", function(){
+  var e = agenda[this.value]; if (!e) return;
+  $("#a-tipo").value = "festa"; if (CIDADES.indexOf(e.cidade) < 0) $("#a-cidade").innerHTML += "<option>" + esc(e.cidade) + "</option>";
+  $("#a-cidade").value = e.cidade; $("#a-festa").value = e._f; $("#a-tit").value = "Festa nova em " + e.cidade; $("#a-txt").value = FESTAS[e._f] + ", " + quando(e.inicio) + (e.local ? ", " + String(e.local).trim() : "") + ". Ingressos no Sympla."; $("#a-url").value = PAGINA[e._f]; tipo();
+});
+tipo();
+if (token) carrega().catch(function(){});
+})();
+</script>
+<script src="https://gnarlyeventos.com.br/app.js?v=6" defer></script>
+</body>
+</html>

@@ -103,7 +103,7 @@ for (const n of [...noticias].reverse()) {
 }
 
 // ---------- pedaços iguais nas duas páginas ----------
-const CSP = `default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://gnarlyeventos.com.br; connect-src 'self' https://gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://*.fbcdn.net https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'`;
+const CSP = `default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://gnarlyeventos.com.br; connect-src 'self' https://gnarlyeventos.com.br https://avisos.gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://*.fbcdn.net https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'`;
 const ANALYTICS = `<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -133,6 +133,7 @@ ${MARCA}
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="theme-color" content="#000CFF">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${tipo}">
 <meta property="og:site_name" content="Gnarly Eventos">
@@ -181,7 +182,8 @@ const rodape = comBotaoDoSite => `<footer>
 </footer>
 <p class="legal legal-fim">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
 <script src="/noticias/jornal.js?v=3"></script>
-<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>${comBotaoDoSite ? '\n<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>' : ""}
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=6" defer></script>${comBotaoDoSite ? '\n<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>' : ""}
 </body>
 </html>
 `;
