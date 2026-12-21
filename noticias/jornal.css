@@ -136,6 +136,8 @@ main{max-width:1120px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-ri
 .materia-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;padding-top:12px;border-top:3px solid #000}
 .materia-meta span{font-weight:900;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mudo)}
 .materia-meta b{color:var(--azul)}
+.materia-autor{margin:6px 0 0;width:100%;font-weight:700;font-size:.95rem;color:var(--mudo)}
+.materia-autor b{font-weight:900;color:#000}
 .midia{position:relative;margin:0;border-block:3px solid #000;background:#0A0A0A}
 .midia img,.midia video{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain;margin:0 auto;background:#0A0A0A}
 .midia-trilho{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}

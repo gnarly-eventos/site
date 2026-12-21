@@ -150,7 +150,7 @@ ${ANALYTICS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,90,900;1,125,900&family=Inter:opsz,wght@14..32,500;14..32,600;14..32,900&display=swap">
-<link rel="stylesheet" href="/noticias/jornal.css?v=3">
+<link rel="stylesheet" href="/noticias/jornal.css?v=4">
 ${extra}</head>`;
 const topo = (naNoticia) => `<header class="topo">
   <div class="topo-in">
@@ -260,7 +260,7 @@ function pagina(n) {
   const ld = {
     "@context": "https://schema.org", "@type": "NewsArticle", headline: resumo(titulo, 110), datePublished: n.data, dateModified: n.data,
     mainEntityOfPage: url, ...(n.img ? { image: [SITE + n.img] } : {}),
-    author: { "@type": "Organization", name: "Gnarly Eventos", url: SITE },
+    author: { "@type": "Person", name: "Gabriel Motta" },
     publisher: { "@type": "Organization", name: "Gnarly Eventos", logo: { "@type": "ImageObject", url: SITE + "icone-gnarly.png" } },
   };
   return cabeca({
@@ -277,6 +277,7 @@ ${topo(true)}
       ${p.chapeu ? `<span class="chapeu">${esc(p.chapeu)}</span>` : ""}
       <h1>${esc(p.manchete)}</h1>
       <p class="materia-meta" style="margin:0"><span><time datetime="${esc(n.data)}">${esc(dataLonga(n.data))}</time></span><span aria-hidden="true">·</span><span><b>Gnarly Eventos</b></span></p>
+      <p class="materia-autor">Autor: <b>Gabriel Motta</b></p>
     </div>
     ${midia(n)}
     <div class="texto${/^\p{L}/u.test(limpo(n.texto)) ? " capitular" : ""}">
