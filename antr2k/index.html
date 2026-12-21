@@ -718,6 +718,7 @@ function eventosDa(festa){
 
 /* ---------- ícones (desenhos próprios) ---------- */
 const ICON = {
+  app: `<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5" fill="#fff7e0" stroke="#3b2416" stroke-width="2"/><rect x="16.5" y="9" width="15" height="26" rx="2" fill="#7b2fd0" stroke="#3b2416" stroke-width="1.5"/><path d="M24 14v12M19.5 21.5l4.5 4.5 4.5-4.5" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="39.5" r="1.8" fill="#3b2416"/></svg>`,
   programacao: `<svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="27" rx="3" fill="#fff7e0" stroke="#3b2416" stroke-width="2"/><path d="M6 14l18 14 18-14" fill="none" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><path d="M36 4l1.9 4.2 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
   ingressos: `<svg viewBox="0 0 48 48"><path d="M6 14a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v5a5 5 0 0 0 0 10v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5a5 5 0 0 0 0-10z" fill="#ff4a64" stroke="#3b2416" stroke-width="2"/><path d="M31 12v24" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M18 18l1.8 4 4.4.4-3.3 2.9 1 4.3-3.9-2.3-3.8 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
   chat: `<svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><path d="M5 36c0-7 5-11 12-11s12 4 12 11z" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><circle cx="31" cy="19" r="7" fill="#59d36b" stroke="#145a26" stroke-width="2"/><path d="M19 41c0-7 5-11 12-11s12 4 12 11z" fill="#59d36b" stroke="#145a26" stroke-width="2"/></svg>`,
@@ -854,7 +855,7 @@ function montarDesk(){
   /* App Gnarly e página da Gnarly: também na área de trabalho (os mesmos itens do menu) */
   const noApp = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   icons.append(
-    el("button", {class:"ico", type:"button", onclick:() => { const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("icone_app", {festa}); }}, el("i", {class: noApp ? "ico-so" : "ico-app"}, el("img", {class:"ico-img", src:"/app-icone-192.png", alt:""})), el("span", {}, noApp ? "App Gnarly" : "Baixar o app")),
+    el("button", {class:"ico", type:"button", onclick:() => { const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("icone_app", {festa}); }}, svg(ICON.app), el("span", {}, noApp ? "App Gnarly" : "Baixar o app")),
     el("a", {class:"ico", href:"/", onclick:() => track("icone_gnarly", {festa})}, el("img", {class:"ico-img", src:"/app-icone-192.png", alt:""}), el("span", {}, "Festas da Gnarly")));
   /* Bloco de Carnaval 2027: ícone na área de trabalho da Nostalgias; some sozinho depois de 08/02/2027 */
   if (festa === "nost" && blocoVale())
@@ -1131,7 +1132,7 @@ function montarMenu(){
       el("li", {}, el("a", {href:F.links.sympla, target:"_blank", rel:"noopener"}, svg(ICON.ingressos), "Todos os eventos no Sympla ↗")),
       el("hr"),
       el("li", {}, el("button", {type:"button", onclick:() => abrir("programacao")}, svg(ICON.programacao), "Receber a programação")),
-      el("li", {}, el("button", {type:"button", onclick:() => { fecharMenu(); const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("menu_app", {festa}); }}, el("img", {src:"/app-icone-192.png", alt:"", width:"24", height:"24", style:"flex:none;width:24px;height:24px;border-radius:6px"}), (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) ? "App Gnarly e avisos" : "Baixar o app Gnarly")),
+      el("li", {}, el("button", {type:"button", onclick:() => { fecharMenu(); const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("menu_app", {festa}); }}, svg(ICON.app), (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) ? "App Gnarly e avisos" : "Baixar o app Gnarly")),
       el("li", {}, el("a", {href:"/"}, el("img", {src:"/app-icone-192.png", alt:"", width:"24", height:"24", style:"flex:none;width:24px;height:24px;border-radius:6px"}), "Todas as festas da Gnarly")),
       el("hr"),
       el("li", {}, el("button", {type:"button", onclick:() => { if (outra === "antr") location.href = "../antr/"; else location.hash = "nostalgias"; }}, svg(ICON.playlist), "Ir para " + FESTAS[outra].nome)),
