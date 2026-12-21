@@ -73,6 +73,10 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".ga select{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;padding:11px 12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;appearance:auto}"
   + ".ga-lk{margin:8px 0 0;padding:6px 0;border:0;background:none;color:#111;font:inherit;font-weight:800;font-size:.9rem;text-decoration:underline;cursor:pointer}"
   + ".ga-lk{display:block}.ga-parar{color:#b00020}"
+  + ".ga-todas{margin-top:16px;padding-top:14px;border-top:2px dashed #111}.ga-todas .ga-bt{margin-top:0;background:#000CFF}"
+  + ".ga-casa{position:fixed;z-index:25;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:56px;height:56px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:#000CFF;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.94;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s}"
+  + ".ga-casa:active{transform:scale(.92)}.ga-casa svg{width:27px;height:27px;display:block}"
+  + "@media print{.ga-casa{display:none}}"
   + ".ga-ex{margin-top:14px;padding:12px;border-radius:12px;background:#f1f1f4}"
   + ".ga-ex b{display:block;font-size:.84rem;color:#111}"
   + ".ga-ex .ga-bt{min-height:44px;margin-top:8px;font-size:.92rem}"
@@ -136,6 +140,17 @@ function blocoInstalar(){
   return topo + '<button type="button" class="ga-bt" data-a="instalar">Instalar o app</button><p class="ga-nota" data-dica hidden></p>';
 }
 
+/* dentro do app: em que página ele abre, com o botão para mudar */
+function nomeInicio(){ var v = inicioSalvo(); for (var i = 0; i < FESTAS.length; i++) if (FESTAS[i][0] === v) return FESTAS[i][1]; return "Gnarly (todas as festas)"; }
+function blocoApp(){
+  return '<div class="ga-topo"><img src="/app-icone-192.png" alt="" width="60" height="60"><div><h2>App Gnarly</h2><p>Abre em <b>' + esc(nomeInicio()) + '</b>.</p></div></div>'
+    + '<button type="button" class="ga-lk" data-a="ola">Mudar a página de abertura, a cidade e as festas</button>';
+}
+/* nas páginas das festas, do bloco e das notícias: caminho para a página da Gnarly */
+function blocoTodas(){
+  return pasta === "inicio" ? "" : '<div class="ga-todas"><a class="ga-bt" data-a="gnarly" href="/">Todas as festas da Gnarly</a></div>';
+}
+
 /* ---------- avisos ---------- */
 var FESTAS = [["antr","A Night To Remember"],["nostalgias","Nostalgias 2000"],["michael","Festa do Michael"],["lovatic","Lovatic"],["harry","Harry Styles"]];
 function cidadeSalva(){ return le("gnarly_avisos_cidade") || ""; }
@@ -157,7 +172,7 @@ function blocoAvisos(so){
     var c = cidadeSalva();
     h += '<p class="ga-ok">' + (c === OUTRA ? "Avisos ativados." : "Avisos ativados para " + esc(c) + ".") + '</p>'
       + caixaNoticias(querNoticias())
-      + '<button type="button" class="ga-lk" data-a="trocar">' + (instalado() ? "Mudar cidade e festas" : "Trocar a cidade") + '</button>'
+      + (instalado() ? '' : '<button type="button" class="ga-lk" data-a="trocar">Trocar a cidade</button>')
       + '<button type="button" class="ga-lk ga-parar" data-a="parar">Parar de receber avisos</button>';
     if (TESTE) h += '<div class="ga-ex"><b>Só no teste: veja como cada aviso chega</b>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nova">Festa nova na cidade</button>'
@@ -344,8 +359,9 @@ function boasVindas(){
 /* ---------- monta ---------- */
 function pinta(){
   var h = "";
-  if (instalado()) h = DO_BLOCO ? "" : blocoAvisos(true);
+  if (instalado()) h = blocoApp() + (DO_BLOCO ? "" : blocoAvisos(false));
   else h = blocoInstalar() + (DO_BLOCO ? "" : blocoAvisos(false));
+  h += blocoTodas();
   sec.hidden = !h; caixa.innerHTML = h;
 }
 sec.addEventListener("change", function(e){
@@ -356,6 +372,7 @@ sec.addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest("[data-a]") : null; if (!b) return;
   var a = b.getAttribute("data-a");
   if (a === "navegador") { ev("abrir_navegador"); return; }
+  if (a === "gnarly") { ev("ir_gnarly"); return; }
   if (a === "instalar") {
     ev("instalar_toque");
     /* instalou pela página de uma festa: ela vira a sugestão de página de abertura na tela de boas-vindas */
@@ -378,6 +395,13 @@ sec.addEventListener("click", function(e){
 pinta(); if (!DO_BLOCO) sugere();
 try { matchMedia("(display-mode: standalone)").addEventListener("change", pinta); } catch (e) {}
 if (instalado()) ev("aberto_pelo_app");
+/* dentro do app não existe a barra do navegador: botãozinho fixo para voltar à página da Gnarly */
+if (instalado() && pasta !== "inicio" && !document.querySelector(".ga-casa")) {
+  var casa = document.createElement("a"); casa.className = "ga-casa"; casa.href = "/"; casa.title = "Gnarly: todas as festas"; casa.setAttribute("aria-label", "Ir para a página da Gnarly, com todas as festas");
+  casa.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h4.5V14h3v5.5H18V10"/></svg>';
+  casa.addEventListener("click", function(){ ev("ir_gnarly", {por: "botao"}); });
+  document.body.appendChild(casa);
+}
 /* primeira vez dentro do app (fora das páginas do bloco, que têm regras próprias de conexão) */
 var forcada = TESTE && /[?&]boasvindas=1/.test(location.search);
 if (!DO_BLOCO && (forcada || (instalado() && !le("gnarly_app_ola")))) boasVindas();
