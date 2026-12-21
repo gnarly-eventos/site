@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gnarly Eventos//Bloco A Night To Remember//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bloco-antr-2027@gnarlyeventos.com.br
+DTSTAMP:20261221T060000Z
+DTSTART:20270208T160000Z
+DTEND:20270208T210000Z
+SUMMARY:Bloco A Night To Remember
+LOCATION:Rua Rui Barbosa\, 201 - Bela Vista\, São Paulo - SP
+DESCRIPTION:Bloco de rua gratuito. Concentração às 13h\, desfile às 14h\, dispersão às 18h no The Atro.\nAcompanhe ao vivo: https://gnarly.cc/bloco
+URL:https://gnarly.cc/bloco
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã tem Bloco A Night To Remember
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bloco A Night To Remember: concentração às 13h
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
