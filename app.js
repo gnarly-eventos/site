@@ -13,8 +13,10 @@
 if (window.__gnarlyApp || document.body.hasAttribute("data-sem-app")) return; window.__gnarlyApp = 1;
 
 var ua = navigator.userAgent || "";
-var DENTRO = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\/|Twitter|Threads|Pinterest/i.test(ua);
 var IOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+/* navegador de dentro de outro app: os conhecidos pelo nome e, no iPhone, qualquer um que não se apresente como navegador (sem "Safari/") */
+var DENTRO = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\/|Twitter|Threads|Pinterest|WhatsApp|LinkedInApp|GSA\//i.test(ua)
+  || (IOS && !/Safari\//i.test(ua) && !instalado());
 var ANDROID = /Android/i.test(ua);
 var TESTE = /^teste\./.test(location.hostname) || location.hostname === "localhost" || location.hostname === "127.0.0.1";
 function instalado(){ try { return navigator.standalone === true || matchMedia("(display-mode: standalone)").matches; } catch (e) { return false; } }
@@ -65,6 +67,8 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".ga ol li{position:relative;margin:0 0 8px;padding:9px 10px 9px 44px;border:2px solid #111;border-radius:12px;font-size:.98rem;line-height:1.35;font-weight:700;color:#111;counter-increment:ga}"
   + ".ga ol li::before{content:counter(ga);position:absolute;left:9px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--ga-cor);color:#fff;font-weight:900;font-size:.9rem;display:grid;place-items:center}"
   + ".ga ol svg{width:20px;height:20px;vertical-align:-4px;margin:0 2px}"
+  + ".ga ol small{display:block;margin-top:2px;font-size:.82rem;font-weight:500;color:#444}"
+  + ".ga-saf{margin-top:12px;padding:12px;border-radius:12px;background:#f1f1f1}.ga-saf p{margin:0!important;font-size:.9rem!important;line-height:1.4;color:#111!important}.ga-saf .ga-bt{min-height:46px;margin-top:10px}"
   + ".ga-nota{margin-top:10px!important;font-size:.86rem!important;color:#444!important}"
   + ".ga-ok{margin-top:10px!important;font-weight:800;color:#0b6b2e!important}"
   + ".ga-erro{margin-top:10px!important;font-weight:800;color:#b00020!important}"
@@ -144,10 +148,15 @@ function blocoInstalar(){
   if (DENTRO) {
     var link = foraDoApp();
     return topo + '<p class="ga-nota">Daqui de dentro não dá para instalar. Abra no navegador do celular:</p>'
-      + (link ? '<a class="ga-bt" data-a="navegador" href="' + esc(link) + '">Abrir no navegador</a>' : '');
+      + (link ? '<a class="ga-bt" data-a="navegador" href="' + esc(link) + '">' + (IOS ? 'Abrir no Safari' : 'Abrir no navegador') + '</a>' : '');
   }
   if (IOS) {
-    return topo + '<ol><li>Toque em ' + SETA + ' <b>Compartilhar</b></li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol>';
+    /* a janela que alguns apps abrem (X, WhatsApp, e-mail) é igual ao Safari por fora, mas não tem "Adicionar à Tela de Início": por isso a saída para o Safari fica sempre à mão */
+    return topo + '<ol><li>Toque em ' + SETA + ' <b>Compartilhar</b><small>Se não achar, toque antes nos três pontinhos.</small></li>'
+      + '<li>Escolha <b>Adicionar à Tela de Início</b><small>Se não aparecer, toque em Ver Mais.</small></li>'
+      + '<li>Toque em <b>Adicionar</b></li></ol>'
+      + '<div class="ga-saf"><p>Não tem <b>Adicionar à Tela de Início</b>? Você abriu o link por dentro de outro app. Abra no Safari e repita os passos.</p>'
+      + '<a class="ga-bt preto" data-a="navegador" href="' + esc(foraDoApp()) + '">Abrir no Safari</a></div>';
   }
   return topo + '<button type="button" class="ga-bt" data-a="instalar">Instalar o app</button><p class="ga-nota" data-dica hidden></p>';
 }
