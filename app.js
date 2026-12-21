@@ -151,11 +151,12 @@ function blocoInstalar(){
       + (link ? '<a class="ga-bt" data-a="navegador" href="' + esc(link) + '">' + (IOS ? 'Abrir no Safari' : 'Abrir no navegador') + '</a>' : '');
   }
   if (IOS) {
-    /* a janela que alguns apps abrem (X, WhatsApp, e-mail) é igual ao Safari por fora, mas não tem "Adicionar à Tela de Início": por isso a saída para o Safari fica sempre à mão */
-    return topo + '<ol><li>Toque em ' + SETA + ' <b>Compartilhar</b><small>Se não achar, toque antes nos três pontinhos.</small></li>'
+    /* o botão verde da página (compartilhar.js) tem o mesmo desenho e abre uma tela sem "Adicionar à Tela de Início": o passo 1 diz qual é o botão certo.
+       A janela que alguns apps abrem é igual ao Safari por fora e também não tem a opção: por isso a saída para o Safari fica à mão. */
+    return topo + '<ol><li>Na barra do Safari, toque em ' + SETA + ' <b>Compartilhar</b><small>Não é o botão verde da página. Se não achar na barra, toque nos três pontinhos ao lado do endereço.</small></li>'
       + '<li>Escolha <b>Adicionar à Tela de Início</b><small>Se não aparecer, toque em Ver Mais.</small></li>'
       + '<li>Toque em <b>Adicionar</b></li></ol>'
-      + '<div class="ga-saf"><p>Não tem <b>Adicionar à Tela de Início</b>? Você abriu o link por dentro de outro app. Abra no Safari e repita os passos.</p>'
+      + '<div class="ga-saf"><p>Não está no Safari? Abra por lá e repita os passos.</p>'
       + '<a class="ga-bt preto" data-a="navegador" href="' + esc(foraDoApp()) + '">Abrir no Safari</a></div>';
   }
   return topo + '<button type="button" class="ga-bt" data-a="instalar">Instalar o app</button><p class="ga-nota" data-dica hidden></p>';
