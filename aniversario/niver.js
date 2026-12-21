@@ -25,7 +25,7 @@ function links(u){
   return cache[u]||(cache[u]=fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(d){return (d&&d.eventos)||{}}).catch(function(){return {}}));
 }
 function monta(o){
-  var alvo=o.alvo,st={ev:o.escolhido||"",resp:"",cupErr:"",cupModo:""},L={},cls=o.classes||{},cup=guarda("gnarly_niver_cupons")||{};
+  var alvo=o.alvo,st={ev:o.escolhido||"",resp:"",cupErr:"",cupModo:""},L={},cls=o.classes||{},cup=guarda("gnarly_niver_cupons")||{},lib=guarda("gnarly_niver_ok")||{};
   var reduz=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var evs=(o.eventos||[]).map(function(e){var c={};for(var k in e)c[k]=e[k];c.ini=ms(e.ini!=null?e.ini:e.inicio);return c}).sort(function(a,b){return a.ini-b.ini});
   function track(n,d){try{if(o.track)o.track(n,d||{})}catch(_){}}
@@ -52,34 +52,40 @@ function monta(o){
       var tit='margin:0;font-weight:900;font-size:1.12em;text-transform:uppercase;letter-spacing:.03em';
       var campo='font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid currentColor;background:#fff;color:#111;width:100%;box-sizing:border-box';
       var falaZap='<a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">';
-      var erro={nome:"Escreva o seu nome.",email:"Confira o e-mail: ele serve para você achar o código depois.",nao_achei:"Não achamos código com esse e-mail nesta data. Confira o e-mail ou gere um código novo.",limite:"Muitos códigos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
+      st.meses=(nv.meses&&nv.meses.length?nv.meses:[fmt(d,{month:"long"})]).map(function(m){return String(m).toLowerCase()});
+      var erro={nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",nao_achei:"Não achamos cadastro com esse e-mail nesta data. Confira o e-mail ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
+      var liberado=!!(lib[ev.id]||(meu&&meu.codigo));
+      /* antes de liberar o ingresso e o código: nome, e-mail e data de nascimento (o mês tem de ser o da festa) */
+      var portao='<div class="nv-passo nv-fim"><div class="nv-cupom" style="'+caixa+'">'+
+        (st.cupModo==="recuperar"?
+          '<p class="nv-regra" style="'+tit+'">Já se cadastrou nesta data?</p><p class="nv-regra">Escreva o e-mail que você usou.</p>'+
+          '<input class="nv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail" aria-label="Seu e-mail" style="'+campo+'">'+
+          (erro?'<p class="nv-regra"><b>'+esc(erro)+'</b></p>':'')+
+          '<button class="'+btn("pri")+'" type="button" data-nv-cupom="recuperar">Ver meu ingresso e código</button>'+
+          '<button class="nv-copiar" type="button" data-nv-modo="">Fazer o cadastro</button>'
+        :
+          '<p class="nv-regra" style="'+tit+'">Confirme para liberar</p><p class="nv-regra">Com estes dados liberamos o seu ingresso de aniversariante e o código de desconto dos seus convidados. Também mandamos tudo por e-mail.</p>'+
+          '<input class="nv-nome" type="text" autocomplete="given-name" maxlength="30" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome" style="'+campo+'">'+
+          '<input class="nv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail" aria-label="Seu e-mail" style="'+campo+'">'+
+          '<input class="nv-nasc" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="Data de nascimento (dd/mm/aaaa)" aria-label="Data de nascimento, dia, mês e ano" style="'+campo+'">'+
+          '<label class="nv-regra" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input class="nv-nov" type="checkbox" style="width:22px;height:22px;flex:none;margin:2px 0 0"> <span>Quero receber as novidades e datas das festas por e-mail.</span></label>'+
+          (erro?'<p class="nv-regra"><b>'+esc(erro)+'</b></p>':'')+
+          (st.cupErr==="mes"?'<a class="'+btn("")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Comprar ingresso normal ↗</a>':'')+
+          '<button class="'+btn("pri")+'" type="button" data-nv-cupom="novo">Liberar meu ingresso</button>'+
+          '<button class="nv-copiar" type="button" data-nv-modo="recuperar">Já me cadastrei</button>'+
+          '<p class="nv-regra nv-nota">Na entrada você apresenta um documento que comprove o aniversário em '+esc(mes)+'.</p>')+
+        '</div></div>';
       var convid='<div class="nv-cupom" style="'+caixa+'"><p class="nv-regra" style="'+tit+'">Ingresso dos seus convidados</p>'+
         '<p class="nv-regra">Eles compram o ingresso normal. Não temos lista.</p>'+
         (nv.convidados===false?'':
         meu&&meu.codigo?
           '<p class="nv-regra"><b>'+esc(meu.nome||"Pronto")+', este é o código de desconto deles:</b></p>'+
           '<p class="nv-preco">'+esc(meu.codigo)+'<small>15% de desconto no ingresso pista</small></p>'+
-          '<p class="nv-regra">Até 10 convidados, só antecipado. Vale só para pista.</p>'+
+          '<p class="nv-regra">Até 10 convidados, só antecipado. Vale só para pista. O cupom é limitado e pode acabar antes do evento.</p>'+
           '<a class="'+btn("zap")+'" data-nv-zap="cupom" target="_blank" rel="noopener" href="'+esc("https://wa.me/?text="+encodeURIComponent("Vou comemorar meu aniversário na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Com o código "+meu.codigo+" você tem 15% de desconto no ingresso pista: "+comCupom))+'">Mandar para os amigos no WhatsApp ↗</a>'+
-          '<div class="nv-copias"><button class="nv-copiar" type="button" data-nv-copia="'+esc(comCupom)+'">Copiar link com o código</button>'+
-          (meu.email?'<a class="nv-copiar" style="text-decoration:none;display:inline-block" data-nv-zap="email" href="'+esc("mailto:"+meu.email+"?subject="+encodeURIComponent("Meu código de convidados: "+meu.codigo)+"&body="+encodeURIComponent("Código "+meu.codigo+": 15% de desconto no ingresso pista para até 10 convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+".\n\nLink com o código: "+comCupom))+'">Mandar para o meu e-mail</a>':'')+'</div>'+
-          '<p class="nv-regra nv-nota">Perdeu o código? Volte aqui e toque em "Já peguei meu código".</p>'
-        :st.cupErr==="fora"?'<p class="nv-regra">Para ganhar um código de desconto para eles, '+falaZap+'fale com a gente</a>.</p>'
-        :st.cupModo==="recuperar"?
-          '<p class="nv-regra"><b>Já pegou o código desta data?</b> Escreva o e-mail que você usou.</p>'+
-          '<input class="nv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail" aria-label="Seu e-mail" style="'+campo+'">'+
-          (erro?'<p class="nv-regra"><b>'+erro+'</b></p>':'')+
-          '<button class="'+btn("")+'" type="button" data-nv-cupom="recuperar">Ver meu código</button>'+
-          '<button class="nv-copiar" type="button" data-nv-modo="">Gerar um código novo</button>'
-        :
-          '<p class="nv-regra"><b>Gere um código de 15% de desconto na pista para até 10 amigos.</b></p>'+
-          '<input class="nv-nome" type="text" autocomplete="given-name" maxlength="30" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome" style="'+campo+'">'+
-          '<input class="nv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail" aria-label="Seu e-mail" style="'+campo+'">'+
-          '<p class="nv-regra nv-nota">Com o e-mail você acha o código depois, em qualquer aparelho.</p>'+
-          '<label class="nv-regra" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input class="nv-nov" type="checkbox" style="width:22px;height:22px;flex:none;margin:2px 0 0"> <span>Quero receber as novidades e datas das festas por e-mail.</span></label>'+
-          (erro?'<p class="nv-regra"><b>'+erro+'</b></p>':'')+
-          '<button class="'+btn("")+'" type="button" data-nv-cupom="novo">Gerar meu código</button>'+
-          '<button class="nv-copiar" type="button" data-nv-modo="recuperar">Já peguei meu código</button>')+
+          '<div class="nv-copias"><button class="nv-copiar" type="button" data-nv-copia="'+esc(comCupom)+'">Copiar link com o código</button></div>'+
+          (meu.email?'<p class="nv-regra nv-nota">Mandamos tudo para '+esc(meu.email)+'. Perdeu? Volte aqui e toque em "Já me cadastrei".</p>':'')
+        :'<p class="nv-regra">Para ganhar um código de desconto para eles, '+falaZap+'fale com a gente</a>.</p>')+
         '<a class="'+btn("")+'" data-nv-normal href="'+esc(comCupom||ev.url)+'" target="_blank" rel="noopener">Comprar ingresso dos convidados'+(comCupom?' com o código':'')+' ↗</a></div>';
       if(ev.selo==="esgotado")h+='<div class="nv-passo"><p class="nv-regra">Esta edição está esgotada.</p></div>';
       else if(nv.esgotado)h+='<div class="nv-passo nv-fim"><p class="nv-regra"><b>O ingresso de aniversariante desta edição esgotou.</b></p>'+
@@ -93,7 +99,8 @@ function monta(o){
         h+='<div class="nv-passo"><p class="nv-perg">Você faz aniversário em '+esc(mes)+'?</p><div class="nv-simnao">'+
           '<button class="nv-opc" type="button" data-nv-r="sim" aria-pressed="'+(st.resp==="sim")+'">Sim</button>'+
           '<button class="nv-opc" type="button" data-nv-r="nao" aria-pressed="'+(st.resp==="nao")+'">Não</button></div></div>';
-        if(st.resp==="sim"&&ops.length)h+='<div class="nv-passo nv-fim">'+
+        if(st.resp==="sim"&&ops.length&&!liberado)h+=portao;
+        if(st.resp==="sim"&&ops.length&&liberado)h+='<div class="nv-passo nv-fim">'+
           '<p class="nv-regra" style="'+tit+'">Seu ingresso de aniversariante</p>'+
           ops.map(function(x){return x.preco?'<p class="nv-preco">'+reais(x.preco)+'<small>no ingresso '+esc(x.setor||"PISTA")+'</small></p>':''}).join("")+
           '<p class="nv-regra"><b>Só antecipado pelo Sympla, um por compra.</b> Valor sem a taxa do Sympla.'+(nv.obs?' '+esc(nv.obs):'')+'</p>'+
@@ -129,17 +136,24 @@ function monta(o){
     if("nvModo" in d){st.cupModo=d.nvModo;st.cupErr="";pinta();var cm=alvo.querySelector(".nv-cupom input");if(cm)try{cm.focus({preventScroll:true})}catch(_){}return}
     if("nvCupom" in d){
       var rec=d.nvCupom==="recuperar",id=ev.id,val=function(c){var x=alvo.querySelector(c);return (x&&x.value||"").replace(/\s+/g," ").trim()};
-      var nome=val(".nv-nome"),mail=val(".nv-mail").toLowerCase(),nov=!!(alvo.querySelector(".nv-nov")||{}).checked;
-      var ruim=!rec&&nome.length<2?"nome":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":"";
-      if(ruim){st.cupErr=ruim;var gn=nome,gm=mail;pinta();var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail");if(a)a.value=gn;if(b)b.value=gm;var f=ruim==="nome"?a:b;if(f)try{f.focus({preventScroll:true})}catch(_){}return}
-      t.disabled=true;t.textContent=rec?"Procurando…":"Gerando…";
-      var fim=function(r){st.cupErr=r;if(!r)st.cupModo="";if(st.ev===id){pinta();if(r&&r!=="fora"){var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail");if(a)a.value=nome;if(b)b.value=mail}}track("cupom_convidados",{resultado:r||(rec?"recuperado":"ok"),cidade:ev.cidade,evento_id:id})};
-      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec?{evento:id,recuperar:true,email:mail,quem:quemSou()}:{evento:id,nome:nome,email:mail,novidades:nov,rotulo:(ev.festaNome||o.festaNome||"festa")+" em "+(ev.cidade||""),quem:quemSou()})})
+      var nome=val(".nv-nome"),mail=val(".nv-mail").toLowerCase(),nov=!!(alvo.querySelector(".nv-nov")||{}).checked,dn=val(".nv-nasc");
+      var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+      var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dn),nasc="";
+      if(m){var dd=+m[1],mm=+m[2],aa=+m[3],dt=new Date(aa,mm-1,dd);if(dt.getFullYear()===aa&&dt.getMonth()===mm-1&&dt.getDate()===dd&&aa>1900&&dt<new Date())nasc=aa+"-"+("0"+mm).slice(-2)+"-"+("0"+dd).slice(-2)}
+      var ruim=rec?(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":""):nome.length<2?"nome":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":!nasc?"nasc":(st.meses||[]).indexOf(MES[+nasc.slice(5,7)-1])<0?"mes":"";
+      var repoe=function(){var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail"),c=alvo.querySelector(".nv-nasc"),n=alvo.querySelector(".nv-nov");if(a)a.value=nome;if(b)b.value=mail;if(c)c.value=dn;if(n)n.checked=nov};
+      if(ruim){st.cupErr=ruim;pinta();repoe();var f=alvo.querySelector(ruim==="nome"?".nv-nome":ruim==="email"?".nv-mail":".nv-nasc");if(f)try{f.focus({preventScroll:true})}catch(_){}if(ruim==="mes")track("aniversariante_conferencia",{resultado:"mes_diferente",cidade:ev.cidade,evento_id:id});return}
+      t.disabled=true;t.textContent=rec?"Procurando…":"Liberando…";
+      var libera=function(){lib[id]=1;guarda("gnarly_niver_ok",lib)};
+      var fim=function(r){st.cupErr=r;st.cupModo=r==="nao_achei"?"recuperar":"";if(st.ev===id){pinta(r?"":".nv-fim a");if(r&&!lib[id])repoe()}track("aniversariante_conferencia",{resultado:r||(rec?"recuperado":"ok"),cidade:ev.cidade,evento_id:id})};
+      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec?{evento:id,recuperar:true,email:mail,quem:quemSou()}:{evento:id,nome:nome,email:mail,nascimento:nasc,novidades:nov,rotulo:(ev.festaNome||o.festaNome||"festa")+" em "+(ev.cidade||""),quem:quemSou()})})
         .then(function(r){return r.json().then(function(j){return {s:r.status,j:j||{}}})})
         .then(function(x){
-          if(x.s===200&&x.j.codigo){cup[id]={codigo:String(x.j.codigo),nome:String(x.j.nome||nome),email:mail};guarda("gnarly_niver_cupons",cup);return fim("")}
-          fim(x.s===429?"limite":x.s===404?"nao_achei":x.j.erro==="nome"?"nome":x.j.erro==="email"?"email":"fora");
-        }).catch(function(){fim("fora")});
+          if(x.s===200&&x.j.codigo){cup[id]={codigo:String(x.j.codigo),nome:String(x.j.nome||nome),email:mail};guarda("gnarly_niver_cupons",cup);libera();return fim("")}
+          if(rec)return fim(x.s===404?"nao_achei":"email");
+          if(x.j.erro==="nome"||x.j.erro==="email")return fim(x.j.erro);
+          libera();fim("fora"); /* sem estoque ou limite: libera o ingresso e o código fica pelo WhatsApp */
+        }).catch(function(){if(rec)return fim("nao_achei");libera();fim("fora")});
       return;
     }
     if(d.nvEv){st.ev=d.nvEv;st.resp="";st.cupErr="";st.cupModo="";pinta('[data-nv-ev="'+st.ev+'"]');ev=atual()||{};return track("aniversariante_data",{cidade:ev.cidade,evento_id:ev.id})}
@@ -153,7 +167,8 @@ function monta(o){
     if(d.nvZap)return track("clique_whatsapp",{origem:"aniversariante",tipo:d.nvZap,cidade:ev.cidade,evento_id:ev.id});
     return track("clique_ingresso",{origem:"aniversariante",cidade:ev.cidade,evento_id:ev.id});
   };
-  alvo.onkeydown=function(e){if(e.key==="Enter"&&e.target.classList&&(e.target.classList.contains("nv-nome")||e.target.classList.contains("nv-mail"))){e.preventDefault();var b=alvo.querySelector("[data-nv-cupom]");if(b)b.click()}};
+  alvo.oninput=function(e){var c=e.target;if(c.classList&&c.classList.contains("nv-nasc")){var n=c.value.replace(/\D/g,"").slice(0,8);c.value=n.length>4?n.slice(0,2)+"/"+n.slice(2,4)+"/"+n.slice(4):n.length>2?n.slice(0,2)+"/"+n.slice(2):n}};
+  alvo.onkeydown=function(e){if(e.key==="Enter"&&e.target.classList&&/nv-(nome|mail|nasc)/.test(e.target.className)){e.preventDefault();var b=alvo.querySelector("[data-nv-cupom]");if(b)b.click()}};
   pinta();
   links(o.linksUrl).then(function(l){L=l;pinta()});
   return {escolhe:function(id){st.ev=id;st.resp="";pinta()}};
