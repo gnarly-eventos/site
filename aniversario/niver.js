@@ -2,6 +2,8 @@
    Escolhe a data, pergunta o mês e mostra preço, regras e o link de aniversariante.
    As regras e os textos ficam AQUI; cada página só dá o visual, pelas classes nv-*.
    Os links de cada evento ficam em links.json (nesta pasta).
+   Código dos convidados (15% na pista, até 10 usos): vem do Worker cupons-niver, que entrega um
+   cupom do estoque criado antes no Sympla. Sem estoque ou sem resposta, volta o pedido por WhatsApp.
 
    Uso:  GnarlyNiver.monta({
            alvo: elemento, eventos: [{id, nome, cidade, ini, url, selo, sub, festaNome}],
@@ -10,7 +12,9 @@
            classes: {btn:"", pri:"", zap:""}, track: function(evento, dados){}, depois: function(){} }) */
 window.GnarlyNiver=(function(){
 "use strict";
-var TZ="America/Sao_Paulo",cache={};
+var TZ="America/Sao_Paulo",cache={},CUPONS="https://cupons.gnarlyeventos.com.br";
+function guarda(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(_){}return null}
+function quemSou(){var q=guarda("gnarly_niver_id");if(!/^[a-z0-9]{12,40}$/.test(q||"")){q="";var a="abcdefghijklmnopqrstuvwxyz0123456789",b=new Uint8Array(20);try{crypto.getRandomValues(b)}catch(_){for(var i=0;i<20;i++)b[i]=Math.random()*256}for(var j=0;j<20;j++)q+=a[b[j]%36];guarda("gnarly_niver_id",q)}return q}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d,o){o.timeZone=TZ;return new Intl.DateTimeFormat("pt-BR",o).format(d)}
 function curto(d,o){return fmt(d,o).replace(".","").toUpperCase()}
@@ -21,7 +25,7 @@ function links(u){
   return cache[u]||(cache[u]=fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(d){return (d&&d.eventos)||{}}).catch(function(){return {}}));
 }
 function monta(o){
-  var alvo=o.alvo,st={ev:o.escolhido||"",resp:""},L={},cls=o.classes||{};
+  var alvo=o.alvo,st={ev:o.escolhido||"",resp:"",cupErr:""},L={},cls=o.classes||{},cup=guarda("gnarly_niver_cupons")||{};
   var reduz=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var evs=(o.eventos||[]).map(function(e){var c={};for(var k in e)c[k]=e[k];c.ini=ms(e.ini!=null?e.ini:e.inicio);return c}).sort(function(a,b){return a.ini-b.ini});
   function track(n,d){try{if(o.track)o.track(n,d||{})}catch(_){}}
@@ -42,6 +46,23 @@ function monta(o){
       var copo=/open\s*bar/i.test(ev.nome||"")||ops.some(function(x){return /open\s*bar/i.test(x.setor||"")});
       var festa=ev.festaNome||o.festaNome||"festa";
       var zap=function(t){return "https://wa.me/"+(o.whats||"5511957293333")+"?text="+encodeURIComponent(t)};
+      /* código dos convidados: formulário do nome, depois o código na tela; sem estoque, o pedido por WhatsApp de antes */
+      var meu=cup[ev.id],comCupom=meu&&meu.codigo?ev.url+(ev.url.indexOf("?")<0?"?":"&")+"d="+encodeURIComponent(meu.codigo):"";
+      var caixa='border:2px dashed currentColor;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px';
+      var convid=nv.convidados===false?'':
+        meu&&meu.codigo?'<div class="nv-cupom" style="'+caixa+'">'+
+          '<p class="nv-regra"><b>'+esc(meu.nome||"Pronto")+', este é o código dos seus convidados:</b></p>'+
+          '<p class="nv-preco">'+esc(meu.codigo)+'<small>15% de desconto no ingresso pista</small></p>'+
+          '<p class="nv-regra">Vale para até 10 convidados, só antecipado pelo Sympla. Não vale em camarote, combo nem copo.</p>'+
+          '<a class="'+btn("zap")+'" data-nv-zap="cupom" target="_blank" rel="noopener" href="'+esc("https://wa.me/?text="+encodeURIComponent("Vou comemorar meu aniversário na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Com o código "+meu.codigo+" você tem 15% de desconto no ingresso pista: "+comCupom))+'">Mandar para os amigos no WhatsApp ↗</a>'+
+          '<div class="nv-copias"><button class="nv-copiar" type="button" data-nv-copia="'+esc(comCupom)+'">Copiar link com o código</button></div></div>'
+        :st.cupErr==="fora"?'<p class="nv-regra">Vai levar convidados? <a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">Fale com a gente</a> para ver um código promocional no seu nome.</p>'
+        :'<div class="nv-cupom" style="'+caixa+'">'+
+          '<p class="nv-regra"><b>Vai levar convidados?</b> Pegue um código com 15% de desconto no ingresso pista para até 10 amigos.</p>'+
+          '<input class="nv-nome" type="text" autocomplete="given-name" maxlength="30" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome" style="font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid currentColor;background:#fff;color:#111;width:100%;box-sizing:border-box">'+
+          (st.cupErr==="nome"?'<p class="nv-regra"><b>Escreva o seu nome para gerar o código.</b></p>':'')+
+          (st.cupErr==="limite"?'<p class="nv-regra"><b>Muitos códigos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp.</b></p>':'')+
+          '<button class="'+btn("")+'" type="button" data-nv-cupom>Gerar meu código</button></div>';
       if(ev.selo==="esgotado")h+='<div class="nv-passo"><p class="nv-regra">Esta edição está esgotada.</p></div>';
       else if(nv.esgotado)h+='<div class="nv-passo nv-fim"><p class="nv-regra"><b>O ingresso de aniversariante desta edição esgotou.</b></p>'+
         (nv.cupom&&nv.cupom.codigo?
@@ -61,9 +82,9 @@ function monta(o){
           (copo?'<p class="nv-regra"><b>Open bar:</b> leve o seu copo ou compre um copo nosso na hora.</p>':'')+
           '<p class="nv-regra"><b>Na entrada, apresente junto do ingresso um documento que comprove o aniversário em '+esc(mes)+'.</b> Sem o documento você não consegue usar o ingresso e não há reembolso.</p>'+
           '<p class="nv-regra">Só dá para comprar um ingresso de aniversariante por compra. Amigos e convidados compram o ingresso normal. Não temos lista.</p>'+
-          (nv.convidados!==false?'<p class="nv-regra">Vai levar convidados? <a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">Fale com a gente</a> para ver um código promocional no seu nome.</p>':'')+
+          convid+
           ops.map(function(x){return '<a class="'+btn("pri")+'" data-nv-c="'+esc(x.setor||"PISTA")+'" href="'+esc(x.link)+'" target="_blank" rel="noopener">'+(ops.length>1?'Comprar '+esc(x.setor||"PISTA"):'Comprar de aniversariante')+' ↗</a>'}).join("")+
-          '<a class="'+btn("")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Ingresso dos amigos ↗</a>'+
+          '<a class="'+btn("")+'" data-nv-normal href="'+esc(comCupom||ev.url)+'" target="_blank" rel="noopener">Ingresso dos amigos'+(comCupom?' com o código':'')+' ↗</a>'+
           '<p class="nv-regra nv-nota">Abriu no aplicativo do Sympla e o ingresso de aniversariante não apareceu? Copie o link e cole no navegador.</p>'+
           '<div class="nv-copias">'+ops.map(function(x){return '<button class="nv-copiar" type="button" data-nv-copia="'+esc(x.link)+'">Copiar link'+(ops.length>1?' '+esc((x.setor||"PISTA").split(" ")[0]):'')+'</button>'}).join("")+'</div></div>';
         if(st.resp==="sim"&&!ops.length)h+='<div class="nv-passo nv-fim"><p class="nv-regra">O link de aniversariante desta edição a gente manda pelo WhatsApp.</p>'+
@@ -86,10 +107,23 @@ function monta(o){
     if(o.depois)o.depois();
   }
   alvo.onclick=function(e){
-    var t=e.target.closest("[data-nv-ev],[data-nv-r],[data-nv-c],[data-nv-normal],[data-nv-copia],[data-nv-zap]");
+    var t=e.target.closest("[data-nv-ev],[data-nv-r],[data-nv-c],[data-nv-normal],[data-nv-copia],[data-nv-zap],[data-nv-cupom]");
     if(!t||!alvo.contains(t))return;
     var d=t.dataset,ev=atual()||{};
-    if(d.nvEv){st.ev=d.nvEv;st.resp="";pinta('[data-nv-ev="'+st.ev+'"]');ev=atual()||{};return track("aniversariante_data",{cidade:ev.cidade,evento_id:ev.id})}
+    if("nvCupom" in d){
+      var cx=alvo.querySelector(".nv-nome"),nome=(cx&&cx.value||"").replace(/\s+/g," ").trim(),id=ev.id;
+      if(nome.length<2){st.cupErr="nome";pinta();cx=alvo.querySelector(".nv-nome");if(cx)try{cx.focus()}catch(_){}return}
+      t.disabled=true;t.textContent="Gerando…";
+      var fim=function(r){st.cupErr=r;if(st.ev===id)pinta(".nv-cupom a,.nv-cupom button,[data-nv-zap]");track("cupom_convidados",{resultado:r||"ok",cidade:ev.cidade,evento_id:id})};
+      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({evento:id,nome:nome,quem:quemSou()})})
+        .then(function(r){return r.json().then(function(j){return {s:r.status,j:j||{}}})})
+        .then(function(x){
+          if(x.s===200&&x.j.codigo){cup[id]={codigo:String(x.j.codigo),nome:String(x.j.nome||nome)};guarda("gnarly_niver_cupons",cup);return fim("")}
+          fim(x.s===429?"limite":x.j.erro==="nome"?"nome":"fora");
+        }).catch(function(){fim("fora")});
+      return;
+    }
+    if(d.nvEv){st.ev=d.nvEv;st.resp="";st.cupErr="";pinta('[data-nv-ev="'+st.ev+'"]');ev=atual()||{};return track("aniversariante_data",{cidade:ev.cidade,evento_id:ev.id})}
     if(d.nvR){st.resp=d.nvR;pinta('[data-nv-r="'+st.resp+'"]');return track("aniversariante_resposta",{resposta:st.resp,cidade:ev.cidade,evento_id:ev.id})}
     if(d.nvCopia){
       var lk=d.nvCopia,falha=function(){var i=document.createElement("input");i.readOnly=true;i.value=lk;i.setAttribute("aria-label","Link de aniversariante");t.parentNode.appendChild(i);i.focus();i.select()};
@@ -100,6 +134,7 @@ function monta(o){
     if(d.nvZap)return track("clique_whatsapp",{origem:"aniversariante",tipo:d.nvZap,cidade:ev.cidade,evento_id:ev.id});
     return track("clique_ingresso",{origem:"aniversariante",cidade:ev.cidade,evento_id:ev.id});
   };
+  alvo.onkeydown=function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("nv-nome")){e.preventDefault();var b=alvo.querySelector("[data-nv-cupom]");if(b)b.click()}};
   pinta();
   links(o.linksUrl).then(function(l){L=l;pinta()});
   return {escolhe:function(id){st.ev=id;st.resp="";pinta()}};
