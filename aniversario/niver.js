@@ -134,7 +134,7 @@ function monta(o){
       if(ruim){st.cupErr=ruim;var gn=nome,gm=mail;pinta();var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail");if(a)a.value=gn;if(b)b.value=gm;var f=ruim==="nome"?a:b;if(f)try{f.focus({preventScroll:true})}catch(_){}return}
       t.disabled=true;t.textContent=rec?"Procurando…":"Gerando…";
       var fim=function(r){st.cupErr=r;if(!r)st.cupModo="";if(st.ev===id){pinta();if(r&&r!=="fora"){var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail");if(a)a.value=nome;if(b)b.value=mail}}track("cupom_convidados",{resultado:r||(rec?"recuperado":"ok"),cidade:ev.cidade,evento_id:id})};
-      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec?{evento:id,recuperar:true,email:mail,quem:quemSou()}:{evento:id,nome:nome,email:mail,novidades:nov,quem:quemSou()})})
+      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec?{evento:id,recuperar:true,email:mail,quem:quemSou()}:{evento:id,nome:nome,email:mail,novidades:nov,rotulo:(ev.festaNome||o.festaNome||"festa")+" em "+(ev.cidade||""),quem:quemSou()})})
         .then(function(r){return r.json().then(function(j){return {s:r.status,j:j||{}}})})
         .then(function(x){
           if(x.s===200&&x.j.codigo){cup[id]={codigo:String(x.j.codigo),nome:String(x.j.nome||nome),email:mail};guarda("gnarly_niver_cupons",cup);return fim("")}
