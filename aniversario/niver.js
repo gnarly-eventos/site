@@ -25,7 +25,7 @@ function links(u){
   return cache[u]||(cache[u]=fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(d){return (d&&d.eventos)||{}}).catch(function(){return {}}));
 }
 function monta(o){
-  var alvo=o.alvo,st={ev:o.escolhido||"",resp:"",cupErr:"",cupModo:""},L={},cls=o.classes||{},cup=guarda("gnarly_niver_cupons")||{},lib=guarda("gnarly_niver_ok")||{};
+  var alvo=o.alvo,st={ev:o.escolhido||"",resp:"",cupErr:"",cupModo:""},L={},cls=o.classes||{},cup=guarda("gnarly_niver_cupons")||{},lib=guarda("gnarly_niver_ok")||{},ing=guarda("gnarly_niver_ing")||{};
   var reduz=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var evs=(o.eventos||[]).map(function(e){var c={};for(var k in e)c[k]=e[k];c.ini=ms(e.ini!=null?e.ini:e.inicio);return c}).sort(function(a,b){return a.ini-b.ini});
   function track(n,d){try{if(o.track)o.track(n,d||{})}catch(_){}}
@@ -41,6 +41,9 @@ function monta(o){
       var d=new Date(ev.ini),dm=fmt(d,{day:"2-digit",month:"2-digit"}),sem=fmt(d,{weekday:"short"}).replace(".",""),nv=L[ev.id]||ev.niver||{};
       var mes=nv.meses&&nv.meses.length?nv.meses.join(" ou "):fmt(d,{month:"long"});
       var ops=(nv.opcoes||(nv.link?[nv]:[])).filter(function(x){return /^https:\/\//.test(x.link||"")});
+      /* os links liberados pela conferência vêm do Worker e ficam guardados no aparelho */
+      var temNiver=!!(ops.length||nv.preco||nv.opcoes);
+      if(ing[ev.id]&&ing[ev.id].length)ops=ing[ev.id].filter(function(x){return /^https:\/\/www\.sympla\.com\.br\//.test(x.link||"")});
       /* Em São Paulo, todo CAMAROTE é open bar (e open bar pede copo). */
       if(/s[aã]o\s+paulo/i.test(ev.cidade||""))ops=ops.map(function(x){var c={},k;for(k in x)c[k]=x[k];if(/camarote/i.test(c.setor||"")&&!/open\s*bar/i.test(c.setor))c.setor+=" Open Bar";return c});
       var copo=/open\s*bar/i.test(ev.nome||"")||ops.some(function(x){return /open\s*bar/i.test(x.setor||"")});
@@ -53,13 +56,14 @@ function monta(o){
       var campo='font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid currentColor;background:#fff;color:#111;width:100%;box-sizing:border-box';
       var falaZap='<a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">';
       st.meses=(nv.meses&&nv.meses.length?nv.meses:[fmt(d,{month:"long"})]).map(function(m){return String(m).toLowerCase()});
-      var erro={nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",nao_achei:"Não achamos cadastro com esse e-mail nesta data. Confira o e-mail ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
-      var liberado=!!(lib[ev.id]||(meu&&meu.codigo));
+      var erro={nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",nao_achei:"Não achamos cadastro com esse e-mail e essa data de nascimento nesta festa. Confira os dados ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
+      var liberado=!!(lib[ev.id]||(meu&&meu.codigo))&&ops.length>0;
       /* antes de liberar o ingresso e o código: nome, e-mail e data de nascimento (o mês tem de ser o da festa) */
       var portao='<div class="nv-passo nv-fim"><div class="nv-cupom" style="'+caixa+'">'+
         (st.cupModo==="recuperar"?
-          '<p class="nv-regra" style="'+tit+'">Já se cadastrou nesta data?</p><p class="nv-regra">Escreva o e-mail que você usou.</p>'+
+          '<p class="nv-regra" style="'+tit+'">Já se cadastrou nesta data?</p><p class="nv-regra">Escreva o e-mail e a data de nascimento que você usou.</p>'+
           '<input class="nv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail" aria-label="Seu e-mail" style="'+campo+'">'+
+          '<input class="nv-nasc" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="Data de nascimento (dd/mm/aaaa)" aria-label="Data de nascimento, dia, mês e ano" style="'+campo+'">'+
           (erro?'<p class="nv-regra"><b>'+esc(erro)+'</b></p>':'')+
           '<button class="'+btn("pri")+'" type="button" data-nv-cupom="recuperar">Ver meu ingresso e código</button>'+
           '<button class="nv-copiar" type="button" data-nv-modo="">Fazer o cadastro</button>'
@@ -99,7 +103,7 @@ function monta(o){
         h+='<div class="nv-passo"><p class="nv-perg">Você faz aniversário em '+esc(mes)+'?</p><div class="nv-simnao">'+
           '<button class="nv-opc" type="button" data-nv-r="sim" aria-pressed="'+(st.resp==="sim")+'">Sim</button>'+
           '<button class="nv-opc" type="button" data-nv-r="nao" aria-pressed="'+(st.resp==="nao")+'">Não</button></div></div>';
-        if(st.resp==="sim"&&ops.length&&!liberado)h+=portao;
+        if(st.resp==="sim"&&temNiver&&!liberado)h+=portao;
         if(st.resp==="sim"&&ops.length&&liberado)h+='<div class="nv-passo nv-fim">'+
           '<p class="nv-regra" style="'+tit+'">Seu ingresso de aniversariante</p>'+
           ops.map(function(x){return x.preco?'<p class="nv-preco">'+reais(x.preco)+'<small>no ingresso '+esc(x.setor||"PISTA")+'</small></p>':''}).join("")+
@@ -110,7 +114,7 @@ function monta(o){
           '<p class="nv-regra nv-nota">Não apareceu no aplicativo do Sympla? Copie o link e abra no navegador.</p>'+
           '<div class="nv-copias">'+ops.map(function(x){return '<button class="nv-copiar" type="button" data-nv-copia="'+esc(x.link)+'">Copiar link'+(ops.length>1?' '+esc((x.setor||"PISTA").split(" ")[0]):'')+'</button>'}).join("")+'</div>'+
           convid+'</div>';
-        if(st.resp==="sim"&&!ops.length)h+='<div class="nv-passo nv-fim"><p class="nv-regra">O link de aniversariante desta edição a gente manda pelo WhatsApp.</p>'+
+        if(st.resp==="sim"&&!temNiver)h+='<div class="nv-passo nv-fim"><p class="nv-regra">O link de aniversariante desta edição a gente manda pelo WhatsApp.</p>'+
           '<a class="'+btn("zap")+'" data-nv-zap="pedir" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e quero o link de aniversário da "+festa+" em "+ev.cidade+", "+sem+" "+dm+"."))+'">Pedir no WhatsApp ↗</a></div>';
         if(st.resp==="nao")h+='<div class="nv-passo nv-fim"><p class="nv-regra">A promoção vale só para quem faz aniversário em '+esc(mes)+'.</p>'+
           '<a class="'+btn("pri")+'" data-nv-normal href="'+esc(ev.url)+'" target="_blank" rel="noopener">Comprar ingresso normal ↗</a></div>';
@@ -140,18 +144,19 @@ function monta(o){
       var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
       var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dn),nasc="";
       if(m){var dd=+m[1],mm=+m[2],aa=+m[3],dt=new Date(aa,mm-1,dd);if(dt.getFullYear()===aa&&dt.getMonth()===mm-1&&dt.getDate()===dd&&aa>1900&&dt<new Date())nasc=aa+"-"+("0"+mm).slice(-2)+"-"+("0"+dd).slice(-2)}
-      var ruim=rec?(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":""):nome.length<2?"nome":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":!nasc?"nasc":(st.meses||[]).indexOf(MES[+nasc.slice(5,7)-1])<0?"mes":"";
+      var ruim=rec?(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":!nasc?"nasc":""):nome.length<2?"nome":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"email":!nasc?"nasc":(st.meses||[]).indexOf(MES[+nasc.slice(5,7)-1])<0?"mes":"";
       var repoe=function(){var a=alvo.querySelector(".nv-nome"),b=alvo.querySelector(".nv-mail"),c=alvo.querySelector(".nv-nasc"),n=alvo.querySelector(".nv-nov");if(a)a.value=nome;if(b)b.value=mail;if(c)c.value=dn;if(n)n.checked=nov};
       if(ruim){st.cupErr=ruim;pinta();repoe();var f=alvo.querySelector(ruim==="nome"?".nv-nome":ruim==="email"?".nv-mail":".nv-nasc");if(f)try{f.focus({preventScroll:true})}catch(_){}if(ruim==="mes")track("aniversariante_conferencia",{resultado:"mes_diferente",cidade:ev.cidade,evento_id:id});return}
       t.disabled=true;t.textContent=rec?"Procurando…":"Liberando…";
       var libera=function(){lib[id]=1;guarda("gnarly_niver_ok",lib)};
       var fim=function(r){st.cupErr=r;st.cupModo=r==="nao_achei"?"recuperar":"";if(st.ev===id){pinta(r?"":".nv-fim a");if(r&&!lib[id])repoe()}track("aniversariante_conferencia",{resultado:r||(rec?"recuperado":"ok"),cidade:ev.cidade,evento_id:id})};
-      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec?{evento:id,recuperar:true,email:mail,quem:quemSou()}:{evento:id,nome:nome,email:mail,nascimento:nasc,novidades:nov,rotulo:(ev.festaNome||o.festaNome||"festa")+" em "+(ev.cidade||""),quem:quemSou()})})
+      fetch((o.cuponsUrl||CUPONS)+"/pegar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec?{evento:id,recuperar:true,email:mail,nascimento:nasc,quem:quemSou()}:{evento:id,nome:nome,email:mail,nascimento:nasc,novidades:nov,rotulo:(ev.festaNome||o.festaNome||"festa")+" em "+(ev.cidade||""),quem:quemSou()})})
         .then(function(r){return r.json().then(function(j){return {s:r.status,j:j||{}}})})
         .then(function(x){
+          if(x.j.ingressos&&x.j.ingressos.length){ing[id]=x.j.ingressos;guarda("gnarly_niver_ing",ing)}
           if(x.s===200&&x.j.codigo){cup[id]={codigo:String(x.j.codigo),nome:String(x.j.nome||nome),email:mail};guarda("gnarly_niver_cupons",cup);libera();return fim("")}
           if(rec)return fim(x.s===404?"nao_achei":"email");
-          if(x.j.erro==="nome"||x.j.erro==="email")return fim(x.j.erro);
+          if(/^(nome|email|nasc|mes)$/.test(x.j.erro||""))return fim(x.j.erro);
           libera();fim("fora"); /* sem estoque ou limite: libera o ingresso e o código fica pelo WhatsApp */
         }).catch(function(){if(rec)return fim("nao_achei");libera();fim("fora")});
       return;
