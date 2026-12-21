@@ -54,16 +54,16 @@ function monta(o){
       var falaZap='<a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">';
       var erro={nome:"Escreva o seu nome.",email:"Confira o e-mail: ele serve para você achar o código depois.",nao_achei:"Não achamos código com esse e-mail nesta data. Confira o e-mail ou gere um código novo.",limite:"Muitos códigos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
       var convid='<div class="nv-cupom" style="'+caixa+'"><p class="nv-regra" style="'+tit+'">Ingresso dos seus convidados</p>'+
-        '<p class="nv-regra">Amigos e convidados compram o ingresso normal. Não temos lista.</p>'+
+        '<p class="nv-regra">Eles compram o ingresso normal. Não temos lista.</p>'+
         (nv.convidados===false?'':
         meu&&meu.codigo?
           '<p class="nv-regra"><b>'+esc(meu.nome||"Pronto")+', este é o código de desconto deles:</b></p>'+
           '<p class="nv-preco">'+esc(meu.codigo)+'<small>15% de desconto no ingresso pista</small></p>'+
-          '<p class="nv-regra">Vale para até 10 convidados, só antecipado pelo Sympla. Não vale em camarote, combo nem copo.</p>'+
+          '<p class="nv-regra">Até 10 convidados, só antecipado. Vale só para pista.</p>'+
           '<a class="'+btn("zap")+'" data-nv-zap="cupom" target="_blank" rel="noopener" href="'+esc("https://wa.me/?text="+encodeURIComponent("Vou comemorar meu aniversário na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Com o código "+meu.codigo+" você tem 15% de desconto no ingresso pista: "+comCupom))+'">Mandar para os amigos no WhatsApp ↗</a>'+
           '<div class="nv-copias"><button class="nv-copiar" type="button" data-nv-copia="'+esc(comCupom)+'">Copiar link com o código</button>'+
           (meu.email?'<a class="nv-copiar" style="text-decoration:none;display:inline-block" data-nv-zap="email" href="'+esc("mailto:"+meu.email+"?subject="+encodeURIComponent("Meu código de convidados: "+meu.codigo)+"&body="+encodeURIComponent("Código "+meu.codigo+": 15% de desconto no ingresso pista para até 10 convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+".\n\nLink com o código: "+comCupom))+'">Mandar para o meu e-mail</a>':'')+'</div>'+
-          '<p class="nv-regra nv-nota">Perdeu o código? Volte nesta página, escolha a mesma data e toque em "Já peguei meu código"'+(meu.email?' com o e-mail '+esc(meu.email):'')+'.</p>'
+          '<p class="nv-regra nv-nota">Perdeu o código? Volte aqui e toque em "Já peguei meu código".</p>'
         :st.cupErr==="fora"?'<p class="nv-regra">Para ganhar um código de desconto para eles, '+falaZap+'fale com a gente</a>.</p>'
         :st.cupModo==="recuperar"?
           '<p class="nv-regra"><b>Já pegou o código desta data?</b> Escreva o e-mail que você usou.</p>'+
@@ -72,10 +72,10 @@ function monta(o){
           '<button class="'+btn("")+'" type="button" data-nv-cupom="recuperar">Ver meu código</button>'+
           '<button class="nv-copiar" type="button" data-nv-modo="">Gerar um código novo</button>'
         :
-          '<p class="nv-regra"><b>Pegue um código com 15% de desconto no ingresso pista para até 10 amigos.</b></p>'+
+          '<p class="nv-regra"><b>Gere um código de 15% de desconto na pista para até 10 amigos.</b></p>'+
           '<input class="nv-nome" type="text" autocomplete="given-name" maxlength="30" placeholder="Seu primeiro nome" aria-label="Seu primeiro nome" style="'+campo+'">'+
           '<input class="nv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="Seu e-mail" aria-label="Seu e-mail" style="'+campo+'">'+
-          '<p class="nv-regra nv-nota">O e-mail serve para você achar o código depois, em qualquer aparelho.</p>'+
+          '<p class="nv-regra nv-nota">Com o e-mail você acha o código depois, em qualquer aparelho.</p>'+
           '<label class="nv-regra" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input class="nv-nov" type="checkbox" style="width:22px;height:22px;flex:none;margin:2px 0 0"> <span>Quero receber as novidades e datas das festas por e-mail.</span></label>'+
           (erro?'<p class="nv-regra"><b>'+erro+'</b></p>':'')+
           '<button class="'+btn("")+'" type="button" data-nv-cupom="novo">Gerar meu código</button>'+
@@ -96,13 +96,11 @@ function monta(o){
         if(st.resp==="sim"&&ops.length)h+='<div class="nv-passo nv-fim">'+
           '<p class="nv-regra" style="'+tit+'">Seu ingresso de aniversariante</p>'+
           ops.map(function(x){return x.preco?'<p class="nv-preco">'+reais(x.preco)+'<small>no ingresso '+esc(x.setor||"PISTA")+'</small></p>':''}).join("")+
-          '<p class="nv-regra nv-taxa">Valores sem a taxa do Sympla. A taxa é cobrada pelo Sympla na compra.</p>'+
-          '<p class="nv-regra"><b>Desconto só antecipado pelo Sympla. Na hora não tem.</b>'+(nv.obs?' '+esc(nv.obs):'')+'</p>'+
-          (copo?'<p class="nv-regra"><b>Open bar:</b> leve o seu copo ou compre um copo nosso na hora.</p>':'')+
-          '<p class="nv-regra"><b>Na entrada, apresente junto do ingresso um documento que comprove o aniversário em '+esc(mes)+'.</b> Sem o documento você não consegue usar o ingresso e não há reembolso.</p>'+
-          '<p class="nv-regra">Só dá para comprar um ingresso de aniversariante por compra.</p>'+
+          '<p class="nv-regra"><b>Só antecipado pelo Sympla, um por compra.</b> Valor sem a taxa do Sympla.'+(nv.obs?' '+esc(nv.obs):'')+'</p>'+
+          '<p class="nv-regra"><b>Leve um documento que comprove o aniversário em '+esc(mes)+'.</b> Sem ele o ingresso não vale e não há reembolso.</p>'+
+          (copo?'<p class="nv-regra"><b>Open bar:</b> leve o seu copo ou compre um na hora.</p>':'')+
           ops.map(function(x){return '<a class="'+btn("pri")+'" data-nv-c="'+esc(x.setor||"PISTA")+'" href="'+esc(x.link)+'" target="_blank" rel="noopener">'+(ops.length>1?'Comprar o meu: '+esc(x.setor||"PISTA"):'Comprar o meu de aniversariante')+' ↗</a>'}).join("")+
-          '<p class="nv-regra nv-nota">Abriu no aplicativo do Sympla e o ingresso de aniversariante não apareceu? Copie o link e cole no navegador.</p>'+
+          '<p class="nv-regra nv-nota">Não apareceu no aplicativo do Sympla? Copie o link e abra no navegador.</p>'+
           '<div class="nv-copias">'+ops.map(function(x){return '<button class="nv-copiar" type="button" data-nv-copia="'+esc(x.link)+'">Copiar link'+(ops.length>1?' '+esc((x.setor||"PISTA").split(" ")[0]):'')+'</button>'}).join("")+'</div>'+
           convid+'</div>';
         if(st.resp==="sim"&&!ops.length)h+='<div class="nv-passo nv-fim"><p class="nv-regra">O link de aniversariante desta edição a gente manda pelo WhatsApp.</p>'+
