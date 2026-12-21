@@ -63,6 +63,18 @@
         }
       ]
     },
+    "s384654": {
+      "opcoes": [
+        {
+          "preco": 25,
+          "setor": "PISTA"
+        },
+        {
+          "preco": 90,
+          "setor": "CAMAROTE Open Bar"
+        }
+      ]
+    },
     "s37b583": {
       "preco": 25,
       "setor": "PISTA"

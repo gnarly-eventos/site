@@ -304,6 +304,7 @@ function subtitulo(e){
   s=s.replace(/[&+]/g," ").replace(/\(\s*\)/g," ");
   s=s.replace(/(\s*[-–:]\s*){2,}/g," - ").replace(/\s{2,}/g," ").replace(/^[\s\-–:]+|[\s\-–:]+$/g,"");
   if(quantas>1)s="Duas pistas: A Night To Remember + Nostalgias 2000"+(s?" - "+s:"");
+  if(!s&&/nostalgias\s+2010/i.test(e.nome))s="Nostalgias 2010";
   return s;
 }
 
