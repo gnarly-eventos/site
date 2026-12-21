@@ -3,6 +3,10 @@
 (function(){
   var cx = document.getElementById("aovivo"); if(!cx) return;
   var base = (document.currentScript && document.currentScript.src || "").replace(/aovivo\.js.*$/, "");
+  var API = "https://aovivo." + "gnarlyeventos.com.br";
+  var FIM = new Date("2027-02-08T18:00:00-03:00").getTime();
+  var PONTOS = [null, [235, 92], [290, 182], [180, 272], [70, 182], [180, 92]];
+  var atual = 0, ativando = false;
   var RUAS = ["Concentração", "Rua Rui Barbosa", "Rua João Passalaqua", "Rua Santo Antônio", "Rua 13 de Maio", "Chegada no The Atro"];
   var css = document.createElement("style");
   css.textContent =
@@ -27,7 +31,13 @@
     ".aovivo .acoes a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border:3px solid var(--tinta);border-radius:999px;background:var(--ouro);color:var(--tinta);font:900 16px/1.15 var(--f);text-decoration:none;text-align:center;box-shadow:0 4px 0 var(--tinta)}" +
     ".aovivo .acoes a.zap{background:#1f9d4d;color:#fff}" +
     ".aovivo .acoes a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}" +
-    "@media (min-width:420px){.aovivo .acoes{grid-template-columns:1fr 1fr}.aovivo .acoes a:only-child{grid-column:1/-1}}";
+    ".aovivo .acoes a.sino{background:#fff;cursor:pointer}" +
+    ".aovivo .acoes a.sino.ok{background:#e9f7ec}" +
+    ".aovivo .rss{display:block;margin-top:10px;font:800 13px/1.2 var(--f);text-align:right}" +
+    ".aovivo .rss a{color:inherit}" +
+    ".planta .onda{transform-box:fill-box;transform-origin:center;animation:aovivo-onda 1.6s ease-out infinite}" +
+    "@keyframes aovivo-onda{to{transform:scale(2.5);opacity:0}}" +
+    "@media (min-width:420px){.aovivo .acoes{grid-template-columns:1fr 1fr}.aovivo .acoes a:only-child{grid-column:1/-1}.aovivo .acoes a:last-child:nth-child(odd){grid-column:1/-1}}";
   document.head.appendChild(css);
 
   var CORES = { verde:["#1f9d4d","#fff"], amarelo:["#ffd84a","#4a0d1f"], vermelho:["#e8232e","#fff"] };
@@ -40,8 +50,41 @@
     var hoje = new Intl.DateTimeFormat("pt-BR", {timeZone:"America/Sao_Paulo", day:"2-digit", month:"2-digit"}).format(new Date());
     return dia === hoje ? "Atualizado às " + h : "Atualizado em " + dia + ", " + h;
   }
+  function podeNotificar(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  function jaAtivou(){ try{ return Notification.permission === "granted" && localStorage.getItem("bloco_notifica") === "1"; }catch(e){ return false; } }
+  function bytes(b){ var t = atob(b.replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(t.length); for(var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
+  function ativa(bt){
+    if(ativando) return; ativando = true; bt.textContent = "Ativando...";
+    var fim = function(txt, ok){ ativando = false; bt.textContent = txt; if(ok) bt.classList.add("ok"); };
+    Promise.resolve(Notification.requestPermission()).then(function(p){
+      if(p !== "granted"){ fim(p === "denied" ? "Notificações bloqueadas no navegador" : "Ativar notificações"); return; }
+      return navigator.serviceWorker.register(base + "sw.js", {scope: base}).then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+        return fetch(API + "/chave").then(function(r){ return r.json(); }).then(function(k){
+          return reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: bytes(k.chave)});
+        });
+      }).then(function(sub){
+        return fetch(API + "/assinar", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({endpoint: sub.endpoint})});
+      }).then(function(r){
+        if(!r.ok) throw new Error("assinar");
+        try{ localStorage.setItem("bloco_notifica", "1"); }catch(e){}
+        evento("notificacao"); fim("Notificações ativadas", true);
+      });
+    }).catch(function(){ fim("Não deu para ativar. Toque para tentar de novo"); });
+  }
+  function mapa(n){
+    var svg = document.querySelector(".planta svg"); if(!svg) return;
+    var g = svg.querySelector("#aovivo-pino"), p = PONTOS[n];
+    if(!p){ if(g) g.parentNode.removeChild(g); return; }
+    if(!g){
+      g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.id = "aovivo-pino";
+      g.innerHTML = '<circle class="onda" r="13" fill="#1f9d4d" opacity=".5"/><circle r="13" fill="#1f9d4d" stroke="#4a0d1f" stroke-width="3"/><text y="4" text-anchor="middle" font-size="9" style="fill:#fff">TRIO</text>';
+      svg.appendChild(g);
+    }
+    g.setAttribute("transform", "translate(" + p[0] + " " + p[1] + ")");
+  }
   function pinta(a){
-    if(!a || a.ativo !== true || !(a.selo || a.texto)){ cx.hidden = true; return; }
+    if(a){ var t = Date.parse(a.atualizado || "") || 0; if(t < atual) return; atual = t; }
+    if(!a || a.ativo !== true || !(a.selo || a.texto)){ cx.hidden = true; mapa(0); return; }
     var cor = CORES[a.cor] || CORES.verde;
     cx.style.setProperty("--c", cor[0]); cx.style.setProperty("--ct", cor[1]);
     var caixa = el("div", "cx"), cab = el("div", "cab"), corpo = el("div", "cor");
@@ -49,7 +92,7 @@
     var t = a.atualizado ? hora(a.atualizado) : ""; if(t){ var tm = el("time", "", t); tm.dateTime = a.atualizado; cab.appendChild(tm); }
     if(a.selo) corpo.appendChild(el("b", "selo-av", String(a.selo).slice(0, 60)));
     if(a.texto) corpo.appendChild(el("p", "txt-av", String(a.texto).slice(0, 600)));
-    var n = Number(a.onde) || 0;
+    var n = Number(a.onde) || 0; mapa(n >= 1 && n <= 5 ? n : 0);
     if(n >= 1 && n <= 5){
       var o = el("div", "onde-av"); o.appendChild(el("p", "", "Onde está o bloco agora"));
       o.appendChild(el("strong", "", a.onde_texto ? String(a.onde_texto).slice(0, 80) : RUAS[n]));
@@ -70,14 +113,26 @@
       if(/Android/i.test(navigator.userAgent)){ g.target = "_blank"; g.rel = "noopener"; }
       g.addEventListener("click", function(){ evento("agenda"); }); ac.appendChild(g);
     }
+    if(a.notificacao === true && podeNotificar() && Date.now() < FIM){
+      var s = el("a", "sino" + (jaAtivou() ? " ok" : ""), jaAtivou() ? "Notificações ativadas" : "Ativar notificações");
+      s.setAttribute("role", "button"); s.tabIndex = 0;
+      s.addEventListener("click", function(){ if(!jaAtivou()) ativa(s); });
+      s.addEventListener("keydown", function(ev){ if((ev.key === "Enter" || ev.key === " ") && !jaAtivou()){ ev.preventDefault(); ativa(s); } });
+      ac.appendChild(s);
+    }
     if(ac.children.length) corpo.appendChild(ac);
+    if(a.notificacao === true){ var rs = el("p", "rss"), ra = el("a", "", "Feed RSS dos avisos"); ra.href = base + "avisos.xml"; ra.target = "_blank"; ra.rel = "noopener"; rs.appendChild(ra); corpo.appendChild(rs); }
     caixa.appendChild(cab); caixa.appendChild(corpo);
+    if(ativando && !cx.hidden) return;
     cx.textContent = ""; cx.appendChild(caixa); cx.hidden = false;
   }
   function evento(qual){ try{ if(window.gtag) gtag("event", "bloco_avisos", {botao: qual}); }catch(e){} }
   function busca(){
     fetch(base + "aovivo.json?t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; }).then(pinta).catch(function(){});
+  }
+  if(location.hash === "#aviso"){
+    fetch(API + "/estado.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(a){ if(a){ pinta(a); try{ cx.scrollIntoView({block: "center"}); }catch(e){} } }).catch(function(){});
   }
   busca(); setInterval(function(){ if(!document.hidden) busca(); }, 60000);
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) busca(); });
