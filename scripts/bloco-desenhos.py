@@ -542,7 +542,27 @@ def limpa(t):
     return re.sub(r'(\.\d)00(?!\d)', r'\1', t)
 
 
-def secao():
+def quadro_sos():
+    fones = "".join(
+        f'      <li><a class="fone" href="tel:{num}" style="--c:{cor}" aria-label="Ligar para {num}, {nome}"><b>{num}</b><span>{nome}</span><i>{TEL}Ligar</i></a></li>\n'
+        for num, nome, cor in FONES)
+    return limpa(f'''  <article class="quadro sos" id="emergencia">
+    {cena_sos()}
+    <div class="txt"><h3>Em caso de emergência</h3><p>Procure a viatura de polícia mais próxima ao longo do trajeto ou ligue. A ligação é gratuita.</p>
+    <ul class="fones">
+{fones}    </ul></div>
+  </article>
+
+''')
+
+
+def secao_sos():
+    return ('<section class="guia sos-sec" id="sos" aria-label="Em caso de emergência">\n  <div class="quadros">\n\n'
+            + quadro_sos() + '  </div>\n</section>\n')
+
+
+def secao(sos_dentro=True):
+    sos = quadro_sos()
     li = lambda ic, t: f"      <li>{ic}{t}</li>\n"
     fones = "".join(
         f'      <li><a class="fone" href="tel:{num}" style="--c:{cor}" aria-label="Ligar para {num}, {nome}"><b>{num}</b><span>{nome}</span><i>{TEL}Ligar</i></a></li>\n'
@@ -573,14 +593,7 @@ def secao():
     <div class="txt"><h3>Dicas de folião</h3><p>Leve água, passe protetor solar, ande com documento e combine um ponto de encontro com a sua turma antes de sair.</p></div>
   </article>
 
-{avisos()}  <article class="quadro sos" id="emergencia">
-    {cena_sos()}
-    <div class="txt"><h3>Em caso de emergência</h3><p>Procure a viatura de polícia mais próxima ao longo do trajeto ou ligue. A ligação é gratuita.</p>
-    <ul class="fones">
-{fones}    </ul></div>
-  </article>
-
-  </div>
+{avisos()}{sos if sos_dentro else ''}  </div>
 </section>
 ''')
 
@@ -602,8 +615,18 @@ CSS_LARGO = '''  .guia .quadro.sos{grid-column:1/-1}
 def aplica(caminho):
     import re
     h = open(caminho, encoding="utf-8").read()
-    a = h.index('<section class="guia"'); b = h.index('</section>', a) + len('</section>\n')
-    h = h[:a] + secao() + h[b:]
+    h = re.sub(r'<section class="guia sos-sec".*?</section>\n\n?', "", h, flags=re.S)
+    tem_agenda = '<section class="agenda"' in h
+    a = h.index('<section class="guia" id="guia"'); b = h.index('</section>', a) + len('</section>\n')
+    h = h[:a] + secao(sos_dentro=not tem_agenda) + h[b:]
+    if tem_agenda:
+        # ordem pedida pelo Caio: avisos, Agenda de Carnaval e, por ultimo, a emergencia
+        a = h.index('<section class="agenda"'); b = h.index('</section>', a) + len('</section>\n')
+        agenda = h[a:b]
+        resto = h[b:].lstrip("\n")
+        h = h[:a] + resto
+        g = h.index('<section class="guia" id="guia"'); f = h.index('</section>', g) + len('</section>\n')
+        h = h[:f] + "\n" + agenda + "\n" + secao_sos() + h[f:]
     css = "/* quadros:ini */\n" + CSS_NOVO + CSS_AVISOS + "/* quadros:fim */\n"
     largo = "  /* quadros-largo:ini */\n" + CSS_LARGO + CSS_AVISOS_LARGO + "  /* quadros-largo:fim */\n"
     if "/* quadros:ini */" in h:
