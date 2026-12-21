@@ -154,6 +154,8 @@ sec.className = "ga"; sec.id = "app-gnarly"; sec.style.setProperty("--ga-cor", P
 var caixa = document.createElement("div"); caixa.className = "ga-caixa"; sec.appendChild(caixa);
 var antes = document.querySelector("#programacao") || document.querySelector("footer") || document.querySelector(".legal");
 if (antes && antes.parentNode) antes.parentNode.insertBefore(sec, antes); else document.body.appendChild(sec);
+/* gnarly.cc/app chega com #app-gnarly: o cartão entra depois de a página abrir, então a rolagem é feita aqui */
+if (location.hash === "#app-gnarly") setTimeout(function(){ try { sec.scrollIntoView({block:"start"}); } catch (e) {} }, 700);
 
 /* ---------- instalar ---------- */
 var pedido = null; /* o convite do Android (Chrome), guardado até a pessoa tocar no botão */
