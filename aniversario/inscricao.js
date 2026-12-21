@@ -1,5 +1,5 @@
 /* Campo fixo "Receba a programação": entra no corpo de todas as páginas, antes do rodapé.
-   Uma linha por página: <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
+   Uma linha por página: <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
    A pasta da página escolhe o título, a cor e as festas já marcadas. Os dados vão para o Worker cupons-niver
    (/inscrever), que guarda e repassa ao Brevo. Para não mostrar numa página: <body data-sem-inscricao>.
    Para pôr o formulário dentro de outro lugar (janela da Nostalgias): GnarlyInscricao.monta(elemento, "2000"). */
@@ -45,34 +45,25 @@ var css=".gi{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 14
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 function sem(t){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 var onde=null;
-function cidadeDaConexao(){return onde||(onde=fetch(BASE+"/onde").then(function(r){return r.json()}).then(function(j){return j&&j.cidade||""}).catch(function(){return ""}))}
+/* cidade com festa mais perto da conexão (serviço dos avisos; aproximado e nada é guardado) */
+function cidadeDaConexao(){return onde||(onde=fetch("https://avisos.gnarlyeventos.com.br/onde").then(function(r){return r.json()}).then(function(j){return j&&j.cidade||""}).catch(function(){return ""}))}
 function monta(alvo,chave,plana){
 var P=PG[chave]||GERAL,origem=chave||"inicio";
 var sec=document.createElement("section");sec.className="gi"+(plana?" gi-plana":"");sec.setAttribute("aria-label","Receber a programação por e-mail");sec.style.setProperty("--gi-cor",P.c);
 sec.innerHTML='<div class="gi-caixa"><h2>'+esc(P.t)+'</h2><p>'+(P.f.length?'Datas novas e abertura de ingressos na sua cidade.':'Datas novas e abertura de ingressos, só das festas e da cidade que você escolher.')+'</p>'+
   '<form novalidate><label class="gi-r">Seu primeiro nome<input class="gi-nome" type="text" autocomplete="given-name" maxlength="30" style="margin-top:5px"></label>'+
   '<label class="gi-r">Seu e-mail<input class="gi-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" style="margin-top:5px"></label>'+
-  '<label class="gi-r">Sua cidade</label><div class="gi-cid"><input class="gi-cidade" type="text" autocomplete="off" maxlength="40" aria-label="Sua cidade" aria-autocomplete="list"><ul class="gi-lista" hidden></ul></div>'+
-  '<p class="gi-dica">Toque para escolher uma cidade com festa ou digite a sua.</p>'+
+  '<label class="gi-r">Cidade das festas<select class="gi-cidade" style="margin-top:5px"><option value="">Escolha a cidade</option>'+CIDADES.map(function(c){return '<option>'+esc(c)+'</option>'}).join("")+'</select></label>'+
+  '<p class="gi-dica">Escolha a cidade onde você quer ir às festas.</p>'+
   (P.f.length?'':'<label class="gi-r">Quais festas?</label><div class="gi-chips">'+FESTAS.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="false">'+esc(f[1])+'</button>'}).join("")+'<button type="button" data-f="todas" aria-pressed="false">Todas</button></div>')+
   '<p class="gi-erro" role="alert" hidden></p><button class="gi-ok" type="submit">Quero receber</button>'+
   '<small>Usamos seu nome e e-mail só para avisar das festas. Todo e-mail tem um link para sair quando quiser. <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a></small></form></div>';
 alvo(sec);
-var $=function(q){return sec.querySelector(q)},erro=$(".gi-erro"),cid=$(".gi-cidade"),lista=$(".gi-lista"),mexeu=false;
+var $=function(q){return sec.querySelector(q)},erro=$(".gi-erro"),cid=$(".gi-cidade"),dica=$(".gi-dica"),mexeu=false;
 /* cidade sugerida pela conexão; se vier errada, tocar no campo abre as cidades com festa, ou a pessoa digita */
-cidadeDaConexao().then(function(c){if(c&&!cid.value&&!mexeu)cid.value=c});
-function mostra(filtro){
-  var f=sem(filtro||""),ops=CIDADES.filter(function(c){return !f||sem(c).indexOf(f)>=0});
-  lista.innerHTML=ops.map(function(c){return '<li><button type="button">'+esc(c)+'</button></li>'}).join("");
-  lista.hidden=!ops.length;
-}
-cid.addEventListener("focus",function(){try{cid.select()}catch(_){}mostra("")});
-cid.addEventListener("click",function(){if(lista.hidden)mostra("")});
-cid.addEventListener("input",function(){mexeu=true;mostra(cid.value)});
-cid.addEventListener("keydown",function(e){if(e.key==="Escape")lista.hidden=true});
-lista.addEventListener("mousedown",function(e){e.preventDefault()});
-lista.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;mexeu=true;cid.value=b.textContent;lista.hidden=true});
-cid.addEventListener("blur",function(){setTimeout(function(){lista.hidden=true},150)});
+/* já vem na cidade com festa mais perto da conexão; a pessoa troca na lista */
+cidadeDaConexao().then(function(c){if(c&&!cid.value&&!mexeu&&CIDADES.indexOf(c)>=0){cid.value=c;dica.textContent="Escolhemos a mais perto de você pela conexão, que nem sempre acerta. Toque na cidade para trocar."}});
+cid.addEventListener("change",function(){mexeu=true;dica.textContent="Escolha a cidade onde você quer ir às festas."});
 var chips=sec.querySelector(".gi-chips");
 if(chips)chips.onclick=function(e){
   var b=e.target.closest("button");if(!b)return;
@@ -81,10 +72,10 @@ if(chips)chips.onclick=function(e){
   else{b.setAttribute("aria-pressed",on);if(!on)chips.querySelector('[data-f="todas"]').setAttribute("aria-pressed","false")}
 };
 sec.querySelector("form").onsubmit=function(e){
-  e.preventDefault();lista.hidden=true;
+  e.preventDefault();
   var nome=$(".gi-nome").value.replace(/\s+/g," ").trim(),mail=$(".gi-mail").value.trim().toLowerCase(),cidade=cid.value.replace(/\s+/g," ").trim();
   var festas=chips?[].slice.call(chips.querySelectorAll('button[aria-pressed="true"]')).map(function(b){return b.dataset.f}).filter(function(f){return f!=="todas"}):P.f.slice();
-  var msg=nome.length<2?"Escreva o seu primeiro nome.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"Confira o e-mail.":cidade.length<2?"Escreva a sua cidade.":!festas.length?"Escolha pelo menos uma festa.":"";
+  var msg=nome.length<2?"Escreva o seu primeiro nome.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?"Confira o e-mail.":cidade.length<2?"Escolha a cidade das festas.":!festas.length?"Escolha pelo menos uma festa.":"";
   if(msg){erro.textContent=msg;erro.hidden=false;return}
   erro.hidden=true;var ok=$(".gi-ok");ok.disabled=true;ok.textContent="Enviando…";
   var falha=function(t){erro.textContent=t||"Não deu para salvar agora. Tente de novo em instantes.";erro.hidden=false;ok.disabled=false;ok.textContent="Quero receber"};

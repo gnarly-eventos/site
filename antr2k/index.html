@@ -1122,6 +1122,10 @@ function montarMenu(){
       el("li", {}, el("button", {type:"button", onclick:() => abrir("chat")}, svg(ICON.chat), "Fale Conosco")),
       el("li", {}, el("a", {href:F.links.sympla, target:"_blank", rel:"noopener"}, svg(ICON.ingressos), "Todos os eventos no Sympla ↗")),
       el("hr"),
+      el("li", {}, el("button", {type:"button", onclick:() => abrir("programacao")}, svg(ICON.programacao), "Receber a programação")),
+      el("li", {}, el("button", {type:"button", onclick:() => { fecharMenu(); const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("menu_app", {festa}); }}, el("img", {src:"/app-icone-192.png", alt:"", width:"24", height:"24", style:"flex:none;width:24px;height:24px;border-radius:6px"}), (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) ? "App Gnarly e avisos" : "Baixar o app Gnarly")),
+      el("li", {}, el("a", {href:"/"}, el("img", {src:"/app-icone-192.png", alt:"", width:"24", height:"24", style:"flex:none;width:24px;height:24px;border-radius:6px"}), "Todas as festas da Gnarly")),
+      el("hr"),
       el("li", {}, el("button", {type:"button", onclick:() => { if (outra === "antr") location.href = "../antr/"; else location.hash = "nostalgias"; }}, svg(ICON.playlist), "Ir para " + FESTAS[outra].nome)),
       el("li", {}, el("button", {type:"button", onclick:() => { history.replaceState(null, "", location.pathname + location.search); rota(); }}, svg(ICON.sair), "Sair (escolher festa)"))
     ));
@@ -1190,7 +1194,7 @@ rota();
 })();
 </script>
 <script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
-<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
-<script src="https://gnarlyeventos.com.br/app.js?v=8" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=9" defer></script>
 </body>
 </html>
