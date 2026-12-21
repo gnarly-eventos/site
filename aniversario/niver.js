@@ -1,7 +1,8 @@
 /* Fluxo de aniversariante da Gnarly Eventos: um só para todas as páginas.
    Escolhe a data, pergunta o mês e mostra preço, regras e o link de aniversariante.
    As regras e os textos ficam AQUI; cada página só dá o visual, pelas classes nv-*.
-   Os links de cada evento ficam em links.json (nesta pasta).
+   Preço e setor de cada evento ficam em links.json (nesta pasta). O link com token fica no Worker
+   cupons-niver e só chega aqui depois da conferência de e-mail e data de nascimento.
    Código dos convidados (15% na pista, até 10 usos): vem do Worker cupons-niver, que entrega um
    cupom do estoque criado antes no Sympla. Sem estoque ou sem resposta, volta o pedido por WhatsApp.
 
@@ -56,7 +57,7 @@ function monta(o){
       var campo='font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid currentColor;background:#fff;color:#111;width:100%;box-sizing:border-box';
       var falaZap='<a data-nv-zap="convidados" target="_blank" rel="noopener" href="'+esc(zap("Olá! Sou aniversariante de "+mes+" e vou levar convidados na "+festa+" em "+ev.cidade+", "+sem+" "+dm+". Dá para gerar um código promocional no meu nome?"))+'">';
       st.meses=(nv.meses&&nv.meses.length?nv.meses:[fmt(d,{month:"long"})]).map(function(m){return String(m).toLowerCase()});
-      var erro={nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",nao_achei:"Não achamos cadastro com esse e-mail e essa data de nascimento nesta festa. Confira os dados ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
+      var erro={fora:"Não deu para liberar agora. Tente de novo em instantes ou fale com a gente no WhatsApp.",nome:"Escreva o seu nome.",email:"Confira o e-mail.",nasc:"Escreva a data de nascimento com dia, mês e ano. Exemplo: 07/01/1998.",mes:"A promoção vale só para quem faz aniversário em "+mes+".",nao_achei:"Não achamos cadastro com esse e-mail e essa data de nascimento nesta festa. Confira os dados ou faça o cadastro.",limite:"Muitos pedidos por aqui hoje. Tente amanhã ou fale com a gente no WhatsApp."}[st.cupErr]||"";
       var liberado=!!(lib[ev.id]||(meu&&meu.codigo))&&ops.length>0;
       /* antes de liberar o ingresso e o código: nome, e-mail e data de nascimento (o mês tem de ser o da festa) */
       var portao='<div class="nv-passo nv-fim"><div class="nv-cupom" style="'+caixa+'">'+
