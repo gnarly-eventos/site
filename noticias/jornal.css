@@ -149,7 +149,6 @@ main{max-width:1120px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-ri
 .midia-seta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .texto{padding:22px 18px 6px;font-weight:500;font-size:1.12rem;line-height:1.68;color:#1b1c22;overflow-wrap:anywhere}
 .texto p{margin:0 0 1.05em}
-.texto.capitular p:first-child::first-letter{float:left;margin:.08em .12em 0 0;font-family:var(--f-logo);font-weight:900;font-style:italic;font-stretch:125%;font-size:3.1em;line-height:.82;color:var(--azul)}
 .texto a{color:var(--azul);font-weight:900;text-underline-offset:3px}
 .texto .tags{font-size:.95rem;color:var(--mudo)}
 .materia-fim{display:flex;flex-wrap:wrap;gap:12px;padding:8px 18px 22px}

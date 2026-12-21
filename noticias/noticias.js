@@ -94,7 +94,8 @@
     }
     var tx=document.createElement("div");tx.className="nota-txt";
     var qd=quando(n.data);if(qd){var d=document.createElement("span");d.className="nota-data";d.textContent=qd;tx.appendChild(d)}
-    var pt=parte(n),cp=document.createElement("div");cp.className="nota-corpo";
+    /* título e texto também abrem a notícia (não só o botão) */
+    var pt=parte(n),cp=document.createElement("a");cp.className="nota-corpo";cp.href=pg||n.link;if(!pg){cp.target="_blank";cp.rel="noopener"}cp.setAttribute("data-nota",n.cod||n.link);cp.style.cssText="color:inherit;text-decoration:none;cursor:pointer";
     if(pt[0]){var h=document.createElement("h3");h.textContent=pt[0];cp.appendChild(h)}
     if(pt[1]){var p=document.createElement("p");p.textContent=pt[1];cp.appendChild(p)}
     tx.appendChild(cp);
