@@ -1,8 +1,8 @@
 {
-  "ativo": false,
-  "cor": "verde",
-  "selo": "",
-  "texto": "",
+  "ativo": true,
+  "cor": "amarelo",
+  "selo": "Acompanhe ao vivo",
+  "texto": "No dia 08/02, esta caixinha avisa em tempo real: bloco confirmado, a hora em que o trio saiu e em que rua ele está.",
   "onde": 0,
   "onde_texto": "",
   "atualizado": ""
