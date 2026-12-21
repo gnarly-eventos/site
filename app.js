@@ -17,6 +17,12 @@ var IOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.ma
 /* navegador de dentro de outro app: os conhecidos pelo nome e, no iPhone, qualquer um que não se apresente como navegador (sem "Safari/") */
 var DENTRO = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\/|Twitter|Threads|Pinterest|WhatsApp|LinkedInApp|GSA\//i.test(ua)
   || (IOS && !/Safari\//i.test(ua) && !instalado());
+/* iPhone: Chrome, Firefox, Edge etc. (os passos são os do Safari, então a pessoa abre lá antes) */
+var OUTRO_IOS = IOS && !DENTRO && /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|YaBrowser/i.test(ua);
+/* do Safari 26 em diante a barra vem com os três pontinhos; antes, o Compartilhar fica direto na barra. O número do iOS no
+   userAgent ficou congelado em 18, por isso a conta é pelo Version/. iPad: a barra fica no alto. */
+var SAFARI = +((/Version\/(\d+)/.exec(ua) || [])[1] || 0);
+var IPAD = IOS && !/iPhone|iPod/i.test(ua);
 var ANDROID = /Android/i.test(ua);
 var TESTE = /^teste\./.test(location.hostname) || location.hostname === "localhost" || location.hostname === "127.0.0.1";
 function instalado(){ try { return navigator.standalone === true || matchMedia("(display-mode: standalone)").matches; } catch (e) { return false; } }
@@ -68,7 +74,10 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".ga ol li::before{content:counter(ga);position:absolute;left:9px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--ga-cor);color:#fff;font-weight:900;font-size:.9rem;display:grid;place-items:center}"
   + ".ga ol svg{width:20px;height:20px;vertical-align:-4px;margin:0 2px}"
   + ".ga ol small{display:block;margin-top:2px;font-size:.82rem;font-weight:500;color:#444}"
-  + ".ga-saf{margin-top:12px;padding:12px;border-radius:12px;background:#f1f1f1}.ga-saf p{margin:0!important;font-size:.9rem!important;line-height:1.4;color:#111!important}.ga-saf .ga-bt{min-height:46px;margin-top:10px}"
+  + "html.ga-instalando .cp-flut,html.ga-instalando .cp-menu,html.ga-instalando .flut[data-compartilhar]{visibility:hidden!important;pointer-events:none!important}"
+  + ".ga-barra{display:block;margin:8px 0 6px;padding:3px 6px;border-radius:14px;background:#dcdce1}.ga .ga-barra svg{display:block;width:100%;height:auto;margin:0;overflow:visible}"
+  + ".ga-alvo{fill:var(--ga-cor)}.ga-anel{fill:none;stroke:var(--ga-cor);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ga-anel 1.6s ease-out infinite}@keyframes ga-anel{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}@media (prefers-reduced-motion:reduce){.ga-anel{animation:none}}"
+  + ".ga-abre{display:inline-block;padding:10px 4px;font-weight:800;color:#111!important;text-decoration:underline}"
   + ".ga-nota{margin-top:10px!important;font-size:.86rem!important;color:#444!important}"
   + ".ga-ok{margin-top:10px!important;font-weight:800;color:#0b6b2e!important}"
   + ".ga-erro{margin-top:10px!important;font-weight:800;color:#b00020!important}"
@@ -124,6 +133,18 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + "@media print{.ga,.gb{display:none}}";
 var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
+/* desenho genérico da barra de baixo, com o botão certo em destaque: três pontinhos (Safari 26 em diante) ou Compartilhar no meio (antes) */
+function barra(nova){
+  var t = 'fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  var cx = nova ? 218 : 120;
+  return '<span class="ga-barra" aria-hidden="true"><svg viewBox="0 0 240 44">'
+    + (nova ? '<circle cx="22" cy="22" r="15" fill="#fff"/><path d="M25 15l-7 7 7 7" ' + t + '/><rect x="44" y="7" width="148" height="30" rx="15" fill="#fff"/><text x="118" y="26.5" text-anchor="middle" font-size="11" font-weight="600" fill="#555">gnarlyeventos.com.br</text>'
+      : '<path d="M26 15l-7 7 7 7M69 15l7 7-7 7M161 15c4-2 7-2 9 1v14c-2-3-5-3-9-1zM179 15c-4-2-7-2-9 1v14c2-3 5-3 9-1zM212 18h11v11h-11zM216 14h11v11" ' + t + '/>')
+    + '<circle class="ga-anel" cx="' + cx + '" cy="22" r="17"/><circle cx="' + cx + '" cy="22" r="15" class="ga-alvo"/>'
+    + (nova ? '<g fill="#fff"><circle cx="211" cy="22" r="2.2"/><circle cx="218" cy="22" r="2.2"/><circle cx="225" cy="22" r="2.2"/></g>'
+      : '<path d="M120 24V13M116 17l4-4 4 4M114 21v8h12v-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+    + '</svg></span>';
+}
 var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 
 var sec = document.createElement("section");
@@ -147,17 +168,28 @@ function blocoInstalar(){
   var topo = '<div class="ga-topo"><img src="/app-icone-192.png" alt="" width="60" height="60"><div><h2>Baixe o app Gnarly</h2><p>' + esc(P[0]) + '</p></div></div>';
   if (DENTRO) {
     var link = foraDoApp();
-    return topo + '<p class="ga-nota">Daqui de dentro não dá para instalar. Abra no navegador do celular:</p>'
+    /* iPhone: a janela do Instagram (e de outros apps) não instala; a pessoa abre no Safari antes. Android fica como estava. */
+    var onde = IOS ? (/Instagram/i.test(ua) ? "Você está no navegador do Instagram, que não instala o app. Abra no Safari antes:" : "Você abriu o link por dentro de outro app, que não instala o app. Abra no Safari antes:")
+      : "Daqui de dentro não dá para instalar. Abra no navegador do celular:";
+    return topo + '<p class="ga-nota">' + onde + '</p>'
       + (link ? '<a class="ga-bt" data-a="navegador" href="' + esc(link) + '">' + (IOS ? 'Abrir no Safari' : 'Abrir no navegador') + '</a>' : '');
   }
+  if (OUTRO_IOS) return topo + '<p class="ga-nota">No iPhone, o app é instalado pelo Safari. Abra esta página lá:</p>'
+    + '<a class="ga-bt" data-a="navegador" href="' + esc(foraDoApp()) + '">Abrir no Safari</a>';
   if (IOS) {
-    /* o botão verde da página (compartilhar.js) tem o mesmo desenho e abre uma tela sem "Adicionar à Tela de Início": o passo 1 diz qual é o botão certo.
+    /* o botão verde da página (compartilhar.js) tem o mesmo desenho do Compartilhar do Safari e abre uma tela sem "Adicionar à Tela de Início":
+       os passos dizem que o botão é o do Safari, e o verde some enquanto esta parte está na tela (ver escondeVerde).
        A janela que alguns apps abrem é igual ao Safari por fora e também não tem a opção: por isso a saída para o Safari fica à mão. */
-    return topo + '<ol><li>Na barra do Safari, toque em ' + SETA + ' <b>Compartilhar</b><small>Não é o botão verde da página. Se não achar na barra, toque nos três pontinhos ao lado do endereço.</small></li>'
-      + '<li>Escolha <b>Adicionar à Tela de Início</b><small>Se não aparecer, toque em Ver Mais.</small></li>'
-      + '<li>Toque em <b>Adicionar</b></li></ol>'
-      + '<div class="ga-saf"><p>Não está no Safari? Abra por lá e repita os passos.</p>'
-      + '<a class="ga-bt preto" data-a="navegador" href="' + esc(foraDoApp()) + '">Abrir no Safari</a></div>';
+    var fim = '<li>Toque em <b>Adicionar à Tela de Início</b><small>Role a lista para baixo. Se não achar, toque em Ver Mais. Depois é só confirmar em Adicionar.</small></li></ol>';
+    var naoVerde = '<small>É o botão do próprio Safari, não o verde do site.';
+    var passos;
+    if (IPAD) passos = '<ol><li>No alto da tela, na barra do Safari, toque em ' + SETA + ' <b>Compartilhar</b>' + naoVerde + '</small></li>' + fim;
+    else if (SAFARI && SAFARI < 26) passos = '<ol><li>Na barra de baixo do Safari, toque em ' + SETA + ' <b>Compartilhar</b>' + barra(false) + naoVerde + ' A barra sumiu? Role um pouco para cima.</small></li>' + fim;
+    else passos = '<ol><li>Na barra de baixo do Safari, toque nos <b>três pontinhos</b>' + barra(true) + naoVerde + ' Não apareceram? Role um pouco para cima.</small></li>'
+      + '<li>Toque em ' + SETA + ' <b>Compartilhar</b><small>Se ele já aparece na barra do Safari, toque direto nele.</small></li>' + fim;
+    return '<div data-instalar>' + topo
+      + '<p class="ga-nota">Não é download da App Store: é um atalho na Tela de Início que abre como aplicativo.</p>' + passos
+      + '<p class="ga-nota">Não está no Safari? <a class="ga-abre" data-a="navegador" href="' + esc(foraDoApp()) + '">Abrir no Safari</a></p></div>';
   }
   return topo + '<button type="button" class="ga-bt" data-a="instalar">Instalar o app</button><p class="ga-nota" data-dica hidden></p>';
 }
@@ -410,6 +442,24 @@ function pinta(){
   else h = blocoInstalar() + (DO_BLOCO ? "" : blocoAvisos(false));
   h += blocoTodas();
   sec.hidden = !h; caixa.innerHTML = h;
+  escondeVerde();
+}
+/* iPhone (Safari), só enquanto o passo a passo de instalar está na tela: o botão verde de compartilhar some, porque o passo 2 manda
+   tocar em Compartilhar e a pessoa tocava no verde. Saiu dessa parte, ele volta. Android e as outras páginas não mudam. */
+function escondeVerde(){
+  /* só some quando os passos chegam de fato à tela (acima do terço de baixo): nas páginas curtas em que o passo 1 só aponta no pé, o verde continua */
+  var p = sec.querySelector("[data-instalar] ol"), some = false;
+  if (p && !sec.hidden) { var r = p.getBoundingClientRect(); some = r.height > 0 && r.top < innerHeight * .7 && r.bottom > 40; }
+  document.documentElement.classList.toggle("ga-instalando", some);
+  if (vigia && p && p !== vigiado) { vigia.disconnect(); vigia.observe(p); vigiado = p; }
+}
+var vigia = null, vigiado = null;
+if (IOS && !DENTRO && !OUTRO_IOS && !instalado()) {
+  var veEspera = 0, ve = function(){ if (veEspera) return; veEspera = requestAnimationFrame(function(){ veEspera = 0; escondeVerde(); }); };
+  /* o IntersectionObserver pega também as páginas que rolam dentro de uma caixa (sem "scroll" na janela) */
+  if (window.IntersectionObserver) vigia = new IntersectionObserver(ve, {threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1]});
+  addEventListener("scroll", ve, {passive: true}); document.addEventListener("scroll", ve, {passive: true, capture: true});
+  addEventListener("resize", ve); addEventListener("load", ve); addEventListener("pageshow", ve);
 }
 sec.addEventListener("change", function(e){
   if (e.target.id === "ga-cidade") e.target.dataset.mexeu = "1";
