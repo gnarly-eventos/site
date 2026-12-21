@@ -72,6 +72,7 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".ga label{display:block;font-weight:800;font-size:.84rem;margin:11px 0 5px;color:#111}"
   + ".ga select{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;padding:11px 12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;appearance:auto}"
   + ".ga-lk{margin:8px 0 0;padding:6px 0;border:0;background:none;color:#111;font:inherit;font-weight:800;font-size:.9rem;text-decoration:underline;cursor:pointer}"
+  + ".ga-lk{display:block}.ga-parar{color:#b00020}"
   + ".ga-ex{margin-top:14px;padding:12px;border-radius:12px;background:#f1f1f4}"
   + ".ga-ex b{display:block;font-size:.84rem;color:#111}"
   + ".ga-ex .ga-bt{min-height:44px;margin-top:8px;font-size:.92rem}"
@@ -152,7 +153,8 @@ function blocoAvisos(so){
     var c = cidadeSalva();
     h += '<p class="ga-ok">' + (c === OUTRA ? "Avisos ativados." : "Avisos ativados para " + esc(c) + ".") + '</p>'
       + caixaNoticias(querNoticias())
-      + '<button type="button" class="ga-lk" data-a="trocar">' + (instalado() ? "Mudar cidade e festas" : "Trocar a cidade") + '</button>';
+      + '<button type="button" class="ga-lk" data-a="trocar">' + (instalado() ? "Mudar cidade e festas" : "Trocar a cidade") + '</button>'
+      + '<button type="button" class="ga-lk ga-parar" data-a="parar">Parar de receber avisos</button>';
     if (TESTE) h += '<div class="ga-ex"><b>Só no teste: veja como cada aviso chega</b>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nova">Festa nova na cidade</button>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nacional">Aviso nacional</button>'
@@ -161,7 +163,7 @@ function blocoAvisos(so){
       + '<p class="ga-nota">Os avisos de verdade ainda não estão ligados.</p></div>';
     return h + '</div>';
   }
-  h += '<p>Festa nova na sua cidade e lembrete quando a data chegar.</p>';
+  h += parou ? '<p class="ga-ok">Avisos desligados neste aparelho.</p>' : '<p>Festa nova na sua cidade e lembrete quando a data chegar.</p>';
   if (instalado() && !DENTRO && podeAvisar() && !bloqueado()) return h + '<button type="button" class="ga-bt" data-a="ola">Escolher cidade e ativar</button></div>';
   if (DENTRO) return h + '<p class="ga-nota">Os avisos também só funcionam no navegador do celular.</p></div>';
   if (IOS && !instalado()) return h + '<p class="ga-nota">No iPhone, os avisos funcionam depois de instalar o app.</p></div>';
@@ -182,7 +184,13 @@ function sugere(){
   }).catch(function(){});
 }
 
-var registro = null;
+var registro = null, parou = false;
+/* para de vez: apaga as escolhas de aviso e desfaz a inscrição de notificação deste aparelho */
+function parar(){
+  sugerida = cidadeSalva() !== OUTRA ? cidadeSalva() || sugerida : sugerida;
+  guarda("gnarly_avisos_cidade", null); guarda("gnarly_avisos_noticias", null); parou = true; ev("avisos_parou"); pinta();
+  try { navigator.serviceWorker.getRegistration("/").then(function(r){ return r && r.pushManager ? r.pushManager.getSubscription() : null; }).then(function(s){ if (s) s.unsubscribe(); }).catch(function(){}); } catch (e) {}
+}
 function registra(){ return registro || (registro = navigator.serviceWorker.register("/app-sw.js", {scope: "/"}).then(function(){ return navigator.serviceWorker.ready; })); }
 function exemplo(aviso){
   return registra().then(function(reg){
@@ -199,7 +207,7 @@ function ativar(bt){
     if (p === "denied") { pinta(); return; }
     if (p !== "granted") { falha("Para receber, toque em Permitir quando o celular perguntar."); return; }
     return registra().then(function(){
-      guarda("gnarly_avisos_cidade", cidade); guarda("gnarly_avisos_noticias", noticias ? "1" : null); ev("avisos", {cidade: cidade, noticias: noticias ? "sim" : "nao"}); pinta();
+      parou = false; guarda("gnarly_avisos_cidade", cidade); guarda("gnarly_avisos_noticias", noticias ? "1" : null); ev("avisos", {cidade: cidade, noticias: noticias ? "sim" : "nao"}); pinta();
       return exemplo({titulo: "Avisos ativados", texto: cidade === OUTRA ? "Você vai saber das novidades das festas por aqui." : "Você vai saber das festas em " + cidade + " por aqui.", tag: "gnarly-ok", url: "/"});
     });
   }).catch(function(){ falha("Não deu para ativar agora. Tente de novo."); });
@@ -306,6 +314,7 @@ function boasVindas(){
     var pede = comAviso ? Promise.resolve(Notification.requestPermission()) : Promise.resolve("nao");
     pede.then(function(p){
       if (p === "granted") {
+        parou = false;
         guarda("gnarly_avisos_cidade", qFestas ? cidade : OUTRA); guarda("gnarly_avisos_noticias", qNot ? "1" : null);
         ev("avisos", {cidade: cidade, noticias: qNot ? "sim" : "nao", onde: "boas-vindas"});
         passos.push(registra().then(function(){ return exemplo({titulo: "Avisos ativados", texto: qFestas && cidade !== OUTRA ? "Você vai saber das festas em " + cidade + " por aqui." : "Você vai saber das novidades das festas por aqui.", tag: "gnarly-ok", url: "/"}); }).catch(function(){}));
@@ -346,6 +355,7 @@ sec.addEventListener("click", function(e){
   }
   if (a === "avisos") return ativar(b);
   if (a === "ola") return boasVindas();
+  if (a === "parar") return parar();
   if (a === "trocar") { if (instalado()) return boasVindas(); sugerida = cidadeSalva() || sugerida; guarda("gnarly_avisos_cidade", null); pinta(); return; }
   if (a === "ex") return mostraExemplo(b.getAttribute("data-ex"), b);
 });
