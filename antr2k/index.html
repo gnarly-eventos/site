@@ -231,6 +231,9 @@ a{color:inherit}
 .icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;width:100%;max-width:420px}
 .ico{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:8px;text-decoration:none;position:relative}
 .ico svg{width:48px;height:48px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.ico-img{display:block;width:48px;height:48px;border-radius:11px;border:2px solid #0A0A0A;box-sizing:border-box;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.ico-app,.ico-so{position:relative;display:block;font-style:normal}
+.ico-app::after{content:"↓";position:absolute;right:-7px;bottom:-5px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#000CFF;border:2px solid #0A0A0A;font:900 14px/1 system-ui,sans-serif}
 .ico span{font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;padding:2px 7px;border-radius:6px}
 .desk[data-festa="antr"] .ico span{color:var(--antr-cream);background:rgba(9,12,40,.55);text-shadow:0 1px 2px #000}
 .desk[data-festa="nost"] .ico span{color:var(--n-brown);background:var(--n-cream);border:2px solid var(--n-brown)}
@@ -848,6 +851,11 @@ function montarDesk(){
     }
     icons.append(node);
   }
+  /* App Gnarly e página da Gnarly: também na área de trabalho (os mesmos itens do menu) */
+  const noApp = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  icons.append(
+    el("button", {class:"ico", type:"button", onclick:() => { const c = document.getElementById("app-gnarly"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); track("icone_app", {festa}); }}, el("i", {class: noApp ? "ico-so" : "ico-app"}, el("img", {class:"ico-img", src:"/app-icone-192.png", alt:""})), el("span", {}, noApp ? "App Gnarly" : "Baixar o app")),
+    el("a", {class:"ico", href:"/", onclick:() => track("icone_gnarly", {festa})}, el("img", {class:"ico-img", src:"/app-icone-192.png", alt:""}), el("span", {}, "Festas da Gnarly")));
   /* Bloco de Carnaval 2027: ícone na área de trabalho da Nostalgias; some sozinho depois de 08/02/2027 */
   if (festa === "nost" && blocoVale())
     icons.append(el("a", {class:"ico", href:"../bloco/", onclick:() => track("clique_bloco", {festa, origem:"icone"})}, svg(ICONE_BLOCO), el("span", {}, "Bloco de Carnaval")));
