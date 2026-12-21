@@ -236,6 +236,44 @@ h1 .bloco{display:block;font:400 clamp(44px,13.5vw,70px)/.9 var(--f-tit);letter-
   .guia .avisos{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
   /* quadros-largo:fim */
 }
+@media (min-width:760px){
+  /* agenda na largura dos quadros, com respiro antes dos avisos; item que sobra sozinho fica no centro */
+  .agenda .cartoes{max-width:900px;margin-bottom:26px}
+  .agenda .aviso{max-width:900px}
+  .guia .avisos li:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 14px);justify-self:center}
+  .guia .fones li:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+}
+@media (min-width:1000px){
+  /* tela larga: seções na mesma largura dos quadros */
+  .horas>*,.mapa>*,.sobre>*,.perg>*{max-width:900px}
+  .horas .tit,.mapa .tit,.sobre .tit,.perg .tit{text-align:center}
+  .linha{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .linha::before{left:12.5%;right:12.5%;top:39px;bottom:auto;width:auto;border-left:0;border-top:6px dotted var(--tinta)}
+  .linha li{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;align-items:stretch;gap:14px;padding:0;text-align:center}
+  .linha .q{width:100%}
+  .mapa{display:grid;grid-template-columns:minmax(0,500px) minmax(0,380px);grid-template-rows:auto auto auto 1fr;column-gap:20px;justify-content:center;align-items:start}
+  .mapa>*{margin-inline:0}
+  .mapa .tit{grid-column:1/-1}
+  .mapa .planta{grid-column:1;grid-row:2/span 3}
+  .mapa .mapa-leg{grid-column:2;grid-row:2;margin-top:0}
+  .mapa .bt{grid-column:2;grid-row:3}
+  .mapa small{grid-column:2;grid-row:4}
+  .carta{padding:30px 34px;font-size:20px}
+}
+@media (max-width:379px){
+  /* celular estreito: telefones de emergência e horários cabem na caixa */
+  .fones li{min-width:0}
+  .fone{gap:8px;padding-left:10px}
+  .fone b{min-width:50px;font-size:26px}
+  .fone span{min-width:0;font-size:15px;overflow-wrap:anywhere}
+  .fone i{padding:0 10px 0 8px}
+}
+@media (max-width:339px){
+  .linha li{grid-template-columns:68px minmax(0,1fr);gap:10px}
+  .linha .h{width:68px;height:68px;font-size:23px}
+  .linha::before{left:31px}
+  .linha .q b{font-size:18px;overflow-wrap:anywhere}
+}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto} .confete{display:none} }
 </style>
 <script>
