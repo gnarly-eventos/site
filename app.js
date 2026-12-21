@@ -145,7 +145,7 @@ function blocoInstalar(){
 function nomeInicio(){ var v = inicioSalvo(); for (var i = 0; i < FESTAS.length; i++) if (FESTAS[i][0] === v) return FESTAS[i][1]; return "Gnarly (todas as festas)"; }
 function blocoApp(){
   return '<div class="ga-topo"><img src="/app-icone-192.png" alt="" width="60" height="60"><div><h2>App Gnarly</h2><p>Abre em <b>' + esc(nomeInicio()) + '</b>.</p></div></div>'
-    + '<button type="button" class="ga-lk" data-a="ola">Mudar a página de abertura, a cidade e as festas</button>';
+    + '<button type="button" class="ga-bt preto" data-a="ola">Mudar abertura, cidade e festas</button>';
 }
 /* nas páginas das festas, do bloco e das notícias: caminho para a página da Gnarly */
 function blocoTodas(){
@@ -194,11 +194,11 @@ function blocoAvisos(so){
     + '<button type="button" class="ga-bt" data-a="avisos">Ativar avisos</button><p class="ga-erro" data-erro hidden></p></div>';
 }
 
-/* cidade sugerida pela conexão (mesmo serviço do campo da programação) */
+/* cidade sugerida: a cidade com festa mais perto da conexão (aproximado; o serviço não guarda nada) */
 var sugerida = "";
 function sugere(){
   if (cidadeSalva()) return;
-  fetch("https://cupons.gnarlyeventos.com.br/onde").then(function(r){ return r.json(); }).then(function(j){
+  fetch(API + "/onde").then(function(r){ return r.json(); }).then(function(j){
     var c = j && j.cidade || ""; if (CIDADES.indexOf(c) < 0) return;
     sugerida = c; var s = sec.querySelector("#ga-cidade"); if (s && !s.dataset.mexeu) s.value = c;
   }).catch(function(){});
@@ -325,7 +325,7 @@ function boasVindas(){
   document.body.appendChild(ola); document.documentElement.classList.add("gb-aberta");
   var $ = function(q){ return ola.querySelector(q); }, erro = $(".gb-erro"), chips = $(".gb-chips"), sel = $("#gb-cidade"), outra = $("#gb-outra"), ok = $(".gb-ok"), rotulo = ok.textContent;
   sel.addEventListener("change", function(){ sel.dataset.mexeu = "1"; outra.hidden = sel.value !== OUTRA; if (!outra.hidden) outra.focus(); });
-  if (!cidadeSalva()) fetch("https://cupons.gnarlyeventos.com.br/onde").then(function(r){ return r.json(); }).then(function(j){ var c = j && j.cidade || ""; if (CIDADES.indexOf(c) >= 0 && ola && !sel.dataset.mexeu) sel.value = c; }).catch(function(){});
+  if (!cidadeSalva()) fetch(API + "/onde").then(function(r){ return r.json(); }).then(function(j){ var c = j && j.cidade || ""; if (CIDADES.indexOf(c) >= 0 && ola && !sel.dataset.mexeu) sel.value = c; }).catch(function(){});
   chips.addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
     var bs = chips.querySelectorAll("button"), tudo = chips.querySelector('[data-f="todas"]'), on = b.getAttribute("aria-pressed") !== "true", i;
