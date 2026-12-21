@@ -33,8 +33,6 @@
     ".aovivo .acoes a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}" +
     ".aovivo .acoes a.sino{background:#fff;cursor:pointer}" +
     ".aovivo .acoes a.sino.ok{background:#e9f7ec}" +
-    ".aovivo .rss{display:block;margin-top:10px;font:800 13px/1.2 var(--f);text-align:right}" +
-    ".aovivo .rss a{color:inherit}" +
     ".planta .onda{transform-box:fill-box;transform-origin:center;animation:aovivo-onda 1.6s ease-out infinite}" +
     "@keyframes aovivo-onda{to{transform:scale(2.5);opacity:0}}" +
     "@media (min-width:420px){.aovivo .acoes{grid-template-columns:1fr 1fr}.aovivo .acoes a:only-child{grid-column:1/-1}.aovivo .acoes a:last-child:nth-child(odd){grid-column:1/-1}}";
@@ -121,7 +119,6 @@
       ac.appendChild(s);
     }
     if(ac.children.length) corpo.appendChild(ac);
-    if(a.notificacao === true){ var rs = el("p", "rss"), ra = el("a", "", "Feed RSS dos avisos"); ra.href = base + "avisos.xml"; ra.target = "_blank"; ra.rel = "noopener"; rs.appendChild(ra); corpo.appendChild(rs); }
     caixa.appendChild(cab); caixa.appendChild(corpo);
     if(ativando && !cx.hidden) return;
     cx.textContent = ""; cx.appendChild(caixa); cx.hidden = false;
