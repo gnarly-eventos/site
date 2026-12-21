@@ -74,7 +74,18 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".ga select{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;padding:11px 12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;appearance:auto}"
   + ".ga-lk{margin:8px 0 0;padding:6px 0;border:0;background:none;color:#111;font:inherit;font-weight:800;font-size:.9rem;text-decoration:underline;cursor:pointer}"
   + ".ga-lk{display:block}.ga-parar{color:#b00020}"
-  + ".ga-todas{margin-top:16px;padding-top:14px;border-top:2px dashed #111}.ga-todas .ga-bt{margin-top:0;background:#000CFF}"
+  + ".ga-todas{margin-top:16px;padding-top:16px;border-top:2px dashed #111}"
+  /* botão da Gnarly no estilo da logo: azul, contorno branco e preto, sombra dura, retícula e brilhos piscando */
+  + ".ga-gnarly{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 11px);min-height:78px;margin:3px 8px 8px 3px;padding:10px 12px;overflow:hidden;border:3px solid #fff;border-radius:18px;background-color:#000CFF;background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.6px);background-size:11px 11px;box-shadow:0 0 0 3px #0A0A0A,5px 5px 0 3px #0A0A0A;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s}"
+  + ".ga-gnarly:active{transform:translate(3px,3px);box-shadow:0 0 0 3px #0A0A0A,2px 2px 0 3px #0A0A0A}"
+  + ".ga-gnarly img{flex:none;width:clamp(84px,37%,132px);height:auto;display:block;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}"
+  + ".ga-gnarly span{flex:1;text-align:right;min-width:0;font:italic 900 clamp(.8rem,4.1vw,1.08rem)/1.05 Archivo,Inter,system-ui,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.01em;text-shadow:2px 2px 0 #0A0A0A}"
+  + ".ga-gnarly b{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#000CFF;border:2px solid #0A0A0A;font:900 1.3rem/1 system-ui,sans-serif;padding-bottom:3px}"
+  + ".ga-gnarly::before,.ga-gnarly::after{content:\"\";position:absolute;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:ga-pisca 1.8s ease-in-out infinite}"
+  + ".ga-gnarly::before{width:18px;height:18px;left:38%;top:8px}"
+  + ".ga-gnarly::after{width:12px;height:12px;right:58px;bottom:7px;animation-delay:.9s}"
+  + "@keyframes ga-pisca{0%,100%{transform:scale(.35) rotate(0);opacity:.25}50%{transform:scale(1) rotate(45deg);opacity:1}}"
+  + "@media (prefers-reduced-motion:reduce){.ga-gnarly::before,.ga-gnarly::after{animation:none}}"
   + ".ga-casa{position:fixed;z-index:25;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--cp-sobe,0px));width:56px;height:56px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:#000CFF;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.94;-webkit-tap-highlight-color:transparent;transition:bottom .25s,transform .12s}"
   + ".ga-casa:active{transform:scale(.92)}.ga-casa svg{width:27px;height:27px;display:block}"
   + "@media print{.ga-casa{display:none}}"
@@ -149,7 +160,7 @@ function blocoApp(){
 }
 /* nas páginas das festas, do bloco e das notícias: caminho para a página da Gnarly */
 function blocoTodas(){
-  return pasta === "inicio" ? "" : '<div class="ga-todas"><a class="ga-bt" data-a="gnarly" href="/">Todas as festas da Gnarly</a></div>';
+  return pasta === "inicio" ? "" : '<div class="ga-todas"><a class="ga-gnarly" data-a="gnarly" href="/" aria-label="Todas as festas da Gnarly"><img src="/gnarly.svg" alt="" width="2608" height="1352"><span>Todas as festas</span><b aria-hidden="true">›</b></a></div>';
 }
 
 /* ---------- avisos ---------- */
