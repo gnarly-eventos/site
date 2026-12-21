@@ -22,7 +22,12 @@
     ".aovivo .passos{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}" +
     ".aovivo .passos li{height:12px;border:2.5px solid var(--tinta);border-radius:999px;background:#fff}" +
     ".aovivo .passos li.foi{background:var(--ouro)}" +
-    ".aovivo .passos li.aqui{background:var(--verm)}";
+    ".aovivo .passos li.aqui{background:var(--verm)}" +
+    ".aovivo .acoes{display:grid;gap:9px;margin-top:14px}" +
+    ".aovivo .acoes a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border:3px solid var(--tinta);border-radius:999px;background:var(--ouro);color:var(--tinta);font:900 16px/1.15 var(--f);text-decoration:none;text-align:center;box-shadow:0 4px 0 var(--tinta)}" +
+    ".aovivo .acoes a.zap{background:#1f9d4d;color:#fff}" +
+    ".aovivo .acoes a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}" +
+    "@media (min-width:420px){.aovivo .acoes{grid-template-columns:1fr 1fr}.aovivo .acoes a:only-child{grid-column:1/-1}}";
   document.head.appendChild(css);
 
   var CORES = { verde:["#1f9d4d","#fff"], amarelo:["#ffd84a","#4a0d1f"], vermelho:["#e8232e","#fff"] };
@@ -52,9 +57,24 @@
       for(var i = 1; i <= 5; i++) ol.appendChild(el("li", i < n ? "foi" : i === n ? "aqui" : ""));
       o.appendChild(ol); corpo.appendChild(o);
     }
+    var ac = el("div", "acoes");
+    if(a.whatsapp && /^https:\/\/(chat\.whatsapp\.com|gnarly\.cc)\//.test(a.whatsapp)){
+      var z = el("a", "zap", "Receber avisos no WhatsApp"); z.href = a.whatsapp; z.target = "_blank"; z.rel = "noopener";
+      z.addEventListener("click", function(){ evento("whatsapp"); }); ac.appendChild(z);
+    }
+    if(a.agenda === true && Date.now() < new Date("2027-02-08T18:00:00-03:00").getTime()){
+      var g = el("a", "", "Pôr na agenda");
+      g.href = /Android/i.test(navigator.userAgent)
+        ? "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Bloco A Night To Remember") + "&dates=20270208T160000Z/20270208T210000Z&location=" + encodeURIComponent("Rua Rui Barbosa, 201 - Bela Vista, São Paulo - SP") + "&details=" + encodeURIComponent("Bloco de rua gratuito. Concentração às 13h, desfile às 14h. Acompanhe ao vivo: https://gnarly.cc/bloco")
+        : base + "bloco.ics";
+      if(/Android/i.test(navigator.userAgent)){ g.target = "_blank"; g.rel = "noopener"; }
+      g.addEventListener("click", function(){ evento("agenda"); }); ac.appendChild(g);
+    }
+    if(ac.children.length) corpo.appendChild(ac);
     caixa.appendChild(cab); caixa.appendChild(corpo);
     cx.textContent = ""; cx.appendChild(caixa); cx.hidden = false;
   }
+  function evento(qual){ try{ if(window.gtag) gtag("event", "bloco_avisos", {botao: qual}); }catch(e){} }
   function busca(){
     fetch(base + "aovivo.json?t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; }).then(pinta).catch(function(){});
