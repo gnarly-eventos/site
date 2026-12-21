@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://aovivo.gnarlyeventos.com.br; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Controle do bloco</title>
+<link rel="icon" href="../icone-bloco.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7e9a6;color:#4a0d1f;font:600 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 14px 70px}
+h1{font-size:24px;margin:6px 0 4px}
+h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:26px 0 8px}
+p{margin:6px 0}
+.cx{background:#fff8dc;border:3px solid #4a0d1f;border-radius:16px;padding:14px;box-shadow:0 5px 0 #4a0d1f}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{font:800 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:54px;padding:8px 10px;border:3px solid #4a0d1f;border-radius:14px;background:#ffd84a;color:#4a0d1f;box-shadow:0 4px 0 #4a0d1f;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #4a0d1f}
+button.v{background:#1f9d4d;color:#fff}
+button.r{background:#e8232e;color:#fff}
+button.c{background:#fff}
+button.sel{outline:4px solid #2a6df0;outline-offset:2px}
+button.pub{width:100%;min-height:64px;font-size:20px;background:#e8232e;color:#fff;margin-top:14px}
+button:disabled{opacity:.5}
+label,.rot{display:block;font-weight:800;margin:12px 0 4px}
+input[type=text],input[type=password],textarea{width:100%;font:600 17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:11px;border:3px solid #4a0d1f;border-radius:12px;background:#fff;color:#4a0d1f}
+textarea{min-height:96px}
+.linha{display:flex;gap:10px;align-items:center;margin-top:14px}
+.linha input{width:26px;height:26px;flex:none}
+.linha label{margin:0}
+.cores{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.msg{margin-top:14px;padding:12px;border-radius:12px;background:#fff;border:3px dashed #4a0d1f;font-weight:800;white-space:pre-line}
+.msg:empty{display:none}
+.previa b{display:inline-block;padding:6px 11px;border:3px solid #4a0d1f;border-radius:10px;font-weight:900;text-transform:uppercase}
+small{font-weight:700;opacity:.85}
+ol{padding-left:22px;margin:6px 0}
+li{margin:5px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Controle do bloco</h1>
+
+<section id="tela-entrar" hidden>
+  <div class="cx">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <button class="pub" id="entrar" type="button">Entrar</button>
+    <div class="msg" id="msg-entrar" role="status"></div>
+  </div>
+</section>
+
+<section id="tela-controle" hidden>
+  <p><small>O que você publicar aparece em gnarlyeventos.com.br/bloco em 2 a 3 minutos. A notificação chega na hora.</small></p>
+
+  <h2>1. Toque na situação</h2>
+  <div class="grade" id="prontos"></div>
+
+  <h2>2. Confira e publique</h2>
+  <div class="cx">
+    <label for="selo">Frase em destaque</label>
+    <input id="selo" type="text" maxlength="60">
+    <label for="texto">Texto</label>
+    <textarea id="texto" maxlength="600"></textarea>
+    <span class="rot">Cor</span>
+    <div class="cores" id="cores">
+      <button type="button" class="v" data-cor="verde">Tudo certo</button>
+      <button type="button" data-cor="amarelo">Atenção</button>
+      <button type="button" class="r" data-cor="vermelho">Problema</button>
+    </div>
+    <span class="rot">Onde está o trio</span>
+    <div class="grade" id="ondes"></div>
+    <label for="ondet">Outro nome para o lugar (opcional)</label>
+    <input id="ondet" type="text" maxlength="80" placeholder="Ex.: esquina com a Rua Major Diogo">
+    <div class="linha"><input id="avisar" type="checkbox" checked><label for="avisar">Mandar notificação para quem ativou (<span id="nsub">0</span>)</label></div>
+    <button class="pub" id="publicar" type="button">Publicar aviso</button>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+
+  <h2>No ar agora</h2>
+  <div class="cx previa" id="agora"></div>
+
+  <h2>Outras ações</h2>
+  <div class="grade">
+    <button type="button" class="c" id="desligar">Esconder a caixinha</button>
+    <button type="button" class="c" id="sair">Sair</button>
+  </div>
+
+  <h2>Últimos avisos</h2>
+  <div class="cx"><ol id="hist"></ol></div>
+</section>
+</main>
+<script src="controle.js?v=1"></script>
+</body>
+</html>
