@@ -1,0 +1,24 @@
+{
+  "name": "Gnarly Eventos",
+  "short_name": "Gnarly",
+  "description": "Festas de fãs para fãs. Ingressos, fotos e notícias das nossas festas.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/?utm_source=app&utm_medium=icone",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000CFF",
+  "theme_color": "#000CFF",
+  "icons": [
+    { "src": "/app-icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Fotos das festas", "short_name": "Fotos", "url": "/fotos/?utm_source=app&utm_medium=atalho" },
+    { "name": "Aniversariante", "short_name": "Aniversário", "url": "/aniversario/?utm_source=app&utm_medium=atalho" },
+    { "name": "Grupos de WhatsApp", "short_name": "Grupos", "url": "/grupos/?utm_source=app&utm_medium=atalho" },
+    { "name": "Notícias", "short_name": "Notícias", "url": "/noticias/?utm_source=app&utm_medium=atalho" }
+  ]
+}

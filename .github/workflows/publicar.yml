@@ -172,7 +172,7 @@ jobs:
         run: |
           mkdir _site
           mkdir -p capas
-          cp index.html 404.html robots.txt atalhos.json compartilhar.js og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
+          cp index.html 404.html robots.txt atalhos.json compartilhar.js app.js app-sw.js manifest.json app-icone-192.png app-icone-512.png app-icone-mascara-512.png app-selo.png og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
           cp -r aniversario duvidas grupos fotos noticias parceiras capas antr2k antr 2000 michael lovatic harry bloco carnaval _site/
           # Aviso ao vivo do bloco: o texto atual fica no Worker bloco-aovivo (o Caio muda em /bloco/controle/).
           # Sem nada publicado lá (404), fica o recado do repositório. Se o Worker não responder, mantém o que já está no ar.

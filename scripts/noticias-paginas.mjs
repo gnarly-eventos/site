@@ -133,6 +133,7 @@ ${MARCA}
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="theme-color" content="#000CFF">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${tipo}">
 <meta property="og:site_name" content="Gnarly Eventos">
@@ -181,7 +182,8 @@ const rodape = comBotaoDoSite => `<footer>
 </footer>
 <p class="legal legal-fim">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
 <script src="/noticias/jornal.js?v=3"></script>
-<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>${comBotaoDoSite ? '\n<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>' : ""}
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=1" defer></script>${comBotaoDoSite ? '\n<script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>' : ""}
 </body>
 </html>
 `;
