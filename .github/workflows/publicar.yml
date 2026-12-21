@@ -44,6 +44,13 @@ jobs:
           SYMPLA_TOKEN_2: ${{ secrets.SYMPLA_TOKEN_2 }}
         run: node scripts/sympla.mjs
 
+      # Vigia de evento novo: confere o que falta em cada evento à venda (aniversariante, grupo, sigla, descrição,
+      # apelido de link curto vencido) e grava vigia.json. O Worker robo-site manda e-mail uma vez por dia, só se faltar algo.
+      # Roda antes dos links curtos porque precisa do atalhos.json como está no repositório. Se falhar, não muda nada no site.
+      - name: Conferir o que falta nos eventos à venda
+        continue-on-error: true
+        run: node scripts/vigia.mjs
+
       # Links curtos por evento (gnarly.cc/FESTA/CIDADE): completa o atalhos.json com os eventos à venda.
       # Se falhar, o atalhos.json vai como está no repositório.
       - name: Montar os links curtos por evento
@@ -172,6 +179,7 @@ jobs:
         run: |
           mkdir _site
           mkdir -p capas
+          test -f vigia.json && cp vigia.json _site/ || true
           cp index.html 404.html robots.txt atalhos.json compartilhar.js app.js app-sw.js manifest.json app-icone-192.png app-icone-512.png app-icone-mascara-512.png app-selo.png og-gnarly-2.jpg og-gnarly-3.jpg gnarly.svg icone-gnarly.png favicon.ico icone-aba.svg icone-aba-192.png *.webp _site/
           cp -r aniversario duvidas grupos fotos noticias parceiras capas antr2k antr 2000 michael lovatic harry bloco carnaval avisos _site/
           # Aviso ao vivo do bloco: o texto atual fica no Worker bloco-aovivo (o Caio muda em /bloco/controle/).
