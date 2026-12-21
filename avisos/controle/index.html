@@ -60,7 +60,7 @@ ul.cid li{padding:3px 9px;border:2px solid #111;border-radius:999px;font-size:.8
 
   <section class="cx">
     <h2>Prontos para enviar</h2>
-    <p class="nota">Festa nova, lembretes e notícia do dia chegam aqui sozinhos. Nada sai sem o seu toque.</p>
+    <p class="nota">Festa nova, lembrete de uma semana e notícia do dia chegam aqui e esperam o seu toque. Os lembretes de véspera e do dia saem sozinhos, para a cidade e a festa certas.</p>
     <div id="rascunhos"></div>
     <button class="cinza" id="buscar" type="button">Buscar novidades agora</button>
   </section>
@@ -116,13 +116,14 @@ function pinta(){
   var ras = dados.avisos.filter(function(a){ return a.estado !== "enviado"; }), env = dados.avisos.filter(function(a){ return a.estado === "enviado"; });
   $("#rascunhos").innerHTML = ras.length ? ras.map(function(a){
     var n = quantos(a);
+    if (a.auto) return '<div class="av" data-id="' + esc(a.id) + '"><span class="selo">Saindo sozinho</span><b>' + esc(a.titulo) + "</b><p>" + esc(a.texto) + "</p><small>Para: " + esc(paraQuem(a)) + " · " + (a.n || 0) + " enviados até agora, o resto sai nos próximos minutos</small>" + '<button class="verm" data-a="apagar">Cancelar o envio</button><p class="msg" hidden></p></div>';
     return '<div class="av" data-id="' + esc(a.id) + '">' + (a.origem === "auto" ? '<span class="selo">Chegou sozinho</span> ' : "") + (a.testado ? '<span class="selo ok">Teste enviado ' + esc(hora(a.testado_em)) + '</span>' : "")
       + "<b>" + esc(a.titulo) + "</b><p>" + esc(a.texto) + "</p><small>Para: " + esc(paraQuem(a)) + " · " + n + (n === 1 ? " aparelho" : " aparelhos") + " · abre " + esc(a.url) + "</small>"
       + '<button class="azul" data-a="testar">1. Testar no meu celular</button>'
       + '<button class="verde" data-a="enviar"' + (a.testado ? "" : " disabled") + '>' + (a.estado === "enviando" ? "Continuar o envio" : "2. Enviar para " + n + (n === 1 ? " aparelho" : " aparelhos")) + '</button>'
       + '<div class="dois"><button class="cinza" data-a="editar">Editar</button><button class="cinza" data-a="copiar">Copiar texto</button></div><button class="verm" data-a="apagar">Descartar</button><p class="msg" hidden></p></div>';
   }).join("") : '<p class="nota">Nada esperando.</p>';
-  $("#enviados").innerHTML = env.length ? env.slice(0, 12).map(function(a){ return '<div class="av"><b>' + esc(a.titulo) + "</b><p>" + esc(a.texto) + "</p><small>" + esc(paraQuem(a)) + " · " + (a.n || 0) + " aparelhos · " + esc(hora(a.enviado_em)) + "</small></div>"; }).join("") : '<p class="nota">Nenhum ainda.</p>';
+  $("#enviados").innerHTML = env.length ? env.slice(0, 12).map(function(a){ return '<div class="av">' + (a.auto ? '<span class="selo ok">Saiu sozinho</span>' : "") + "<b>" + esc(a.titulo) + "</b><p>" + esc(a.texto) + "</p><small>" + esc(paraQuem(a)) + " · " + (a.n || 0) + " aparelhos · " + esc(hora(a.enviado_em)) + "</small></div>"; }).join("") : '<p class="nota">Nenhum ainda.</p>';
   alvo();
 }
 function carrega(){ return api("/controle/dados").then(function(d){ dados = d; $("#login").hidden = true; $("#dentro").hidden = false; pinta(); }); }
