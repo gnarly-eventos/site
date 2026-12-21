@@ -714,6 +714,7 @@ function eventosDa(festa){
 
 /* ---------- ícones (desenhos próprios) ---------- */
 const ICON = {
+  programacao: `<svg viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="27" rx="3" fill="#fff7e0" stroke="#3b2416" stroke-width="2"/><path d="M6 14l18 14 18-14" fill="none" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/><path d="M36 4l1.9 4.2 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
   ingressos: `<svg viewBox="0 0 48 48"><path d="M6 14a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v5a5 5 0 0 0 0 10v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5a5 5 0 0 0 0-10z" fill="#ff4a64" stroke="#3b2416" stroke-width="2"/><path d="M31 12v24" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M18 18l1.8 4 4.4.4-3.3 2.9 1 4.3-3.9-2.3-3.8 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#ffd60a" stroke="#3b2416" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
   chat: `<svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><path d="M5 36c0-7 5-11 12-11s12 4 12 11z" fill="#4bb5ff" stroke="#163b6b" stroke-width="2"/><circle cx="31" cy="19" r="7" fill="#59d36b" stroke="#145a26" stroke-width="2"/><path d="M19 41c0-7 5-11 12-11s12 4 12 11z" fill="#59d36b" stroke="#145a26" stroke-width="2"/></svg>`,
   playlist: `<svg viewBox="0 0 48 48"><circle cx="22" cy="26" r="17" fill="#e9eef7" stroke="#2c3550" stroke-width="2"/><circle cx="22" cy="26" r="12" fill="none" stroke="#ff8fc7" stroke-width="3" opacity=".7"/><circle cx="22" cy="26" r="8" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".8"/><circle cx="22" cy="26" r="3.5" fill="#fff" stroke="#2c3550" stroke-width="2"/><path d="M36 6v18" stroke="#2c3550" stroke-width="3"/><path d="M36 6l8 3v5l-8-3" fill="#7b2cbf" stroke="#2c3550" stroke-width="1.5"/><ellipse cx="33" cy="24.5" rx="4" ry="3.2" fill="#7b2cbf" stroke="#2c3550" stroke-width="1.5"/></svg>`,
@@ -744,6 +745,7 @@ const ATALHOS = [
   {k:"fotos", rot:"Pasta de Fotos", janela:"fotos"},
   {k:"duvidas", rot:"Dúvidas", janela:"duvidas"},
   {k:"noticias", rot:"Notícias", link:"noticias"},
+  {k:"programacao", rot:"Programação", janela:"programacao"},
   {k:"canalWhats", rot:"Canal do WhatsApp", link:"canalWhats"},
   {k:"canalInsta", rot:"Canal do Instagram", link:"canalInsta"},
   {k:"tiktok", rot:"TikTok", link:"tiktok"},
@@ -875,6 +877,7 @@ function abrir(nome, extra){
   if (nome === "grupos") w = janela({nome, titulo:"Grupos por cidade", icone:"grupos", corpo: corpoGrupos()});
   if (nome === "fotos") w = janela({nome, titulo:"Pasta de Fotos", icone:"fotos", corpo: corpoFotos()});
   if (nome === "duvidas") w = janela({nome, titulo:"Dúvidas", icone:"duvidas", corpo: corpoDuvidas()});
+  if (nome === "programacao") w = janela({nome, titulo:"Programação por e-mail", icone:"programacao", corpo: corpoProgramacao()});
   if (nome === "pendente") w = janela({nome, pequena:true, titulo: extra, corpo: el("div", {class:"dialog-body"},
       el("p", {style:"margin:0"}, `O link de ${extra} da ${F.nome} ainda não foi cadastrado.`),
       el("div", {class:"row-end"}, el("button", {class:"btn", type:"button", onclick:fechar}, "OK")))});
@@ -884,7 +887,14 @@ function abrir(nome, extra){
   const task = $("#task");
   task.hidden = nome === "pendente"; task.textContent = w.getAttribute("aria-label");
   track("abrir_janela", {festa, janela:nome});
-  const foco = w.querySelector(".winbody a, .winbody button, .winbody input"); if (foco && nome !== "ingressos") foco.focus({preventScroll:true});
+  const foco = w.querySelector(".winbody a, .winbody button, .winbody input"); if (foco && nome !== "ingressos" && nome !== "programacao") foco.focus({preventScroll:true});
+}
+/* formulário de inscrição (aniversario/inscricao.js) dentro da janela */
+function corpoProgramacao(){
+  const c = el("div", {});
+  if (window.GnarlyInscricao) window.GnarlyInscricao.monta(c, "2000");
+  else c.append(el("p", {style:"margin:0"}, "Não deu para abrir o cadastro agora. Recarregue a página."));
+  return c;
 }
 function fechar(){ $("#windows").replaceChildren(); janelaAtual = null; $("#task").hidden = true; mostrarDica(); }
 function minimizar(){ const w = $("#windows .win"); if (w){ w.hidden = true; minimizada = true; mostrarDica(); } }
@@ -1179,6 +1189,6 @@ rota();
 })();
 </script>
 <script src="https://gnarlyeventos.com.br/compartilhar.js?v=3" defer></script>
-<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=2" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=3" defer></script>
 </body>
 </html>
