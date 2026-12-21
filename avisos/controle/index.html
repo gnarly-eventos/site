@@ -43,6 +43,7 @@ ul.cid li{padding:3px 9px;border:2px solid #111;border-radius:999px;font-size:.8
 <section class="cx" id="login">
   <h2>Entrar</h2>
   <form id="f-login"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required>
+  <div id="so-codigo" hidden><label for="codigo">Código que chegou no celular de teste</label><input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="nota">Mandamos uma notificação com 6 números para o celular de teste. Vale por 10 minutos.</p></div>
   <button class="azul" type="submit">Entrar</button><p class="msg erro" id="m-login" hidden></p></form>
 </section>
 
@@ -93,7 +94,7 @@ var API = "https://avisos.gnarlyeventos.com.br", $ = function(q){ return documen
 var CIDADES = ["São Paulo","Rio de Janeiro","Belo Horizonte","Americana","Baixada Santista","Balneário Camboriú","Belém","Brasília","Campinas","Curitiba","Florianópolis","Fortaleza","Goiânia","Juiz de Fora","Manaus","Maringá","Porto Alegre","Recife","Salvador","São José do Rio Preto","São Luís","Vila Velha"];
 var FESTAS = {antr:"A Night To Remember", nostalgias:"Nostalgias 2000", michael:"Festa do Michael Jackson", lovatic:"Lovatic Experience", harry:"Festa do Harry Styles"};
 var PAGINA = {antr:"/antr/", nostalgias:"/antr2k/#nostalgias", michael:"/michael/", lovatic:"/lovatic/", harry:"/harry/"};
-var ERROS = {senha:"Senha errada.", sem_senha:"A senha ainda não foi criada na Cloudflare.", limite:"Muitas tentativas. Espere um minuto.", login:"A sessão venceu. Entre de novo.", teste:"Mande o teste para o seu celular antes (o texto mudou ou ainda não foi testado).", sem_aparelho:"Marque antes o celular de teste, ali em cima.", nao_chegou:"O teste não chegou a nenhum aparelho. Marque o celular de teste de novo.", dados:"Confira os campos.", ja_enviado:"Esse aviso já foi enviado."};
+var ERROS = {senha:"Senha errada.", codigo_errado:"Código errado. Confira os 6 números.", codigo_vencido:"Esse código venceu. Toque em Entrar de novo para receber outro.", codigo_nao_chegou:"O código não chegou a nenhum celular de teste. Fale com o Claude para liberar este aparelho.", aparelho:"Atualize a página e tente de novo.", sem_senha:"A senha ainda não foi criada na Cloudflare.", limite:"Muitas tentativas. Espere um minuto.", login:"A sessão venceu. Entre de novo.", teste:"Mande o teste para o seu celular antes (o texto mudou ou ainda não foi testado).", sem_aparelho:"Marque antes o celular de teste, ali em cima.", nao_chegou:"O teste não chegou a nenhum aparelho. Marque o celular de teste de novo.", dados:"Confira os campos.", ja_enviado:"Esse aviso já foi enviado."};
 var token = "", dados = {avisos: [], subs: [], teste: 0}, editando = "", agenda = [];
 try { token = sessionStorage.getItem("gnarly_avisos_token") || ""; } catch (e) {}
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -131,10 +132,22 @@ function pinta(){
 function carrega(){ return api("/controle/dados").then(function(d){ dados = d; $("#login").hidden = true; $("#dentro").hidden = false; pinta(); }); }
 
 /* ---------- login ---------- */
+/* identificador deste aparelho: junto com a senha, o serviço só aceita aparelho aprovado (código mandado ao celular de teste) */
+function aparelho(){
+  var a = ""; try { a = localStorage.getItem("gnarly_avisos_aparelho") || ""; } catch (e) {}
+  if (a.length < 32) { var b = crypto.getRandomValues(new Uint8Array(24)); a = ""; for (var i = 0; i < b.length; i++) a += ("0" + b[i].toString(16)).slice(-2); try { localStorage.setItem("gnarly_avisos_aparelho", a); } catch (e) {} }
+  return a;
+}
 $("#f-login").addEventListener("submit", function(e){
   e.preventDefault(); msg($("#m-login"));
-  api("/controle/entrar", {senha: $("#senha").value}).then(function(j){ token = j.token; try { sessionStorage.setItem("gnarly_avisos_token", token); } catch (x) {} $("#senha").value = ""; return carrega(); })
-    .catch(function(er){ msg($("#m-login"), er.message, "erro"); });
+  var comCodigo = !$("#so-codigo").hidden && $("#codigo").value.trim();
+  api(comCodigo ? "/controle/codigo" : "/controle/entrar", {senha: $("#senha").value, aparelho: aparelho(), codigo: $("#codigo").value.trim()}).then(function(j){
+    token = j.token; try { sessionStorage.setItem("gnarly_avisos_token", token); } catch (x) {} $("#senha").value = ""; $("#codigo").value = ""; $("#so-codigo").hidden = true; return carrega();
+  }).catch(function(er){
+    if (er.cod === "codigo") { $("#so-codigo").hidden = false; $("#codigo").value = ""; $("#codigo").focus(); return msg($("#m-login"), "Este aparelho ainda não foi aprovado. Digite o código que chegou no celular de teste.", ""); }
+    if (er.cod === "codigo_vencido") { $("#so-codigo").hidden = true; $("#codigo").value = ""; }
+    msg($("#m-login"), er.message, "erro");
+  });
 });
 $("#sair").addEventListener("click", sai);
 
@@ -201,6 +214,6 @@ tipo();
 if (token) carrega().catch(function(){});
 })();
 </script>
-<script src="https://gnarlyeventos.com.br/app.js?v=9" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=10" defer></script>
 </body>
 </html>
