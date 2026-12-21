@@ -3,7 +3,9 @@
         <script src="https://gnarlyeventos.com.br/app.js?v=1" defer></script> antes do </body>.
    O app é o próprio site aberto em tela cheia (manifest.json); as notificações saem pelo app-sw.js.
    Para não mostrar numa página: <body data-sem-app>.
-   PRÉVIA: os avisos ainda não saem de verdade. O botão ativa a permissão, guarda a cidade no aparelho e,
+   Com o app instalado, na primeira vez abre a tela de boas-vindas (cidade, festas, avisos; nome e e-mail opcionais).
+   No teste, ?boasvindas=1 abre essa tela em qualquer navegador.
+   PRÉVIA: os avisos ainda não saem de verdade. O botão ativa a permissão, guarda as escolhas no aparelho e,
    no endereço de teste, mostra exemplos de como a notificação chega. */
 (function(){
 "use strict";
@@ -73,7 +75,32 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".ga-ex{margin-top:14px;padding:12px;border-radius:12px;background:#f1f1f4}"
   + ".ga-ex b{display:block;font-size:.84rem;color:#111}"
   + ".ga-ex .ga-bt{min-height:44px;margin-top:8px;font-size:.92rem}"
-  + "@media print{.ga{display:none}}";
+  + ".ga-ck{display:flex!important;align-items:flex-start;gap:10px;margin:12px 0 0!important;padding:10px 12px;border:2px solid #111;border-radius:12px;font-weight:800!important;font-size:.95rem!important;line-height:1.3;color:#111;cursor:pointer}"
+  + ".ga-ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ga-cor);background:#fff}"
+  + ".ga-ck small{display:block;font-weight:600;font-size:.82rem;color:#444}"
+  + ".gb{position:fixed;inset:0;z-index:2147482000;overflow:auto;-webkit-overflow-scrolling:touch;background:#000CFF;color:#111;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ga-cor:#000CFF;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(110px + env(safe-area-inset-bottom,0px))}"
+  + ".gb *{box-sizing:border-box}.gb [hidden]{display:none!important}.gb,.ga{color-scheme:light}"
+  + ".gb-in{max-width:480px;margin:0 auto}"
+  + ".gb-logo{display:block;width:min(62%,230px);height:auto;margin:0 auto 14px}"
+  + ".gb-caixa{background:#fff;border:3px solid #0A0A0A;border-radius:18px;padding:18px 16px 16px;box-shadow:5px 5px 0 #0A0A0A}"
+  + ".gb h2{margin:0 0 4px;font:italic 900 1.45rem/1.1 Archivo,Inter,system-ui,sans-serif;font-stretch:125%;text-transform:uppercase;color:#0A0A0A;letter-spacing:0;text-shadow:none}"
+  + ".gb p{margin:0;font-size:.98rem;line-height:1.4;color:#222}"
+  + ".gb label.gb-r,.gb .gb-r{display:block;font-weight:800;font-size:.86rem;margin:14px 0 6px;color:#111}"
+  + ".gb select,.gb input[type=text],.gb input[type=email]{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;padding:11px 12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;appearance:auto}"
+  + ".gb-chips{display:flex;flex-wrap:wrap;gap:7px}"
+  + ".gb-chips button{font:inherit;font-weight:800;font-size:.88rem;padding:9px 13px;border:2px solid #111;border-radius:999px;background:#fff;color:#111;cursor:pointer}"
+  + ".gb-chips button[aria-pressed=true]{background:#000CFF;border-color:#000CFF;color:#fff}"
+  + ".gb .ga-ck{margin-top:8px!important}"
+  + ".gb details{margin-top:14px;border:2px dashed #111;border-radius:12px;padding:10px 12px}"
+  + ".gb summary{font-weight:800;font-size:.92rem;cursor:pointer;color:#111}"
+  + ".gb details .gb-r{margin-top:10px}"
+  + ".gb-nota{margin-top:10px!important;font-size:.82rem!important;color:#444!important}.gb-nota a{color:#111;font-weight:800}"
+  + ".gb-erro{margin-top:12px!important;font-weight:800;color:#b00020!important}"
+  + ".gb-ok{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;padding:12px 14px;border:3px solid #0A0A0A;border-radius:14px;background:#000CFF;color:#fff;font:inherit;font-weight:900;font-size:1.05rem;box-shadow:3px 3px 0 #0A0A0A;cursor:pointer}"
+  + ".gb-ok:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A0A0A}.gb-ok[disabled]{opacity:.6}"
+  + ".gb-depois{display:block;width:100%;margin:12px 0 0;padding:12px;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:.98rem;text-decoration:underline;cursor:pointer}"
+  + "html.gb-aberta,html.gb-aberta body{overflow:hidden!important}"
+  + "@media print{.ga,.gb{display:none}}";
 var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
 var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -109,7 +136,12 @@ function blocoInstalar(){
 }
 
 /* ---------- avisos ---------- */
+var FESTAS = [["antr","A Night To Remember"],["nostalgias","Nostalgias 2000"],["michael","Festa do Michael"],["lovatic","Lovatic"],["harry","Harry Styles"]];
 function cidadeSalva(){ return le("gnarly_avisos_cidade") || ""; }
+function querNoticias(){ return le("gnarly_avisos_noticias") === "1"; }
+function festasSalvas(){ var v = le("gnarly_festas"); return v ? v.split(",") : []; }
+function caixaNoticias(marcada){ return '<label class="ga-ck"><input type="checkbox" data-noticias' + (marcada ? " checked" : "") + '><span>Notícias<small>No máximo uma por dia.</small></span></label>'; }
+function bloqueado(){ try { return Notification.permission === "denied"; } catch (e) { return false; } }
 function avisosLigados(){ try { return !!cidadeSalva() && Notification.permission === "granted"; } catch (e) { return false; } }
 function opcoes(sel){
   return CIDADES.concat([OUTRA]).map(function(c){ return '<option' + (c === sel ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("");
@@ -119,21 +151,24 @@ function blocoAvisos(so){
   if (avisosLigados()) {
     var c = cidadeSalva();
     h += '<p class="ga-ok">' + (c === OUTRA ? "Avisos ativados." : "Avisos ativados para " + esc(c) + ".") + '</p>'
-      + '<button type="button" class="ga-lk" data-a="trocar">Trocar a cidade</button>';
+      + caixaNoticias(querNoticias())
+      + '<button type="button" class="ga-lk" data-a="trocar">' + (instalado() ? "Mudar cidade e festas" : "Trocar a cidade") + '</button>';
     if (TESTE) h += '<div class="ga-ex"><b>Só no teste: veja como cada aviso chega</b>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nova">Festa nova na cidade</button>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nacional">Aviso nacional</button>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="vespera">Véspera da festa</button>'
+      + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="noticia">Notícia do dia</button>'
       + '<p class="ga-nota">Os avisos de verdade ainda não estão ligados.</p></div>';
     return h + '</div>';
   }
   h += '<p>Festa nova na sua cidade e lembrete quando a data chegar.</p>';
+  if (instalado() && !DENTRO && podeAvisar() && !bloqueado()) return h + '<button type="button" class="ga-bt" data-a="ola">Escolher cidade e ativar</button></div>';
   if (DENTRO) return h + '<p class="ga-nota">Os avisos também só funcionam no navegador do celular.</p></div>';
   if (IOS && !instalado()) return h + '<p class="ga-nota">No iPhone, os avisos funcionam depois de instalar o app.</p></div>';
   if (!podeAvisar()) return h + '<p class="ga-nota">Este navegador não recebe avisos.</p></div>';
-  var negado = false; try { negado = Notification.permission === "denied"; } catch (e) {}
-  if (negado) return h + '<p class="ga-erro">Os avisos estão bloqueados neste navegador. Libere as notificações deste site nas configurações.</p></div>';
+  if (bloqueado()) return h + '<p class="ga-erro">Os avisos estão bloqueados neste navegador. Libere as notificações deste site nas configurações.</p></div>';
   return h + '<label for="ga-cidade">Sua cidade</label><select id="ga-cidade">' + opcoes(cidadeSalva() || sugerida || "São Paulo") + '</select>'
+    + caixaNoticias(false)
     + '<button type="button" class="ga-bt" data-a="avisos">Ativar avisos</button><p class="ga-erro" data-erro hidden></p></div>';
 }
 
@@ -157,13 +192,14 @@ function exemplo(aviso){
 }
 function ativar(bt){
   var s = sec.querySelector("#ga-cidade"), cidade = s ? s.value : "", erro = sec.querySelector("[data-erro]");
+  var nt = sec.querySelector("[data-noticias]"), noticias = !!(nt && nt.checked);
   bt.disabled = true; bt.textContent = "Ativando…";
   var falha = function(t){ bt.disabled = false; bt.textContent = "Ativar avisos"; if (erro) { erro.textContent = t; erro.hidden = false; } };
   Promise.resolve(Notification.requestPermission()).then(function(p){
     if (p === "denied") { pinta(); return; }
     if (p !== "granted") { falha("Para receber, toque em Permitir quando o celular perguntar."); return; }
     return registra().then(function(){
-      guarda("gnarly_avisos_cidade", cidade); ev("avisos", {cidade: cidade}); pinta();
+      guarda("gnarly_avisos_cidade", cidade); guarda("gnarly_avisos_noticias", noticias ? "1" : null); ev("avisos", {cidade: cidade, noticias: noticias ? "sim" : "nao"}); pinta();
       return exemplo({titulo: "Avisos ativados", texto: cidade === OUTRA ? "Você vai saber das novidades das festas por aqui." : "Você vai saber das festas em " + cidade + " por aqui.", tag: "gnarly-ok", url: "/"});
     });
   }).catch(function(){ falha("Não deu para ativar agora. Tente de novo."); });
@@ -193,12 +229,93 @@ function mostraExemplo(tipo, bt){
   if (tipo === "nacional") {
     return exemplo({titulo: "Bloco A Night To Remember", texto: "Segunda de Carnaval, 08/02, em São Paulo. Na rua e gratuito.", tag: "gnarly-nacional", url: "/bloco/"}).then(fim, fim);
   }
+  if (tipo === "noticia") {
+    return fetch("/noticias/noticias.json", {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(j){
+      var n = j && j.noticias && j.noticias[0];
+      return exemplo(n ? {titulo: "Notícias da Gnarly", texto: String(n.titulo || "").slice(0, 150), tag: "gnarly-noticia", url: "/noticias/" + (n.slug ? n.slug + "/" : "")}
+                       : {titulo: "Notícias da Gnarly", texto: "Sem notícia para mostrar de exemplo.", tag: "gnarly-noticia", url: "/noticias/"});
+    }).then(fim, fim);
+  }
   proxima(cidadeSalva()).then(function(e){
     if (!e) return exemplo({titulo: "Gnarly Eventos", texto: "Sem festa na agenda para mostrar de exemplo.", tag: "gnarly-ex", url: "/"});
     var q = quando(e.inicio), local = (e.local || "").trim(), url = "/" + (e._pasta === "antr2k" && e._festa === "A Night To Remember" ? "antr" : e._pasta) + "/";
     if (tipo === "nova") return exemplo({titulo: "Festa nova em " + e.cidade, texto: e._festa + ", " + q.dia + (local ? ", " + local : "") + ". Ingressos no Sympla.", tag: "gnarly-nova", url: url});
     return exemplo({titulo: "É amanhã em " + e.cidade, texto: e._festa + (local ? ", " + local : "") + ", às " + q.hora + ".", tag: "gnarly-vespera", url: url});
   }).then(fim, fim);
+}
+
+/* ---------- boas-vindas (primeira vez com o app instalado) ---------- */
+var ola = null;
+function fechaOla(){ if (ola) { ola.remove(); ola = null; } document.documentElement.classList.remove("gb-aberta"); guarda("gnarly_app_ola", "1"); pinta(); }
+function boasVindas(){
+  if (ola) return;
+  var avisa = podeAvisar() && !bloqueado() && !DENTRO && !(IOS && !instalado());
+  var cid = cidadeSalva() || sugerida || "São Paulo", minhas = festasSalvas(), todas = !minhas.length;
+  ola = document.createElement("div"); ola.className = "gb"; ola.setAttribute("role", "dialog"); ola.setAttribute("aria-modal", "true"); ola.setAttribute("aria-label", "Sua cidade e suas festas");
+  ola.innerHTML = '<div class="gb-in"><img class="gb-logo" src="/gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"><form class="gb-caixa" novalidate>'
+    + '<h2>Sua cidade e suas festas</h2><p>Para os avisos chegarem só do que é seu.</p>'
+    + '<label class="gb-r" for="gb-cidade">Sua cidade</label><select id="gb-cidade">' + opcoes(cid) + '</select>'
+    + '<input type="text" id="gb-outra" maxlength="40" autocomplete="address-level2" placeholder="Qual cidade?" aria-label="Qual cidade?" style="margin-top:8px"' + (cid === OUTRA ? "" : " hidden") + '>'
+    + '<span class="gb-r">Festas que você curte</span><div class="gb-chips">'
+    + FESTAS.map(function(f){ return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (todas || minhas.indexOf(f[0]) >= 0) + '">' + esc(f[1]) + '</button>'; }).join("")
+    + '<button type="button" data-f="todas" aria-pressed="' + todas + '">Todas</button></div>'
+    + (avisa
+      ? '<span class="gb-r">Avisos no celular</span>'
+        + '<label class="ga-ck"><input type="checkbox" data-av="festas" checked><span>Festas na minha cidade<small>Festa nova e lembrete perto da data.</small></span></label>'
+        + '<label class="ga-ck"><input type="checkbox" data-av="noticias"' + (querNoticias() ? " checked" : "") + '><span>Notícias<small>No máximo uma por dia.</small></span></label>'
+        + '<p class="gb-nota">Avisos grandes, do Brasil todo, vão para todo mundo que ativar.</p>'
+      : (bloqueado() ? '<p class="gb-nota">Os avisos estão bloqueados neste aparelho. Dá para liberar nas configurações.</p>' : ''))
+    + '<details><summary>Receber a programação também por e-mail</summary>'
+    + '<label class="gb-r" for="gb-nome">Seu primeiro nome</label><input type="text" id="gb-nome" maxlength="30" autocomplete="given-name">'
+    + '<label class="gb-r" for="gb-mail">Seu e-mail</label><input type="email" id="gb-mail" maxlength="120" inputmode="email" autocomplete="email">'
+    + '<p class="gb-nota">Opcional. Todo e-mail tem um link para sair quando quiser.</p></details>'
+    + '<p class="gb-erro" role="alert" hidden></p>'
+    + '<button type="submit" class="gb-ok">' + (avisa ? "Ativar avisos e entrar" : "Entrar") + '</button>'
+    + '<p class="gb-nota">Dá para mudar depois, no fim de qualquer página. <a href="https://' + 'gnarlyeventos.com.br/#politicas">Políticas</a></p>'
+    + '</form><button type="button" class="gb-depois">Agora não</button></div>';
+  document.body.appendChild(ola); document.documentElement.classList.add("gb-aberta");
+  var $ = function(q){ return ola.querySelector(q); }, erro = $(".gb-erro"), chips = $(".gb-chips"), sel = $("#gb-cidade"), outra = $("#gb-outra"), ok = $(".gb-ok"), rotulo = ok.textContent;
+  sel.addEventListener("change", function(){ sel.dataset.mexeu = "1"; outra.hidden = sel.value !== OUTRA; if (!outra.hidden) outra.focus(); });
+  if (!cidadeSalva()) fetch("https://cupons.gnarlyeventos.com.br/onde").then(function(r){ return r.json(); }).then(function(j){ var c = j && j.cidade || ""; if (CIDADES.indexOf(c) >= 0 && ola && !sel.dataset.mexeu) sel.value = c; }).catch(function(){});
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var bs = chips.querySelectorAll("button"), tudo = chips.querySelector('[data-f="todas"]'), on = b.getAttribute("aria-pressed") !== "true", i;
+    if (b === tudo) { for (i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", on); return; }
+    /* com "Todas" marcado, tocar numa festa escolhe só ela */
+    if (tudo.getAttribute("aria-pressed") === "true") { for (i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i] === b); return; }
+    b.setAttribute("aria-pressed", on);
+    var marcadas = chips.querySelectorAll('button[aria-pressed="true"]:not([data-f="todas"])').length;
+    if (marcadas === FESTAS.length) tudo.setAttribute("aria-pressed", "true");
+  });
+  $(".gb-depois").addEventListener("click", function(){ ev("ola_depois"); fechaOla(); });
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var cidade = sel.value, nomeCidade = cidade === OUTRA ? outra.value.replace(/\s+/g, " ").trim() : cidade;
+    var festas = [].slice.call(chips.querySelectorAll('button[aria-pressed="true"]')).map(function(b){ return b.getAttribute("data-f"); }).filter(function(f){ return f !== "todas"; });
+    var nome = $("#gb-nome").value.replace(/\s+/g, " ").trim(), mail = $("#gb-mail").value.trim().toLowerCase();
+    var cf = $('[data-av="festas"]'), cn = $('[data-av="noticias"]'), qFestas = !!(cf && cf.checked), qNot = !!(cn && cn.checked);
+    var msg = !festas.length ? "Escolha pelo menos uma festa." : "";
+    if (!msg && (nome || mail)) msg = nome.length < 2 ? "Escreva o seu primeiro nome." : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? "Confira o e-mail." : nomeCidade.length < 2 ? "Escreva a sua cidade." : "";
+    if (msg) { erro.textContent = msg; erro.hidden = false; return; }
+    erro.hidden = true; ok.disabled = true; ok.textContent = "Um instante…";
+    guarda("gnarly_festas", festas.length === FESTAS.length ? null : festas.join(","));
+    var passos = [];
+    if (mail) passos.push(fetch("https://cupons.gnarlyeventos.com.br/inscrever", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({nome: nome, email: mail, cidade: nomeCidade, festas: festas, origem: "app"})})
+      .then(function(r){ if (r.ok) ev("ola_email"); return r.ok; }).catch(function(){ return false; }));
+    var comAviso = avisa && (qFestas || qNot);
+    var pede = comAviso ? Promise.resolve(Notification.requestPermission()) : Promise.resolve("nao");
+    pede.then(function(p){
+      if (p === "granted") {
+        guarda("gnarly_avisos_cidade", qFestas ? cidade : OUTRA); guarda("gnarly_avisos_noticias", qNot ? "1" : null);
+        ev("avisos", {cidade: cidade, noticias: qNot ? "sim" : "nao", onde: "boas-vindas"});
+        passos.push(registra().then(function(){ return exemplo({titulo: "Avisos ativados", texto: qFestas && cidade !== OUTRA ? "Você vai saber das festas em " + cidade + " por aqui." : "Você vai saber das novidades das festas por aqui.", tag: "gnarly-ok", url: "/"}); }).catch(function(){}));
+      } else if (comAviso && p !== "denied") {
+        ok.disabled = false; ok.textContent = rotulo; erro.textContent = "Para receber os avisos, toque em Permitir quando o celular perguntar. Ou toque em Agora não."; erro.hidden = false; return "fica";
+      } else if (!comAviso) { guarda("gnarly_avisos_cidade", null); guarda("gnarly_avisos_noticias", null); }
+      return Promise.all(passos);
+    }).then(function(r){ if (r !== "fica") { ev("ola_ok"); fechaOla(); } }, function(){ fechaOla(); });
+  });
+  ev("ola_abriu");
 }
 
 /* ---------- monta ---------- */
@@ -208,7 +325,10 @@ function pinta(){
   else h = blocoInstalar() + (DO_BLOCO ? "" : blocoAvisos(false));
   sec.hidden = !h; caixa.innerHTML = h;
 }
-sec.addEventListener("change", function(e){ if (e.target.id === "ga-cidade") e.target.dataset.mexeu = "1"; });
+sec.addEventListener("change", function(e){
+  if (e.target.id === "ga-cidade") e.target.dataset.mexeu = "1";
+  if (e.target.hasAttribute("data-noticias") && avisosLigados()) { guarda("gnarly_avisos_noticias", e.target.checked ? "1" : null); ev("noticias", {ligou: e.target.checked ? "sim" : "nao"}); }
+});
 sec.addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest("[data-a]") : null; if (!b) return;
   var a = b.getAttribute("data-a");
@@ -225,10 +345,14 @@ sec.addEventListener("click", function(e){
     return;
   }
   if (a === "avisos") return ativar(b);
-  if (a === "trocar") { sugerida = cidadeSalva() || sugerida; guarda("gnarly_avisos_cidade", null); pinta(); return; }
+  if (a === "ola") return boasVindas();
+  if (a === "trocar") { if (instalado()) return boasVindas(); sugerida = cidadeSalva() || sugerida; guarda("gnarly_avisos_cidade", null); pinta(); return; }
   if (a === "ex") return mostraExemplo(b.getAttribute("data-ex"), b);
 });
 pinta(); if (!DO_BLOCO) sugere();
 try { matchMedia("(display-mode: standalone)").addEventListener("change", pinta); } catch (e) {}
 if (instalado()) ev("aberto_pelo_app");
+/* primeira vez dentro do app (fora das páginas do bloco, que têm regras próprias de conexão) */
+var forcada = TESTE && /[?&]boasvindas=1/.test(location.search);
+if (!DO_BLOCO && (forcada || (instalado() && !le("gnarly_app_ola")))) boasVindas();
 })();
