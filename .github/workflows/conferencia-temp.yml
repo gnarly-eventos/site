@@ -1,0 +1,58 @@
+name: Conferência técnica da prévia (temporário)
+
+# Temporário (21/12/2026): só lê o previa. e o site oficial de fora e imprime o resultado. Não publica nem muda nada.
+on:
+  push:
+    branches: [enderecos-novos]
+    paths: [".github/workflows/conferencia-temp.yml"]
+
+permissions: {}
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir
+        run: |
+          P=https://previa.gnarlyeventos.com.br
+          O=https://gnarlyeventos.com.br
+          sleep 20
+          echo "===== 1. ENDERECOS (status e destino) previa | oficial"
+          for u in / /antr /antr/ /antr/index.html /antr2k /2000 /michael /lovatic /harry /aniversario /grupos /fotos /noticias /bloco /bloco/desfile /bloco/controle /avisos/controle /carnaval /index.html /xyz /antr/xyz /noticias/nao-existe/ ; do
+            a=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$P$u"); b=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$O$u")
+            echo "$u  =>  $a  |  $b"
+          done
+          echo "===== 2. CABECALHOS de / na previa"
+          curl -s -D - -o /dev/null -m 20 "$P/" | grep -iE '^(HTTP|content-type|cache-control|etag|x-content-type|referrer-policy|permissions-policy|access-control|content-security|x-robots|strict-transport|server|cf-cache|x-frame)' | cut -c1-200
+          echo "----- / no oficial"
+          curl -s -D - -o /dev/null -m 20 "$O/" | grep -iE '^(HTTP|content-type|cache-control|etag|access-control|strict-transport|server|x-)' | cut -c1-200
+          echo "===== 3. ARQUIVOS: status, tipo, cache, tamanho e se o conteudo e igual ao oficial"
+          CAPA=$(curl -s -m 20 "$P/antr2k/eventos.json" | grep -o 'capas/[a-z0-9]*\.jpg' | head -1)
+          for u in /atalhos.json /vigia.json /antr2k/eventos.json /michael/eventos.json /lovatic/eventos.json /harry/eventos.json /antr2k/ajustes.json /aniversario/links.json /fotos/albuns.json /noticias/noticias.json /parceiras/parceiras.json /manifest.json /app-sw.js /app.js /compartilhar.js /bloco/sw.js /bloco/aovivo.json /bloco/avisos.xml /bloco/bloco.ics /robots.txt /sitemap.xml /llms.txt /favicon.ico /gnarly.svg /og-gnarly-3.jpg /logo-antr.webp /404.html /$CAPA /michael/ /antr/ /fotos/ /noticias/ ; do
+            h=$(curl -s -D - -o /tmp/p -m 30 "$P$u"); st=$(echo "$h" | head -1 | tr -d '\r' | cut -d' ' -f2); ct=$(echo "$h" | grep -i '^content-type' | tr -d '\r' | cut -d' ' -f2-); cc=$(echo "$h" | grep -i '^cache-control' | tr -d '\r' | cut -d' ' -f2-)
+            so=$(curl -s -o /tmp/o -m 30 -w '%{http_code}' "$O$u"); cto=$(curl -s -I -m 20 "$O$u" | grep -i '^content-type' | tr -d '\r' | cut -d' ' -f2-)
+            ig=diferente; cmp -s /tmp/p /tmp/o && ig=igual
+            echo "$u  previa $st [$ct] cache[$cc] $(wc -c </tmp/p)b | oficial $so [$cto] $(wc -c </tmp/o)b | $ig"
+          done
+          echo "===== 4. LEITURA POR OUTRO ENDERECO (CORS), consulta na URL, HEAD e pedaco de arquivo"
+          curl -s -D - -o /dev/null -m 20 -H 'Origin: https://painel.gnarlyeventos.com.br' "$P/atalhos.json" | grep -iE '^(HTTP|access-control|vary)'
+          curl -s -o /dev/null -m 20 -w 'com ?v=: %{http_code}\n' "$P/antr2k/eventos.json?v=123"
+          curl -s -I -m 20 "$P/og-gnarly-3.jpg" | grep -iE '^(HTTP|content-length|accept-ranges)'
+          curl -s -o /dev/null -m 20 -r 0-99 -w 'range: %{http_code} %{size_download}b\n' "$P/og-gnarly-3.jpg"
+          curl -s -o /dev/null -m 20 -w 'http sem s: %{http_code} %{redirect_url}\n' "http://previa.gnarlyeventos.com.br/antr/"
+          curl -s -o /dev/null -m 20 --compressed -w 'compactado: %{http_code} %{size_download}b\n' -H 'Accept-Encoding: br, gzip' "$P/"
+          curl -s -D - -o /dev/null -m 20 -H 'Accept-Encoding: br, gzip' "$P/" | grep -i '^content-encoding'
+          echo "===== 5. MINIATURAS de compartilhamento (og:image de cada pagina abre?)"
+          for u in / /antr/ /antr2k/ /2000/ /michael/ /lovatic/ /harry/ /aniversario/ /grupos/ /fotos/ /noticias/ /bloco/ ; do
+            img=$(curl -s -m 20 "$P$u" | grep -o 'property="og:image" content="[^"]*"' | head -1 | sed 's/.*content="//;s/"$//')
+            cam=$(echo "$img" | sed 's#https://gnarlyeventos.com.br##')
+            echo "$u  $img  => previa $(curl -s -o /dev/null -m 20 -w '%{http_code} %{content_type}' "$P$cam")"
+          done
+          N=$(curl -s -m 20 "$P/noticias/noticias.json" | grep -o '"endereco": *"[^"]*"' | head -1 | sed 's/.*: *"//;s/"$//'); echo "noticia: /noticias/$N/ => $(curl -s -o /dev/null -m 20 -w '%{http_code}' "$P/noticias/$N/")"
+          echo "===== 6. 404: corpo"
+          curl -s -m 20 "$P/xyz" | grep -o '<title>[^<]*</title>' | head -1; curl -s -m 20 "$O/xyz" | grep -o '<title>[^<]*</title>' | head -1
+          echo "===== 7. WORKER LENDO O WORKER (conferencia-temp)"
+          for i in 1 2 3 4 5 6; do c=$(curl -s -o /tmp/w -m 30 -w '%{http_code}' https://conferencia.gnarlyeventos.com.br/ || true); [ "$c" = "200" ] && break; echo "tentativa $i: $c"; sleep 20; done
+          cat /tmp/w | tr -d '\n' | sed 's/},/},\n/g' | cut -c1-330
+          echo; echo "===== 8. CERTIFICADO da previa"
+          echo | openssl s_client -connect previa.gnarlyeventos.com.br:443 -servername previa.gnarlyeventos.com.br 2>/dev/null | openssl x509 -noout -issuer -dates -ext subjectAltName 2>/dev/null | cut -c1-200
