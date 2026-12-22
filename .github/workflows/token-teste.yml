@@ -1,0 +1,34 @@
+name: Teste do token da Cloudflare
+
+# Temporário (21/12/2026): só confere se o segredo CLOUDFLARE_API_TOKEN funciona. Não publica nem muda nada.
+on:
+  push:
+    branches: [enderecos-novos]
+    paths: [".github/workflows/token-teste.yml"]
+
+permissions: {}
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir o token (só leitura)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CONTA: 28b877d3459515529aa9d5f5f20c4c39
+          ZONA: 8bdcbdaa9e5bbc7132e974254ac6f889
+        run: |
+          set -eu
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "segredo vazio"; exit 1; }
+          api() { curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4$1"; }
+          echo "== token"
+          api /user/tokens/verify | jq '{success, status: .result.status, expires_on: .result.expires_on, errors}'
+          echo "== Workers da conta (Scripts do Workers)"
+          api "/accounts/$CONTA/workers/scripts" | jq '{success, workers: [.result[]?.id], errors}'
+          echo "== rotas da zona (Rotas de Workers)"
+          api "/zones/$ZONA/workers/routes" | jq '{success, rotas: [.result[]?.pattern], errors}'
+          echo "== o que NAO pode (esperado: success false)"
+          api "/zones/$ZONA/dns_records?per_page=1" | jq '{success, errors}'
+          api /user/tokens/verify | jq -e '.success and .result.status=="active"' >/dev/null
+          api "/accounts/$CONTA/workers/scripts" | jq -e '.success' >/dev/null
+          api "/zones/$ZONA/workers/routes" | jq -e '.success' >/dev/null
