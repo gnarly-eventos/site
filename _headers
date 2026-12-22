@@ -14,3 +14,11 @@ https://previa.gnarlyeventos.com.br/*
 # Capas do Sympla: o nome do arquivo muda quando a arte muda.
 /capas/*
   Cache-Control: public, max-age=604800
+
+# A Cloudflare não diz sozinha que estes arquivos de texto são UTF-8 (o GitHub Pages dizia).
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+/*.json
+  Content-Type: application/json; charset=utf-8
+/*.js
+  Content-Type: text/javascript; charset=utf-8
