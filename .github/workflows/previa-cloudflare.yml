@@ -1,0 +1,44 @@
+name: Prévia na Cloudflare
+
+# Só para a prévia: monta a pasta do site com o que está no ramo de teste e publica no Worker site-gnarly,
+# que responde em previa.gnarlyeventos.com.br (atrás do login). Não toca no site oficial nem no GitHub Pages.
+on:
+  push:
+    branches: [enderecos-novos]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: previa-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+      - name: Montar a pasta (mesma lista de arquivos do robô oficial)
+        run: |
+          set -eu
+          mkdir _site
+          mkdir -p capas
+          # as duas linhas "cp" são lidas do publicar.yml, para a prévia nunca ficar com uma lista diferente da oficial
+          grep -E '^ +cp (index\.html|-r aniversario) ' .github/workflows/publicar.yml > /tmp/cp.sh
+          test "$(wc -l < /tmp/cp.sh)" = "2"
+          bash -eu /tmp/cp.sh
+          cp _headers _site/
+          node scripts/seo.mjs _site || echo "::warning::sitemap e dados de evento não foram montados na prévia."
+          # na prévia os links internos apontam para a própria prévia (igual ao que o teste. faz)
+          find _site -name '*.html' -exec sed -i 's#https://gnarlyeventos\.com\.br/#https://previa.gnarlyeventos.com.br/#g' {} +
+          echo "arquivos: $(find _site -type f | wc -l)"
+      - name: Publicar no Worker site-gnarly
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 28b877d3459515529aa9d5f5f20c4c39
+        run: npx --yes wrangler@4.176.2 deploy

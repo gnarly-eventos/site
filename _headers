@@ -1,0 +1,16 @@
+# Cabeçalhos do site na Cloudflare (Worker site-gnarly). Não vale no GitHub Pages.
+# A CSP fica em modo só-relatório: não bloqueia nada; quem bloqueia ainda é a <meta> de cada página.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy-Report-Only: default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://gnarlyeventos.com.br; connect-src 'self' https://gnarlyeventos.com.br https://avisos.gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://aovivo.gnarlyeventos.com.br https://*.fbcdn.net https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# A prévia fica fora dos buscadores (além do login).
+https://previa.gnarlyeventos.com.br/*
+  X-Robots-Tag: noindex, nofollow
+
+# Capas do Sympla: o nome do arquivo muda quando a arte muda.
+/capas/*
+  Cache-Control: public, max-age=604800
