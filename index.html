@@ -142,6 +142,15 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 .li.tot .n,.li.tot .v{font-weight:800}
 .li.tot .q{color:var(--azul)}
 .nota{font-size:13px;color:var(--suave);margin:14px 2px}
+.quad>div.inteira{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+details.mais{margin-top:12px}
+details.mais>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--base);border:2px solid var(--preto);border-radius:14px;box-shadow:var(--sombra);padding:14px 16px;font-weight:800;font-size:15px}
+details.mais>summary::-webkit-details-marker{display:none}
+details.mais>summary span{flex:1}
+details.mais>summary b{font-variant-numeric:tabular-nums;white-space:nowrap}
+details.mais>summary::after{content:'▾';font-size:18px;line-height:1}
+details.mais[open]>summary::after{content:'▴'}
+.quad .larga p.res small{margin-top:8px}
 </style>
   <div class="col" id="tela-evento" hidden></div>
 
@@ -374,19 +383,24 @@ function abrir(e){
   const s=soma(e),T=$('tela-evento');T.textContent='';
   const card=el('article','ev'),cp=capa(e,'div'),v1=el('button','volta');v1.type='button';v1.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';v1.append('VOLTAR');v1.onclick=()=>ir('vendas');
   cp.append(v1);card.append(cp,cabeca(e));T.append(card);
-  const q=el('div','quad'),fat=el('div','larga');fat.append(el('span','rot','Faturou em ingressos'),el('b',null,brl(s.ing.v)),barra(e,s));
-  const p=el('p');p.append('Mínimo para se pagar: '+brl(e.meta));fat.append(p);
-  const p2=el('p','res');if(s.lucro>=0)p2.append(el('span','selo','JÁ SE PAGOU'),(e._p?'Lucro do evento: ':'Lucro do evento até agora: '),el('b',null,brl(s.lucro)),el('small',null,'Só uma prévia, não é o fechamento final. Ainda será dividido entre todos os sócios. Não conta lojinha nem vendas na porta.'));else{fat.classList.add('neg');p2.append(el('span','selo',e._p?'NÃO SE PAGOU':'NO PREJUÍZO'),(e._p?'Faltou para se pagar: ':'Ainda falta para se pagar: '),el('b',null,brl(e.meta-s.ing.v)),el('small',null,e._p?alertaP(s):alerta(s)))}fat.append(p2);
+  // enxuto (21/12/2026): em cima só vendidos, meta, lucro, falta e p/ esgotar; o faturamento por tipo fica recolhido
+  const q=el('div','quad'),fat=el('div','larga');
+  if(s.lucro>=0)fat.append(el('span','rot',e._p?'Lucro do evento':'Lucro do evento até agora'),el('b',null,brl(s.lucro)));
+  else{fat.classList.add('neg');fat.append(el('span','rot',e._p?'Faltou para se pagar':'Ainda falta para se pagar'),el('b',null,brl(e.meta-s.ing.v)))}
+  fat.append(barra(e,s));
+  const p=el('p');p.append('Meta (mínimo para se pagar): '+brl(e.meta));fat.append(p);
+  const p2=el('p','res');if(s.lucro>=0)p2.append(el('span','selo','JÁ SE PAGOU'),el('small',null,'Só uma prévia, não é o fechamento final. Ainda será dividido entre todos os sócios. Não conta lojinha nem vendas na porta.'));else p2.append(el('span','selo',e._p?'NÃO SE PAGOU':'NO PREJUÍZO'),el('small',null,e._p?alertaP(s):alerta(s)));fat.append(p2);
   const cx=(rot,val,cls,zero)=>{const d=el('div');d.append(el('span','rot',rot),val===0&&zero?el('b','tx',zero):el('b',cls||null,val==null?'—':fmt(val)));return d};
-  if(e._p)q.append(fat,cx('Vendidos',s.ing.q,'vd'),cx('Copos vendidos',s.copo.q));else q.append(fat,cx('Vendidos',s.ing.q,'vd'),cx('P/ sair do prejuízo',s.falta,'pj','Saiu do prejuízo'),cx('P/ esgotar',s.esg,null,'Esgotado'),cx('Copos vendidos',s.copo.q));T.append(q);
+  q.append(fat,cx('Vendidos',s.ing.q,'vd'),e._p?cx('Faltou p/ se pagar',s.falta,'pj','Se pagou'):cx('P/ sair do prejuízo',s.falta,'pj','Saiu do prejuízo'));if(!e._p){const ce=cx('P/ esgotar',s.esg,null,'Esgotado');ce.className='inteira';q.append(ce)}T.append(q);
   if(!e.tipos.length)T.append(el('p','nota','Ainda não vendeu nenhum ingresso.'));
   else{
+    const D=document.createElement('details');D.className='mais';const sm=document.createElement('summary');sm.append(el('span',null,'Faturamento por tipo'),el('b',null,brl(s.ing.v)));D.append(sm);
     const bi=bloco('Ingressos por tipo','QTD · VALOR'),mx=Math.max(...s.ing.l.map(r=>r[1]),1);
-    s.ing.l.forEach(r=>bi.append(linha(r[0],r[1],r[2],r[1]/mx*100)));bi.append(linha('Total de ingressos',s.ing.q,s.ing.v,null,true));T.append(bi);
-    if(s.copo.q){const bc=bloco('Copos','QTD · VALOR');bc.append(linha('Copo da festa',s.copo.q,s.copo.v,null,true));T.append(bc)}
-    if(s.gratis.q){const bg=bloco('Cortesias','QTD');s.gratis.l.forEach(r=>bg.append(linha(r[0],r[1],null,null)));T.append(bg)}
-    const bt=bloco('Total geral','');bt.append(linha('Ingressos + copos',s.ing.q+s.copo.q,s.ing.v+s.copo.v,null,true));T.append(bt);
-    T.append(el('p','nota','Valores que o Sympla repassa, já sem a taxa. O lucro é só uma prévia do evento inteiro, não é o fechamento final, e ainda será dividido entre todos os sócios. A conta: ingressos vendidos no Sympla menos a parte da casa (ou o aluguel), o imposto e os custos já lançados na planilha. Não entram lojinha, copos, cortesias nem vendas na porta.'))}
+    s.ing.l.forEach(r=>bi.append(linha(r[0],r[1],r[2],r[1]/mx*100)));bi.append(linha('Total de ingressos',s.ing.q,s.ing.v,null,true));D.append(bi);
+    if(s.copo.q){const bc=bloco('Copos','QTD · VALOR');bc.append(linha('Copo da festa',s.copo.q,s.copo.v,null,true));D.append(bc)}
+    if(s.gratis.q){const bg=bloco('Cortesias','QTD');s.gratis.l.forEach(r=>bg.append(linha(r[0],r[1],null,null)));D.append(bg)}
+    const bt=bloco('Total geral','');bt.append(linha('Ingressos + copos',s.ing.q+s.copo.q,s.ing.v+s.copo.v,null,true));D.append(bt);
+    D.append(el('p','nota','Valores que o Sympla repassa, já sem a taxa. O lucro é só uma prévia do evento inteiro, não é o fechamento final, e ainda será dividido entre todos os sócios. A conta: ingressos vendidos no Sympla menos a parte da casa (ou o aluguel), o imposto e os custos já lançados na planilha. Não entram lojinha, copos, cortesias nem vendas na porta.'));T.append(D)}
   const v2=el('button','bt b2','‹ VOLTAR PARA AS FESTAS');v2.type='button';v2.onclick=()=>ir('vendas');T.append(v2);
   ir('evento')}
 
