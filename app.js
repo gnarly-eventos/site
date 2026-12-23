@@ -131,6 +131,8 @@ var css = ".ga{box-sizing:border-box;max-width:560px;margin:28px auto;padding:0 
   + ".gb-ok{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;padding:12px 14px;border:3px solid #0A0A0A;border-radius:14px;background:#000CFF;color:#fff;font:inherit;font-weight:900;font-size:1.05rem;box-shadow:3px 3px 0 #0A0A0A;cursor:pointer}"
   + ".gb-ok:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0A0A0A}.gb-ok[disabled]{opacity:.6}"
   + ".gb-depois{display:block;width:100%;margin:12px 0 0;padding:12px;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:.98rem;text-decoration:underline;cursor:pointer}"
+  + ".gb.gf{display:grid;place-items:center;background:rgba(0,0,0,.72);padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px))}"
+  + ".gf .gb-in{width:100%;max-width:420px}.gf .gb-ok{text-decoration:none;text-align:center}"
   + "html.gb-aberta,html.gb-aberta body{overflow:hidden!important}"
   + "@media print{.ga,.gb{display:none}}";
 var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -229,6 +231,7 @@ function blocoAvisos(so){
   if (avisosLigados()) {
     var c = cidadeSalva();
     h += '<p class="ga-ok">' + (c === OUTRA ? "Avisos ativados." : "Avisos ativados para " + esc(c) + ".") + '</p>'
+      + (c === OUTRA ? '' : '<p class="ga-nota">Festa nova, lembrete perto da data e fotos quando saírem.</p>')
       + caixaNoticias(querNoticias())
       + (instalado() ? '' : '<button type="button" class="ga-bt preto" data-a="trocar">Trocar a cidade</button>')
       + '<button type="button" class="ga-lk ga-parar" data-a="parar">Parar de receber avisos</button>';
@@ -236,6 +239,7 @@ function blocoAvisos(so){
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nova">Festa nova na cidade</button>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="nacional">Aviso nacional</button>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="vespera">Véspera da festa</button>'
+      + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="fotos">Saíram as fotos</button>'
       + '<button type="button" class="ga-bt preto" data-a="ex" data-ex="noticia">Notícia do dia</button>'
       + '<p class="ga-nota">Estes exemplos aparecem só neste celular.</p></div>';
     return h + '</div>';
@@ -341,6 +345,10 @@ function mostraExemplo(tipo, bt){
                        : {titulo: "Notícias da Gnarly", texto: "Sem notícia para mostrar de exemplo.", tag: "gnarly-noticia", url: "/noticias/"});
     }).then(fim, fim);
   }
+  if (tipo === "fotos") {
+    var c = cidadeSalva(), cid = c && c !== OUTRA ? c : "São Paulo";
+    return exemplo({titulo: "Saíram as fotos " + deCidade(cid), texto: "A Night To Remember, 12/12. Veja se você saiu.", tag: "gnarly-fotos", url: "/fotos/"}).then(fim, fim);
+  }
   proxima(cidadeSalva()).then(function(e){
     if (!e) return exemplo({titulo: "Gnarly Eventos", texto: "Sem festa na agenda para mostrar de exemplo.", tag: "gnarly-ex", url: "/"});
     var q = quando(e.inicio), local = (e.local || "").trim(), url = "/" + (e._pasta === "antr2k" && e._festa === "A Night To Remember" ? "antr" : e._pasta) + "/";
@@ -438,6 +446,56 @@ function boasVindas(){
   });
   ev("ola_abriu");
 }
+
+/* ---------- aviso de fotos: pop-up aberto pela página de fotos (window.GnarlyAvisoFotos) ----------
+   Não existe inscrição só de fotos: é a mesma dos avisos da cidade, e o pop-up diz isso. */
+function deCidade(c){ return (c === "Rio de Janeiro" ? "do " : c === "Baixada Santista" ? "da " : "de ") + c; }
+var popF = null;
+function fechaFotos(){ if (popF) { popF.remove(); popF = null; } if (!ola) document.documentElement.classList.remove("gb-aberta"); }
+function avisoFotos(cidadePagina){
+  if (popF || ola) return;
+  var ja = avisosLigados() && cidadeSalva() !== OUTRA;
+  var cid = CIDADES.indexOf(cidadePagina) >= 0 ? cidadePagina : (cidadeSalva() !== OUTRA && cidadeSalva()) || sugerida || "São Paulo";
+  var h = '<h2>Aviso de fotos</h2>', fecha = "Agora não";
+  if (ja) { h += '<p class="ga-ok">Você já recebe os avisos ' + esc(deCidade(cidadeSalva())) + '.</p><p>Quando saírem fotos de festa nessa cidade, o aviso chega no seu celular.</p><p class="gb-nota">Nem toda festa tem fotógrafo. Para trocar a cidade, use "Avisos no celular", no fim da página.</p>'; fecha = "Fechar"; }
+  else {
+    h += '<p>Receba um aviso no celular quando saírem as fotos da sua cidade.</p><p class="gb-nota">Nem toda festa tem fotógrafo.</p>';
+    if (DENTRO) h += '<p class="gb-nota">Daqui de dentro os avisos não funcionam. Abra no navegador do celular:</p>' + (foraDoApp() ? '<a class="gb-ok" data-f="navegador" href="' + esc(foraDoApp()) + '">' + (IOS ? "Abrir no Safari" : "Abrir no navegador") + '</a>' : '');
+    else if (IOS && !instalado()) h += '<p class="gb-nota">No iPhone, os avisos funcionam depois de instalar o app.</p><button type="button" class="gb-ok" data-f="instalar">Ver como instalar</button>';
+    else if (!podeAvisar()) h += '<p class="gb-erro">Este navegador não recebe avisos.</p>';
+    else if (bloqueado()) h += '<p class="gb-erro">Os avisos estão bloqueados neste navegador. Libere as notificações deste site nas configurações.</p>';
+    else h += '<label class="gb-r" for="gf-cidade">Cidade das festas</label><select id="gf-cidade">' + opcoes(cid).replace('<option>' + esc(OUTRA) + '</option>', '') + '</select>'
+      + '<p class="gb-nota">Com o aviso ligado, você também recebe festa nova e lembrete dessa cidade. Dá para parar quando quiser.</p>'
+      + '<p class="gb-erro" role="alert" hidden></p><button type="button" class="gb-ok" data-f="ativar">Ativar aviso de fotos</button>';
+  }
+  popF = document.createElement("div"); popF.className = "gb gf"; popF.setAttribute("role", "dialog"); popF.setAttribute("aria-modal", "true"); popF.setAttribute("aria-label", "Aviso de fotos");
+  popF.innerHTML = '<div class="gb-in"><div class="gb-caixa">' + h + '</div><button type="button" class="gb-depois" data-f="fechar">' + fecha + '</button></div>';
+  document.body.appendChild(popF); document.documentElement.classList.add("gb-aberta");
+  ev("fotos_aviso_abriu", {estado: ja ? "ja" : "novo"});
+  popF.addEventListener("click", function(e){
+    if (e.target === popF) return fechaFotos();
+    var b = e.target.closest ? e.target.closest("[data-f]") : null; if (!b) return;
+    var a = b.getAttribute("data-f");
+    if (a === "fechar") return fechaFotos();
+    if (a === "navegador") { ev("abrir_navegador", {onde: "fotos"}); return; }
+    if (a === "instalar") { fechaFotos(); try { sec.scrollIntoView({behavior: "smooth", block: "start"}); } catch (x) { sec.scrollIntoView(); } return; }
+    if (a !== "ativar") return;
+    var cidade = popF.querySelector("#gf-cidade").value, erro = popF.querySelector(".gb-erro"), caixaF = popF.querySelector(".gb-caixa");
+    b.disabled = true; b.textContent = "Ativando…"; erro.hidden = true;
+    var falha = function(t){ b.disabled = false; b.textContent = "Ativar aviso de fotos"; erro.textContent = t; erro.hidden = false; };
+    Promise.resolve(Notification.requestPermission()).then(function(p){
+      if (p === "denied") { pinta(); return falha("Os avisos estão bloqueados neste navegador. Libere as notificações deste site nas configurações."); }
+      if (p !== "granted") return falha("Para receber, toque em Permitir quando o celular perguntar.");
+      return inscreve(cidade, festasSalvas(), querNoticias()).then(function(){
+        parou = false; guarda("gnarly_avisos_cidade", cidade); ev("avisos", {cidade: cidade, noticias: querNoticias() ? "sim" : "nao", onde: "fotos"}); pinta();
+        if (!popF) return;
+        caixaF.innerHTML = '<h2>Aviso de fotos</h2><p class="ga-ok">Pronto. Quando saírem as fotos ' + esc(deCidade(cidade)) + ', o aviso chega no seu celular.</p>';
+        popF.querySelector(".gb-depois").textContent = "Fechar";
+      });
+    }).catch(function(){ falha("Não deu para ativar agora. Tente de novo."); });
+  });
+}
+if (!DO_BLOCO) window.GnarlyAvisoFotos = avisoFotos;
 
 /* ---------- monta ---------- */
 function pinta(){
