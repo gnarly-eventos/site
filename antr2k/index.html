@@ -443,12 +443,15 @@ a{color:inherit}
 .desk[data-festa="nost"] .menu-head{background:var(--n-purple);color:var(--n-yellow);font-family:var(--f-nost);font-weight:400;text-shadow:2px 2px 0 var(--n-brown)}
 .desk[data-festa="nost"] .menu li button:hover,.desk[data-festa="nost"] .menu li a:hover{background:#ffe6a0}
 
-/* telas maiores: ícones em coluna à esquerda, janela ao lado */
+/* telas maiores: ícones em colunas, de cima para baixo, uma ao lado da outra (sem rolagem); janela ao lado */
 @media (min-width:860px){
   .desk-inner{align-items:flex-start}
-  .icons{grid-template-columns:repeat(2,96px);max-width:none;gap:14px 10px}
+  .icons{flex:1 1 0;min-height:0;width:auto;max-width:none;grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,104px);grid-auto-columns:96px;align-content:start;justify-content:start;gap:6px 10px}
+  .ico{align-self:start}
   .wall-logo{position:absolute;right:6%;bottom:10%;width:min(36%,440px)}
   .win{left:auto;right:8%;top:6%;bottom:6%;width:560px}
+  /* a janela fica ao lado dos ícones quando cabe (--ic = borda direita dos ícones, medida no script); sem espaço, passa por cima */
+  .win:not(.small){left:min(max(calc(var(--ic,0px) + 14px),calc(92% - 560px)),calc(100% - 434px));right:14px;width:auto;max-width:560px;margin:0}
 }
 .album-wrap{padding:12px 12px 0}
 .btn.album{width:100%;box-sizing:border-box;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:16px;text-align:left}
@@ -833,6 +836,10 @@ function drawLogin(){
 }
 function startLogin(){ cancelAnimationFrame(lraf); setupLogin(); drawLogin(); }
 addEventListener("resize", () => { if (!festa) startLogin(); });
+/* borda direita dos ícones da área de trabalho: a janela usa para não cobrir as colunas quando cabe */
+const medeIcones = () => { let r = 0; for (const c of $("#icons").children) r = Math.max(r, c.getBoundingClientRect().right); $("#desk").style.setProperty("--ic", Math.round(r) + "px"); };
+if (window.ResizeObserver) new ResizeObserver(medeIcones).observe($("#icons"));
+addEventListener("resize", medeIcones);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !festa){ cancelAnimationFrame(lraf); drawLogin(); } });
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { if (b.dataset.go === "antr") location.href = "../antr/"; else location.hash = "nostalgias"; }));
 
