@@ -1,7 +1,38 @@
 {
- "atualizado_em": "2026-12-21T22:32:18.959Z",
+ "atualizado_em": "2026-12-23T18:12:41.517Z",
  "conta": "gnarly.eventos",
  "noticias": [
+  {
+   "id": "17956959516344187",
+   "cod": "DhS8Rg0mybb",
+   "link": "https://www.instagram.com/p/DhS8Rg0mybb/",
+   "data": "2026-12-23T15:23:43+0000",
+   "tipo": "carrossel",
+   "titulo": "NOSTALGIAS 2000: Rua Augusta receberá maior virada de ano temática dos anos 2000 em São Paulo",
+   "titulo_da_arte": "NOSTALGIAS 2000: Rua Augusta receberá maior virada de ano temática dos anos 2000 em São Paulo",
+   "texto": "A Rua Augusta, em São Paulo, receberá uma virada histórica para 2027 ao som dos maiores hits dos anos 2000. O Augusta Hi-Fi abre as postas para a festa Nostalgias 2000 pelo segundo ano consecutivo no dia 31 de dezembro, em uma edição totalmente open bar para a comemoração de virada de ciclo.\n\nNo cardápio, Cerveja Amstel, vodka nacional, gin nacional, energético (tradicional ou sabores), refrigerantes e água estarão disponíveis a noite toda, enquanto Caipirinha ou Caipiroska de limão ou maracujá serão servidas até 1h da manhã. Já para quem optar pelo Camarote Open Bar, também poderá beber Xeque-Mate até às 23h, além de rodadas de shorts ao longo da festa. Para todos, rodadas de espumantes serão servidas às 0h.\n\nO som fica sob o comando dos DJs residentes, das 22h às 06h, com sucessos de nomes como One Direction, Justin Bieber, RBD, Katy Perry, Furacão 2000, JLo, Bruno Mars, Perla, NX Zero, entre outros. Além de Summer Eletrohits, Malhação e outras trilhas sonoras durante a noite.\n\nA festa também contará com decoração temática, cobertura fotográfica, backdrops para fotos e contagem regressiva na virada do ano. Os ingressos para o evento que acontece na Rua Augusta, 591, já estão no último lote e disponíveis na plataforma Sympla.\n\n🗓️ 31 de dezembro de 2026;\n🕰️ Das 22h às 6h;\n📍 AUGUSTA HIFI: Rua Augusta, 591, Consolação, São Paulo.\n\n🎟️ Ingressos: @nostalgias2000.party",
+   "img": "noticias/img/17956959516344187.jpg",
+   "w": 960,
+   "h": 1200,
+   "itens": [
+    {
+     "img": "noticias/img/17956959516344187.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/17956959516344187-1.jpg",
+     "w": 960,
+     "h": 1200
+    },
+    {
+     "img": "noticias/img/17956959516344187-2.jpg",
+     "w": 960,
+     "h": 1200
+    }
+   ],
+   "slug": "rua-augusta-recebera-maior-virada-ano"
+  },
   {
    "id": "18069555908520984",
    "cod": "DhJJ2YPG0LJ",
