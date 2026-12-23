@@ -20,6 +20,20 @@
    "r": "Não, o Sympla cobra taxas próprias quando você realiza a compra."
   },
   {
+   "p": "Comprei e o ingresso não veio no e-mail. Onde ele está?",
+   "r": "O e-mail do Sympla agora só avisa que o ingresso existe. O ingresso fica na sua conta, no aplicativo ou no site do Sympla. Para entrar não precisa de senha: informe o e-mail ou o telefone da compra e digite o código que o Sympla envia."
+  },
+  {
+   "p": "O QR Code do meu ingresso está borrado. E agora?",
+   "r": "É normal. O Sympla só libera o QR Code 48 horas antes da festa, no aplicativo ou no site. Print tirado antes disso sai borrado e não passa na entrada. Se faltar menos de 48 horas e ele não aparecer, fale com o suporte do Sympla.",
+   "links": [
+    {
+     "texto": "suporte do Sympla",
+     "href": "https://gnarly.cc/ajuda"
+    }
+   ]
+  },
+  {
    "p": "Tem desconto para aniversariante?",
    "r": "Tem, para quem faz aniversário no mês da festa. É só antecipado, um por compra, e na entrada precisa mostrar um documento que comprove a data.",
    "links": [
