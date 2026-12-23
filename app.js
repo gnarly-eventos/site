@@ -240,7 +240,7 @@ function blocoAvisos(so){
       + '<p class="ga-nota">Estes exemplos aparecem só neste celular.</p></div>';
     return h + '</div>';
   }
-  h += parou ? '<p class="ga-ok">Avisos desligados neste aparelho.</p>' : '<p>Festa nova na sua cidade e lembrete quando a data chegar.</p>';
+  h += parou ? '<p class="ga-ok">Avisos desligados neste aparelho.</p>' : '<p>Festa nova na sua cidade, lembrete quando a data chegar e as fotos quando saírem.</p>';
   if (instalado() && !DENTRO && podeAvisar() && !bloqueado()) return h + '<button type="button" class="ga-bt" data-a="ola">Escolher cidade e ativar</button></div>';
   if (DENTRO) return h + '<p class="ga-nota">Os avisos também só funcionam no navegador do celular.</p></div>';
   if (IOS && !instalado()) return h + '<p class="ga-nota">No iPhone, os avisos funcionam depois de instalar o app.</p></div>';
@@ -369,7 +369,7 @@ function boasVindas(){
     + FESTAS.map(function(f){ return '<option value="' + f[0] + '"' + (f[0] === ini ? " selected" : "") + '>' + esc(f[1]) + '</option>'; }).join("") + '</select>'
     + (avisa
       ? '<span class="gb-r">Avisos no celular</span>'
-        + '<label class="ga-ck"><input type="checkbox" data-av="festas" checked><span>Festas na minha cidade<small>Festa nova e lembrete perto da data.</small></span></label>'
+        + '<label class="ga-ck"><input type="checkbox" data-av="festas" checked><span>Festas na minha cidade<small>Festa nova, lembrete perto da data e fotos quando saírem.</small></span></label>'
         + '<label class="ga-ck"><input type="checkbox" data-av="noticias"' + (querNoticias() || (pasta === "noticias" && !avisosLigados()) ? " checked" : "") + '><span>Notícias<small>No máximo uma por dia.</small></span></label>'
         + '<p class="gb-nota">Avisos grandes, do Brasil todo, vão para todo mundo que ativar.</p>'
       : (bloqueado() ? '<p class="gb-nota">Os avisos estão bloqueados neste aparelho. Dá para liberar nas configurações.</p>' : ''))
