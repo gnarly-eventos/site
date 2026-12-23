@@ -204,6 +204,8 @@ a.nv-opc .nv-c{flex:1}
 .busca::-webkit-search-cancel-button{display:none}
 .abrindo{margin:0;padding:16px 14px;border-radius:var(--raio,14px);background:var(--caixa);border:var(--borda,1px) solid var(--linha);color:var(--na-caixa,var(--branco))}
 .abrindo a{color:var(--link,var(--acido));font-weight:900}
+.avise{display:flex;flex-direction:column;gap:12px}
+.avise p{margin:0;line-height:1.4}
 /* galeria: as fotos do álbum aqui mesmo, sem depender do app do Facebook */
 html.galeria main{max-width:920px}
 html.galeria header,html.galeria #fluxo > :not(.grade){max-width:520px;width:100%;margin-inline:auto}
@@ -383,7 +385,7 @@ function pinta(){
   fx.hidden=!FESTA&&!ID&&!geral;
   if(ID&&!ALB&&!ERRO){fx.innerHTML='<p class="abrindo">Carregando fotos…</p>';return}
   if(geral){
-    fx.innerHTML='<h2 class="nv-perg sem-n">Últimos álbuns</h2><div class="nv-opcs">'+ALB.slice(0,QTD).map(cartao).join("")+'</div>'+
+    fx.innerHTML=avise()+'<h2 class="nv-perg sem-n">Últimos álbuns</h2><div class="nv-opcs">'+ALB.slice(0,QTD).map(cartao).join("")+'</div>'+
       (ALB.length>QTD?'<button class="nv-btn nv-pri" type="button" data-mais>Mostrar mais álbuns</button>':'');
     return;
   }
@@ -404,12 +406,14 @@ function pinta(){
     if(!(CID&&DIA&&ult.length>1))DIA="";
     if(CID&&ult.length===1){ID=ult[0].id;raiz.classList.add("galeria");return pintaAlbum(ult[0])}
   }
-  fx.innerHTML=(SO?'':'<h2 class="nv-perg sem-n">Álbuns</h2>')+
+  fx.innerHTML=avise()+(SO?'':'<h2 class="nv-perg sem-n">Álbuns</h2>')+
     (todos.length>4?'<input class="filtro busca" id="busca" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar: cidade, data ou tema" aria-label="Buscar álbum por cidade, data ou tema" value="'+esc(BUSCA)+'">':'')+
     (ordem.length>1?'<select class="filtro" id="cid" aria-label="Cidade"><option value="">Todas as cidades</option>'+ordem.map(function(c){return '<option value="'+c+'"'+(c===CID?' selected':'')+'>'+esc(cids[c])+'</option>'}).join("")+'</select>':'')+
     '<div class="nv-opcs" id="lista"></div>';
   lista();
 }
+/* chamada para os avisos do app: leva ao cartão "Avisos no celular" (app.js), onde a pessoa escolhe a cidade */
+function avise(){return '<div class="abrindo avise"><p>Receba um aviso quando saírem as fotos da sua cidade. Nem toda festa tem fotógrafo.</p><button class="nv-btn nv-pri" type="button" data-avise>Avisar quando saírem</button></div>'}
 /* busca: todas as palavras digitadas precisam aparecer no nome do álbum, na cidade (nome ou sigla) ou na data (24/10, 24-10, outubro, 2026) */
 var MESES=["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function semAcento(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
@@ -508,6 +512,7 @@ document.addEventListener("click",function(e){
   if(t){FESTA=t.dataset.festa;CID="";BUSCA="";try{history.replaceState({festa:FESTA},"")}catch(_){}pinta();$("#fluxo").scrollIntoView({block:"nearest"});track("fotos_festa",{festa:FESTA});return}
   var a=e.target.closest("a[data-album]");
   if(a){e.preventDefault();track("clique_album",{festa:FESTA,album:a.dataset.album});var al=album(a.dataset.album);var kf=FESTA||(al&&al.f[0]);ir(al&&kf?curto(al,kf):a.dataset.album);ID=a.dataset.album;pinta();return}
+  t=e.target.closest("[data-avise]");if(t){var cn="";if(CID&&ALB)ALB.some(function(a){if(a.c===CID){cn=a.cn;return true}});track("fotos_avise",{festa:FESTA||"geral"});if(window.GnarlyAvisoFotos)GnarlyAvisoFotos(cn);else{var ap=document.getElementById("app-gnarly");if(ap)ap.scrollIntoView();else location.href="/#app-gnarly"}return}
   t=e.target.closest("[data-mais]");if(t){QTD+=10;pinta();track("fotos_mais_albuns",{quantidade:QTD});return}
   a=e.target.closest("a[data-ir]");if(a){e.preventDefault();ir(a.dataset.ir);return}
   t=e.target.closest("[data-foto]");if(t){luz(+t.dataset.foto);track("abrir_foto",{festa:FESTA});return}
@@ -598,6 +603,6 @@ body{position:relative;min-height:100vh;min-height:100lvh}
 </script>
 <script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
 <script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
-<script src="https://gnarlyeventos.com.br/app.js?v=16" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=18" defer></script>
 </body>
 </html>
