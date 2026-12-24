@@ -92,6 +92,7 @@ main,footer,.legal,.gi,.ga{position:relative;z-index:1}
 .azevinho{display:block;margin:14px auto 0;width:150px;height:auto}
 .etq{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#d0142c;color:#fff;font:900 1.02rem/1 var(--f);letter-spacing:-.02em;text-align:center;transform:rotate(9deg);box-shadow:0 0 0 3px #fff,0 0 0 5px #d0142c,0 5px 10px rgba(0,0,0,.4);pointer-events:none}
 .etq::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.85)}
+.etq.gratis{background:#12803f;font-size:.74rem;letter-spacing:.04em;box-shadow:0 0 0 3px #fff,0 0 0 5px #12803f,0 5px 10px rgba(0,0,0,.4)}
 .etq small{display:block;font-size:.56rem;letter-spacing:.1em;margin-top:2px}
 main{max-width:520px;margin:0 auto;padding-top:22px;display:flex;flex-direction:column;gap:20px}
 header{text-align:center}
@@ -243,7 +244,10 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   /* ===== Ajustes da promoção ===== */
   var CUPOM="Natal25";
   var FIM=new Date("2026-12-26T00:00:00-03:00");   /* depois disso a página avisa que acabou e tira o cupom dos links */
-  var SEM_CUPOM=[];                                  /* ids (s...) de eventos que ficam fora da promoção */
+  var SEM_CUPOM=[];
+  /* Entram na lista sem ser do Sympla (sem cupom): aparecem na página geral e na das festas de "festas" */
+  var EXTRAS=[{id:"bloco",gratis:true,festas:["antr"],cidade:"São Paulo",inicio:"2027-02-08T13:00:00-03:00",fim:"2027-02-08T18:00:00-03:00",
+    nome:"Bloco A Night To Remember · Carnaval de rua, concentração às 13h na Rua Rui Barbosa, 201",capa:"bloco/capa-bloco.webp",pagina:"bloco/",botao:"Ver o bloco gratuito"}];                                  /* ids (s...) de eventos que ficam fora da promoção */
   /* Os dados vêm sempre do site oficial (endereço partido para o site de teste não trocar). */
   var SITE="https://"+"gnarlyeventos.com.br/";
   var FESTAS=[
@@ -297,9 +301,14 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
       if(SEM_CUPOM.indexOf(e.id)>=0)return;
       evs.push(e);
     })});
-    evs.sort(function(a,b){return a.inicio<b.inicio?-1:1});
+    EXTRAS.forEach(function(x){if(new Date(x.fim).getTime()>=agora&&(!atual||x.festas.indexOf(atual.k)>=0)){x._aj={};evs.push(x)}});
+    evs.sort(function(a,b){return a.inicio<b.inicio?-1:(a.inicio>b.inicio?1:0)});
     function cartao(e){
       var capa=e.capa?SITE+e.capa:(e.imagem||""), q=quando(e.inicio), c=cidade(e), nome=e._aj.titulo||nomeCurto(e.nome), link=linkDe(e);
+      if(e.gratis)return '<article class="ev">'+'<span class="etq gratis" aria-hidden="true"><span>GRÁTIS</span></span>'+
+        '<a href="'+SITE+e.pagina+'" data-ev="'+esc(e.id)+'" data-como="capa" tabindex="-1" aria-hidden="true"><img class="capa" src="'+esc(capa)+'" alt="" loading="lazy" width="1600" height="838"></a>'+
+        '<div class="miolo"><h2>'+esc(c)+' · '+esc(q)+'</h2><p class="nome">'+esc(e.nome)+'</p>'+
+        '<a class="btn pri" href="'+SITE+e.pagina+'" data-ev="'+esc(e.id)+'" data-como="botao">'+esc(e.botao)+'</a></div></article>';
       return '<article class="ev">'+(acabou||!capa?'':'<span class="etq" aria-hidden="true"><span>25%<small>OFF</small></span></span>')+
         (capa?'<a href="'+esc(link)+'" data-ev="'+esc(e.id)+'" data-como="capa" tabindex="-1" aria-hidden="true"><img class="capa" src="'+esc(capa)+'" alt="" loading="lazy" width="1600" height="838"></a>':'')+
         '<div class="miolo"><h2>'+esc(c)+(q?' · '+esc(q):'')+'</h2><p class="nome">'+esc(nome)+'</p>'+
@@ -309,7 +318,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
     }
     var h="";
     if(atual){
-      var meus=evs.filter(function(e){return atual.re.test(e.nome)});
+      var meus=evs.filter(function(e){return e.gratis||atual.re.test(e.nome)});
       h=meus.length?meus.map(cartao).join(""):'<p class="vazio">Nenhum evento desta festa à venda agora.</p>';
     }else{
       var nav="";
@@ -318,7 +327,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
         if(!evs.some(function(e){return f.re.test(e.nome)}))return;
         nav+='<a class="festa f-'+f.k+'" href="?e='+(f.k==="nostalgias"?"2000":f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+SITE+f.logo+'" alt=""></a>';
       });
-      h=evs.filter(function(e){return FESTAS.some(function(f){return f.re.test(e.nome)})}).map(cartao).join("");
+      h=evs.filter(function(e){return e.gratis||FESTAS.some(function(f){return f.re.test(e.nome)})}).map(cartao).join("");
       if(nav){$("festas").innerHTML=nav;$("festas").hidden=false}
       if(!h)h='<p class="vazio">Nenhum evento à venda agora.</p>';
     }
@@ -364,20 +373,23 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
 (function(){
   var CORES=["#e8232f","#ffd34d","#1fa35a","#ffffff","#3aa0ff"];
   function luzes(){
-    var s=document.getElementById("luzes"),w=Math.max(320,document.documentElement.clientWidth),vao=74,n=Math.ceil(w/vao),d="M0 4",h="",i,k=0;
+    var s=document.getElementById("luzes"),w=Math.max(320,document.documentElement.clientWidth),n=Math.max(4,Math.round(w/74)),vao=w/n,d="M0 4",h="",i,k=0;
     s.setAttribute("viewBox","0 0 "+w+" 120");var bolas="";
     for(i=0;i<n;i++){var x0=i*vao;d+=" Q"+(x0+vao/2)+" 34 "+(x0+vao)+" 4";
       [[.22,13.5],[.5,19],[.78,13.5]].forEach(function(p){var x=x0+vao*p[0],y=p[1],c=CORES[k++%CORES.length];
         h+='<rect class="soq" x="'+(x-2.6)+'" y="'+(y-1)+'" width="5.2" height="5" rx="1"/><g class="lz"><ellipse cx="'+x+'" cy="'+(y+10)+'" rx="9" ry="10" fill="'+c+'" opacity=".28"/><ellipse cx="'+x+'" cy="'+(y+9.5)+'" rx="4.6" ry="6.4" fill="'+c+'"/><ellipse cx="'+(x-1.5)+'" cy="'+(y+7.5)+'" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>'});}
-    /* bolas e estrelas penduradas só nas pontas, para não cobrir o logo */
-    var ENF=[["#d0142c",58,13],["#f2b632",22,8],["#12803f",40,10]],pos=[];
-    [.5,1.5,2.5].forEach(function(m,j){if(m*vao<w*.3){pos.push([m*vao,j]);pos.push([w-m*vao,j])}});
-    pos.forEach(function(p){var x=p[0],e=ENF[p[1]],y0=p[1]===0?19:(p[1]===1?19:19),L=e[1],r=e[2],cy=y0+L+r;
-      bolas+='<g class="bola" style="--ox:'+x+'px"><path class="cordao" d="M'+x+' '+y0+'V'+(cy-r-3)+'"/><rect x="'+(x-3)+'" y="'+(cy-r-4)+'" width="6" height="5" rx="1.2" fill="#f3d27a"/>'+
+    /* bolas penduradas nos pontos em que o fio está preso (entre um vão e outro), só nas pontas para não cobrir o logo */
+    var ENF=[["#d0142c",50,13],["#f2b632",24,9],["#12803f",40,11]],pos=[];
+    [1,2,3].forEach(function(m,j){if(m*vao<w*.3){pos.push([m*vao,j]);pos.push([w-m*vao,j])}});
+    var presos="";
+    for(i=0;i<=n;i++)presos+='<circle cx="'+(i*vao)+'" cy="4" r="3.2" fill="#f3d27a" stroke="#8a6a1a" stroke-width="1"/>';
+    pos.forEach(function(p){var x=p[0],e=ENF[p[1]],y0=4,L=e[1],r=e[2],cy=y0+L+r;
+      bolas+='<g class="bola" style="--ox:'+x+'px"><path class="cordao" d="M'+x+' '+y0+'V'+(cy-r-6)+'"/>'+
+        '<circle cx="'+x+'" cy="'+(cy-r-7)+'" r="2.6" fill="none" stroke="#f3d27a" stroke-width="1.4"/><rect x="'+(x-3.4)+'" y="'+(cy-r-4.5)+'" width="6.8" height="5.5" rx="1.4" fill="#f3d27a" stroke="#8a6a1a" stroke-width=".8"/>'+
         '<circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="'+e[0]+'" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'+
         '<path d="M'+(x-r+1.5)+' '+(cy-1)+'q'+(r-1.5)+' '+(r*.55)+' '+(2*r-3)+' 0" fill="none" stroke="#f3d27a" stroke-width="1.6" opacity=".9"/>'+
         '<ellipse cx="'+(x-r*.35)+'" cy="'+(cy-r*.4)+'" rx="'+(r*.22)+'" ry="'+(r*.34)+'" fill="#fff" opacity=".75"/></g>'});
-    s.innerHTML=bolas+'<path class="fio" d="'+d+'"/>'+h;
+    s.innerHTML=bolas+'<path class="fio" d="'+d+'"/>'+h+presos;
   }
   /* fundo: flocos de neve e estrelinhas desenhados, repetidos pela página */
   function floco(x,y,r,g){var t="",i;for(i=0;i<6;i++){t+='<g transform="rotate('+(i*60)+' '+x+' '+y+')"><path d="M'+x+' '+y+'V'+(y-r)+'M'+x+' '+(y-r*.45)+'l'+(r*.22)+' '+(-r*.22)+'M'+x+' '+(y-r*.45)+'l'+(-r*.22)+' '+(-r*.22)+'M'+x+' '+(y-r*.75)+'l'+(r*.16)+' '+(-r*.16)+'M'+x+' '+(y-r*.75)+'l'+(-r*.16)+' '+(-r*.16)+'"/></g>'}return '<g stroke-width="'+g+'">'+t+'</g>'}
