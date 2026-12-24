@@ -70,12 +70,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ===== Natal: pisca-pisca no alto, neve, azevinho e etiqueta de presente (tudo desenhado aqui) ===== */
 .sangra{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 .fita-natal{height:10px;background:repeating-linear-gradient(135deg,#d0142c 0 14px,#fff 14px 22px,#12803f 22px 36px,#fff 36px 44px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.luzes{display:block;width:100%;height:46px;overflow:visible;margin-bottom:-18px;pointer-events:none}
+.luzes{display:block;width:100%;height:120px;overflow:visible;margin-bottom:-92px;pointer-events:none;position:relative;z-index:1}
+.luzes .cordao{stroke:#f3d27a;stroke-width:1.2}
+.luzes .bola{animation:balanca 5s ease-in-out infinite;transform-origin:var(--ox) 4px}
+.luzes .bola:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
+@keyframes balanca{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
 .luzes .fio{fill:none;stroke:#0f3d24;stroke-width:2.2}
 .luzes .soq{fill:#0f3d24}
 .luzes .lz{animation:pisca 2.4s ease-in-out infinite;transform-box:fill-box}
 .luzes .lz:nth-of-type(3n){animation-delay:-.8s}.luzes .lz:nth-of-type(3n+1){animation-delay:-1.6s}
 @keyframes pisca{0%,100%{opacity:1}50%{opacity:.45}}
+.fundo-natal{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--floco,.2);background-repeat:repeat;background-size:230px 230px}
+.fundo-natal::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(130% 260px at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+  radial-gradient(120px 120px at 8% 30%,rgba(232,35,47,.9),transparent 70%),radial-gradient(150px 150px at 94% 46%,rgba(31,163,90,.9),transparent 70%),
+  radial-gradient(130px 130px at 12% 72%,rgba(255,211,77,.9),transparent 70%),radial-gradient(140px 140px at 90% 88%,rgba(232,35,47,.9),transparent 70%)}
 .neve{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .neve i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.8;box-shadow:0 0 6px rgba(255,255,255,.9),0 0 1px rgba(0,0,0,.35);animation:cai linear infinite}
 @keyframes cai{to{transform:translate3d(24px,105vh,0)}}
@@ -138,6 +147,8 @@ html[data-festa="nostalgias"]{--fundo:#ffd60a;--texto:#3b2416;--caixa:#fff;--na-
   --f:"Nunito",system-ui,sans-serif;--f-titulo:"Bungee","Nunito",sans-serif;--h1-estilo:normal;--h1-largura:100%;--h1-sombra:2px 2px 0 #fff}
 html[data-festa="nostalgias"] body{background:radial-gradient(70% 40% at 50% 0,rgba(255,143,199,.75),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 0,#ffd60a 0 10deg,#ffe35a 10deg 20deg)}
 html[data-festa="nostalgias"] h1{font-weight:400;color:#7b2cbf}
+html[data-festa="nostalgias"]{--floco:.6}
+html[data-festa="antr"],html[data-festa="michael"],html[data-festa="lovatic"]{--floco:.17}
 html[data-festa="nostalgias"] footer{border-top-color:#3b2416}
 html[data-festa="nostalgias"] :focus-visible{outline-color:#3b2416}
 html[data-festa="michael"]{--fundo:#2b2718;--texto:#f4f1ea;--caixa:#0d0d0f;--na-caixa:#f4f1ea;--mudo:#a09d95;--pri:#c9b26b;--no-pri:#141003;--seg:#2a2a31;--no-seg:#f4f1ea;--linha:#c9b26b;--borda:1px;--raio:3px;--raio-btn:3px;--sombra:0 4px 0 rgba(0,0,0,.6);--borda-btn:1px solid #c9b26b;
@@ -182,6 +193,8 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
 </script>
 </head>
 <body>
+<script>if(window.FESTA)document.body.setAttribute("data-pasta",FESTA==="nostalgias"?"2000":FESTA)</script>
+<div class="fundo-natal" id="fundo" aria-hidden="true"></div>
 <div class="neve" id="neve" aria-hidden="true"></div>
 <div class="fita-natal sangra" aria-hidden="true"></div>
 <svg class="luzes sangra" id="luzes" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -300,11 +313,12 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
       h=meus.length?meus.map(cartao).join(""):'<p class="vazio">Nenhum evento desta festa à venda agora.</p>';
     }else{
       var nav="";
+      /* página geral: todos os eventos juntos, na ordem em que acontecem; os logos levam à página de cada festa */
       FESTAS.forEach(function(f){
-        var meus=evs.filter(function(e){return f.re.test(e.nome)});if(!meus.length)return;
+        if(!evs.some(function(e){return f.re.test(e.nome)}))return;
         nav+='<a class="festa f-'+f.k+'" href="?e='+(f.k==="nostalgias"?"2000":f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+SITE+f.logo+'" alt=""></a>';
-        h+='<h2 class="grupo" id="'+f.k+'">'+esc(f.nome)+'</h2>'+meus.map(cartao).join("");
       });
+      h=evs.filter(function(e){return FESTAS.some(function(f){return f.re.test(e.nome)})}).map(cartao).join("");
       if(nav){$("festas").innerHTML=nav;$("festas").hidden=false}
       if(!h)h='<p class="vazio">Nenhum evento à venda agora.</p>';
     }
@@ -351,12 +365,28 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   var CORES=["#e8232f","#ffd34d","#1fa35a","#ffffff","#3aa0ff"];
   function luzes(){
     var s=document.getElementById("luzes"),w=Math.max(320,document.documentElement.clientWidth),vao=74,n=Math.ceil(w/vao),d="M0 4",h="",i,k=0;
-    s.setAttribute("viewBox","0 0 "+w+" 46");
+    s.setAttribute("viewBox","0 0 "+w+" 120");var bolas="";
     for(i=0;i<n;i++){var x0=i*vao;d+=" Q"+(x0+vao/2)+" 34 "+(x0+vao)+" 4";
       [[.22,13.5],[.5,19],[.78,13.5]].forEach(function(p){var x=x0+vao*p[0],y=p[1],c=CORES[k++%CORES.length];
         h+='<rect class="soq" x="'+(x-2.6)+'" y="'+(y-1)+'" width="5.2" height="5" rx="1"/><g class="lz"><ellipse cx="'+x+'" cy="'+(y+10)+'" rx="9" ry="10" fill="'+c+'" opacity=".28"/><ellipse cx="'+x+'" cy="'+(y+9.5)+'" rx="4.6" ry="6.4" fill="'+c+'"/><ellipse cx="'+(x-1.5)+'" cy="'+(y+7.5)+'" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>'});}
-    s.innerHTML='<path class="fio" d="'+d+'"/>'+h;
+    /* bolas e estrelas penduradas só nas pontas, para não cobrir o logo */
+    var ENF=[["#d0142c",58,13],["#f2b632",22,8],["#12803f",40,10]],pos=[];
+    [.5,1.5,2.5].forEach(function(m,j){if(m*vao<w*.3){pos.push([m*vao,j]);pos.push([w-m*vao,j])}});
+    pos.forEach(function(p){var x=p[0],e=ENF[p[1]],y0=p[1]===0?19:(p[1]===1?19:19),L=e[1],r=e[2],cy=y0+L+r;
+      bolas+='<g class="bola" style="--ox:'+x+'px"><path class="cordao" d="M'+x+' '+y0+'V'+(cy-r-3)+'"/><rect x="'+(x-3)+'" y="'+(cy-r-4)+'" width="6" height="5" rx="1.2" fill="#f3d27a"/>'+
+        '<circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="'+e[0]+'" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'+
+        '<path d="M'+(x-r+1.5)+' '+(cy-1)+'q'+(r-1.5)+' '+(r*.55)+' '+(2*r-3)+' 0" fill="none" stroke="#f3d27a" stroke-width="1.6" opacity=".9"/>'+
+        '<ellipse cx="'+(x-r*.35)+'" cy="'+(cy-r*.4)+'" rx="'+(r*.22)+'" ry="'+(r*.34)+'" fill="#fff" opacity=".75"/></g>'});
+    s.innerHTML=bolas+'<path class="fio" d="'+d+'"/>'+h;
   }
+  /* fundo: flocos de neve e estrelinhas desenhados, repetidos pela página */
+  function floco(x,y,r,g){var t="",i;for(i=0;i<6;i++){t+='<g transform="rotate('+(i*60)+' '+x+' '+y+')"><path d="M'+x+' '+y+'V'+(y-r)+'M'+x+' '+(y-r*.45)+'l'+(r*.22)+' '+(-r*.22)+'M'+x+' '+(y-r*.45)+'l'+(-r*.22)+' '+(-r*.22)+'M'+x+' '+(y-r*.75)+'l'+(r*.16)+' '+(-r*.16)+'M'+x+' '+(y-r*.75)+'l'+(-r*.16)+' '+(-r*.16)+'"/></g>'}return '<g stroke-width="'+g+'">'+t+'</g>'}
+  function estrela(x,y,r){return '<path fill="#fff" stroke="none" d="M'+x+' '+(y-r)+'q'+(r*.12)+' '+(r*.88)+' '+r+' '+r+'q'+(-r*.88)+' '+(r*.12)+' '+(-r)+' '+r+'q'+(-r*.12)+' '+(-r*.88)+' '+(-r)+' '+(-r)+'q'+(r*.88)+' '+(-r*.12)+' '+r+' '+(-r)+'z"/>'}
+  var tile='<svg xmlns="http://www.w3.org/2000/svg" width="230" height="230" viewBox="0 0 230 230"><g fill="none" stroke="#fff" stroke-linecap="round">'+
+    floco(44,48,26,2.2)+floco(168,112,34,2.4)+floco(74,182,18,1.8)+floco(196,22,13,1.6)+floco(118,30,9,1.4)+floco(20,126,11,1.5)+floco(150,200,12,1.5)+
+    estrela(112,78,7)+estrela(206,174,6)+estrela(26,214,5)+estrela(132,150,4)+
+    '<g fill="#fff" stroke="none"><circle cx="92" cy="120" r="2.2"/><circle cx="214" cy="76" r="1.8"/><circle cx="10" cy="74" r="1.8"/><circle cx="182" cy="56" r="1.6"/><circle cx="106" cy="218" r="2"/><circle cx="60" cy="96" r="1.5"/></g></g></svg>';
+  document.getElementById("fundo").style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(tile)+'")';
   luzes();var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(luzes,150)});
   if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){
     var nv=document.getElementById("neve"),f="";
@@ -366,7 +396,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
 })();
 </script>
 <script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
-<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
-<script src="https://gnarlyeventos.com.br/app.js?v=18" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=5" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=19" defer></script>
 </body>
 </html>
