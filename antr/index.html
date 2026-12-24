@@ -581,6 +581,7 @@ var LINKS={
   canalInsta:"https://www.instagram.com/channel/AbaIaItfar2us_1I/",
   tiktok:"https://www.tiktok.com/@d1sneypartybr",
   instagram:"https://www.instagram.com/d1sneypartybr",
+  youtube:"https://youtube.com/@d1sneypartybr",
   x:"https://x.com/d1sneypartybr"
 };
 /* Grupos de WhatsApp por cidade. "b" = outros nomes da cidade que aparecem no evento do Sympla. */
@@ -610,6 +611,7 @@ var ICO={
   canalInsta:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h8l18-9v28l-18-9H8z" fill="#ff7ab8" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><path d="M12 29l3 10h5l-2-10" fill="#e24d93" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><path d="M38 18q4 6 0 12M41 14q7 10 0 20" stroke="#7a1846" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>',
   tiktok:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#151515" stroke="#000" stroke-width="2"/><path d="M27 12v17a5 5 0 1 1-5-5" stroke="#3ce8f0" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-1.200 -1)"/><path d="M27 12v17a5 5 0 1 1-5-5" stroke="#ff3d6e" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(1.200 1)"/><path d="M27 12v17a5 5 0 1 1-5-5M27 12q2 6 8 6" stroke="#fff" stroke-width="3.400" fill="none" stroke-linecap="round"/></svg>',
   instagram:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="6" fill="#ff7ab8" stroke="#7a1846" stroke-width="2"/><path d="M15 11l3-5h12l3 5" fill="#ffd1e6" stroke="#7a1846" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="25" r="8.500" fill="#2c1a3e" stroke="#fff" stroke-width="3"/><circle cx="37" cy="17" r="2" fill="#fff"/></svg>',
+  youtube:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 5l7 8 7-8" fill="none" stroke="#2c3550" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="12" width="38" height="28" rx="6" fill="#ffc93c" stroke="#2c3550" stroke-width="2"/><rect x="10" y="17" width="23" height="18" rx="4" fill="#20243a" stroke="#2c3550" stroke-width="2"/><path d="M19 21.500v9l8-4.500z" fill="#fff"/><circle cx="38" cy="21" r="1.800" fill="#2c3550"/><circle cx="38" cy="27" r="1.800" fill="#2c3550"/><path d="M13 40v3M35 40v3" stroke="#2c3550" stroke-width="2.500" stroke-linecap="round"/></svg>',
   x:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="9" fill="#1b1b1f" stroke="#000" stroke-width="2"/><path d="M15 14l18 20M33 14L15 34" stroke="#fff" stroke-width="4.200" stroke-linecap="round"/></svg>'
 };
 
@@ -744,7 +746,7 @@ $("#armarios").innerHTML=ARMARIOS.map(function(a){
 /* ---------- fotos, playlists, redes ---------- */
 $("#grade").innerHTML=FOTOS.map(function(f,i){return '<button class="foto" type="button" data-foto="'+i+'" aria-label="Abrir foto '+(i+1)+' de '+FOTOS.length+'"><img src="'+f.replace(".webp","-t.webp")+'" alt="" loading="lazy" width="360" height="480"></button>'}).join("");
 $("#listas").innerHTML=LINKS.playlist.map(function(l){return '<a class="faixa-som" href="'+l.url+'" target="_blank" rel="noopener" data-lista="'+esc(l.nome)+'">'+ICO.som+'<span><b>'+esc(l.nome)+'</b><small>Ouvir no Spotify</small></span><span class="s">↗</span></a>'}).join("");
-$("#lista-redes").innerHTML=[["canalWhats","Canal do WhatsApp"],["canalInsta","Canal do Instagram"],["instagram","Instagram"],["tiktok","TikTok"],["x","X"]].filter(function(r){return LINKS[r[0]]}).map(function(r){
+$("#lista-redes").innerHTML=[["canalWhats","Canal do WhatsApp"],["canalInsta","Canal do Instagram"],["instagram","Instagram"],["tiktok","TikTok"],["youtube","YouTube"],["x","X"]].filter(function(r){return LINKS[r[0]]}).map(function(r){
   return '<a class="rede" href="'+LINKS[r[0]]+'" target="_blank" rel="noopener" data-rede="'+r[0]+'">'+ICO[r[0]]+esc(r[1])+'<span class="s">↗</span></a>';
 }).join("");
 $("#transfere").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá! Vim pela página de ingressos da "+NOME+". Quero informações da edição de: ");
