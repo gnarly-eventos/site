@@ -230,6 +230,8 @@ html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;borde
 .luz .seta{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-width:0;padding:0 0 4px;border:0;border-radius:50%;background:#fff;color:#111;font-size:1.9rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.55)}
 .luz .ant{left:8px}.luz .prox{right:8px}
 .luz .seta[hidden]{display:none}
+.luz .foto{touch-action:none}
+.luz img{will-change:transform}
 /* ---------- Marca Gnarly (página sem festa escolhida): azul, branco e preto, no estilo da logo ---------- */
 html:not([data-festa]){--preto:#000CFF;--branco:#fff;--acido:#fff;--sobre:#0A0A0A;--cinza:#d5d8ff;--caixa:#fff;--na-caixa:#0A0A0A;--mudo-caixa:#55565e;--linha:#000;--borda:2.5px;--raio:14px;--raio-btn:999px;--sombra:3px 3px 0 #000;
   --chip:#000CFF;--no-chip:#fff;--sel:#0A0A0A;--no-sel:#fff;--borda-sel:#000;--chip-sel:#fff;--no-chip-sel:#0A0A0A;--btn:#000CFF;--no-btn:#fff;--borda-btn:#000;--cor-preco:#000CFF;--link:#000CFF;--cor-h1:#fff;
@@ -467,17 +469,63 @@ function luz(i,empurra){
     document.body.appendChild(el);document.body.style.overflow="hidden";
     if(empurra!==false)try{history.pushState({luz:1},"")}catch(_){}
     var x0=null;
-    el.addEventListener("touchstart",function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
-    el.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)luz(N+(dx<0?1:-1))},{passive:true});
+    el.addEventListener("touchstart",function(e){x0=e.touches.length===1&&Z.s===1?e.touches[0].clientX:null},{passive:true});
+    el.addEventListener("touchend",function(e){if(x0===null||Z.s>1)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)luz(N+(dx<0?1:-1))},{passive:true});
+    zoom(el.querySelector(".foto"));
   }
   N=i;
-  var gi=el.querySelector("img");gi.src=fotos[i].g;gi.alt="Foto "+(i+1)+" de "+fotos.length+" do álbum";
+  Z.s=1;Z.x=Z.y=0;
+  var gi=el.querySelector("img");gi.style.transform="";gi.src=fotos[i].g;gi.alt="Foto "+(i+1)+" de "+fotos.length+" do álbum";
   el.querySelector(".barra span").textContent=(i+1)+" de "+fotos.length;
   el.querySelector("[data-luz=baixar]").href=fotos[i].g;
   el.querySelector(".ant").hidden=i<1;el.querySelector(".prox").hidden=i>=fotos.length-1;
   var dc=el.querySelector(".dica");if(dc)dc.remove();
   if(IOS||EMBUTIDO)pega(fotos[i].g);
   [1,-1].forEach(function(p){var f=fotos[i+p];if(f){var im=new Image();im.referrerPolicy="no-referrer";im.src=f.g}});
+}
+/* zoom na foto ampliada: abrir e fechar com dois dedos, arrastar com um, dois toques seguidos amplia e volta */
+var Z={s:1,x:0,y:0};
+function zoom(cx){
+  var im=cx.querySelector("img"),g=null,toque=0;
+  function centro(){var r=cx.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+  function poe(){
+    var mx=Math.max(0,(im.offsetWidth*Z.s-cx.clientWidth)/2),my=Math.max(0,(im.offsetHeight*Z.s-cx.clientHeight)/2);
+    Z.x=Math.min(mx,Math.max(-mx,Z.x));Z.y=Math.min(my,Math.max(-my,Z.y));
+    im.style.transform=Z.s>1?"translate("+Z.x+"px,"+Z.y+"px) scale("+Z.s+")":"";
+  }
+  function volta(){Z.s=1;Z.x=Z.y=0;im.style.transition="transform .18s";poe();setTimeout(function(){im.style.transition=""},200)}
+  function ini(e){
+    var t=e.touches,c=centro();
+    if(t.length===2)g={d:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1,s:Z.s,
+      qx:((t[0].clientX+t[1].clientX)/2-c.x-Z.x)/Z.s,qy:((t[0].clientY+t[1].clientY)/2-c.y-Z.y)/Z.s};
+    else if(t.length===1)g={px:t[0].clientX,py:t[0].clientY,x:Z.x,y:Z.y,mexeu:0};
+    else g=null;
+  }
+  cx.addEventListener("touchstart",ini,{passive:true});
+  cx.addEventListener("touchmove",function(e){
+    var t=e.touches,c;if(!g)return;
+    if(t.length===2&&g.d){
+      e.preventDefault();c=centro();
+      Z.s=Math.min(4,Math.max(1,g.s*Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)/g.d));
+      Z.x=(t[0].clientX+t[1].clientX)/2-c.x-Z.s*g.qx;Z.y=(t[0].clientY+t[1].clientY)/2-c.y-Z.s*g.qy;poe();
+    }else if(t.length===1&&!g.d){
+      if(Math.abs(t[0].clientX-g.px)+Math.abs(t[0].clientY-g.py)>10)g.mexeu=1;
+      if(Z.s>1){e.preventDefault();Z.x=g.x+t[0].clientX-g.px;Z.y=g.y+t[0].clientY-g.py;poe()}
+    }
+  },{passive:false});
+  cx.addEventListener("touchend",function(e){
+    var era=g,agora=Date.now(),c,p;
+    if(Z.s<1.08&&Z.s!==1)volta();
+    if(e.touches.length){ini(e);return}
+    g=null;
+    if(!era||era.d||era.mexeu){toque=0;return}
+    if(agora-toque<320){
+      toque=0;e.preventDefault();
+      if(Z.s>1)return volta();
+      c=centro();p=e.changedTouches[0];Z.s=2.5;Z.x=-(p.clientX-c.x)*1.5;Z.y=-(p.clientY-c.y)*1.5;
+      im.style.transition="transform .18s";poe();setTimeout(function(){im.style.transition=""},200);
+    }else toque=agora;
+  },{passive:false});
 }
 function fechaLuz(){if(N>=0){try{if(history.state&&history.state.luz){history.back();return}}catch(_){}luz(-1)}}
 /* Baixar: no iPhone e nos navegadores de dentro do Instagram/Facebook o "download" não existe (abria a foto de novo numa página solta).
