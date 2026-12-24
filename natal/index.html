@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gnarlyeventos.com.br https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gnarlyeventos.com.br https://avisos.gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Promoção de Natal · Gnarly Eventos</title>
 <meta name="description" content="Promoção de Natal: 25% de desconto na pista com o cupom Natal25, só em 25/12.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000CFF">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Promoção de Natal: 25% de desconto">
 <meta property="og:description" content="Cupom Natal25 na pista, só em 25/12. Escolha a festa e a cidade.">
@@ -66,14 +67,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--texto);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* fita de Natal no alto: listras vermelha, branca e verde */
-.fita-natal{height:12px;margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));
-  background:repeating-linear-gradient(135deg,#d0142c 0 14px,#fff 14px 22px,#12803f 22px 36px,#fff 36px 44px)}
+/* ===== Natal: pisca-pisca no alto, neve, azevinho e etiqueta de presente (tudo desenhado aqui) ===== */
+.sangra{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.fita-natal{height:10px;background:repeating-linear-gradient(135deg,#d0142c 0 14px,#fff 14px 22px,#12803f 22px 36px,#fff 36px 44px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.luzes{display:block;width:100%;height:46px;overflow:visible;margin-bottom:-18px;pointer-events:none}
+.luzes .fio{fill:none;stroke:#0f3d24;stroke-width:2.2}
+.luzes .soq{fill:#0f3d24}
+.luzes .lz{animation:pisca 2.4s ease-in-out infinite;transform-box:fill-box}
+.luzes .lz:nth-of-type(3n){animation-delay:-.8s}.luzes .lz:nth-of-type(3n+1){animation-delay:-1.6s}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.45}}
+.neve{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.neve i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.8;box-shadow:0 0 6px rgba(255,255,255,.9),0 0 1px rgba(0,0,0,.35);animation:cai linear infinite}
+@keyframes cai{to{transform:translate3d(24px,105vh,0)}}
+main,footer,.legal,.gi,.ga{position:relative;z-index:1}
+.azevinho{display:block;margin:14px auto 0;width:150px;height:auto}
+.etq{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#d0142c;color:#fff;font:900 1.02rem/1 var(--f);letter-spacing:-.02em;text-align:center;transform:rotate(9deg);box-shadow:0 0 0 3px #fff,0 0 0 5px #d0142c,0 5px 10px rgba(0,0,0,.4);pointer-events:none}
+.etq::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.85)}
+.etq small{display:block;font-size:.56rem;letter-spacing:.1em;margin-top:2px}
 main{max-width:520px;margin:0 auto;padding-top:22px;display:flex;flex-direction:column;gap:20px}
 header{text-align:center}
 .logo{display:block;margin:0 auto;width:min(64%,240px);height:auto;max-height:110px;object-fit:contain}
 .marca{display:block;margin:0 auto;width:min(52%,190px);height:auto;color:var(--texto)}
-.selo{display:inline-block;margin:16px 0 0;padding:5px 12px 4px;border-radius:999px;background:#d0142c;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:2px solid #fff}
+.selo{display:inline-block;margin:4px 0 0;padding:6px 14px 5px;border-radius:999px;background:#d0142c;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:2px solid #fff;box-shadow:0 3px 0 #8f0c1c}
 h1{margin:10px 0 0;font-family:var(--f-titulo);font-weight:900;font-style:var(--h1-estilo,italic);font-stretch:var(--h1-largura,125%);font-size:clamp(1.7rem,8.4vw,2.5rem);line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:var(--h1-sombra,3px 3px 0 #000)}
 .linha{margin:10px 0 0;font-size:1.02rem}
 .linha b{font-weight:900}
@@ -92,7 +107,7 @@ h1{margin:10px 0 0;font-family:var(--f-titulo);font-weight:900;font-style:var(--
 
 /* cartão de cada evento: capa do Sympla em cima, dois botões embaixo */
 .lista{display:flex;flex-direction:column;gap:18px}
-.ev{background:var(--caixa);color:var(--na-caixa);border:var(--borda) solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden}
+.ev{position:relative;background:var(--caixa);color:var(--na-caixa);border:var(--borda) solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden}
 .ev .capa{display:block;width:100%;height:auto;aspect-ratio:1600/838;object-fit:cover;background:#1a1a1f;border-bottom:var(--borda) solid var(--linha)}
 .ev .miolo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
 .ev h2{margin:0;font-family:var(--f-ev,var(--f));font-weight:900;font-size:1.12rem;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
@@ -103,11 +118,15 @@ h1{margin:10px 0 0;font-family:var(--f-titulo);font-weight:900;font-style:var(--
 .seg{background:var(--seg);color:var(--no-seg);box-shadow:0 3px 0 rgba(0,0,0,.55)}
 .seg.ok{background:#12803f;color:#fff}
 .vazio{margin:0;padding:18px 14px;border-radius:var(--raio);background:var(--caixa);color:var(--na-caixa);border:var(--borda) solid var(--linha);text-align:center}
-.regras{margin:0;padding:12px 14px;border-radius:var(--raio);background:rgba(0,0,0,.28);font-size:.92rem}
+.regras{margin:0;padding:5px;border-radius:var(--raio);background:repeating-linear-gradient(135deg,#d0142c 0 10px,#fff 10px 16px,#12803f 16px 26px,#fff 26px 32px);font-size:.92rem}
+.regras-miolo{padding:12px 14px;border-radius:calc(var(--raio) - 3px);background:#fffdf7;color:#1c1214}
+.regras-miolo b{display:block;margin:0 0 4px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;color:#d0142c}
 .regras ul{margin:0;padding-left:18px}
 .todas{align-self:center;font-weight:900}
-footer{max-width:520px;margin:26px auto 0;padding:16px 0 calc(84px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.86rem;border-top:2px solid rgba(255,255,255,.35)}
+footer{max-width:520px;margin:26px auto 0;padding:16px 0 22px;text-align:center;font-size:.86rem;border-top:2px solid rgba(255,255,255,.35)}
 footer strong,footer span{display:block}
+.legal{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px));text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0a0a0a;color:#e9e9ee}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 /* temas das festas */
 html[data-festa="antr"]{--fundo:#1b2a6b;--texto:#fffdf7;--caixa:#f6efe0;--na-caixa:#1c1214;--mudo:#6b6a6f;--pri:#c8102e;--no-pri:#fffdf7;--seg:#f2b632;--no-seg:#1c1214;--linha:#1c1214;--borda:3px;--raio:8px;--raio-btn:8px;--sombra:0 4px 0 #1c1214;--borda-btn:3px solid #1c1214;
@@ -119,7 +138,6 @@ html[data-festa="nostalgias"]{--fundo:#ffd60a;--texto:#3b2416;--caixa:#fff;--na-
   --f:"Nunito",system-ui,sans-serif;--f-titulo:"Bungee","Nunito",sans-serif;--h1-estilo:normal;--h1-largura:100%;--h1-sombra:2px 2px 0 #fff}
 html[data-festa="nostalgias"] body{background:radial-gradient(70% 40% at 50% 0,rgba(255,143,199,.75),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 0,#ffd60a 0 10deg,#ffe35a 10deg 20deg)}
 html[data-festa="nostalgias"] h1{font-weight:400;color:#7b2cbf}
-html[data-festa="nostalgias"] .regras{background:#fff;border:2.5px solid #3b2416}
 html[data-festa="nostalgias"] footer{border-top-color:#3b2416}
 html[data-festa="nostalgias"] :focus-visible{outline-color:#3b2416}
 html[data-festa="michael"]{--fundo:#2b2718;--texto:#f4f1ea;--caixa:#0d0d0f;--na-caixa:#f4f1ea;--mudo:#a09d95;--pri:#c9b26b;--no-pri:#141003;--seg:#2a2a31;--no-seg:#f4f1ea;--linha:#c9b26b;--borda:1px;--raio:3px;--raio-btn:3px;--sombra:0 4px 0 rgba(0,0,0,.6);--borda-btn:1px solid #c9b26b;
@@ -164,11 +182,23 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
 </script>
 </head>
 <body>
-<div class="fita-natal" aria-hidden="true"></div>
+<div class="neve" id="neve" aria-hidden="true"></div>
+<div class="fita-natal sangra" aria-hidden="true"></div>
+<svg class="luzes sangra" id="luzes" aria-hidden="true" preserveAspectRatio="none"></svg>
 <main>
   <header>
     <a id="logo-link" hidden><img class="logo" id="logo" alt=""></a>
     <a id="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
+    <svg class="azevinho" viewBox="0 0 150 44" aria-hidden="true">
+      <path d="M2 24h46M102 24h46" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <g stroke="#0b5a2b" stroke-width="1.2" stroke-linejoin="round">
+        <path fill="#17964a" d="M73 25c-4-9-11-8-13-13-3 3-7 2-10-1 0 5-3 7-7 7 3 3 3 7 0 9 5 0 7 3 8 7 3-4 7-4 10-1 1-6 7-6 12-8z"/>
+        <path fill="#12803f" d="M77 25c4-9 11-8 13-13 3 3 7 2 10-1 0 5 3 7 7 7-3 3-3 7 0 9-5 0-7 3-8 7-3-4-7-4-10-1-1-6-7-6-12-8z"/>
+      </g>
+      <path d="M72 25 52 23M78 25l20-2" stroke="#0b5a2b" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <g stroke="#8f0c1c" stroke-width="1"><circle cx="75" cy="19" r="5.2" fill="#e8232f"/><circle cx="70" cy="27" r="5.2" fill="#d0142c"/><circle cx="80" cy="27" r="5.2" fill="#e8232f"/></g>
+      <g fill="#fff" opacity=".85"><circle cx="73.4" cy="17.4" r="1.3"/><circle cx="68.4" cy="25.4" r="1.3"/><circle cx="78.4" cy="25.4" r="1.3"/></g>
+    </svg>
     <p class="selo" id="selo">Promoção de Natal</p>
     <h1 id="titulo">25% de desconto</h1>
     <p class="linha" id="linha">Na pista, com o cupom <span class="cod">Natal25</span>. <b>Só em 25/12.</b></p>
@@ -177,14 +207,15 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   <nav class="festas" id="festas" aria-label="Festas" hidden></nav>
   <div class="lista" id="lista"><p class="vazio">Carregando os eventos…</p></div>
 
-  <div class="regras" id="regras">
+  <div class="regras" id="regras"><div class="regras-miolo">
+    <b>Como funciona</b>
     <ul>
       <li>Vale só para ingressos de pista.</li>
       <li>Limitado a 100 ingressos por evento.</li>
       <li>Não vale para camarote, copo, combos e aniversariante.</li>
       <li>Valores sem a taxa do Sympla. Venda só antecipada.</li>
     </ul>
-  </div>
+  </div></div>
   <a class="todas" id="todas" href="https://gnarlyeventos.com.br/natal/" hidden>Ver a promoção das outras festas</a>
 </main>
 <footer>
@@ -192,6 +223,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   <span>Obrigatório apresentação de documento original com foto</span>
   <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
 </footer>
+<p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
 
 <script>
 (function(){
@@ -255,7 +287,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
     evs.sort(function(a,b){return a.inicio<b.inicio?-1:1});
     function cartao(e){
       var capa=e.capa?SITE+e.capa:(e.imagem||""), q=quando(e.inicio), c=cidade(e), nome=e._aj.titulo||nomeCurto(e.nome), link=linkDe(e);
-      return '<article class="ev">'+
+      return '<article class="ev">'+(acabou||!capa?'':'<span class="etq" aria-hidden="true"><span>25%<small>OFF</small></span></span>')+
         (capa?'<a href="'+esc(link)+'" data-ev="'+esc(e.id)+'" data-como="capa" tabindex="-1" aria-hidden="true"><img class="capa" src="'+esc(capa)+'" alt="" loading="lazy" width="1600" height="838"></a>':'')+
         '<div class="miolo"><h2>'+esc(c)+(q?' · '+esc(q):'')+'</h2><p class="nome">'+esc(nome)+'</p>'+
         '<a class="btn pri" href="'+esc(link)+'" data-ev="'+esc(e.id)+'" data-como="botao">'+(acabou?'Ver ingressos':'Abrir ingresso com desconto de Natal')+'</a>'+
@@ -310,7 +342,31 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
     document.body.appendChild(bar);
   }
   if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
 })();
 </script>
+<script>
+/* Enfeites: pisca-pisca do tamanho da tela e neve leve (sem neve para quem pede menos movimento) */
+(function(){
+  var CORES=["#e8232f","#ffd34d","#1fa35a","#ffffff","#3aa0ff"];
+  function luzes(){
+    var s=document.getElementById("luzes"),w=Math.max(320,document.documentElement.clientWidth),vao=74,n=Math.ceil(w/vao),d="M0 4",h="",i,k=0;
+    s.setAttribute("viewBox","0 0 "+w+" 46");
+    for(i=0;i<n;i++){var x0=i*vao;d+=" Q"+(x0+vao/2)+" 34 "+(x0+vao)+" 4";
+      [[.22,13.5],[.5,19],[.78,13.5]].forEach(function(p){var x=x0+vao*p[0],y=p[1],c=CORES[k++%CORES.length];
+        h+='<rect class="soq" x="'+(x-2.6)+'" y="'+(y-1)+'" width="5.2" height="5" rx="1"/><g class="lz"><ellipse cx="'+x+'" cy="'+(y+10)+'" rx="9" ry="10" fill="'+c+'" opacity=".28"/><ellipse cx="'+x+'" cy="'+(y+9.5)+'" rx="4.6" ry="6.4" fill="'+c+'"/><ellipse cx="'+(x-1.5)+'" cy="'+(y+7.5)+'" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>'});}
+    s.innerHTML='<path class="fio" d="'+d+'"/>'+h;
+  }
+  luzes();var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(luzes,150)});
+  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){
+    var nv=document.getElementById("neve"),f="";
+    for(var i=0;i<16;i++){var tam=4+(i*7)%5;f+='<i style="left:'+((i*61+7)%100)+'%;width:'+tam+'px;height:'+tam+'px;opacity:'+(.45+((i*3)%5)/10)+';animation-duration:'+(9+(i*5)%9)+'s;animation-delay:-'+((i*37)%17)+'s"></i>'}
+    nv.innerHTML=f;
+  }
+})();
+</script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=18" defer></script>
 </body>
 </html>
