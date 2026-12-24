@@ -227,9 +227,9 @@ html:not([data-festa]) .acoes .nv-btn:not(.nv-pri),html[data-festa="michael"] .a
 .luz button,.luz a.b{min-width:46px;min-height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:10px;background:rgba(0,0,0,.5);color:#fff;font:900 1rem "Inter",system-ui,sans-serif;text-decoration:none;display:inline-grid;place-items:center}
 .nome-album{margin:0;text-align:center;font-size:.92rem;color:var(--branco);opacity:.85}
 html[data-festa="antr"] .nome-album{align-self:center;padding:4px 10px 3px;border-radius:8px;background:#7d0a1c;opacity:1}
-.luz .seta{position:absolute;top:50%;transform:translateY(-50%);font-size:1.5rem}
+.luz .seta{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-width:0;padding:0 0 4px;border:0;border-radius:50%;background:#fff;color:#111;font-size:1.9rem;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.55)}
 .luz .ant{left:8px}.luz .prox{right:8px}
-@media (hover:none){.luz .seta{display:none}}
+.luz .seta[hidden]{display:none}
 /* ---------- Marca Gnarly (página sem festa escolhida): azul, branco e preto, no estilo da logo ---------- */
 html:not([data-festa]){--preto:#000CFF;--branco:#fff;--acido:#fff;--sobre:#0A0A0A;--cinza:#d5d8ff;--caixa:#fff;--na-caixa:#0A0A0A;--mudo-caixa:#55565e;--linha:#000;--borda:2.5px;--raio:14px;--raio-btn:999px;--sombra:3px 3px 0 #000;
   --chip:#000CFF;--no-chip:#fff;--sel:#0A0A0A;--no-sel:#fff;--borda-sel:#000;--chip-sel:#fff;--no-chip-sel:#0A0A0A;--btn:#000CFF;--no-btn:#fff;--borda-btn:#000;--cor-preco:#000CFF;--link:#000CFF;--cor-h1:#fff;
@@ -474,6 +474,7 @@ function luz(i,empurra){
   var gi=el.querySelector("img");gi.src=fotos[i].g;gi.alt="Foto "+(i+1)+" de "+fotos.length+" do álbum";
   el.querySelector(".barra span").textContent=(i+1)+" de "+fotos.length;
   el.querySelector("[data-luz=baixar]").href=fotos[i].g;
+  el.querySelector(".ant").hidden=i<1;el.querySelector(".prox").hidden=i>=fotos.length-1;
   var dc=el.querySelector(".dica");if(dc)dc.remove();
   if(IOS||EMBUTIDO)pega(fotos[i].g);
   [1,-1].forEach(function(p){var f=fotos[i+p];if(f){var im=new Image();im.referrerPolicy="no-referrer";im.src=f.g}});
