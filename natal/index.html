@@ -92,6 +92,8 @@ main,footer,.legal,.gi,.ga{position:relative;z-index:1}
 .azevinho{display:block;margin:14px auto 0;width:150px;height:auto}
 .etq{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#d0142c;color:#fff;font:900 1.02rem/1 var(--f);letter-spacing:-.02em;text-align:center;transform:rotate(9deg);box-shadow:0 0 0 3px #fff,0 0 0 5px #d0142c,0 5px 10px rgba(0,0,0,.4);pointer-events:none}
 .etq::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.85)}
+.ev.ev-bloco{background:#ffd60a;color:#1c1214}
+.ev.ev-bloco .nome{color:#4a3a10}
 .etq.gratis{background:#12803f;font-size:.74rem;letter-spacing:.04em;box-shadow:0 0 0 3px #fff,0 0 0 5px #12803f,0 5px 10px rgba(0,0,0,.4)}
 .etq small{display:block;font-size:.56rem;letter-spacing:.1em;margin-top:2px}
 main{max-width:520px;margin:0 auto;padding-top:22px;display:flex;flex-direction:column;gap:20px}
@@ -305,7 +307,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
     evs.sort(function(a,b){return a.inicio<b.inicio?-1:(a.inicio>b.inicio?1:0)});
     function cartao(e){
       var capa=e.capa?SITE+e.capa:(e.imagem||""), q=quando(e.inicio), c=cidade(e), nome=e._aj.titulo||nomeCurto(e.nome), link=linkDe(e);
-      if(e.gratis)return '<article class="ev">'+'<span class="etq gratis" aria-hidden="true"><span>GRÁTIS</span></span>'+
+      if(e.gratis)return '<article class="ev ev-bloco">'+'<span class="etq gratis" aria-hidden="true"><span>GRÁTIS</span></span>'+
         '<a href="'+SITE+e.pagina+'" data-ev="'+esc(e.id)+'" data-como="capa" tabindex="-1" aria-hidden="true"><img class="capa" src="'+esc(capa)+'" alt="" loading="lazy" width="1600" height="838"></a>'+
         '<div class="miolo"><h2>'+esc(c)+' · '+esc(q)+'</h2><p class="nome">'+esc(e.nome)+'</p>'+
         '<a class="btn pri" href="'+SITE+e.pagina+'" data-ev="'+esc(e.id)+'" data-como="botao">'+esc(e.botao)+'</a></div></article>';
