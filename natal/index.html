@@ -264,7 +264,13 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function track(ev,d){try{d=d||{};d.festa_origem="natal";d.pagina_natal=k||"todas";if(window.gtag)gtag("event",ev,d)}catch(e){}}
 
+  /* Por cidade (grupos de WhatsApp): ?c=sp mostra só os eventos da cidade; ?e=antr2k&c=sp só A Night To Remember e Nostalgias */
+  var Q=new URLSearchParams(location.search), CID=(Q.get("c")||"").toLowerCase(), DUAS=(Q.get("e")||"").toLowerCase()==="antr2k";
+  var CIDS={sp:"São Paulo",rj:"Rio de Janeiro",bh:"Belo Horizonte",poa:"Porto Alegre",jf:"Juiz de Fora",baixada:"Baixada Santista"};
+  if(!CIDS[CID])CID="";
+  function naCidade(e){return !CID||cidade(e)===CIDS[CID]}
   var atual=FESTAS.filter(function(f){return f.k===k})[0];
+  if(CID)document.getElementById("selo").textContent="Promoção de Natal · "+CIDS[CID];
   if(atual){
     $("logo").src=SITE+atual.logo;$("logo").alt=atual.nome;$("logo-link").href=SITE+atual.pagina;$("logo-link").hidden=false;$("marca-link").hidden=true;
     document.title="Promoção de Natal · "+atual.nome;$("todas").hidden=false;
@@ -321,16 +327,17 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
     }
     var h="";
     if(atual){
-      var meus=evs.filter(function(e){return e.gratis||atual.re.test(e.nome)});
+      var meus=evs.filter(function(e){return naCidade(e)&&(e.gratis||atual.re.test(e.nome))});
       h=meus.length?meus.map(cartao).join(""):'<p class="vazio">Nenhum evento desta festa à venda agora.</p>';
     }else{
       var nav="";
       /* página geral: todos os eventos juntos, na ordem em que acontecem; os logos levam à página de cada festa */
-      FESTAS.forEach(function(f){
+      var GR=DUAS?FESTAS.filter(function(f){return f.k==="antr"||f.k==="nostalgias"}):FESTAS;
+      if(!CID&&!DUAS)FESTAS.forEach(function(f){
         if(!evs.some(function(e){return f.re.test(e.nome)}))return;
         nav+='<a class="festa f-'+f.k+'" href="?e='+(f.k==="nostalgias"?"2000":f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+SITE+f.logo+'" alt=""></a>';
       });
-      h=evs.filter(function(e){return e.gratis||FESTAS.some(function(f){return f.re.test(e.nome)})}).map(cartao).join("");
+      h=evs.filter(function(e){return naCidade(e)&&(e.gratis||GR.some(function(f){return f.re.test(e.nome)}))}).map(cartao).join("");
       if(nav){$("festas").innerHTML=nav;$("festas").hidden=false}
       if(!h)h='<p class="vazio">Nenhum evento à venda agora.</p>';
     }
