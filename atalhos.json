@@ -10,6 +10,8 @@
     "eventos": "https://gnarlyeventos.com.br/",
     "app": "https://gnarlyeventos.com.br/#app-gnarly",
     "natal": "https://gnarlyeventos.com.br/natal/",
+    "natal/sp": "https://gnarlyeventos.com.br/natal/?e=antr2k&c=sp",
+    "natal/rj": "https://gnarlyeventos.com.br/natal/?e=antr2k&c=rj",
     "natal/antr": "https://gnarlyeventos.com.br/natal/?e=antr",
     "natal/2000": "https://gnarlyeventos.com.br/natal/?e=2000",
     "natal/michael": "https://gnarlyeventos.com.br/natal/?e=michael",
