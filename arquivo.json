@@ -1,6 +1,72 @@
 {
  "noticias": [
   {
+   "id": "17892778722624384",
+   "cod": "DhWnVQ_G1i5",
+   "link": "https://www.instagram.com/p/DhWnVQ_G1i5/",
+   "data": "2026-12-25T01:37:41+0000",
+   "tipo": "carrossel",
+   "titulo": "",
+   "titulo_da_arte": "",
+   "texto": "É Natal 🎄✨ Mas quem ganha o presente é o cliente da Gnarly Eventos!\n\nAté às 23h59 do dia 25 de dezembro, basta usar o cupom NATAL25 para ganhar 25% de desconto em qualquer evento da Gnarly Eventos!\n\n🗓️ AGENDA DA GNARLY EVENTOS:\n\n26/12/26 / Festa do Michael / Juiz de Fora\n31/12/26 / Nostalgia 2000 (Réveillon Open Bar) / São Paulo\n02/01/27 / Nostalgia 2000 (Nostalgias 2010) / São Paulo\n09/01/27 / Lovatic Party / São Paulo\n16/01/27 / Nostalgia 2000 / Rio de Janeiro\n16/01/27 / Disney Party / São Paulo\n22/01/27 / Disney Party / Baixada Santista\n23/01/27 / Nostalgia 2000 / Porto Alegre\n23/01/27 / Disney Party + Nostalgia 2000 (duas pistas) / Belo Horizonte\n24/01/27 / Nostalgia 2000 / São Paulo\n29/01/27 / Festa do Michael / São Paulo\n29/01/27 / Disney Party / Rio de Janeiro\n06/02/27 / Disney Party (Esquenta do Bloco) / São Paulo\n07/02/27 / Nostalgia 2000 (Carnaval, matinê) / São Paulo\n08/02/27 / Bloco A Night To Remember (grátis) / São Paulo\n08/02/27 / Disney Party (Pós-bloco) / São Paulo\n\n🎟️ Ingressos antecipados e com desconto no link da bio!",
+   "img": "noticias/img/17892778722624384.jpg",
+   "w": 960,
+   "h": 1280,
+   "itens": [
+    {
+     "img": "noticias/img/17892778722624384.jpg",
+     "w": 960,
+     "h": 1280
+    },
+    {
+     "img": "noticias/img/17892778722624384-1.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-2.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-3.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-4.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-5.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-6.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-7.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-8.jpg",
+     "w": 960,
+     "h": 1281
+    },
+    {
+     "img": "noticias/img/17892778722624384-9.jpg",
+     "w": 960,
+     "h": 1281
+    }
+   ],
+   "slug": "noticia-dhwnvq-g1i5"
+  },
+  {
    "id": "17956959516344187",
    "cod": "DhS8Rg0mybb",
    "link": "https://www.instagram.com/p/DhS8Rg0mybb/",
