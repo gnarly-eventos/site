@@ -261,7 +261,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
     {k:"michael",nome:"Festa do Michael Jackson",re:/michael/i,logo:"logo-michael.webp",pagina:"michael/",pastas:["michael"]},
     {k:"lovatic",nome:"Lovatic Experience",re:/lovatic/i,logo:"logo-lovatic.webp",pagina:"lovatic/",pastas:["lovatic"]}
   ];
-  var k=window.FESTA||"", acabou=Date.now()>=FIM.getTime();
+  var k=window.FESTA||"", acabou=Date.now()>=FIM.getTime()||/[?&]fim(=|&|$)/.test(location.search);   /* ?fim=1 mostra a tela de encerrada antes da hora */
   var $=function(id){return document.getElementById(id)};
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function track(ev,d){try{d=d||{};d.festa_origem="natal";d.pagina_natal=k||"todas";if(window.gtag)gtag("event",ev,d)}catch(e){}}
@@ -280,7 +280,15 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   }
   if(acabou){
     $("selo").textContent="Promoção encerrada";$("titulo").textContent="A promoção de Natal acabou";
-    $("linha").textContent="O cupom valeu só em 25/12. Os ingressos continuam à venda:";$("regras").hidden=true;
+    $("linha").textContent="O cupom valeu só em 25/12.";$("regras").hidden=true;$("todas").hidden=true;
+    /* encerrada: sem lista de eventos; o botão leva ao site da festa (ou à página inicial, na geral) */
+    var ir=atual?[SITE+atual.pagina,"Ver as próximas datas"]:DUAS?[SITE+"antr2k/","Ver as próximas datas"]:[SITE,"Ver as próximas festas"];
+    $("lista").innerHTML='<a class="btn pri" id="ir-site" href="'+ir[0]+'">'+ir[1]+' ›</a>';
+    $("ir-site").addEventListener("click",function(){track("natal_encerrada_site",{})});
+    if(!atual&&!DUAS){
+      $("festas").innerHTML=FESTAS.map(function(f){return '<a class="festa f-'+f.k+'" href="'+SITE+f.pagina+'" aria-label="'+esc(f.nome)+'"><img src="'+SITE+f.logo+'" alt=""></a>'}).join("");
+      $("festas").hidden=false;
+    }
   }
 
   function json(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
@@ -298,7 +306,7 @@ html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;
   }
 
   var pastas=[];(atual?[atual]:FESTAS).forEach(function(f){f.pastas.forEach(function(p){if(pastas.indexOf(p)<0)pastas.push(p)})});
-  Promise.all(pastas.map(function(p){
+  if(!acabou)Promise.all(pastas.map(function(p){
     return Promise.all([json(SITE+p+"/eventos.json"),json(SITE+p+"/ajustes.json").catch(function(){return{}})]).then(function(r){
       var aj=(r[1]&&r[1].eventos)||{};
       return (r[0].eventos||[]).map(function(e){var a=aj[e.id]||{};e._pasta=p;e._aj=a;return e});
