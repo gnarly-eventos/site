@@ -23,6 +23,8 @@
   ".nc-li{grid-column:1/-1;list-style:none}"+
   ".nc.nc-antr{margin-top:20px}"+
   ".nc.nc-michael{margin-top:14px}"+
+  /* Michael: entra junto com a animação de abertura da página, depois da "Próxima festa" */
+  ".abrindo .nc.nc-michael{animation:sobe .7s cubic-bezier(.2,.7,.2,1) .8s both}"+
   ".nc.nc-lovatic{margin:0 0 14px}"+
   ".nc.nc-antr2k{max-width:420px;flex:none}"+
   ".nc.nc-janela{margin:12px 12px 4px;width:auto;max-width:none}"+
