@@ -10,7 +10,8 @@ var BASE="https://cupons.gnarlyeventos.com.br",API=BASE+"/inscrever";
 var FESTAS=[["antr","A Night To Remember"],["nostalgias","Nostalgias 2000"],["michael","Festa do Michael"],["lovatic","Lovatic"],["harry","Harry Styles"]];
 /* cidades onde já fazemos festa: aparecem como opção ao tocar no campo da cidade */
 var CIDADES=["São Paulo","Rio de Janeiro","Belo Horizonte","Americana","Baixada Santista","Balneário Camboriú","Belém","Brasília","Campinas","Curitiba","Florianópolis","Fortaleza","Goiânia","Juiz de Fora","Manaus","Maringá","Porto Alegre","Recife","Salvador","São José do Rio Preto","São Luís","Vila Velha"];
-var pasta=(location.pathname.split("/").filter(Boolean)[0]||"inicio").toLowerCase();
+/* <body data-pasta="antr"> faz a página valer como a daquela festa (ex.: promoção de Natal por festa) */
+var pasta=(document.body.getAttribute("data-pasta")||location.pathname.split("/").filter(Boolean)[0]||"inicio").toLowerCase();
 if(pasta==="antr2k"&&/nostalgias/i.test(location.hash))pasta="2000";
 /* por página: título, festas já marcadas e cor de destaque */
 var PG={

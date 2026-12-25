@@ -30,7 +30,8 @@ function podeAvisar(){ return "serviceWorker" in navigator && "Notification" in 
 
 var CIDADES = ["São Paulo","Rio de Janeiro","Belo Horizonte","Americana","Baixada Santista","Balneário Camboriú","Belém","Brasília","Campinas","Curitiba","Florianópolis","Fortaleza","Goiânia","Juiz de Fora","Manaus","Maringá","Porto Alegre","Recife","Salvador","São José do Rio Preto","São Luís","Vila Velha"];
 var OUTRA = "Outra cidade";
-var pasta = (location.pathname.split("/").filter(Boolean)[0] || "inicio").toLowerCase();
+/* <body data-pasta="antr"> faz a página valer como a daquela festa (ex.: promoção de Natal por festa) */
+var pasta = (document.body.getAttribute("data-pasta") || location.pathname.split("/").filter(Boolean)[0] || "inicio").toLowerCase();
 if (pasta === "antr2k" && /nostalgias/i.test(location.hash)) pasta = "2000";
 var DO_BLOCO = pasta === "bloco" || pasta === "carnaval";
 /* por página: a frase e a cor de destaque */

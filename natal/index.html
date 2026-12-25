@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://gnarlyeventos.com.br https://avisos.gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Promoção de Natal · Gnarly Eventos</title>
+<meta name="description" content="Promoção de Natal: 25% de desconto na pista com o cupom Natal25, só em 25/12.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000CFF">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Promoção de Natal: 25% de desconto">
+<meta property="og:description" content="Cupom Natal25 na pista, só em 25/12. Escolha a festa e a cidade.">
+<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-3.jpg">
+<meta property="og:url" content="https://gnarlyeventos.com.br/natal/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="https://gnarlyeventos.com.br/icone-gnarly.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/icone-aba.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-aba-192.png">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<script>
+/* gnarly.cc/natal/antr (ou ?e=antr): a página abre só com essa festa, nas cores dela. Sem ?e=, mostra todas. */
+var TEMAS={antr:"Graduate&family=Nunito:wght@600;800;900",nostalgias:"Bungee&family=Nunito:wght@600;800;900",michael:"Archivo:wdth,wght@62..125,400..900",lovatic:"Anton&family=Nunito:wght@600;800;900"};
+var FESTA=(function(){var k="";try{k=(new URLSearchParams(location.search).get("e")||decodeURIComponent(location.hash.slice(1))||"").toLowerCase()}catch(_){}
+  k=k.split("/")[0];if(k==="2000"||k==="2010")k="nostalgias";if(k==="disney")k="antr";if(k==="mj")k="michael";return TEMAS[k]?k:""})();
+if(FESTA){document.documentElement.dataset.festa=FESTA;
+  var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+TEMAS[FESTA]+"&display=swap";document.head.appendChild(l);}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,600;14..32,900&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
+<style>
+/* Cada festa na própria cor (bloco de temas abaixo); sem ?e= vale a marca Gnarly azul. */
+:root{
+  --fundo:#000CFF; --texto:#fff; --caixa:#fff; --na-caixa:#0A0A0A; --mudo:#55565e;
+  --pri:#000CFF; --no-pri:#fff; --seg:#0A0A0A; --no-seg:#fff;
+  --linha:#000; --borda:2.5px; --raio:14px; --raio-btn:999px; --sombra:3px 3px 0 #000;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-titulo:"Archivo","Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--f);font-weight:600;font-size:16px;line-height:1.45;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Natal: pisca-pisca no alto, neve, azevinho e etiqueta de presente (tudo desenhado aqui) ===== */
+.sangra{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.fita-natal{height:10px;background:repeating-linear-gradient(135deg,#d0142c 0 14px,#fff 14px 22px,#12803f 22px 36px,#fff 36px 44px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.luzes{display:block;width:100%;height:120px;overflow:visible;margin-bottom:-92px;pointer-events:none;position:relative;z-index:1}
+.luzes .cordao{stroke:#f3d27a;stroke-width:1.2}
+.luzes .bola{animation:balanca 5s ease-in-out infinite;transform-origin:var(--ox) 4px}
+.luzes .bola:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
+@keyframes balanca{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.luzes .fio{fill:none;stroke:#0f3d24;stroke-width:2.2}
+.luzes .soq{fill:#0f3d24}
+.luzes .lz{animation:pisca 2.4s ease-in-out infinite;transform-box:fill-box}
+.luzes .lz:nth-of-type(3n){animation-delay:-.8s}.luzes .lz:nth-of-type(3n+1){animation-delay:-1.6s}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.45}}
+.fundo-natal{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--floco,.2);background-repeat:repeat;background-size:230px 230px}
+.fundo-natal::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(130% 260px at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+  radial-gradient(120px 120px at 8% 30%,rgba(232,35,47,.9),transparent 70%),radial-gradient(150px 150px at 94% 46%,rgba(31,163,90,.9),transparent 70%),
+  radial-gradient(130px 130px at 12% 72%,rgba(255,211,77,.9),transparent 70%),radial-gradient(140px 140px at 90% 88%,rgba(232,35,47,.9),transparent 70%)}
+.neve{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.neve i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.8;box-shadow:0 0 6px rgba(255,255,255,.9),0 0 1px rgba(0,0,0,.35);animation:cai linear infinite}
+@keyframes cai{to{transform:translate3d(24px,105vh,0)}}
+main,footer,.legal,.gi,.ga{position:relative;z-index:1}
+.azevinho{display:block;margin:14px auto 0;width:150px;height:auto}
+.etq{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#d0142c;color:#fff;font:900 1.02rem/1 var(--f);letter-spacing:-.02em;text-align:center;transform:rotate(9deg);box-shadow:0 0 0 3px #fff,0 0 0 5px #d0142c,0 5px 10px rgba(0,0,0,.4);pointer-events:none}
+.etq::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.85)}
+.etq.gratis{background:#12803f;font-size:.74rem;letter-spacing:.04em;box-shadow:0 0 0 3px #fff,0 0 0 5px #12803f,0 5px 10px rgba(0,0,0,.4)}
+.etq small{display:block;font-size:.56rem;letter-spacing:.1em;margin-top:2px}
+main{max-width:520px;margin:0 auto;padding-top:22px;display:flex;flex-direction:column;gap:20px}
+header{text-align:center}
+.logo{display:block;margin:0 auto;width:min(64%,240px);height:auto;max-height:110px;object-fit:contain}
+.marca{display:block;margin:0 auto;width:min(52%,190px);height:auto;color:var(--texto)}
+.selo{display:inline-block;margin:4px 0 0;padding:6px 14px 5px;border-radius:999px;background:#d0142c;color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:2px solid #fff;box-shadow:0 3px 0 #8f0c1c}
+h1{margin:10px 0 0;font-family:var(--f-titulo);font-weight:900;font-style:var(--h1-estilo,italic);font-stretch:var(--h1-largura,125%);font-size:clamp(1.7rem,8.4vw,2.5rem);line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:var(--h1-sombra,3px 3px 0 #000)}
+.linha{margin:10px 0 0;font-size:1.02rem}
+.linha b{font-weight:900}
+.cod{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--caixa);color:var(--na-caixa);font-weight:900;letter-spacing:.02em}
+
+/* escolha da festa (só na página geral) */
+.festas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.festa{display:grid;place-items:center;min-height:84px;padding:12px 10px;border-radius:12px;border:2.5px solid #000;box-shadow:3px 3px 0 #000;text-decoration:none}
+.festa img{display:block;width:100%;max-width:190px;height:auto;max-height:58px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.festa:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.f-antr{background:linear-gradient(135deg,#7d0a1c,#c8102e)}
+.f-nostalgias{background:radial-gradient(60% 90% at 50% 50%,rgba(255,143,199,.85),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 50%,#ffd60a 0 10deg,#ffe873 10deg 20deg)}
+.f-michael{background:#050506;box-shadow:inset 0 -3px 0 #c9b26b,3px 3px 0 #000}
+.f-lovatic{background:linear-gradient(135deg,#0b0709,#5a0d3a)}
+.grupo{margin:8px 0 -6px;font-family:var(--f-titulo);font-style:italic;font-stretch:125%;font-weight:900;font-size:1.15rem;text-transform:uppercase;text-shadow:2px 2px 0 #000;scroll-margin-top:14px}
+
+/* cartão de cada evento: capa do Sympla em cima, dois botões embaixo */
+.lista{display:flex;flex-direction:column;gap:18px}
+.ev{position:relative;background:var(--caixa);color:var(--na-caixa);border:var(--borda) solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden}
+.ev .capa{display:block;width:100%;height:auto;aspect-ratio:1600/838;object-fit:cover;background:#1a1a1f;border-bottom:var(--borda) solid var(--linha)}
+.ev .miolo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.ev h2{margin:0;font-family:var(--f-ev,var(--f));font-weight:900;font-size:1.12rem;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.ev .nome{margin:-6px 0 0;font-size:.92rem;color:var(--mudo)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:10px 14px;border-radius:var(--raio-btn);border:var(--borda-btn,2.5px solid #000);font-weight:900;font-size:1rem;line-height:1.15;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(2px)}
+.pri{background:var(--pri);color:var(--no-pri);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 rgba(0,0,0,.55)}
+.seg{background:var(--seg);color:var(--no-seg);box-shadow:0 3px 0 rgba(0,0,0,.55)}
+.seg.ok{background:#12803f;color:#fff}
+.vazio{margin:0;padding:18px 14px;border-radius:var(--raio);background:var(--caixa);color:var(--na-caixa);border:var(--borda) solid var(--linha);text-align:center}
+.regras{margin:0;padding:5px;border-radius:var(--raio);background:repeating-linear-gradient(135deg,#d0142c 0 10px,#fff 10px 16px,#12803f 16px 26px,#fff 26px 32px);font-size:.92rem}
+.regras-miolo{padding:12px 14px;border-radius:calc(var(--raio) - 3px);background:#fffdf7;color:#1c1214}
+.regras-miolo b{display:block;margin:0 0 4px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;color:#d0142c}
+.regras ul{margin:0;padding-left:18px}
+.todas{align-self:center;font-weight:900}
+footer{max-width:520px;margin:26px auto 0;padding:16px 0 22px;text-align:center;font-size:.86rem;border-top:2px solid rgba(255,255,255,.35)}
+footer strong,footer span{display:block}
+.legal{margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px));text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0a0a0a;color:#e9e9ee}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* temas das festas */
+html[data-festa="antr"]{--fundo:#1b2a6b;--texto:#fffdf7;--caixa:#f6efe0;--na-caixa:#1c1214;--mudo:#6b6a6f;--pri:#c8102e;--no-pri:#fffdf7;--seg:#f2b632;--no-seg:#1c1214;--linha:#1c1214;--borda:3px;--raio:8px;--raio-btn:8px;--sombra:0 4px 0 #1c1214;--borda-btn:3px solid #1c1214;
+  --f:"Nunito",system-ui,sans-serif;--f-titulo:"Graduate","Nunito",serif;--f-ev:"Graduate","Nunito",serif;--h1-estilo:normal;--h1-largura:100%;--h1-sombra:0 3px 0 #1c1214;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 26px)}
+html[data-festa="antr"] h1{font-weight:400;color:#f2b632}
+html[data-festa="antr"] .ev h2{font-weight:400}
+html[data-festa="nostalgias"]{--fundo:#ffd60a;--texto:#3b2416;--caixa:#fff;--na-caixa:#3b2416;--mudo:#6b5540;--pri:#7b2cbf;--no-pri:#fff;--seg:#ff2e4d;--no-seg:#fff;--linha:#3b2416;--borda:2.5px;--raio:10px;--raio-btn:10px;--sombra:4px 4px 0 #3b2416;--borda-btn:2.5px solid #3b2416;
+  --f:"Nunito",system-ui,sans-serif;--f-titulo:"Bungee","Nunito",sans-serif;--h1-estilo:normal;--h1-largura:100%;--h1-sombra:2px 2px 0 #fff}
+html[data-festa="nostalgias"] body{background:radial-gradient(70% 40% at 50% 0,rgba(255,143,199,.75),rgba(255,143,199,0) 70%),repeating-conic-gradient(from 0deg at 50% 0,#ffd60a 0 10deg,#ffe35a 10deg 20deg)}
+html[data-festa="nostalgias"] h1{font-weight:400;color:#7b2cbf}
+html[data-festa="nostalgias"]{--floco:.6}
+html[data-festa="antr"],html[data-festa="michael"],html[data-festa="lovatic"]{--floco:.17}
+html[data-festa="nostalgias"] footer{border-top-color:#3b2416}
+html[data-festa="nostalgias"] :focus-visible{outline-color:#3b2416}
+html[data-festa="michael"]{--fundo:#2b2718;--texto:#f4f1ea;--caixa:#0d0d0f;--na-caixa:#f4f1ea;--mudo:#a09d95;--pri:#c9b26b;--no-pri:#141003;--seg:#2a2a31;--no-seg:#f4f1ea;--linha:#c9b26b;--borda:1px;--raio:3px;--raio-btn:3px;--sombra:0 4px 0 rgba(0,0,0,.6);--borda-btn:1px solid #c9b26b;
+  --f:"Archivo",system-ui,sans-serif;--f-titulo:"Archivo",system-ui,sans-serif;--h1-estilo:normal;--h1-largura:118%;--h1-sombra:none}
+html[data-festa="michael"] body{background:radial-gradient(90% 46% at 50% 0,rgba(201,178,107,.34),rgba(201,178,107,0) 72%),#2b2718}
+html[data-festa="michael"] h1{color:#c9b26b}
+html[data-festa="michael"] .ev h2{font-stretch:118%}
+html[data-festa="lovatic"]{--fundo:#2a0a1c;--texto:#fff3f8;--caixa:#1b0a13;--na-caixa:#fff3f8;--mudo:#d9b8c9;--pri:#ff2d95;--no-pri:#fff;--seg:#fff3f8;--no-seg:#0b0709;--linha:#ff2d95;--borda:1.5px;--raio:8px;--raio-btn:999px;--sombra:0 0 18px rgba(255,45,149,.45);--borda-btn:1.5px solid #ff2d95;
+  --f:"Nunito",system-ui,sans-serif;--f-titulo:"Anton","Nunito",sans-serif;--f-ev:"Anton","Nunito",sans-serif;--h1-estilo:normal;--h1-largura:100%;--h1-sombra:0 0 20px rgba(255,45,149,.75)}
+html[data-festa="lovatic"] body{background:linear-gradient(180deg,#0b0709,#5a0d3a 140%)}
+html[data-festa="lovatic"] h1,html[data-festa="lovatic"] .ev h2{font-weight:400;letter-spacing:.03em}
+
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+</style>
+<script>
+/* Marcação de origem (utm): guarda o utm da chegada (ex.: link curto gnarly.cc) nesta aba
+   e acrescenta nos links de evento do Sympla. Link que já tem utm_ fica como está. */
+(function(){
+  var K="gnarly_utm", N=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+  try{
+    var q=new URLSearchParams(location.search), u={}, tem=false;
+    N.forEach(function(n){var v=q.get(n); if(v){u[n]=v; tem=true;}});
+    if(tem) sessionStorage.setItem(K, JSON.stringify(u));
+  }catch(e){}
+  function marca(a){
+    try{
+      var s=sessionStorage.getItem(K); if(!s) return;
+      var x=new URL(a.href, location.href);
+      if(!/(^|\.)sympla\.com\.br$/.test(x.hostname) || !/^\/event/.test(x.pathname)) return;
+      for(var k of x.searchParams.keys()) if(/^utm_/i.test(k)) return;
+      var u=JSON.parse(s); N.forEach(function(n){ if(u[n]) x.searchParams.set(n,u[n]); });
+      a.href=x.toString();
+    }catch(e){}
+  }
+  function pega(ev){ var a=ev.target && ev.target.closest && ev.target.closest("a[href]"); if(a) marca(a); }
+  ["click","auxclick","contextmenu","touchstart"].forEach(function(t){ document.addEventListener(t, pega, {capture:true, passive:true}); });
+})();
+</script>
+</head>
+<body>
+<script>if(window.FESTA)document.body.setAttribute("data-pasta",FESTA==="nostalgias"?"2000":FESTA)</script>
+<div class="fundo-natal" id="fundo" aria-hidden="true"></div>
+<div class="neve" id="neve" aria-hidden="true"></div>
+<div class="fita-natal sangra" aria-hidden="true"></div>
+<svg class="luzes sangra" id="luzes" aria-hidden="true" preserveAspectRatio="none"></svg>
+<main>
+  <header>
+    <a id="logo-link" hidden><img class="logo" id="logo" alt=""></a>
+    <a id="marca-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
+    <svg class="azevinho" viewBox="0 0 150 44" aria-hidden="true">
+      <path d="M2 24h46M102 24h46" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <g stroke="#0b5a2b" stroke-width="1.2" stroke-linejoin="round">
+        <path fill="#17964a" d="M73 25c-4-9-11-8-13-13-3 3-7 2-10-1 0 5-3 7-7 7 3 3 3 7 0 9 5 0 7 3 8 7 3-4 7-4 10-1 1-6 7-6 12-8z"/>
+        <path fill="#12803f" d="M77 25c4-9 11-8 13-13 3 3 7 2 10-1 0 5 3 7 7 7-3 3-3 7 0 9-5 0-7 3-8 7-3-4-7-4-10-1-1-6-7-6-12-8z"/>
+      </g>
+      <path d="M72 25 52 23M78 25l20-2" stroke="#0b5a2b" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <g stroke="#8f0c1c" stroke-width="1"><circle cx="75" cy="19" r="5.2" fill="#e8232f"/><circle cx="70" cy="27" r="5.2" fill="#d0142c"/><circle cx="80" cy="27" r="5.2" fill="#e8232f"/></g>
+      <g fill="#fff" opacity=".85"><circle cx="73.4" cy="17.4" r="1.3"/><circle cx="68.4" cy="25.4" r="1.3"/><circle cx="78.4" cy="25.4" r="1.3"/></g>
+    </svg>
+    <p class="selo" id="selo">Promoção de Natal</p>
+    <h1 id="titulo">25% de desconto</h1>
+    <p class="linha" id="linha">Na pista, com o cupom <span class="cod">Natal25</span>. <b>Só em 25/12.</b></p>
+  </header>
+
+  <nav class="festas" id="festas" aria-label="Festas" hidden></nav>
+  <div class="lista" id="lista"><p class="vazio">Carregando os eventos…</p></div>
+
+  <div class="regras" id="regras"><div class="regras-miolo">
+    <b>Como funciona</b>
+    <ul>
+      <li>Vale só para ingressos de pista.</li>
+      <li>Limitado a 100 ingressos por evento.</li>
+      <li>Não vale para camarote, copo, combos e aniversariante.</li>
+      <li>Valores sem a taxa do Sympla. Venda só antecipada.</li>
+    </ul>
+  </div></div>
+  <a class="todas" id="todas" href="https://gnarlyeventos.com.br/natal/" hidden>Ver a promoção das outras festas</a>
+</main>
+<footer>
+  <strong>PARA MAIORES DE 18 ANOS</strong>
+  <span>Obrigatório apresentação de documento original com foto</span>
+  <span>Atendimento no WhatsApp <a href="https://wa.me/5511957293333">(11) 95729-3333</a></span>
+</footer>
+<p class="legal">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+
+<script>
+(function(){
+  /* ===== Ajustes da promoção ===== */
+  var CUPOM="Natal25";
+  var FIM=new Date("2026-12-26T00:00:00-03:00");   /* depois disso a página avisa que acabou e tira o cupom dos links */
+  var SEM_CUPOM=[];
+  /* Entram na lista sem ser do Sympla (sem cupom): aparecem na página geral e na das festas de "festas" */
+  var EXTRAS=[{id:"bloco",gratis:true,festas:["antr"],cidade:"São Paulo",inicio:"2027-02-08T13:00:00-03:00",fim:"2027-02-08T18:00:00-03:00",
+    nome:"Bloco A Night To Remember · Carnaval de rua, concentração às 13h na Rua Rui Barbosa, 201",capa:"bloco/capa-bloco.webp",pagina:"bloco/",botao:"Ver o bloco gratuito"}];                                  /* ids (s...) de eventos que ficam fora da promoção */
+  /* Os dados vêm sempre do site oficial (endereço partido para o site de teste não trocar). */
+  var SITE="https://"+"gnarlyeventos.com.br/";
+  var FESTAS=[
+    {k:"antr",nome:"A Night To Remember",re:/night\s*to\s*remem/i,logo:"logo-antr.webp",pagina:"antr/",pastas:["antr2k"]},
+    {k:"nostalgias",nome:"Nostalgias 2000",re:/nostalgias/i,logo:"logo-nostalgias.webp",pagina:"2000/",pastas:["antr2k"]},
+    {k:"michael",nome:"Festa do Michael Jackson",re:/michael/i,logo:"logo-michael.webp",pagina:"michael/",pastas:["michael"]},
+    {k:"lovatic",nome:"Lovatic Experience",re:/lovatic/i,logo:"logo-lovatic.webp",pagina:"lovatic/",pastas:["lovatic"]}
+  ];
+  var k=window.FESTA||"", acabou=Date.now()>=FIM.getTime();
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function track(ev,d){try{d=d||{};d.festa_origem="natal";d.pagina_natal=k||"todas";if(window.gtag)gtag("event",ev,d)}catch(e){}}
+
+  var atual=FESTAS.filter(function(f){return f.k===k})[0];
+  if(atual){
+    $("logo").src=SITE+atual.logo;$("logo").alt=atual.nome;$("logo-link").href=SITE+atual.pagina;$("logo-link").hidden=false;$("marca-link").hidden=true;
+    document.title="Promoção de Natal · "+atual.nome;$("todas").hidden=false;
+    var tc={antr:"#1b2a6b",nostalgias:"#ffd60a",michael:"#2b2718",lovatic:"#0b0709"}[k];document.querySelector('meta[name="theme-color"]').content=tc;
+  }
+  if(acabou){
+    $("selo").textContent="Promoção encerrada";$("titulo").textContent="A promoção de Natal acabou";
+    $("linha").textContent="O cupom valeu só em 25/12. Os ingressos continuam à venda:";$("regras").hidden=true;
+  }
+
+  function json(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function numero(id){return parseInt(String(id).replace(/^s/,""),16)}
+  function linkDe(e){
+    var base=(e.link&&/^https:\/\/(www\.)?sympla\.com\.br\//.test(e.link))?e.link:"https://www.sympla.com.br/evento__"+numero(e.id);
+    try{var u=new URL(base);if(!acabou)u.searchParams.set("d",CUPOM);return u.toString()}catch(_){return base}
+  }
+  var DIAS=["dom","seg","ter","qua","qui","sex","sáb"];
+  function quando(iso){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||"");if(!m)return"";var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return DIAS[d.getUTCDay()]+", "+m[3]+"/"+m[2]}
+  function cidade(e){if(/baixada/i.test(e.nome))return"Baixada Santista";return e.cidade||""}
+  function nomeCurto(n){
+    return String(n||"").split(/\s+-\s+/).filter(function(p){return !/(^|[\s:])(rua|r\.|av\.?|avenida|al\.|alameda)\s+\S.*\d/i.test(p)}).join(" · ")
+      .replace(/\s*\(([^)]*)\)\s*$/,"").replace(/\s+/g," ").trim();
+  }
+
+  var pastas=[];(atual?[atual]:FESTAS).forEach(function(f){f.pastas.forEach(function(p){if(pastas.indexOf(p)<0)pastas.push(p)})});
+  Promise.all(pastas.map(function(p){
+    return Promise.all([json(SITE+p+"/eventos.json"),json(SITE+p+"/ajustes.json").catch(function(){return{}})]).then(function(r){
+      var aj=(r[1]&&r[1].eventos)||{};
+      return (r[0].eventos||[]).map(function(e){var a=aj[e.id]||{};e._pasta=p;e._aj=a;return e});
+    });
+  })).then(function(listas){
+    var agora=Date.now(), vistos={}, evs=[];
+    listas.forEach(function(l){l.forEach(function(e){
+      if(vistos[e.id])return;vistos[e.id]=1;
+      if(!e.publicado||e.cancelado||e._aj.ocultar||e._aj.selo==="esgotado"||/^\s*esgotado/i.test(e.nome))return;
+      if(new Date(e.fim||e.inicio).getTime()<agora)return;
+      if(SEM_CUPOM.indexOf(e.id)>=0)return;
+      evs.push(e);
+    })});
+    EXTRAS.forEach(function(x){if(new Date(x.fim).getTime()>=agora&&(!atual||x.festas.indexOf(atual.k)>=0)){x._aj={};evs.push(x)}});
+    evs.sort(function(a,b){return a.inicio<b.inicio?-1:(a.inicio>b.inicio?1:0)});
+    function cartao(e){
+      var capa=e.capa?SITE+e.capa:(e.imagem||""), q=quando(e.inicio), c=cidade(e), nome=e._aj.titulo||nomeCurto(e.nome), link=linkDe(e);
+      if(e.gratis)return '<article class="ev">'+'<span class="etq gratis" aria-hidden="true"><span>GRÁTIS</span></span>'+
+        '<a href="'+SITE+e.pagina+'" data-ev="'+esc(e.id)+'" data-como="capa" tabindex="-1" aria-hidden="true"><img class="capa" src="'+esc(capa)+'" alt="" loading="lazy" width="1600" height="838"></a>'+
+        '<div class="miolo"><h2>'+esc(c)+' · '+esc(q)+'</h2><p class="nome">'+esc(e.nome)+'</p>'+
+        '<a class="btn pri" href="'+SITE+e.pagina+'" data-ev="'+esc(e.id)+'" data-como="botao">'+esc(e.botao)+'</a></div></article>';
+      return '<article class="ev">'+(acabou||!capa?'':'<span class="etq" aria-hidden="true"><span>25%<small>OFF</small></span></span>')+
+        (capa?'<a href="'+esc(link)+'" data-ev="'+esc(e.id)+'" data-como="capa" tabindex="-1" aria-hidden="true"><img class="capa" src="'+esc(capa)+'" alt="" loading="lazy" width="1600" height="838"></a>':'')+
+        '<div class="miolo"><h2>'+esc(c)+(q?' · '+esc(q):'')+'</h2><p class="nome">'+esc(nome)+'</p>'+
+        '<a class="btn pri" href="'+esc(link)+'" data-ev="'+esc(e.id)+'" data-como="botao">'+(acabou?'Ver ingressos':'Abrir ingresso com desconto de Natal')+'</a>'+
+        (acabou?'':'<button class="btn seg" type="button" data-copiar="'+esc(e.id)+'">Copiar cupom '+CUPOM+'</button>')+
+        '</div></article>';
+    }
+    var h="";
+    if(atual){
+      var meus=evs.filter(function(e){return e.gratis||atual.re.test(e.nome)});
+      h=meus.length?meus.map(cartao).join(""):'<p class="vazio">Nenhum evento desta festa à venda agora.</p>';
+    }else{
+      var nav="";
+      /* página geral: todos os eventos juntos, na ordem em que acontecem; os logos levam à página de cada festa */
+      FESTAS.forEach(function(f){
+        if(!evs.some(function(e){return f.re.test(e.nome)}))return;
+        nav+='<a class="festa f-'+f.k+'" href="?e='+(f.k==="nostalgias"?"2000":f.k)+'" aria-label="'+esc(f.nome)+'"><img src="'+SITE+f.logo+'" alt=""></a>';
+      });
+      h=evs.filter(function(e){return e.gratis||FESTAS.some(function(f){return f.re.test(e.nome)})}).map(cartao).join("");
+      if(nav){$("festas").innerHTML=nav;$("festas").hidden=false}
+      if(!h)h='<p class="vazio">Nenhum evento à venda agora.</p>';
+    }
+    $("lista").innerHTML=h;
+  }).catch(function(){
+    $("lista").innerHTML='<p class="vazio">Não deu para carregar os eventos agora. Tente de novo em instantes ou fale com a gente no WhatsApp.</p>';
+  });
+
+  function copiar(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(ok,erro){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,99);
+      try{document.execCommand("copy")?ok():erro()}catch(e){erro()}a.remove()});
+  }
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest?ev.target.closest("[data-copiar]"):null;
+    if(b){
+      copiar(CUPOM).then(function(){b.textContent="Cupom copiado: "+CUPOM;b.classList.add("ok")},function(){b.textContent="Cupom: "+CUPOM});
+      setTimeout(function(){b.textContent="Copiar cupom "+CUPOM;b.classList.remove("ok")},4000);
+      track("copiar_cupom",{cupom:CUPOM,evento:b.getAttribute("data-copiar")});return;
+    }
+    var a=ev.target.closest?ev.target.closest("a[data-ev]"):null;
+    if(a)track("clique_ingresso",{origem:"natal",cupom:acabou?"":CUPOM,evento:a.getAttribute("data-ev"),como:a.getAttribute("data-como")});
+  });
+})();
+</script>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+<script>
+/* Enfeites: pisca-pisca do tamanho da tela e neve leve (sem neve para quem pede menos movimento) */
+(function(){
+  var CORES=["#e8232f","#ffd34d","#1fa35a","#ffffff","#3aa0ff"];
+  function luzes(){
+    var s=document.getElementById("luzes"),w=Math.max(320,document.documentElement.clientWidth),n=Math.max(4,Math.round(w/74)),vao=w/n,d="M0 4",h="",i,k=0;
+    s.setAttribute("viewBox","0 0 "+w+" 120");var bolas="";
+    for(i=0;i<n;i++){var x0=i*vao;d+=" Q"+(x0+vao/2)+" 34 "+(x0+vao)+" 4";
+      [[.22,13.5],[.5,19],[.78,13.5]].forEach(function(p){var x=x0+vao*p[0],y=p[1],c=CORES[k++%CORES.length];
+        h+='<rect class="soq" x="'+(x-2.6)+'" y="'+(y-1)+'" width="5.2" height="5" rx="1"/><g class="lz"><ellipse cx="'+x+'" cy="'+(y+10)+'" rx="9" ry="10" fill="'+c+'" opacity=".28"/><ellipse cx="'+x+'" cy="'+(y+9.5)+'" rx="4.6" ry="6.4" fill="'+c+'"/><ellipse cx="'+(x-1.5)+'" cy="'+(y+7.5)+'" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>'});}
+    /* bolas penduradas nos pontos em que o fio está preso (entre um vão e outro), só nas pontas para não cobrir o logo */
+    var ENF=[["#d0142c",50,13],["#f2b632",24,9],["#12803f",40,11]],pos=[];
+    [1,2,3].forEach(function(m,j){if(m*vao<w*.3){pos.push([m*vao,j]);pos.push([w-m*vao,j])}});
+    var presos="";
+    for(i=0;i<=n;i++)presos+='<circle cx="'+(i*vao)+'" cy="4" r="3.2" fill="#f3d27a" stroke="#8a6a1a" stroke-width="1"/>';
+    pos.forEach(function(p){var x=p[0],e=ENF[p[1]],y0=4,L=e[1],r=e[2],cy=y0+L+r;
+      bolas+='<g class="bola" style="--ox:'+x+'px"><path class="cordao" d="M'+x+' '+y0+'V'+(cy-r-6)+'"/>'+
+        '<circle cx="'+x+'" cy="'+(cy-r-7)+'" r="2.6" fill="none" stroke="#f3d27a" stroke-width="1.4"/><rect x="'+(x-3.4)+'" y="'+(cy-r-4.5)+'" width="6.8" height="5.5" rx="1.4" fill="#f3d27a" stroke="#8a6a1a" stroke-width=".8"/>'+
+        '<circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="'+e[0]+'" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'+
+        '<path d="M'+(x-r+1.5)+' '+(cy-1)+'q'+(r-1.5)+' '+(r*.55)+' '+(2*r-3)+' 0" fill="none" stroke="#f3d27a" stroke-width="1.6" opacity=".9"/>'+
+        '<ellipse cx="'+(x-r*.35)+'" cy="'+(cy-r*.4)+'" rx="'+(r*.22)+'" ry="'+(r*.34)+'" fill="#fff" opacity=".75"/></g>'});
+    s.innerHTML=bolas+'<path class="fio" d="'+d+'"/>'+h+presos;
+  }
+  /* fundo: flocos de neve e estrelinhas desenhados, repetidos pela página */
+  function floco(x,y,r,g){var t="",i;for(i=0;i<6;i++){t+='<g transform="rotate('+(i*60)+' '+x+' '+y+')"><path d="M'+x+' '+y+'V'+(y-r)+'M'+x+' '+(y-r*.45)+'l'+(r*.22)+' '+(-r*.22)+'M'+x+' '+(y-r*.45)+'l'+(-r*.22)+' '+(-r*.22)+'M'+x+' '+(y-r*.75)+'l'+(r*.16)+' '+(-r*.16)+'M'+x+' '+(y-r*.75)+'l'+(-r*.16)+' '+(-r*.16)+'"/></g>'}return '<g stroke-width="'+g+'">'+t+'</g>'}
+  function estrela(x,y,r){return '<path fill="#fff" stroke="none" d="M'+x+' '+(y-r)+'q'+(r*.12)+' '+(r*.88)+' '+r+' '+r+'q'+(-r*.88)+' '+(r*.12)+' '+(-r)+' '+r+'q'+(-r*.12)+' '+(-r*.88)+' '+(-r)+' '+(-r)+'q'+(r*.88)+' '+(-r*.12)+' '+r+' '+(-r)+'z"/>'}
+  var tile='<svg xmlns="http://www.w3.org/2000/svg" width="230" height="230" viewBox="0 0 230 230"><g fill="none" stroke="#fff" stroke-linecap="round">'+
+    floco(44,48,26,2.2)+floco(168,112,34,2.4)+floco(74,182,18,1.8)+floco(196,22,13,1.6)+floco(118,30,9,1.4)+floco(20,126,11,1.5)+floco(150,200,12,1.5)+
+    estrela(112,78,7)+estrela(206,174,6)+estrela(26,214,5)+estrela(132,150,4)+
+    '<g fill="#fff" stroke="none"><circle cx="92" cy="120" r="2.2"/><circle cx="214" cy="76" r="1.8"/><circle cx="10" cy="74" r="1.8"/><circle cx="182" cy="56" r="1.6"/><circle cx="106" cy="218" r="2"/><circle cx="60" cy="96" r="1.5"/></g></g></svg>';
+  document.getElementById("fundo").style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(tile)+'")';
+  luzes();var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(luzes,150)});
+  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){
+    var nv=document.getElementById("neve"),f="";
+    for(var i=0;i<16;i++){var tam=4+(i*7)%5;f+='<i style="left:'+((i*61+7)%100)+'%;width:'+tam+'px;height:'+tam+'px;opacity:'+(.45+((i*3)%5)/10)+';animation-duration:'+(9+(i*5)%9)+'s;animation-delay:-'+((i*37)%17)+'s"></i>'}
+    nv.innerHTML=f;
+  }
+})();
+</script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=5" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=19" defer></script>
+</body>
+</html>
