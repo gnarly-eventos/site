@@ -93,11 +93,11 @@ function paragrafos(e){
   var ate="";
   (I.entrada||[]).forEach(function(x){if(x==="")return;if(/^entrada até/i.test(x.replace(/<[^>]+>/g,"")))ate=x.replace(/<[^>]+>/g,"").replace(/\.$/,"");else par(x)});
   barra();
-  par('<b>EVENTO SOMENTE PARA MAIORES DE 18 ANOS.</b> Obrigatório documento original com foto. Menor de idade não entra e não há reembolso.'+(ate?' <b>'+ate+'.</b>':''));
-  par('<b>CANCELAMENTO E TROCA DE TITULARIDADE:</b> direto pelo site ou aplicativo do Sympla ('+a("ajuda")+'). Cancelamento até 7 dias após a compra e nunca nas 48h que antecedem o evento. Troca de titularidade uma vez, até 24h antes. Política de reembolso: '+a("reembolso"));
+  par('<b>EVENTO SOMENTE PARA MAIORES DE 18 ANOS.</b> Obrigatório documento original com foto. Menor de idade não entra.'+(ate?' <b>'+ate+'.</b>':''));
+  par('<b>CANCELAMENTO E TROCA DE TITULARIDADE:</b> direto pelo site ou aplicativo do Sympla ('+a("ajuda")+'). Cancelamento até 7 dias após a compra, exceto nas 48h que antecedem o evento: nesse período os ingressos não são cancelados nem reembolsados. Troca de titularidade uma vez, até 24h antes. Política de reembolso: '+a("reembolso"));
   par('<b>DIREITO DE IMAGEM:</b> ao participar você autoriza o uso da sua imagem e voz em fotos e vídeos da festa. Não disponibilizamos arquivos originais. '+a("politicas"));
   barra();
-  par('<b>Todas as datas:</b> '+a(f.bday)+' · <b>Dúvidas:</b> '+a("whats"));
+  par('<b>Todas as datas:</b> '+a(f.bday)+' · <b>Dúvidas:</b> '+a("duvidas"));
   while(P.length&&P[0]==="")P.shift();
   return P.filter(function(x,i){return !(x===""&&P[i-1]==="")});
 }

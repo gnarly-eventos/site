@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://gnarlyeventos.com.br; script-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://gnarlyeventos.com.br https://fonts.googleapis.com; font-src 'self' data: https://gnarlyeventos.com.br https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://gnarlyeventos.com.br; connect-src 'self' https://gnarlyeventos.com.br https://avisos.gnarlyeventos.com.br https://cupons.gnarlyeventos.com.br https://*.fbcdn.net https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.google.com.br; frame-src https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000CFF">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gnarlyeventos.com.br/og-gnarly-3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="https://gnarlyeventos.com.br/icone-gnarly.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/icone-aba.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/icone-aba-192.png">
+<title>Dúvidas · Gnarly Eventos</title>
+<meta name="description" content="Dúvidas sobre as festas da Gnarly Eventos: ingresso, QR Code, cancelamento, entrada, aniversariante e atendimento.">
+<meta property="og:title" content="Dúvidas · Gnarly Eventos">
+<meta property="og:description" content="Ingresso, QR Code, cancelamento, entrada, aniversariante e atendimento.">
+<meta property="og:url" content="https://gnarlyeventos.com.br/duvidas/">
+<!-- Google Analytics (G-437SS7TQKQ): só é carregado depois do "Aceitar" no aviso de cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-437SS7TQKQ');
+  var gnarlyCk = (function(){
+    var N = "gnarly_cookies", ligado = false;
+    var dom = /(^|\.)gnarlyeventos\.com\.br$/.test(location.hostname) ? ";domain=.gnarlyeventos.com.br" : "";
+    function ler(){ var m = document.cookie.match(/(?:^|; )gnarly_cookies=(sim|nao)/); return m ? m[1] : null; }
+    function gravar(v){ document.cookie = N + "=" + v + ";path=/;max-age=15552000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : "") + dom; }
+    function ligar(){ if (ligado) return; ligado = true; var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W2X5PHGB"; document.head.appendChild(s); }
+    function limpar(){ document.cookie.split("; ").forEach(function(c){ var n = c.split("=")[0]; if (/^_g(a|id|at|cl)/.test(n)) ["", dom, ";domain=" + location.hostname].forEach(function(d){ document.cookie = n + "=;path=/;max-age=0" + d; }); }); }
+    if (ler() === "sim") ligar();
+    return { ler: ler,
+      aceitar: function(){ gravar("sim"); ligar(); },
+      recusar: function(){ gravar("nao"); limpar(); if (ligado) location.reload(); } };
+  })();
+</script>
+<script>
+/* Marcação de origem (utm): guarda o utm da chegada (ex.: link curto gnarly.cc) nesta aba
+   e acrescenta nos links de evento do Sympla. Link que já tem utm_ fica como está. */
+(function(){
+  var K="gnarly_utm", N=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+  try{
+    var q=new URLSearchParams(location.search), u={}, tem=false;
+    N.forEach(function(n){var v=q.get(n); if(v){u[n]=v; tem=true;}});
+    if(tem) sessionStorage.setItem(K, JSON.stringify(u));
+  }catch(e){}
+  function marca(a){
+    try{
+      var s=sessionStorage.getItem(K); if(!s) return;
+      var x=new URL(a.href, location.href);
+      if(!/(^|\.)sympla\.com\.br$/.test(x.hostname) || !/^\/event/.test(x.pathname)) return;
+      for(var k of x.searchParams.keys()) if(/^utm_/i.test(k)) return;
+      var u=JSON.parse(s); N.forEach(function(n){ if(u[n]) x.searchParams.set(n,u[n]); });
+      a.href=x.toString();
+    }catch(e){}
+  }
+  function pega(ev){ var a=ev.target && ev.target.closest && ev.target.closest("a[href]"); if(a) marca(a); }
+  ["click","auxclick","contextmenu","touchstart"].forEach(function(t){ document.addEventListener(t, pega, {capture:true, passive:true}); });
+})();
+</script>
+<script>
+/* gnarly.cc/duvidas/michael (ou ?e=michael): a página veste as cores da festa */
+var TEMAS={antr:"Graduate&family=Nunito:wght@600;800;900",nostalgias:"Bungee&family=Nunito:wght@600;800;900",michael:"Archivo:wdth,wght@62..125,400..900",lovatic:"Anton&family=Nunito:wght@600;800;900",harry:"Shrikhand&family=Nunito:wght@600;800;900"};
+var FESTA_PG="";
+(function(){var k="";try{k=(new URLSearchParams(location.search).get("e")||"").toLowerCase()}catch(_){}
+  k=k.split("/")[0];if(k==="2000")k="nostalgias";if(k==="disney")k="antr";if(!TEMAS[k])return;
+  FESTA_PG=k;document.documentElement.dataset.festa=k;
+  var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+TEMAS[k]+"&display=swap";document.head.appendChild(l);
+  var cor={antr:"#1b2a6b",nostalgias:"#ffd60a",michael:"#2a2a31",lovatic:"#0b0709",harry:"#fff3df"}[k];document.querySelector('meta[name="theme-color"]').content=cor})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500;14..32,700;14..32,900&family=Archivo:ital,wdth,wght@1,125,900&display=swap">
+<style>
+/* Dúvidas. Sem festa: marca Gnarly (azul, branco e preto, estilo de adesivo). Com ?e=FESTA: cores da festa (variáveis mais abaixo).
+   Perguntas em perguntas.json, na mesma pasta. */
+:root{--bg:radial-gradient(circle,rgba(255,255,255,.13) 1.3px,transparent 2px) 0 0/14px 14px,linear-gradient(180deg,#1a25ff,#000CFF 420px) no-repeat,#000CFF;--chao:#000CFF;
+  --tx:#fff;--card:#fff;--ctx:#0A0A0A;--mudo:#5b5d6b;--bd:#000;--bw:2.5px;--sh:#000;--ac:#000CFF;--aco:#fff;--escuro:#0A0A0A;--no-escuro:#fff;--h2s:#fff;--raio:16px;--pil:999px;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--ft:"Archivo","Inter",system-ui,sans-serif;--ft-e:italic;--ft-w:900;--ft-l:125%;--ft-c:uppercase;--h1s:4px 4px 0 #000;--h1c:#fff;
+  --chat:#f3f4ff;--marc:#d9dcff;--zap:#1fae4f;
+  --pontos:radial-gradient(circle,rgba(0,12,255,.2) 1.2px,transparent 1.8px);
+  --brilho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C54 34 66 46 95 50C66 54 54 66 50 95C46 66 34 54 5 50C34 46 46 34 50 5Z' fill='%23fff' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E");color-scheme:light}
+html[data-festa="antr"]{--bg:radial-gradient(#f2b632 1.6px,transparent 2.2px) 6px 10px/46px 46px,radial-gradient(#fffdf7 1.2px,transparent 1.8px) 18px 4px/31px 31px,radial-gradient(#ff8fa0 1.6px,transparent 2.2px) 30px 34px/58px 58px,#1b2a6b;--chao:#1b2a6b;
+  --tx:#fffdf7;--card:#fffdf7;--ctx:#1c1214;--mudo:#6b6a6f;--bd:#1c1214;--bw:3px;--sh:#1c1214;--ac:#c8102e;--aco:#fffdf7;--escuro:#f2b632;--no-escuro:#1c1214;--h2s:#1c1214;--raio:8px;--pil:8px;
+  --f:"Nunito",system-ui,sans-serif;--ft:"Graduate","Rockwell",Georgia,serif;--ft-e:normal;--ft-w:400;--ft-l:100%;--h1s:3px 3px 0 #1c1214;--h1c:#f2b632;--chat:#f6efe0;--marc:#ffe3a3;--pontos:none}
+html[data-festa="nostalgias"]{--bg:radial-gradient(70% 300px at 50% 150px,rgba(255,143,199,.95),rgba(255,143,199,0) 72%) no-repeat,repeating-conic-gradient(from 0deg at 50% 150px,#ffd60a 0 9deg,#ffe873 9deg 18deg);--chao:#ffd60a;
+  --tx:#3b2416;--card:#fff;--ctx:#3b2416;--mudo:#6b5540;--bd:#3b2416;--sh:#3b2416;--ac:#7b2cbf;--aco:#fff;--escuro:#7b2cbf;--no-escuro:#fff;--h2s:#3b2416;--raio:10px;--pil:10px;
+  --f:"Nunito",system-ui,sans-serif;--ft:"Bungee",Impact,sans-serif;--ft-e:normal;--ft-w:400;--ft-l:100%;--h1s:3px 3px 0 #fff;--h1c:#7b2cbf;--chat:#fff6e0;--marc:#e9d5ff;--pontos:none}
+html[data-festa="michael"]{--bg:radial-gradient(120% 420px at 50% 0,rgba(255,255,255,.12),transparent 62%) no-repeat,#2a2a31;--chao:#2a2a31;
+  --tx:#f4f1ea;--card:#0d0d0f;--ctx:#f4f1ea;--mudo:#a09d95;--bd:rgba(255,255,255,.28);--bw:1px;--sh:#000;--ac:#c9b26b;--aco:#141003;--escuro:#c9b26b;--no-escuro:#141003;--h2s:#000;--raio:4px;--pil:4px;
+  --f:"Archivo",system-ui,sans-serif;--ft:"Archivo","Arial Black",Arial,sans-serif;--ft-e:normal;--ft-w:800;--ft-l:118%;--h1s:none;--h1c:#f4f1ea;--chat:#16161a;--marc:rgba(201,178,107,.35);--pontos:none;color-scheme:dark}
+html[data-festa="lovatic"]{--bg:radial-gradient(90% 420px at 10% 0,rgba(255,45,149,.38),transparent 62%) no-repeat,radial-gradient(90% 420px at 95% 40px,rgba(138,43,226,.32),transparent 62%) no-repeat,#0b0709;--chao:#0b0709;
+  --tx:#fff3f8;--card:#1d0f17;--ctx:#fff3f8;--mudo:#d9b8c9;--bd:rgba(255,255,255,.3);--bw:1.5px;--sh:#ff2d95;--ac:#ff2d95;--aco:#fff;--escuro:#ff2d95;--no-escuro:#fff;--h2s:transparent;--raio:10px;
+  --f:"Nunito",system-ui,sans-serif;--ft:"Anton",Impact,"Arial Narrow",sans-serif;--ft-e:normal;--ft-w:400;--ft-l:100%;--h1s:0 0 20px rgba(255,45,149,.75);--h1c:#fff;--chat:#150a10;--marc:rgba(255,45,149,.4);--pontos:none;color-scheme:dark}
+html[data-festa="harry"]{--bg:conic-gradient(#ff5fa2 25%,#fff3df 0 50%,#ff5fa2 0 75%,#fff3df 0) 0 0/22px 22px repeat-x,#fff3df;--chao:#fff3df;
+  --tx:#3a1430;--card:#fff;--ctx:#3a1430;--mudo:#7a5a70;--bd:#3a1430;--sh:#3a1430;--ac:#e63b2e;--aco:#fff;--escuro:#ff5fa2;--no-escuro:#3a1430;--h2s:#3a1430;--raio:16px;
+  --f:"Nunito",system-ui,sans-serif;--ft:"Shrikhand",Georgia,serif;--ft-e:normal;--ft-w:400;--ft-l:100%;--ft-c:none;--h1s:2px 2px 0 #3a1430;--h1c:#ff5fa2;--chat:#fff3df;--marc:#ffd3e6;--pontos:none}
+html[data-festa="harry"] body{padding-top:48px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--f);font-weight:500;font-size:17px;line-height:1.5;
+  padding:26px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+html[data-festa] body{font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* topo */
+.topo{position:relative}
+.marca{display:block;width:min(52%,190px);height:auto;margin-left:-6px}
+.logo-festa{display:block;margin:0 auto;width:min(70%,280px);height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35))}
+html[data-festa] .topo{text-align:center}
+html:not([data-festa]) .topo::before,html:not([data-festa]) .topo::after{content:"";position:absolute;background:var(--brilho) center/contain no-repeat;animation:pisca 2.8s ease-in-out infinite;pointer-events:none}
+.topo::before{right:4px;top:6px;width:44px;height:44px}
+.topo::after{right:58px;top:54px;width:22px;height:22px;animation-delay:.9s}
+@keyframes pisca{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.6) rotate(18deg)}}
+h1{margin:12px 0 0;font-family:var(--ft);font-style:var(--ft-e);font-weight:var(--ft-w);font-stretch:var(--ft-l);font-size:clamp(2.3rem,12.5vw,3.6rem);line-height:.95;text-transform:var(--ft-c);color:var(--h1c);text-shadow:var(--h1s)}
+html[data-festa] h1{font-size:clamp(2rem,10.5vw,3rem);margin-top:16px}
+.linha{margin:10px 0 0;font-weight:700}
+html[data-festa="antr"] .linha{display:inline-block;padding:4px 10px 3px;border-radius:8px;background:#1b2a6b}
+
+/* busca */
+.busca{position:relative}
+.busca input{width:100%;min-height:54px;padding:0 50px 0 18px;border:var(--bw) solid var(--bd);border-radius:var(--pil);background:var(--card);color:var(--ctx);font-weight:700;font-size:17px;box-shadow:3px 3px 0 var(--sh);-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--mudo);font-weight:500}
+.busca::after{content:"";position:absolute;right:18px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Cpath d='M13 13l5 5' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Cpath d='M13 13l5 5' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* assuntos */
+.assuntos{display:flex;gap:8px;margin:0 -16px;padding:4px 16px 8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--chao) 78%,transparent)}
+.assuntos::-webkit-scrollbar{display:none}
+.as{flex:none;min-height:44px;padding:0 16px;border:var(--bw) solid var(--bd);border-radius:var(--pil);background:var(--card);color:var(--ctx);font-weight:900;font-size:.95rem;white-space:nowrap;box-shadow:2px 2px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.as:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--sh)}
+.as[aria-pressed="true"]{background:var(--escuro);color:var(--no-escuro)}
+html:not([data-festa]) .as[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2.5px #000,2px 2px 0 2.5px #000}
+.as.zap{display:inline-flex;align-items:center;text-decoration:none;background:var(--zap);color:#fff}
+
+/* perguntas */
+.grupo{display:flex;flex-direction:column;gap:10px;scroll-margin-top:70px}
+.grupo h2{align-self:flex-start;margin:8px 0 2px 2px;padding:6px 14px 5px;border:var(--bw) solid var(--bd);border-radius:10px;background:var(--escuro);color:var(--no-escuro);font-family:var(--ft);font-style:var(--ft-e);font-weight:var(--ft-w);font-stretch:var(--ft-l);font-size:1.02rem;line-height:1.1;text-transform:var(--ft-c);transform:rotate(-2deg);box-shadow:3px 3px 0 var(--h2s)}
+.grupo:nth-of-type(even) h2{transform:rotate(1.5deg)}
+html[data-festa="michael"] .grupo h2,html[data-festa="lovatic"] .grupo h2{transform:none;letter-spacing:.04em}
+.dq{border:var(--bw) solid var(--bd);border-radius:var(--raio);background:linear-gradient(100deg,var(--card) 55%,transparent),var(--pontos) 0 0/8px 8px,var(--card);color:var(--ctx);box-shadow:3px 3px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+html[data-festa="lovatic"] .dq,html[data-festa="lovatic"] .as,html[data-festa="lovatic"] .busca input,html[data-festa="lovatic"] .fe{box-shadow:none}
+html[data-festa="lovatic"] .chat{box-shadow:0 0 30px rgba(255,45,149,.45)}
+.dq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:13px 14px 13px 16px;cursor:pointer;list-style:none;font-weight:900;font-size:17px;line-height:1.28}
+.dq summary::-webkit-details-marker{display:none}
+.dq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:var(--bw) solid var(--bd);border-radius:50%;background:var(--ac);color:var(--aco);font-size:22px;font-weight:900;font-family:system-ui,sans-serif;line-height:1;transition:transform .2s,background .2s}
+.dq[open]{box-shadow:5px 5px 0 var(--sh);transform:translate(-1px,-1px);background:var(--card)}
+.dq[open] summary::after{transform:rotate(45deg);background:var(--escuro);color:var(--no-escuro)}
+.dq p{margin:0;padding:0 16px 17px;font-size:17px;line-height:1.55}
+.dq a{color:var(--ac);font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.vazio{margin:0;padding:18px 16px;border:2.5px dashed var(--tx);border-radius:var(--raio);font-weight:700}
+.vazio a{font-weight:900}
+
+/* janela do WhatsApp: a pessoa escreve aqui e a mensagem chega pronta */
+.chat{margin-top:14px;border:max(var(--bw),2px) solid var(--bd);border-radius:calc(var(--raio) + 6px);background:var(--card);color:var(--ctx);box-shadow:6px 6px 0 var(--sh);overflow:hidden;scroll-margin-top:70px;position:relative}
+.chat-topo{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:max(var(--bw),2px) solid var(--bd);background:var(--escuro);color:var(--no-escuro)}
+.chat-topo i{flex:none;width:44px;height:44px;border:2.5px solid currentColor;border-radius:50%;background:var(--ac)}
+html:not([data-festa]) .chat-topo i{background:var(--ac) var(--brilho) center/60% no-repeat}
+.chat-topo h2{margin:0;font-family:var(--ft);font-style:var(--ft-e);font-weight:var(--ft-w);font-stretch:var(--ft-l);font-size:1.12rem;line-height:1.15;text-transform:var(--ft-c)}
+.chat-topo span{display:block;margin-top:3px;font-size:.9rem;font-weight:700;opacity:.85}
+.chat-corpo{display:flex;flex-direction:column;gap:16px;padding:18px 14px 16px;background:var(--pontos) 0 0/9px 9px,var(--chat)}
+.balao{max-width:88%;margin:0;padding:11px 14px;border:var(--bw) solid var(--bd);border-radius:4px 16px 16px 16px;background:var(--card);font-weight:700;box-shadow:2px 2px 0 var(--sh)}
+.campo{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.campo legend,.campo label{padding:0;font-weight:900;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+.festas{display:flex;flex-wrap:wrap;gap:8px}
+.fe{min-height:46px;padding:0 14px;border:var(--bw) solid var(--bd);border-radius:12px;background:var(--card);font-weight:900;font-size:.98rem;box-shadow:2px 2px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.fe:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--sh)}
+.fe[aria-pressed="true"]{background:var(--ac);color:var(--aco)}
+.campo input,.campo textarea{width:100%;padding:13px 14px;border:var(--bw) solid var(--bd);border-radius:12px;background:var(--card);font-weight:700;font-size:17px;-webkit-appearance:none;appearance:none}
+.campo textarea{min-height:112px;resize:vertical;line-height:1.4}
+.campo input::placeholder,.campo textarea::placeholder{color:var(--mudo);font-weight:500}
+.campo.erro textarea{border-color:#e0002d;animation:treme .3s}
+@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.aviso{margin:-2px 0 0;font-weight:900;color:#e0002d}
+html[data-festa="michael"] .aviso,html[data-festa="lovatic"] .aviso{color:#ff8fa0}
+.previa{align-self:flex-end;max-width:92%;margin:0;padding:11px 14px 12px;border:var(--bw) solid var(--bd);border-radius:16px 4px 16px 16px;background:var(--ac);color:var(--aco);font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:2px 2px 0 var(--sh)}
+.previa small{display:block;margin-bottom:4px;font-weight:900;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.enviar{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:0 18px;border:var(--bw) solid var(--bd);border-radius:999px;background:var(--zap);color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),3px 3px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.enviar:active{transform:translate(2px,2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),1px 1px 0 var(--sh)}
+.chat-nota{margin:0;text-align:center;font-size:.92rem;font-weight:700;color:var(--mudo)}
+
+.voltar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:6px 0 0;font-weight:900}
+.voltar a{text-underline-offset:4px}
+html[data-festa="antr"] .voltar a{padding:3px 8px;border-radius:6px;background:#1b2a6b}
+
+footer{margin:34px calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));border-top:4px solid var(--bd);background:linear-gradient(100deg,var(--card) 42%,transparent),var(--pontos) 0 0/8px 8px,var(--card);color:var(--ctx);
+  padding:22px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));font-size:.95rem;line-height:1.5}
+.rodape-miolo{max-width:560px;margin:0 auto;display:grid;gap:6px}
+footer strong{font-family:var(--ft);font-style:var(--ft-e);font-weight:var(--ft-w);font-stretch:var(--ft-l);font-size:clamp(.8rem,4vw,1.05rem);color:var(--ac)}
+footer a{font-weight:900}
+
+/* computador: título, busca e assuntos parados à esquerda; perguntas e janela à direita */
+@media (min-width:960px){
+  body{padding-top:44px}
+  main{max-width:1020px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px 56px;align-items:start}
+  .lado{position:sticky;top:28px;display:flex;flex-direction:column;gap:20px}
+  .assuntos{position:static;flex-direction:column;margin:0;padding:0;overflow:visible;background:none}
+  .as{text-align:left;min-height:48px}
+  .lista{display:flex;flex-direction:column;gap:20px}
+  .rodape-miolo{max-width:1020px}
+  .dq:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sh)}
+}
+@media (max-width:959px){.lado,.lista{display:contents}}
+</style>
+</head>
+<body>
+<script>if(FESTA_PG)document.body.setAttribute("data-pasta",FESTA_PG==="nostalgias"?"2000":FESTA_PG)</script>
+<main>
+  <div class="lado">
+    <header class="topo">
+      <a id="logo-link" href="https://gnarlyeventos.com.br/" aria-label="Gnarly Eventos: página inicial"><img class="marca" id="logo" src="../gnarly.svg" alt="Gnarly Eventos" width="2608" height="1352"></a>
+      <script>
+      /* com festa: a logo dela no lugar da Gnarly; tocar leva à página da festa */
+      (function(){var F={antr:["A Night To Remember","../logo-antr.webp","../antr/"],nostalgias:["Nostalgias 2000","../logo-nostalgias.webp","../2000/"],michael:["Festa do Michael Jackson","../logo-michael.webp","../michael/"],lovatic:["Lovatic Experience","../logo-lovatic.webp","../lovatic/"],harry:["Festa do Harry Styles","../logo-harry.webp","../harry/"]}[FESTA_PG];if(!F)return;
+        var i=document.getElementById("logo"),l=document.getElementById("logo-link");i.className="logo-festa";i.removeAttribute("width");i.removeAttribute("height");i.src=F[1];i.alt=F[0];l.href=F[2];l.setAttribute("aria-label",F[0]+": página da festa");
+        document.title="Dúvidas · "+F[0];window.FESTA_DADOS=F})();
+      </script>
+      <h1>Dúvidas</h1>
+      <p class="linha">O que mais perguntam sobre as festas.</p>
+    </header>
+    <div class="busca"><label for="busca" hidden>Buscar nas dúvidas</label><input id="busca" type="search" placeholder="Buscar: QR Code, reembolso…" autocomplete="off" enterkeyhint="search"></div>
+    <nav class="assuntos" id="assuntos" aria-label="Assuntos"></nav>
+  </div>
+  <div class="lista">
+    <div id="perguntas" style="display:contents"><p class="vazio">Carregando…</p></div>
+    <p class="vazio" id="nada" hidden>Não achei nada com esse termo. <a href="#falar">Escreva para a gente ›</a></p>
+
+    <section class="chat" id="falar" aria-labelledby="falar-tit">
+      <div class="chat-topo"><i aria-hidden="true"></i><div><h2 id="falar-tit">Não achou? Fale com a gente</h2><span>WhatsApp (11) 95729-3333</span></div></div>
+      <form class="chat-corpo" id="form" novalidate>
+        <p class="balao">Oi! Escreva sua dúvida aqui. Ela já chega explicada no nosso WhatsApp.</p>
+        <fieldset class="campo"><legend>Qual festa?</legend><div class="festas" id="festas"></div></fieldset>
+        <div class="campo"><label for="cidade">Qual cidade?</label><input id="cidade" name="cidade" placeholder="Ex.: São Paulo" autocomplete="address-level2" maxlength="60"></div>
+        <div class="campo" id="campo-msg"><label for="msg">Sua dúvida</label><textarea id="msg" name="msg" placeholder="Escreva aqui…" maxlength="600"></textarea><p class="aviso" id="aviso" hidden>Escreva sua dúvida antes de enviar.</p></div>
+        <p class="previa" id="previa" hidden></p>
+        <button class="enviar" type="submit">Enviar no WhatsApp ›</button>
+        <p class="chat-nota">Abre o WhatsApp com a mensagem pronta. É só tocar em enviar lá.</p>
+      </form>
+    </section>
+    <p class="voltar" id="voltar"><a href="https://gnarlyeventos.com.br/#agenda">Ver as próximas festas ›</a></p>
+    <script>if(window.FESTA_DADOS)document.getElementById("voltar").innerHTML='<a href="'+FESTA_DADOS[2]+'">Ingressos e datas da festa ›</a><a href="./">Dúvidas de todas as festas ›</a>'</script>
+  </div>
+</main>
+<footer>
+  <div class="rodape-miolo">
+    <strong>PARA MAIORES DE 18 ANOS</strong>
+    <span>Obrigatório apresentação de documento original com foto</span>
+    <span>Atendimento no WhatsApp <a href="#falar">(11) 95729-3333</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var WHATS="5511957293333";
+var ASSUNTOS=[["ingresso","Ingresso"],["troca","Cancelamento e troca"],["entrada","Entrada"],["aniversario","Aniversário"],["festa","Na festa"],["agenda","Datas e grupos"]];
+var FESTAS=[["antr","A Night To Remember"],["nostalgias","Nostalgias 2000"],["michael","Festa do Michael Jackson"],["lovatic","Lovatic Experience"],["harry","Festa do Harry Styles"],["","Ainda não sei"]];
+var $=function(s){return document.querySelector(s)};
+function track(ev,d){try{d=d||{};d.festa_origem="duvidas";if(window.FESTA_PG)d.festa=d.festa||FESTA_PG;if(window.gtag)gtag("event",ev,d)}catch(e){}}
+function limpo(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+
+/* ---------- perguntas ---------- */
+var TODAS=[],ASSUNTO="";
+function resposta(q){
+  var frag=document.createDocumentFragment(),r=q.r_geral||q.r,links=(q.links||[]).slice();
+  while(r){
+    var achou=null,pos=Infinity;
+    links.forEach(function(l){var i=r.indexOf(l.texto);if(i>=0&&i<pos){pos=i;achou=l}});
+    if(!achou){frag.appendChild(document.createTextNode(r));break}
+    frag.appendChild(document.createTextNode(r.slice(0,pos)));
+    var a=document.createElement("a");a.textContent=achou.texto;
+    if(achou.href==="ingressos")a.href=window.FESTA_DADOS?FESTA_DADOS[2]:"../#agenda";
+    else{a.href=achou.href;if(!/gnarlyeventos\.com\.br/.test(achou.href)){a.target="_blank";a.rel="noopener"}}
+    frag.appendChild(a);r=r.slice(pos+achou.texto.length);
+  }
+  return frag;
+}
+function monta(){
+  var alvo=$("#perguntas");alvo.textContent="";
+  ASSUNTOS.forEach(function(as){
+    var qs=TODAS.filter(function(q){return q.cat===as[0]});if(!qs.length)return;
+    var sec=document.createElement("section");sec.className="grupo";sec.id=as[0];sec.setAttribute("data-assunto",as[0]);
+    var h=document.createElement("h2");h.textContent=as[1];sec.appendChild(h);
+    qs.forEach(function(q){
+      var d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");
+      d.className="dq";s.textContent=q.p;p.appendChild(resposta(q));d.appendChild(s);d.appendChild(p);
+      d._busca=limpo(q.p+" "+(q.r_geral||q.r));
+      d.addEventListener("toggle",function(){if(d.open)track("abrir_duvida",{pergunta:q.p.slice(0,60)})});
+      sec.appendChild(d);
+    });
+    alvo.appendChild(sec);
+  });
+  var nav=$("#assuntos");nav.textContent="";
+  [["","Todas"]].concat(ASSUNTOS.filter(function(as){return TODAS.some(function(q){return q.cat===as[0]})})).forEach(function(as){
+    var b=document.createElement("button");b.type="button";b.className="as";b.textContent=as[1];b.setAttribute("data-as",as[0]);b.setAttribute("aria-pressed",String(as[0]===ASSUNTO));nav.appendChild(b);
+  });
+  var z=document.createElement("a");z.className="as zap";z.href="#falar";z.textContent="Falar no WhatsApp";nav.appendChild(z);
+  filtra();
+}
+function filtra(){
+  var t=limpo($("#busca").value.trim()),algum=false;
+  document.querySelectorAll(".grupo").forEach(function(sec){
+    var mostra=0;
+    sec.querySelectorAll(".dq").forEach(function(d){
+      var ok=(!ASSUNTO||t||sec.getAttribute("data-assunto")===ASSUNTO)&&(!t||t.split(/\s+/).every(function(w){return d._busca.indexOf(w)>=0}));
+      d.hidden=!ok;if(ok)mostra++;
+    });
+    sec.hidden=!mostra;if(mostra)algum=true;
+  });
+  $("#nada").hidden=algum||!TODAS.length;
+  document.querySelectorAll(".as[data-as]").forEach(function(b){b.setAttribute("aria-pressed",String(!t&&b.getAttribute("data-as")===ASSUNTO))});
+}
+var espera;
+$("#busca").addEventListener("input",function(){filtra();clearTimeout(espera);var v=this.value.trim();if(v.length>2)espera=setTimeout(function(){track("busca_duvida",{termo:v.slice(0,40)})},1500)});
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".as[data-as]");
+  if(b){ASSUNTO=b.getAttribute("data-as");$("#busca").value="";filtra();track("assunto_duvida",{assunto:ASSUNTO||"todas"});
+    if(matchMedia("(max-width:959px)").matches){var el=ASSUNTO?document.getElementById(ASSUNTO):$("#perguntas").firstElementChild;if(el)el.scrollIntoView({block:"start"})}
+    return}
+  if(e.target.closest&&e.target.closest('a[href="#falar"]'))track("ir_falar");
+});
+fetch("perguntas.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){
+  TODAS=(j.perguntas||[]).filter(function(q){return q.id!=="contato"&&q.cat});
+  var h=decodeURIComponent(location.hash.slice(1));
+  if(ASSUNTOS.some(function(a){return a[0]===h}))ASSUNTO=h;
+  monta();
+  if(h==="falar")$("#falar").scrollIntoView();
+  track("abrir_duvidas");
+}).catch(function(){$("#perguntas").innerHTML='<p class="vazio">Não consegui carregar as dúvidas agora. Escreva para a gente aqui embaixo.</p>'});
+
+/* ---------- janela do WhatsApp ---------- */
+var FESTA=null;
+FESTAS.forEach(function(f){if(f[0]&&f[0]===window.FESTA_PG)FESTA=f});
+var cx=$("#festas");
+FESTAS.forEach(function(f){
+  var b=document.createElement("button");b.type="button";b.className="fe";b.textContent=f[1];b.setAttribute("aria-pressed",String(FESTA===f));
+  b.addEventListener("click",function(){FESTA=FESTA===f?null:f;cx.querySelectorAll(".fe").forEach(function(x){x.setAttribute("aria-pressed",String(x===b&&!!FESTA))});previa()});
+  cx.appendChild(b);
+});
+function mensagem(){
+  var c=$("#cidade").value.trim().replace(/\s+/g," "),m=$("#msg").value.trim(),l=["Oi! Vim pela página de dúvidas da Gnarly."];
+  if(FESTA&&FESTA[0])l.push("Festa: "+FESTA[1]);
+  if(c)l.push("Cidade: "+c);
+  if(m)l.push("Dúvida: "+m);
+  return {texto:l.join("\n"),tem:!!m,algo:l.length>1};
+}
+function previa(){
+  var p=$("#previa"),m=mensagem();p.hidden=!m.algo;
+  if(m.algo){p.textContent="";var s=document.createElement("small");s.textContent="Sua mensagem";p.appendChild(s);p.appendChild(document.createTextNode(m.texto))}
+  if(m.tem){$("#aviso").hidden=true;$("#campo-msg").classList.remove("erro")}
+}
+$("#cidade").addEventListener("input",previa);$("#msg").addEventListener("input",previa);
+$("#form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var m=mensagem();
+  if(!m.tem){$("#aviso").hidden=false;var c=$("#campo-msg");c.classList.remove("erro");void c.offsetWidth;c.classList.add("erro");$("#msg").focus();return}
+  track("clique_whatsapp",{origem:"duvidas_mensagem",festa:FESTA&&FESTA[0]||"sem"});
+  var a=document.createElement("a");a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(m.texto);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+});
+previa();
+})();
+</script>
+<p class="legal legal-fim">Gnarly Eventos Ltda · CNPJ 34.765.492/0001-28<br>R. Serra de Botucatu, 878, sala 1503 · Vila Gomes Cardim<br>São Paulo/SP · CEP 03317-000<br><a href="mailto:atendimento@gnarlyeventos.com.br">atendimento@gnarlyeventos.com.br</a> · <a href="https://gnarlyeventos.com.br/#politicas">Políticas</a> · <a href="#" data-cookies>Cookies</a></p>
+<!-- Avisos legais (iguais em todas as páginas da Gnarly): dados da empresa e aviso de cookies -->
+<style>
+.legal{margin:14px auto 0;max-width:560px;padding:0 12px;text-align:center;font:400 12px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:inherit;opacity:.8}
+.legal a{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;border:0;padding:0}
+.ck{position:fixed;z-index:2147483000;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:rgba(18,18,22,.95);color:#f2f2f4;font:400 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.ck p{margin:0;flex:1;min-width:0}
+.ck a{color:inherit;text-decoration:underline}
+.ck div{display:flex;gap:6px;flex:none}
+.ck button{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+body{position:relative;min-height:100vh;min-height:100lvh}
+.legal.legal-fim{position:absolute;top:100%;left:0;right:0;margin:0;max-width:none;box-sizing:border-box;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#0a0a0a;color:#e9e9ee;opacity:1}
+</style>
+<script>
+(function(){
+  var bar;
+  function fechar(){ if (bar){ bar.remove(); bar = null; } }
+  function abrir(){
+    if (bar) return;
+    bar = document.createElement("div"); bar.className = "ck"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Aviso de cookies");
+    bar.innerHTML = '<p>Usamos cookies só para contar as visitas. <a href="https://gnarlyeventos.com.br/#politicas">Saiba mais</a></p><div><button type="button" data-v="nao">Recusar</button><button type="button" data-v="sim">Aceitar</button></div>';
+    bar.addEventListener("click", function(e){ var v = e.target.getAttribute("data-v"); if (!v) return; fechar(); if (v === "sim") gnarlyCk.aceitar(); else gnarlyCk.recusar(); });
+    document.body.appendChild(bar);
+  }
+  if (!gnarlyCk.ler()) setTimeout(abrir, 1800);
+  document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-cookies]") : null; if (a){ e.preventDefault(); abrir(); } });
+})();
+</script>
+<script src="https://gnarlyeventos.com.br/compartilhar.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/aniversario/inscricao.js?v=4" defer></script>
+<script src="https://gnarlyeventos.com.br/app.js?v=18" defer></script>
+</body>
+</html>
