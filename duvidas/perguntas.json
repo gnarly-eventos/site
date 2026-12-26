@@ -102,6 +102,12 @@
    "mais": true
   },
   {
+   "p": "Preciso imprimir o ingresso?",
+   "r": "Não precisa. Pode levar no celular.",
+   "cat": "ingresso",
+   "mais": true
+  },
+  {
    "p": "Posso cancelar e pedir reembolso?",
    "r": "Pode, direto pelo site ou aplicativo do Sympla, até 7 dias após a compra, exceto nas 48h que antecedem o evento. Nesse período os ingressos não são cancelados nem reembolsados. Veja a política de reembolso do Sympla.",
    "links": [
@@ -162,6 +168,30 @@
    "mais": true
   },
   {
+   "p": "Até que horas vai a festa?",
+   "r": "Os horários variam, mas estão sempre na página do evento no Sympla.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Posso entrar com mochila ou bolsa grande?",
+   "r": "Pode. Elas são revistadas na entrada.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Posso entrar com comida, bebida ou garrafa de água?",
+   "r": "Quem cuida disso é a casa que recebe a festa: informe-se direto com o local. No geral, as casas não permitem entrar com nenhum tipo de bebida ou comida. Quando permitem comida, é porção individual, bem embalada ou na embalagem industrializada original.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Posso levar câmera profissional?",
+   "r": "Somente com autorização. Se fotografar algum cliente, avise que você não é da nossa equipe.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
    "p": "Vou comemorar com amigos. Eles têm desconto?",
    "r": "Têm. Na página de aniversário você gera na hora um código de desconto no ingresso pista para os seus amigos.",
    "links": [
@@ -171,6 +201,12 @@
     }
    ],
    "cat": "aniversario",
+   "mais": true
+  },
+  {
+   "p": "Posso ir fantasiado?",
+   "r": "Pode ir como se sentir mais à vontade. Muita gente vai fantasiada ou caracterizada, mas não é obrigatório.",
+   "cat": "festa",
    "mais": true
   },
   {
@@ -224,6 +260,18 @@
   {
    "p": "Perdi um objeto na festa. O que faço?",
    "r": "Procure o local do evento o quanto antes. A produção da festa não cuida dos objetos perdidos.",
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Tem área de fumantes? Pode cigarro eletrônico?",
+   "r": "Todas as casas têm área de fumantes. Cigarro eletrônico é permitido de acordo com a lei vigente.",
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "As casas têm acessibilidade para cadeirante e PCD?",
+   "r": "A maioria tem. Para mais informações, fale direto com a casa que recebe a festa.",
    "cat": "festa",
    "mais": true
   },
