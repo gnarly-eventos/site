@@ -1,9 +1,10 @@
 {
- "_como_usar": "Perguntas frequentes de todas as festas. A página mostra na ordem desta lista e o robô manda o mesmo texto para o Google. links: trecho da resposta que vira link (texto e endereço). id \"contato\": não aparece na janela de Atendimento (lá já tem o botão do WhatsApp). href \"ingressos\": leva para os ingressos da própria página (na inicial, para Próximas festas).",
+ "_como_usar": "Perguntas frequentes de todas as festas. A página mostra na ordem desta lista e o robô manda o mesmo texto para o Google. links: trecho da resposta que vira link (texto e endereço). id \"contato\": não aparece na janela de Atendimento (lá já tem o botão do WhatsApp). href \"ingressos\": leva para os ingressos da própria página (na inicial, para Próximas festas). cat: assunto da pergunta na página /duvidas/. mais: true = aparece só na página /duvidas/ (as páginas das festas mostram as que não têm \"mais\"). r_geral: resposta usada na /duvidas/ no lugar de \"r\".",
  "perguntas": [
   {
    "p": "Qual é a idade mínima?",
-   "r": "A festa é só para maiores de 18 anos. Na entrada é obrigatório apresentar documento original com foto."
+   "r": "A festa é só para maiores de 18 anos. Na entrada é obrigatório apresentar documento original com foto.",
+   "cat": "entrada"
   },
   {
    "p": "Onde compro o ingresso?",
@@ -13,15 +14,19 @@
      "texto": "Pelo Sympla",
      "href": "ingressos"
     }
-   ]
+   ],
+   "cat": "ingresso",
+   "r_geral": "Pelo Sympla, pela agenda do site. Se os ingressos antecipados não esgotarem, também vendemos na portaria, mas sai sempre mais caro que pelo Sympla. A venda na portaria está sujeita à lotação e à disponibilidade de ingressos."
   },
   {
    "p": "O preço do ingresso antecipado já inclui a taxa?",
-   "r": "Não, o Sympla cobra taxas próprias quando você realiza a compra."
+   "r": "Não, o Sympla cobra taxas próprias quando você realiza a compra.",
+   "cat": "ingresso"
   },
   {
    "p": "Comprei e o ingresso não veio no e-mail. Onde ele está?",
-   "r": "O e-mail do Sympla agora só avisa que o ingresso existe. O ingresso fica na sua conta, no aplicativo ou no site do Sympla. Para entrar não precisa de senha: informe o e-mail ou o telefone da compra e digite o código que o Sympla envia."
+   "r": "O e-mail do Sympla agora só avisa que o ingresso existe. O ingresso fica na sua conta, no aplicativo ou no site do Sympla. Para entrar não precisa de senha: informe o e-mail ou o telefone da compra e digite o código que o Sympla envia.",
+   "cat": "ingresso"
   },
   {
    "p": "O QR Code do meu ingresso está borrado. E agora?",
@@ -31,7 +36,8 @@
      "texto": "suporte do Sympla",
      "href": "https://gnarly.cc/ajuda"
     }
-   ]
+   ],
+   "cat": "ingresso"
   },
   {
    "p": "Tem desconto para aniversariante?",
@@ -41,7 +47,8 @@
      "texto": "aniversário no mês da festa",
      "href": "https://gnarlyeventos.com.br/aniversario/"
     }
-   ]
+   ],
+   "cat": "aniversario"
   },
   {
    "p": "Tem grupo da festa na minha cidade?",
@@ -51,7 +58,8 @@
      "texto": "grupo de WhatsApp em cada cidade",
      "href": "https://gnarlyeventos.com.br/grupos/"
     }
-   ]
+   ],
+   "cat": "agenda"
   },
   {
    "p": "Como falo com vocês?",
@@ -66,7 +74,126 @@
      "href": "mailto:atendimento@gnarlyeventos.com.br"
     }
    ],
-   "id": "contato"
+   "id": "contato",
+   "cat": "contato"
+  },
+  {
+   "p": "Comprei um combo. É um QR Code para todo mundo?",
+   "r": "Não. É um QR Code por pessoa, mesmo comprando em combo.",
+   "cat": "ingresso",
+   "mais": true
+  },
+  {
+   "p": "Posso comprar ingresso de outra pessoa?",
+   "r": "Ingresso oficial é só pelo Sympla. Não compre de terceiros nem de revenda.",
+   "cat": "ingresso",
+   "mais": true
+  },
+  {
+   "p": "Tive problema na compra ou no pagamento. Quem resolve?",
+   "r": "A compra é feita no Sympla, e quem resolve é o suporte do Sympla.",
+   "links": [
+    {
+     "texto": "suporte do Sympla",
+     "href": "https://gnarly.cc/ajuda"
+    }
+   ],
+   "cat": "ingresso",
+   "mais": true
+  },
+  {
+   "p": "Posso cancelar e pedir reembolso?",
+   "r": "Pode, direto pelo site ou aplicativo do Sympla, até 7 dias após a compra, exceto nas 48h que antecedem o evento. Nesse período os ingressos não são cancelados nem reembolsados. Veja a política de reembolso do Sympla.",
+   "links": [
+    {
+     "texto": "política de reembolso do Sympla",
+     "href": "https://gnarly.cc/reembolso"
+    }
+   ],
+   "cat": "troca",
+   "mais": true
+  },
+  {
+   "p": "Não vou poder ir. Posso passar o ingresso para outra pessoa?",
+   "r": "Pode. A troca de titularidade é feita por você, no site ou aplicativo do Sympla, uma vez, até 24h antes do evento. O ingresso de aniversariante é intransferível.",
+   "links": [
+    {
+     "texto": "site ou aplicativo do Sympla",
+     "href": "https://gnarly.cc/ajuda"
+    }
+   ],
+   "cat": "troca",
+   "mais": true
+  },
+  {
+   "p": "Até que horas posso entrar?",
+   "r": "Cada festa tem um horário limite de entrada. Ele está na descrição do evento no Sympla.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "O que a casa aceita como pagamento?",
+   "r": "Dinheiro, pix, débito e crédito. Não aceitamos cheque, vale-refeição nem vale-alimentação.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Vou comemorar com amigos. Eles têm desconto?",
+   "r": "Têm. Na página de aniversário você gera na hora um código de desconto no ingresso pista para os seus amigos.",
+   "links": [
+    {
+     "texto": "página de aniversário",
+     "href": "https://gnarlyeventos.com.br/aniversario/"
+    }
+   ],
+   "cat": "aniversario",
+   "mais": true
+  },
+  {
+   "p": "Passei por uma situação ruim na festa, ou vi alguém passando. O que faço?",
+   "r": "Procure primeiro a segurança ou a gerência da casa. Preconceito, discriminação, violência contra a mulher e brigas não são tolerados.",
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Onde vejo as fotos da festa?",
+   "r": "Na galeria do site, por festa, cidade e data. Não disponibilizamos os arquivos originais.",
+   "links": [
+    {
+     "texto": "galeria do site",
+     "href": "https://gnarlyeventos.com.br/fotos/"
+    }
+   ],
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Posso aparecer nas fotos e nos vídeos?",
+   "r": "Pode. Ao participar da festa você autoriza o uso da sua imagem e voz em fotos e vídeos. Está nas políticas do site.",
+   "links": [
+    {
+     "texto": "políticas do site",
+     "href": "https://gnarlyeventos.com.br/#politicas"
+    }
+   ],
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Quando tem festa na minha cidade?",
+   "r": "As datas à venda estão na agenda do site. As novas saem primeiro nos grupos de WhatsApp.",
+   "links": [
+    {
+     "texto": "agenda do site",
+     "href": "https://gnarlyeventos.com.br/#agenda"
+    },
+    {
+     "texto": "grupos de WhatsApp",
+     "href": "https://gnarlyeventos.com.br/grupos/"
+    }
+   ],
+   "cat": "agenda",
+   "mais": true
   }
  ]
 }

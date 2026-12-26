@@ -34,6 +34,7 @@
 
   function monta(alvo, perguntas, sem) {
     var festa = alvo.getAttribute("data-duvidas") || "";
+    perguntas = perguntas.filter(function (q) { return !q.mais; });   /* as "mais" são só da página /duvidas/ */
     if (sem) perguntas = perguntas.filter(function (q) { return sem.indexOf(q.id) < 0; });
     var ul = document.createElement("ul"); ul.className = "dv";
     perguntas.forEach(function (q, i) {

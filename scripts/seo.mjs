@@ -130,20 +130,24 @@ todos.sort((a, b) => new Date(a.e.inicio) - new Date(b.e.inicio));
 const lista = itens => itens.map(({ e, ajuste }) => evento(e, ajuste, festaDe(e)));
 // Perguntas frequentes (as mesmas da seção Dúvidas das festas, em duvidas/perguntas.json)
 const perguntas = ((await lerJson(`${DESTINO}/duvidas/perguntas.json`)).perguntas || []);
-const FAQ = perguntas.length ? {
+// "mais": perguntas que só aparecem na página /duvidas/ (as festas mostram as outras)
+const faq = lista => ({
   "@type": "FAQPage",
-  mainEntity: perguntas.map(q => ({ "@type": "Question", name: q.p, acceptedAnswer: { "@type": "Answer", text: q.r } }))
-} : null;
+  mainEntity: lista.map(q => ({ "@type": "Question", name: q.p, acceptedAnswer: { "@type": "Answer", text: q.r } }))
+});
+const dasFestas = perguntas.filter(q => !q.mais);
+const FAQ = dasFestas.length ? faq(dasFestas) : null;
 const grafo = (itens, comFaq) => ({ "@context": "https://schema.org", "@graph": [ORG, ...lista(itens), ...(comFaq && FAQ ? [FAQ] : [])] });
 
 await colocar("index.html", grafo(todos));
 await colocar("antr2k/index.html", grafo(porPasta.antr2k, true));
 await colocar("antr/index.html", grafo(porPasta.antr2k.filter(({ e }) => FESTAS.antr.filtro.test(e.nome)), true));
 for (const pasta of ["michael", "lovatic", "harry"]) await colocar(`${pasta}/index.html`, grafo(porPasta[pasta], true));
+if (perguntas.length) await colocar("duvidas/index.html", { "@context": "https://schema.org", "@graph": [ORG, faq(perguntas.map(q => ({ ...q, r: q.r_geral || q.r })))] });
 console.log(`SEO: ${todos.length} eventos nos dados do Google.`);
 
 // sitemap.xml: só as páginas que existem por conta própria (a /2000/ apenas redireciona).
-const PAGINAS = ["", "antr/", "antr2k/", "michael/", "lovatic/", "harry/", "aniversario/", "grupos/", "fotos/", "noticias/", "bloco/", "bloco/desfile/"];
+const PAGINAS = ["", "antr/", "antr2k/", "michael/", "lovatic/", "harry/", "aniversario/", "grupos/", "fotos/", "duvidas/", "noticias/", "bloco/", "bloco/desfile/"];
 // cada notícia tem página própria (scripts/noticias-paginas.mjs grava o endereço no campo "slug")
 const comPagina = JSON.parse(await readFile(`${DESTINO}/noticias/enderecos.json`, "utf8").catch(() => "[]"));
 for (const n of comPagina) if (n.slug) PAGINAS.push(`noticias/${n.slug}/`);
@@ -225,7 +229,7 @@ for (const f of TEXTOS.festas.map(f => FESTAS[f.chave])) {
 txt += `\n## Todas as próximas datas\n\n` + (todos.length
   ? todos.map(i => { const f = festaDe(i.e); const d = linhaEvento(i, f); return `- ${d.texto}${d.situacao ? " (" + d.situacao + ")" : ""}. Ingressos: ${d.link}`; }).join("\n")
   : "Sem data à venda no momento.") + "\n";
-if (perguntas.length) txt += `\n## Dúvidas\n\n` + perguntas.map(q => `- ${q.p} ${q.r}`).join("\n") + "\n";
+if (perguntas.length) txt += `\n## Dúvidas\n\nPágina: ${SITE}duvidas/\n\n` + perguntas.map(q => `- ${q.p} ${q.r_geral || q.r}`).join("\n") + "\n";
 txt += `\n## Mais\n\n` +
   `- [Aniversariante](${SITE}aniversario/): ingresso com desconto para quem faz aniversário no mês da festa.\n` +
   `- [Grupos de WhatsApp](${SITE}grupos/): um grupo por festa e por cidade.\n` +
