@@ -13,6 +13,7 @@
     ".dv summary::after{content:'+';flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dv-cor,currentColor);color:var(--dv-sobre,#000);font-size:20px;font-weight:900;line-height:1;transition:transform .2s}" +
     ".dv details[open] summary::after{transform:rotate(45deg)}" +
     ".dv p{margin:0;padding:0 16px 16px;font-size:16px;line-height:1.55;opacity:.92}" +
+    ".dv-todas{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;padding:0 16px;border:2px solid var(--dv-borda,currentColor);border-radius:999px;background:var(--dv-cor,transparent);color:var(--dv-sobre,inherit);font-weight:900;font-size:16px;text-decoration:none}" +
     ".dv a{color:inherit;text-decoration:underline;text-decoration-color:var(--dv-cor,currentColor);text-decoration-thickness:2px;text-underline-offset:3px}";
 
   function texto(q) {
@@ -46,6 +47,11 @@
       });
     });
     alvo.textContent = ""; alvo.appendChild(ul);
+    /* a lista completa fica na página /duvidas/, nas cores da festa */
+    var k = { nost: "nostalgias", "2000": "nostalgias", antr2k: "nostalgias", gnarly: "" }[festa]; if (k === undefined) k = festa;
+    var mais = document.createElement("a"); mais.className = "dv-todas"; mais.href = "/duvidas/" + (k ? "?e=" + k : ""); mais.textContent = "Ver todas as dúvidas ›";
+    mais.addEventListener("click", function () { if (window.gtag) gtag("event", "ver_todas_duvidas", { festa: festa }); });
+    alvo.appendChild(mais);
   }
 
   // carrega o texto uma vez e monta onde houver [data-duvidas]; janelas abertas depois chamam GnarlyDuvidas.monta(el)

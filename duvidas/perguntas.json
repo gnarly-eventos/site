@@ -138,6 +138,30 @@
    "mais": true
   },
   {
+   "p": "Menor de 18 anos acompanhado dos pais entra?",
+   "r": "Não. Independente da situação, o evento é somente para maiores de 18 anos.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Documento digital vale?",
+   "r": "Vale, se for aberto direto no aplicativo oficial. Foto ou PDF do documento não valem.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Tem revista na entrada?",
+   "r": "Tem, todas as pessoas são revistadas. Não é permitido entrar com armas nem com itens ilícitos, e cada casa pode ter as suas regras.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
+   "p": "Posso sair e voltar?",
+   "r": "Não. Quem sai precisa pagar nova entrada para voltar. Quando existe exceção, ela está na descrição do evento no Sympla.",
+   "cat": "entrada",
+   "mais": true
+  },
+  {
    "p": "Vou comemorar com amigos. Eles têm desconto?",
    "r": "Têm. Na página de aniversário você gera na hora um código de desconto no ingresso pista para os seus amigos.",
    "links": [
@@ -176,6 +200,30 @@
      "href": "https://gnarlyeventos.com.br/#politicas"
     }
    ],
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Tem chapelaria?",
+   "r": "As casas costumam ter, na faixa de R$ 20.",
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Tem estacionamento?",
+   "r": "Os eventos não têm estacionamento próprio, mas sempre há estacionamentos na região das casas que nos recebem.",
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Onde vejo o cardápio e os preços das bebidas?",
+   "r": "A venda de bebidas é sempre feita pela casa que recebe a festa. Para cardápio e preços, procure direto o local.",
+   "cat": "festa",
+   "mais": true
+  },
+  {
+   "p": "Perdi um objeto na festa. O que faço?",
+   "r": "Procure o local do evento o quanto antes. A produção da festa não cuida dos objetos perdidos.",
    "cat": "festa",
    "mais": true
   },
